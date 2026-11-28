@@ -59,10 +59,10 @@ export const SHORT01_LINES: Line[] = [
       {
         cam: { x: 330, y: 600, z: 1 },
         to: { x: 1010, y: 600, z: 1 },
-        draw: () => (
+        draw: ({ d }) => (
           <>
             <Office doorOpen={1} />
-            <Actor who="leo" x={260} to={1010} start={0} end={80} expr="happy" />
+            <Actor who="leo" x={260} to={1010} start={0} end={d - 4} expr="happy" />
           </>
         ),
       },
@@ -357,24 +357,24 @@ export const SHORT01_LINES: Line[] = [
     text: "And Leo was the one saying, ask me anything.",
     shots: [
       {
-        cam: { x: 760, y: 600, z: 0.9 },
+        cam: { x: 800, y: 600, z: 0.85 },
         draw: () => (
           <>
             <Office crowd="happy" />
             <Actor who="coworker" x={560} expr="happy" />
-            <Actor who="leo" x={960} facing="left" expr="happy" pose="wave" />
+            <Actor who="leo" x={1050} facing="left" expr="happy" pose="wave" />
           </>
         ),
       },
       {
         w: 1.3,
-        cam: { x: 960, y: 520, z: 1.6 },
-        to: { x: 960, y: 520, z: 1.8 },
+        cam: { x: 1050, y: 520, z: 1.12 },
+        to: { x: 1050, y: 520, z: 1.2 },
         draw: () => (
           <>
             <Office crowd="happy" />
-            <Actor who="leo" x={960} facing="left" expr="happy" pose="present" />
-            <WBubble x={880} y={250} lines={["Ask me anything!"]} size={52} tail="right" at={4} />
+            <Actor who="leo" x={1050} facing="left" expr="happy" pose="present" />
+            <WBubble x={1050} y={250} lines={["Ask me anything!"]} size={44} tail="right" at={4} />
           </>
         ),
       },

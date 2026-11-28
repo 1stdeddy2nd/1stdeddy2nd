@@ -4,9 +4,9 @@ import type { Episode } from "../types";
  * Episode 1: What Nobody Tells You About Your First Job
  * Each scene = one narration line + one visual.
  * Facts used:
- *  - Gallup: only 12% of employees strongly agree their organization does a great job onboarding.
- *  - NACE Job Outlook: employers rank problem-solving, teamwork and communication among top skills.
- *  - BLS (2024): median employee tenure ~3.9 years overall, ~2.7 years for ages 25-34.
+ *  - Gallup (onboarding perspective paper): only 12% of employees strongly agree their organization does a great job onboarding new employees.
+ *  - NACE Job Outlook 2025: problem-solving 88.3%, teamwork 81.0%, written communication 77.1% of employers.
+ *  - BLS Employee Tenure (Jan 2026, released Sep 2026): median 4.1 years overall, 3.0 years for ages 25-34.
  *  - $200/month, 7% average annual return: age 22->65 ≈ $595k, age 32->65 ≈ $285k (annual compounding).
  */
 export const ep01: Episode = {
@@ -107,7 +107,7 @@ export const ep01: Episode = {
         kind: "stat",
         value: 12,
         suffix: "%",
-        label: "of employees say their company onboards new people well",
+        label: "of employees strongly agree their company onboards new people well",
         source: "Source: Gallup",
         expr: "shocked",
       },
@@ -116,7 +116,7 @@ export const ep01: Episode = {
       text: "In school, someone always told you what to study, when the test was, and what a good grade looked like.",
       visual: {
         kind: "compare",
-        left: { title: "School", items: ["Clear syllabus", "Test dates known", "Grades tell you how you're doing"] },
+        left: { title: "School", items: ["Clear syllabus", "Test dates known", "Grades show your progress"] },
         right: { title: "Work", items: ["No syllabus", "Deadlines appear suddenly", "Feedback is rare"] },
       },
     },
@@ -148,6 +148,24 @@ export const ep01: Episode = {
         kind: "checklist",
         title: "Every new task",
         items: ["What exactly?", "By when?", "What does 'done' look like?"],
+      },
+    },
+    {
+      text: "And here's the part most new hires get wrong. They're afraid that asking questions makes them look stupid. So they stay quiet, guess, and waste days going in the wrong direction.",
+      visual: {
+        kind: "scene",
+        setting: "office",
+        props: ["desk"],
+        people: [{ who: "leo", expr: "worried", pose: "idle", x: 0.4 }],
+        bubble: { text: "I'll just figure it out alone...", type: "thought", from: 0.25 },
+      },
+    },
+    {
+      text: "But a question in week one looks curious. The same question in month six looks careless. Ask early, while you're new.",
+      visual: {
+        kind: "compare",
+        left: { title: "Week 1", items: ["Asking = curious"] },
+        right: { title: "Month 6", items: ["Asking = careless"] },
       },
     },
 
@@ -275,6 +293,18 @@ export const ep01: Episode = {
       },
     },
     {
+      text: "He also asked for a short check-in every week or two. Fifteen minutes. No surprises, no guessing what she thought of his work.",
+      visual: {
+        kind: "scene",
+        setting: "office",
+        people: [
+          { who: "leo", expr: "happy", pose: "idle", x: 0.32 },
+          { who: "boss", expr: "happy", pose: "present", x: 0.7, facing: "left" },
+        ],
+        label: "15-MIN CHECK-IN",
+      },
+    },
+    {
       text: "This is called managing up. It's not about being a suck up. It's about being useful to the person who shapes your future.",
       visual: { kind: "title", text: "Managing Up", sub: "Be useful, not a suck-up" },
     },
@@ -345,6 +375,14 @@ export const ep01: Episode = {
       },
     },
     {
+      text: "Your first savings goal is not investing. It's an emergency fund. A common rule of thumb is three to six months of basic expenses, so one surprise bill doesn't become a crisis.",
+      visual: {
+        kind: "checklist",
+        title: "Money order for year one",
+        items: ["Save on payday first", "Build an emergency fund", "Then start investing"],
+      },
+    },
+    {
       text: "Here's why it matters. If Leo saves two hundred dollars a month from age twenty-two, at a seven percent average return, he could have almost six hundred thousand dollars by sixty-five. He only put in about one hundred thousand. The rest is compound growth.",
       visual: {
         kind: "growth",
@@ -388,13 +426,13 @@ export const ep01: Episode = {
       visual: { kind: "title", text: "Not a life sentence", sub: "A training ground" },
     },
     {
-      text: "In the US, the typical worker stays with an employer for under four years. For people aged twenty-five to thirty-four, it's under three.",
+      text: "In the US, the typical worker has been with their current employer for about four years. For people aged twenty-five to thirty-four, it's about three.",
       visual: {
         kind: "stat",
-        value: 2.7,
+        value: 3,
         suffix: " years",
-        label: "typical time with one employer, ages 25 to 34",
-        source: "Source: U.S. Bureau of Labor Statistics, 2024",
+        label: "typical time with current employer, ages 25 to 34",
+        source: "Source: U.S. Bureau of Labor Statistics, January 2026",
         expr: "neutral",
       },
     },
@@ -422,6 +460,14 @@ export const ep01: Episode = {
         props: ["notebook"],
         people: [{ who: "leo", expr: "determined", pose: "point", x: 0.45 }],
         label: "THE WIN FILE",
+      },
+    },
+    {
+      text: "And when it's time to leave, leave well. Give proper notice, finish what you started, and thank the people who helped you. The working world is smaller than you think, and your old manager might be your best reference.",
+      visual: {
+        kind: "checklist",
+        title: "How to leave well",
+        items: ["Give proper notice", "Finish what you started", "Thank the people who helped"],
       },
     },
 

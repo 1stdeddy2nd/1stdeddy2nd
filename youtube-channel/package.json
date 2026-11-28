@@ -6,7 +6,8 @@
   "scripts": {
     "studio": "remotion studio",
     "render:ep1": "remotion render src/index.ts Ep01 out/ep01-first-job.mp4",
-    "script:ep1": "tsx scripts/export-script.ts"
+    "check:ep1": "tsx scripts/check-episode.ts",
+    "qa": "scripts/qa.sh out/ep01-first-job.mp4"
   },
   "dependencies": {
     "@fontsource/caveat": "^5.3.0",

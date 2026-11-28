@@ -134,3 +134,31 @@ This video is for education and entertainment, not financial advice.
 ## 5. Weekly rhythm (suggested)
 - **Shorts:** 1–2 per day.
 - **Long stories:** start with 2 per week, not daily. Each one is about 6,000–7,000 ElevenLabs characters, and your Creator plan has roughly 100,000 per month. Daily long videos would need the Pro plan. Quality per video matters more than quantity, and YouTube can demonetize channels that look mass-produced.
+
+---
+
+## 6. Week 1 schedule (batch-upload once, then everything posts by itself)
+
+Times are in **WIB** (your phone's time). 06:00 WIB = 6 PM in New York the evening before, when US viewers are on YouTube most.
+
+| Day (WIB) | Time | Video | File | Notes |
+|---|---|---|---|---|
+| Mon | 06:00 | Short: Why Can't You Drink the Ocean? | `out/final/a3-ocean.mp4` | |
+| Tue | 06:00 | Short: Why Is the Milk Always at the Back? | `out/final/c2-milk.mp4` | |
+| Wed | 06:00 | **Long: Kai, 60 days on an island** | after voice is added | Thumbnail `ThumbEp04.png` |
+| Wed | 12:00 | Short: This Rock Circle Catches Fish While You Sleep | `out/final/s04-trap.mp4` | Related video → Kai's long video |
+| Thu | 06:00 | Short: This Coffee Costs $172,000 | `out/final/b1-coffee.mp4` | |
+| Sat | 06:00 | **Long: Leo's $10,000** | after voice is added | Thumbnail `ThumbEp03.png` |
+
+**How to schedule in the YouTube Studio app:** upload → on the last screen choose **Schedule** instead of Public → set date and time → Schedule. Do the whole week in one sitting.
+
+**After week 1:** check Analytics → Content → Shorts → **"Viewed vs. swiped away"** for each Short. The topics with the highest numbers decide what we make next.
+
+---
+
+## 7. Getting the files in full HD
+
+The files I send are the original renders: **1080p, 60 fps, high bitrate**. Nothing is compressed on my side.
+- The in-chat preview may play at lower quality. That's only the preview.
+- To upload the real file: tap the file card → **Download / Save**, then pick it from your phone's files in YouTube Studio.
+- Sizes: Shorts are about 10–20 MB, long videos about 100 MB. Use Wi-Fi for the long ones.

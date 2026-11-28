@@ -2,7 +2,7 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { INK, PersonFigure } from "./components/Person";
-import { Island, Shelter, Campfire, FloodFront } from "./long/island";
+import { Island, Shelter, Campfire, FloodFront, FishTrap, Ship, Tally } from "./long/island";
 import { Apartment } from "./long/story";
 
 const GOLD = "#ffcf5a";
@@ -82,6 +82,12 @@ export const ThumbEp04: React.FC = () => (
           <stop offset="1" stopColor="#000" stopOpacity={0.45} />
         </radialGradient>
       </defs>
+      {/* story hooks: the passing ship, the day-count marks, and the mysterious stone ring */}
+      <g transform="translate(700 236) scale(0.32)"><Ship x={0} y={0} /></g>
+      <g transform="translate(790 600) scale(0.55)"><FishTrap x={0} y={0} tide={0.25} fish={3} /></g>
+      <ellipse cx={790} cy={614} rx={200} ry={80} fill="none" stroke="#e63946" strokeWidth={11} transform="rotate(-4 790 614)" />
+      <path d="M 905 432 Q 922 482 884 520" fill="none" stroke="#e63946" strokeWidth={12} strokeLinecap="round" />
+      <path d="M 864 496 L 880 526 L 912 514" fill="none" stroke="#e63946" strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" />
       <g transform="translate(330 1190) scale(2.3)">
         <PersonFigure who="leo" expr="worried" pose="idle" t={30} leoLook="headphones" />
       </g>

@@ -1,0 +1,22 @@
+{
+  "name": "life-explained-channel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Animated long-form YouTube videos rendered with Remotion",
+  "scripts": {
+    "studio": "remotion studio",
+    "render:ep1": "remotion render src/index.ts Ep01 out/ep01-first-job.mp4",
+    "script:ep1": "tsx scripts/export-script.ts"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,24 @@
+import React from "react";
+import { Composition } from "remotion";
+import { ep01 } from "./episodes/ep01-first-job";
+import { FPS, HEIGHT, timeline, WIDTH } from "./timing";
+import { EpisodeVideo } from "./Video";
+
+const episodes = [ep01];
+
+export const Root: React.FC = () => (
+  <>
+    {episodes.map((ep) => (
+      <Composition
+        key={ep.id}
+        id={ep.id}
+        component={EpisodeVideo}
+        durationInFrames={timeline(ep).total}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+        defaultProps={{ episode: ep }}
+      />
+    ))}
+  </>
+);

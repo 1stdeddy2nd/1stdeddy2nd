@@ -13,7 +13,8 @@ const SPEED = 165 / 150;
 const TAIL = 0.2;
 
 export type ShotCtx = { d: number };
-export type Shot = { w?: number; cam: Cam; to?: Cam; label?: string; shake?: number; bg?: string; draw: React.FC<ShotCtx> };
+/** overlay: drawn in screen space on top of the camera view (e.g. a bank-balance HUD). */
+export type Shot = { w?: number; cam: Cam; to?: Cam; label?: string; shake?: number; bg?: string; draw: React.FC<ShotCtx>; overlay?: React.FC<ShotCtx> };
 export type Line = { text: string; shots: Shot[] };
 export type VoiceWord = { word: string; start: number; end: number; line: number };
 export type VoiceData = { words: VoiceWord[]; duration?: number };
@@ -68,11 +69,13 @@ export function shotRanges(def: ShortDef) {
 
 const ShotView: React.FC<{ shot: Shot; d: number; bg: string }> = ({ shot, d, bg }) => {
   const Draw = shot.draw;
+  const Overlay = shot.overlay;
   return (
     <AbsoluteFill style={{ background: shot.bg ?? bg }}>
       <CameraView from={shot.cam} to={shot.to} duration={d} shake={shot.shake}>
         <Draw d={d} />
       </CameraView>
+      {Overlay && <Overlay d={d} />}
       {shot.label && <TopLabel text={shot.label} />}
     </AbsoluteFill>
   );

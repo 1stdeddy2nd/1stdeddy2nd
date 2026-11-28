@@ -207,7 +207,7 @@ export const CountUp: React.FC<{ x: number; y: number; to: number; from?: number
 };
 
 /** Money jar filling up over the shot. */
-export const Jar: React.FC<{ x: number; y: number; label?: string; dur: number }> = ({ x, y, label = "INVEST", dur }) => {
+export const Jar: React.FC<{ x: number; y: number; label?: string; dur: number; showYear?: boolean }> = ({ x, y, label = "INVEST", dur, showYear = true }) => {
   const f = useCurrentFrame();
   const p = interpolate(f, [5, dur - 5], [0.05, 0.95], clamp);
   const year = Math.max(1, Math.round(interpolate(f, [5, dur - 5], [1, 30], clamp)));
@@ -221,7 +221,7 @@ export const Jar: React.FC<{ x: number; y: number; label?: string; dur: number }
       <rect x={-120} y={-440} width={240} height={46} rx={10} fill="#9aa5b1" stroke={INK} strokeWidth={6} />
       <rect x={-110} y={-260} width={220} height={70} rx={12} fill="#fff" stroke={INK} strokeWidth={5} />
       <text {...txt(46)} y={-210}>{label}</text>
-      <text {...txt(64, "#fff")} y={120} stroke={INK} strokeWidth={6} paintOrder="stroke">YEAR {year}</text>
+      {showYear && <text {...txt(64, "#fff")} y={120} stroke={INK} strokeWidth={6} paintOrder="stroke">YEAR {year}</text>}
     </g>
   );
 };

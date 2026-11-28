@@ -2,7 +2,7 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { INK, PersonFigure } from "./components/Person";
-import { Island, Shelter, Campfire } from "./long/island";
+import { Island, Shelter, Campfire, FloodFront } from "./long/island";
 import { Apartment } from "./long/story";
 
 const GOLD = "#ffcf5a";
@@ -91,6 +91,68 @@ export const ThumbEp04: React.FC = () => (
       <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 200, color: GOLD, WebkitTextStroke: `11px ${INK}`, paintOrder: "stroke fill", lineHeight: 0.92, marginTop: 6, textShadow: `10px 10px 0 ${INK}` }}>60</div>
       <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 120, color: GOLD, WebkitTextStroke: `9px ${INK}`, paintOrder: "stroke fill", lineHeight: 0.95, textShadow: `8px 8px 0 ${INK}` }}>DAYS</div>
       <div style={{ display: "inline-block", marginTop: 18, fontFamily: "Inter", fontWeight: 900, fontSize: 58, color: "#fff", background: "#e63946", border: `6px solid ${INK}`, borderRadius: 16, padding: "2px 26px", transform: "rotate(-3deg)" }}>ALONE</div>
+    </div>
+  </AbsoluteFill>
+);
+
+/** Thumbnail B: "DAY 1 vs DAY 60" split (contrast format). */
+export const ThumbEp04B: React.FC = () => (
+  <AbsoluteFill>
+    <svg viewBox="0 0 1280 720" width={1280} height={720} style={{ position: "absolute" }}>
+      <defs>
+        <clipPath id="tbLeft"><path d="M 0 0 L 700 0 L 580 720 L 0 720 Z" /></clipPath>
+        <clipPath id="tbRight"><path d="M 700 0 L 1280 0 L 1280 720 L 580 720 Z" /></clipPath>
+      </defs>
+      <g clipPath="url(#tbLeft)">
+        <g transform="translate(-700 -300) scale(1.0)">
+          <Island stormy tide={0.4} />
+        </g>
+        <g transform="translate(320 1050) scale(1.7)">
+          <PersonFigure who="leo" expr="sad" pose="slump" t={20} leoLook="headphones" />
+        </g>
+      </g>
+      <g clipPath="url(#tbRight)">
+        <g transform="translate(-900 -300) scale(1.0)">
+          <Island tide={0.2} />
+          <Shelter x={1900} y={980} />
+          <Campfire x={1720} y={990} />
+        </g>
+        <g transform="translate(960 1050) scale(1.7)">
+          <PersonFigure who="leo" expr="happy" pose="cheer" t={20} leoLook="headphones" />
+        </g>
+      </g>
+      <path d="M 700 0 L 580 720" stroke="#fff" strokeWidth={14} />
+      <path d="M 700 0 L 580 720" stroke={INK} strokeWidth={4} />
+    </svg>
+    {[
+      ["DAY 1", 60, "#e63946"],
+      ["DAY 60", 790, "#2a9d8f"],
+    ].map(([t, x, c]) => (
+      <div key={t as string} style={{ position: "absolute", left: x as number, top: 40, fontFamily: "Inter", fontWeight: 900, fontSize: 104, color: "#fff", background: c as string, border: `8px solid ${INK}`, borderRadius: 22, padding: "0 26px", boxShadow: `8px 8px 0 ${INK}` }}>
+        {t}
+      </div>
+    ))}
+  </AbsoluteFill>
+);
+
+/** Thumbnail C: the first-night flood (danger + curiosity). */
+export const ThumbEp04C: React.FC = () => (
+  <AbsoluteFill>
+    <svg viewBox="0 0 1280 720" width={1280} height={720} style={{ position: "absolute" }}>
+      <g transform="translate(-820 -380) scale(1.1)">
+        <Island night tide={0.95} />
+        <Shelter x={1420} y={980} />
+      </g>
+      <g transform="translate(470 1180) scale(2.1)">
+        <PersonFigure who="leo" expr="shocked" pose="cheer" t={22} leoLook="headphones" />
+      </g>
+      <g transform="translate(-820 -380) scale(1.1)">
+        <FloodFront level={885} toX={2400} />
+      </g>
+    </svg>
+    <div style={{ position: "absolute", right: 40, top: 50, width: 560, textAlign: "right" }}>
+      <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 92, color: "#fff", WebkitTextStroke: `8px ${INK}`, paintOrder: "stroke fill", lineHeight: 1, textShadow: `7px 7px 0 ${INK}` }}>DAY 1</div>
+      <div style={{ display: "inline-block", marginTop: 14, fontFamily: "Inter", fontWeight: 900, fontSize: 104, color: "#fff", background: "#e63946", border: `8px solid ${INK}`, borderRadius: 20, padding: "0 24px", transform: "rotate(-3deg)", boxShadow: `8px 8px 0 ${INK}` }}>MISTAKE</div>
     </div>
   </AbsoluteFill>
 );

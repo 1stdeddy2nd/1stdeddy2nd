@@ -3,7 +3,8 @@
  * Vertical 1080x1920, 60fps. Story-only: no checklists, a cut every ~2–3 seconds.
  */
 import React from "react";
-import { AbsoluteFill, Sequence, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from "remotion";
+import voice from "../../public/audio/short01/voice.json";
 import { estimateWords } from "../timing";
 import {
   Actor,
@@ -51,7 +52,7 @@ const AtDesk: React.FC<{ expr?: any; pose?: any; children?: React.ReactNode; cro
   </>
 );
 
-const LINES: Line[] = [
+export const SHORT01_LINES: Line[] = [
   {
     text: "This is Leo.",
     shots: [
@@ -92,7 +93,7 @@ const LINES: Line[] = [
         cam: { x: L - 40, y: 680, z: 1.35 },
         draw: () => (
           <AtDesk expr="neutral">
-            <Laptop x={L - 80} drop={10} />
+            <Laptop x={L} drop={10} back />
           </AtDesk>
         ),
       },
@@ -102,13 +103,15 @@ const LINES: Line[] = [
     text: "a password,",
     shots: [
       {
-        cam: { x: L - 80, y: 730, z: 2.9 },
+        cam: { x: L, y: 730, z: 2.9 },
         draw: () => (
-          <AtDesk>
-            <Laptop x={L - 80}>
+          <>
+            <Office />
+            <FrontDesk />
+            <Laptop x={L}>
               <StickyNote x={0} y={728} text="pa$$word1" at={6} />
             </Laptop>
-          </AtDesk>
+          </>
         ),
       },
     ],
@@ -120,7 +123,7 @@ const LINES: Line[] = [
         cam: { x: 1420, y: 620, z: 0.78 },
         draw: () => (
           <AtDesk>
-            <Laptop x={L - 80} />
+            <Laptop x={L} back />
             <Actor who="boss" x={2300} to={M} start={0} end={50} facing="left" expr="happy" />
           </AtDesk>
         ),
@@ -177,7 +180,7 @@ const LINES: Line[] = [
         cam: { x: L, y: 600, z: 0.9 },
         draw: () => (
           <AtDesk expr="worried" pose="type">
-            <Laptop x={L - 80} />
+            <Laptop x={L} back />
             <Sweat x={L + 80} y={420} />
           </AtDesk>
         ),
@@ -201,8 +204,8 @@ const LINES: Line[] = [
         cam: { x: L + 60, y: 640, z: 1.2 },
         draw: ({ d }) => (
           <AtDesk expr="tired" pose="type">
-            <Laptop x={L - 80} />
-            <PaperStack x={L + 170} y={800} grow={[0, d * 0.9]} max={12} />
+            <Laptop x={L} back />
+            <PaperStack x={L + 200} y={800} grow={[0, d * 0.9]} max={12} />
           </AtDesk>
         ),
       },
@@ -211,8 +214,8 @@ const LINES: Line[] = [
         shake: 14,
         draw: () => (
           <AtDesk expr="shocked">
-            <Laptop x={L - 80} />
-            <PaperStack x={L + 170} y={800} grow={[0, 1]} max={12} />
+            <Laptop x={L} back />
+            <PaperStack x={L + 200} y={800} grow={[0, 1]} max={12} />
             <Stamp x={L + 150} y={680} text="WRONG" at={4} />
           </AtDesk>
         ),
@@ -227,7 +230,7 @@ const LINES: Line[] = [
         to: { x: L, y: 470, z: 1.9 },
         draw: () => (
           <AtDesk expr="determined">
-            <Laptop x={L - 80} />
+            <Laptop x={L} back />
             <Bulb x={L} y={300} at={10} />
           </AtDesk>
         ),
@@ -335,15 +338,43 @@ const LINES: Line[] = [
     ],
   },
   {
-    text: "Follow for rule number two.",
+    text: "Six months later, a new guy walked in.",
     shots: [
       {
-        cam: { x: 1150, y: 560, z: 1.3 },
-        label: "RULE #2 NEXT",
+        cam: { x: 330, y: 600, z: 1 },
+        to: { x: 560, y: 600, z: 1 },
+        label: "6 MONTHS LATER",
         draw: () => (
           <>
-            <Office />
-            <Actor who="leo" x={1150} expr="happy" pose="wave" />
+            <Office doorOpen={1} />
+            <Actor who="coworker" x={260} to={560} start={0} end={70} expr="worried" />
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    text: "And Leo was the one saying, ask me anything.",
+    shots: [
+      {
+        cam: { x: 760, y: 600, z: 0.9 },
+        draw: () => (
+          <>
+            <Office crowd="happy" />
+            <Actor who="coworker" x={560} expr="happy" />
+            <Actor who="leo" x={960} facing="left" expr="happy" pose="wave" />
+          </>
+        ),
+      },
+      {
+        w: 1.3,
+        cam: { x: 960, y: 520, z: 1.6 },
+        to: { x: 960, y: 520, z: 1.8 },
+        draw: () => (
+          <>
+            <Office crowd="happy" />
+            <Actor who="leo" x={960} facing="left" expr="happy" pose="present" />
+            <WBubble x={880} y={250} lines={["Ask me anything!"]} size={52} tail="right" at={4} />
           </>
         ),
       },
@@ -353,7 +384,26 @@ const LINES: Line[] = [
 
 type TimedLine = Line & { from: number; dur: number; words: Word[] };
 
-export function shortTimeline(lines: Line[] = LINES) {
+type VoiceWord = { word: string; start: number; end: number; line: number };
+const VOICE = voice as { words: VoiceWord[]; duration?: number };
+export const HAS_VOICE = VOICE.words.length > 0;
+
+/** With a voice-over, lines start when their first word is spoken; otherwise timing is estimated. */
+export function shortTimeline(lines: Line[] = SHORT01_LINES) {
+  if (HAS_VOICE) {
+    const starts = lines.map((_, i) => {
+      const w = VOICE.words.find((x) => x.line === i);
+      return w ? Math.max(0, w.start - 0.08) : 0;
+    });
+    const end = (VOICE.duration ?? VOICE.words[VOICE.words.length - 1].end) + 0.6;
+    const timed: TimedLine[] = lines.map((l, i) => {
+      const from = Math.round(starts[i] * FPS);
+      const to = Math.round((i + 1 < lines.length ? starts[i + 1] : end) * FPS);
+      const words = VOICE.words.filter((w) => w.line === i).map((w) => ({ word: w.word, start: w.start - from / FPS, end: w.end - from / FPS }));
+      return { ...l, from: i === 0 ? 0 : from, dur: to - (i === 0 ? 0 : from), words };
+    });
+    return { lines: timed, total: Math.round(end * FPS) };
+  }
   let from = 0;
   const timed: TimedLine[] = lines.map((l) => {
     const words = estimateWords(l.text).map((w) => ({ ...w, start: (w.start - 0.4) / SPEED + 0.05, end: (w.end - 0.4) / SPEED + 0.05 }));
@@ -383,6 +433,7 @@ export const Short01: React.FC = () => {
   const { lines } = shortTimeline();
   return (
     <AbsoluteFill style={{ background: "#f3e6d3" }}>
+      {HAS_VOICE && <Audio src={staticFile("audio/short01/voice.mp3")} />}
       {lines.map((l, li) => {
         const total = l.shots.reduce((a, s) => a + (s.w ?? 1), 0);
         let at = l.from;

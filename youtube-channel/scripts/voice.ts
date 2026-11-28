@@ -1,0 +1,73 @@
+/**
+ * Generate the voice-over for a Short with ElevenLabs, including per-word timings.
+ * The API key is injected by the environment's network proxy, so no key lives in code.
+ *
+ * Usage: npx tsx scripts/voice.ts <voiceId>
+ * Writes public/audio/short01/voice.mp3 and voice.json
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { SHORT01_LINES } from "../src/shorts/Short01";
+
+const voiceId = process.argv[2];
+if (!voiceId) throw new Error("Usage: npx tsx scripts/voice.ts <voiceId>");
+const outDir = path.join("public", "audio", "short01");
+fs.mkdirSync(outDir, { recursive: true });
+
+// Lines are joined with a space so the voice reads them as one natural take.
+const texts = SHORT01_LINES.map((l) => l.text);
+const full = texts.join(" ");
+
+async function main() {
+const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}/with-timestamps?output_format=mp3_44100_128`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json", "xi-api-key": process.env.ELEVENLABS_API_KEY ?? "proxy-injected" },
+  body: JSON.stringify({
+    text: full,
+    model_id: "eleven_multilingual_v2",
+    voice_settings: { stability: 0.45, similarity_boost: 0.8, style: 0.3, use_speaker_boost: true },
+  }),
+});
+if (!res.ok) throw new Error(`ElevenLabs ${res.status}: ${await res.text()}`);
+const data = (await res.json()) as {
+  audio_base64: string;
+  alignment: { characters: string[]; character_start_times_seconds: number[]; character_end_times_seconds: number[] };
+};
+fs.writeFileSync(path.join(outDir, "voice.mp3"), Buffer.from(data.audio_base64, "base64"));
+
+// Rebuild words (with timings) from character alignment, and tag each word with its line.
+const { characters: ch, character_start_times_seconds: cs, character_end_times_seconds: ce } = data.alignment;
+const lineStartChar: number[] = [];
+let acc = 0;
+for (const t of texts) {
+  lineStartChar.push(acc);
+  acc += t.length + 1;
+}
+const words: { word: string; start: number; end: number; line: number }[] = [];
+let cur = "";
+let start = 0;
+let first = 0;
+for (let i = 0; i <= ch.length; i++) {
+  const c = ch[i];
+  if (i === ch.length || /\s/.test(c)) {
+    if (cur) {
+      const line = lineStartChar.filter((s) => s <= first).length - 1;
+      words.push({ word: cur, start, end: ce[i - 1], line });
+    }
+    cur = "";
+    continue;
+  }
+  if (!cur) {
+    start = cs[i];
+    first = i;
+  }
+  cur += c;
+}
+fs.writeFileSync(path.join(outDir, "voice.json"), JSON.stringify({ voiceId, words, duration: ce[ce.length - 1] }, null, 1));
+console.log(`Saved ${words.length} words, ${ce[ce.length - 1].toFixed(2)}s of audio, ${full.length} characters used`);
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

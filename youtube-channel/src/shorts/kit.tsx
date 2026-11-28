@@ -152,10 +152,20 @@ export const FrontDesk: React.FC<{ x?: number }> = ({ x = OFFICE.leoDesk }) => {
 };
 
 /* ---------------- props ---------------- */
-export const Laptop: React.FC<{ x: number; drop?: number; screen?: string; children?: React.ReactNode }> = ({ x, drop, screen = "#7cc6ff", children }) => {
+/** `back`: we see the lid from behind, because the person at the desk faces the screen. */
+export const Laptop: React.FC<{ x: number; drop?: number; screen?: string; back?: boolean; children?: React.ReactNode }> = ({ x, drop, screen = "#7cc6ff", back, children }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = drop === undefined ? 1 : spring({ frame: f - drop, fps, config: { damping: 9, mass: 0.7 } });
+  if (back)
+    return (
+      <g transform={`translate(${x} ${-500 * (1 - p)})`}>
+        <path d="M -120 800 L 120 800 L 132 812 L -132 812 Z" fill="#7d8894" stroke={INK} strokeWidth={4} />
+        <path d="M -100 800 L -88 664 L 88 664 L 100 800 Z" fill="#aeb8c4" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+        <circle cx={0} cy={726} r={16} fill="#e9eef3" stroke={INK} strokeWidth={3} />
+        <path d={`M -86 664 L 86 664`} stroke="#7cc6ff" strokeWidth={4} opacity={0.6 + 0.4 * Math.sin(f / 8)} />
+      </g>
+    );
   return (
     <g transform={`translate(${x} ${-500 * (1 - p)})`}>
       <path d="M -110 800 L 110 800 L 130 812 L -130 812 Z" fill="#9aa5b1" stroke={INK} strokeWidth={4} />

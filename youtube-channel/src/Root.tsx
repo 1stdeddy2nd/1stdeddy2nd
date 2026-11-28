@@ -13,7 +13,7 @@ import { EP03, Ep03Video } from "./long/ep03";
 import { EP04, Ep04Video, S04_TRAP, TrapShort } from "./long/ep04";
 import { CatchphrasePreview } from "./shorts/CatchphrasePreview";
 import { LeoOptions } from "./LeoOptions";
-import { Banner, ProfilePic, ThumbEp03, ThumbEp04, ThumbEp04B, ThumbEp04C, ThumbS04, ThumbA3, ThumbEp03B, ThumbEp03C } from "./Branding";
+import { Banner, ProfilePic, ThumbEp03, ThumbEp04, ThumbEp04B, ThumbEp04C, ThumbS04, ThumbA3, ThumbEp03B, ThumbEp03C, ThumbB1 } from "./Branding";
 import { SeaLab } from "./long/SeaLab";
 
 const episodes = [ep01];
@@ -56,6 +56,7 @@ export const Root: React.FC = () => (
     <Still id="ThumbEp04C" component={ThumbEp04C} width={1280} height={720} />
     <Still id="ThumbS04" component={ThumbS04} width={1080} height={1920} />
     <Still id="ThumbA3" component={ThumbA3} width={1080} height={1920} />
+    <Still id="ThumbB1" component={ThumbB1} width={1080} height={1920} />
     <Still id="KitCast" component={CastSheet} width={WIDTH} height={HEIGHT} />
     <Still id="KitMoods" component={MoodSheet} width={WIDTH} height={HEIGHT} />
     <Still id="KitPlaces" component={PlacesSheet} width={WIDTH} height={HEIGHT} />

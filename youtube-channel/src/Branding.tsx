@@ -5,7 +5,7 @@ import { INK, PersonFigure } from "./components/Person";
 import { Island, Shelter, Campfire, FloodFront, FishTrap, Ship, Tally } from "./long/island";
 import { Apartment, PhoneScreen } from "./long/story";
 import { TrapTopDown } from "./long/sea";
-import { Ocean, Raft } from "./shorts/worlds";
+import { Cup, Ocean, Raft } from "./shorts/worlds";
 
 const GOLD = "#ffcf5a";
 const NAVY = "#1d2550";
@@ -269,5 +269,40 @@ export const ThumbEp03C: React.FC = () => (
         {t}
       </div>
     ))}
+  </AbsoluteFill>
+);
+
+/** Vertical thumbnail (1080x1920) for the coffee Short: a $5 coffee wearing a $172,391 price tag. */
+export const ThumbB1: React.FC = () => (
+  <AbsoluteFill style={{ background: "linear-gradient(180deg, #6f4e37 0%, #3b2618 100%)" }}>
+    <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute" }}>
+      {/* cafe counter */}
+      <rect x={0} y={1330} width={1080} height={590} fill="#8d5a3b" stroke={INK} strokeWidth={8} />
+      <rect x={0} y={1310} width={1080} height={40} fill="#b07d62" stroke={INK} strokeWidth={8} />
+      {/* the coffee */}
+      <g transform="translate(560 1320) scale(2.6)">
+        <Cup x={0} y={0} />
+      </g>
+      {/* crossed-out $5 */}
+      <g transform="translate(190 1010) rotate(-10)">
+        <rect x={-120} y={-62} width={240} height={124} rx={18} fill="#fff" stroke={INK} strokeWidth={8} />
+        <text x={0} y={36} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={100} fill={INK}>$5</text>
+        <line x1={-100} y1={10} x2={100} y2={-14} stroke="#e63946" strokeWidth={16} strokeLinecap="round" />
+      </g>
+      {/* the real price tag */}
+      <g transform="translate(600 640) rotate(-8)">
+        <path d="M -360 -95 L 300 -95 L 380 0 L 300 95 L -360 95 Z" fill="#e63946" stroke={INK} strokeWidth={10} strokeLinejoin="round" />
+        <circle cx={300} cy={0} r={18} fill="#fff" stroke={INK} strokeWidth={6} />
+        <text x={-30} y={44} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={130} fill="#fff" stroke={INK} strokeWidth={6} paintOrder="stroke">$172,391</text>
+      </g>
+      <g transform="translate(830 2020) scale(1.6)">
+        <PersonFigure who="leo" expr="shocked" pose="idle" t={30} />
+      </g>
+    </svg>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 120, textAlign: "center" }}>
+      <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 96, color: "#fff", WebkitTextStroke: `8px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `8px 8px 0 ${INK}` }}>YOUR DAILY</div>
+      <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 130, color: GOLD, WebkitTextStroke: `10px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `10px 10px 0 ${INK}`, marginTop: 6 }}>COFFEE</div>
+      <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 72, color: "#fff", WebkitTextStroke: `7px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `6px 6px 0 ${INK}`, marginTop: 6 }}>REALLY COSTS</div>
+    </div>
   </AbsoluteFill>
 );

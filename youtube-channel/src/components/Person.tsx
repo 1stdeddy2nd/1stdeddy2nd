@@ -34,6 +34,9 @@ function armAngles(pose: Pose, t: number): [number, number, number, number] {
   switch (pose) {
     case "cheer":
       return [150 + s * 8, 15, 150 - s * 8, 15];
+    case "carry":
+      // right hand up at the shoulder gripping a bundle of sticks, left hand down holding a palm frond
+      return [20, 160, 12, 0];
     case "swim": {
       // front crawl seen from the front: one arm reaches overhead while the other pulls through the water
       const k = Math.sin(t / 8);
@@ -349,7 +352,9 @@ export const PersonFigure: React.FC<{
   pose: Pose;
   t: number;
   leoLook?: LeoLook;
-}> = ({ who, expr, pose, t, leoLook = "beanie" }) => {
+  /** legs step even when the pose itself is not "walk" (e.g. walking while carrying) */
+  walking?: boolean;
+}> = ({ who, expr, pose, t, leoLook = "beanie", walking }) => {
   const look = who === "leo" ? { ...LOOKS.leo, shirt: LEO_SHIRT[leoLook] } : LOOKS[who];
   const seed = who === "leo" ? 0 : who === "boss" ? 70 : 140;
   const blink = (t + seed) % 200 < 7;
@@ -357,7 +362,7 @@ export const PersonFigure: React.FC<{
   const slump = pose === "slump";
   const sit = pose === "sit" || pose === "drill";
   const sleep = pose === "sleep";
-  const legSwing = pose === "walk" ? Math.sin(t / 7) * 20 : pose === "run" ? Math.sin(t / 4) * 38 : 0;
+  const legSwing = pose === "walk" || walking ? Math.sin(t / 7) * 20 : pose === "run" ? Math.sin(t / 4) * 38 : 0;
   const bob = pose === "run" ? -Math.abs(Math.sin(t / 4)) * 16 : pose === "cheer" ? -Math.abs(Math.sin(t / 9)) * 18 : pose === "walk" ? -Math.abs(Math.sin(t / 7)) * 8 : Math.sin(t / 20) * 3;
   const shrugLift = pose === "shrug" ? -10 : 0;
 
@@ -422,6 +427,25 @@ export const PersonFigure: React.FC<{
         <g transform={`translate(0 ${shrugLift})`}>
           <Arm side={-1} upper={lu} bend={lb} color={look.shirt} />
           <Arm side={1} upper={ru} bend={rb} color={look.shirt} />
+          {pose === "carry" && (
+            <>
+              {/* palm frond: stem gripped in the left hand, leaves dragging on the sand behind */}
+              <path d="M -80 -123 Q -200 -70 -330 -4" fill="none" stroke="#6a994e" strokeWidth={8} strokeLinecap="round" />
+              {Array.from({ length: 8 }).map((_, k) => {
+                const q = 0.2 + k * 0.1;
+                const x = -80 - 250 * q;
+                const y = -123 + 119 * q + Math.sin(q * 3) * 8;
+                return <path key={k} d={`M ${x} ${y} q 20 30 4 58 M ${x} ${y} q -34 4 -58 30`} fill="none" stroke="#57cc99" strokeWidth={7} strokeLinecap="round" />;
+              })}
+              <circle cx={-80} cy={-123} r={11} fill={SKIN} stroke={INK} strokeWidth={4} />
+              {/* bundle of sticks resting on the right shoulder, held at the shoulder by the right hand */}
+              {[-7, 0, 7, 14].map((o, k) => (
+                <line key={`st${k}`} x1={10 + o} y1={-205 + o} x2={210 + o} y2={-395 + o} stroke={k % 2 ? "#8d6e63" : "#a47148"} strokeWidth={9} strokeLinecap="round" />
+              ))}
+              <line x1={56} y1={-240} x2={92} y2={-276} stroke="#6a994e" strokeWidth={5} />
+              <circle cx={75} cy={-264} r={11} fill={SKIN} stroke={INK} strokeWidth={4} />
+            </>
+          )}
           {pose === "phone" && (
             <rect x={56} y={-340} width={26} height={52} rx={6} fill="#30343f" stroke={INK} strokeWidth={4} transform="rotate(-18 69 -314)" />
           )}

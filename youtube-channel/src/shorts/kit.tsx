@@ -60,7 +60,7 @@ export const Actor: React.FC<{
   return (
     <g transform={`translate(${px} ${y})`}>
       <g transform={`scale(${scale * sc * flip} ${scale * sc})`}>
-        <PersonFigure who={who} expr={expr} pose={moving && pose === "idle" ? "walk" : pose} t={f} leoLook={look} />
+        <PersonFigure who={who} expr={expr} pose={moving && pose === "idle" ? "walk" : pose} t={f} leoLook={look} walking={moving && pose !== "idle"} />
       </g>
       {children}
     </g>

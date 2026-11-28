@@ -925,7 +925,7 @@ setShots("The boat trip was supposed", [
   { cam: { x: 700, y: 640, z: 1.3 }, to: { x: 820, y: 640, z: 1.3 }, shake: 4, draw: ({ d }) => (<><Island stormy tide={0.4} /><K x={520} to={820} start={0} end={d} y={1000} scale={1.0} expr="tired" pose="swim" /><FloodFront level={720} toX={1080} /></>) },
 ]);
 setShots("He found long sticks", [
-  { cam: { x: 1350, y: 560, z: 0.95 }, draw: ({ d }) => (<><Island tide={0.1} /><K x={2100} to={front(FIRST) - 120} start={0} end={Math.round(d * 0.7)} expr="determined" facing="left"><Carry /></K></>) },
+  { cam: { x: 1350, y: 560, z: 0.95 }, draw: ({ d }) => (<><Island tide={0.1} /><K x={2100} to={front(FIRST) - 120} start={0} end={Math.round(d * 0.7)} expr="determined" pose="carry" facing="left" /></>) },
   {
     cam: { x: 1350, y: 560, z: 0.95 },
     draw: ({ d }) => {

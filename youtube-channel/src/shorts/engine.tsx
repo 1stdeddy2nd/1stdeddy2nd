@@ -77,9 +77,9 @@ const ShotView: React.FC<{ shot: Shot; d: number; bg: string }> = ({ shot, d, bg
 };
 
 /** Mix levels: our own synthesized music sits well under the voice. */
-const MUSIC_VOL = 0.13;
-const WHOOSH_VOL = 0.3;
-const POP_VOL = 0.35;
+const MUSIC_VOL = 0.04;
+const WHOOSH_VOL = 0.12;
+const POP_VOL = 0.15;
 
 export const ShortVideo: React.FC<{ def: ShortDef }> = ({ def }) => {
   const { lines, total } = timeShort(def);

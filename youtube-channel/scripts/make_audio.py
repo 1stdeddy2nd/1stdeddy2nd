@@ -4,7 +4,7 @@ Generate the channel's own background music and sound effects from scratch (nump
 Everything is synthesized here, so there is no third-party copyright and no Content ID match.
 
 Writes:
-  public/audio/music/bed-upbeat.wav   34-second seamless loop, 112 BPM, C major
+  public/audio/music/bed-upbeat.wav   34-second seamless loop, 112 BPM, C major (soft, low-passed so it stays under the voice)
   public/audio/sfx/whoosh.wav         shot-cut transition
   public/audio/sfx/pop.wav            label / bubble pop
 
@@ -107,7 +107,7 @@ def make_music(path: str) -> None:
         pat = arp_patterns[(bar // 8) % 2]
         for k in range(8):
             note = chord[pat[k]] + 12
-            s = tone(midi(note), 0.45, decay=7.0)
+            s = tone(midi(note), 0.45, harmonics=(1.0, 0.25, 0.08), decay=8.0)
             place(pluck_l, s, t0 + k * beat / 2, 0.22)
             place(pluck_r, s, t0 + k * beat / 2 + 0.012, 0.22)
         # bass: root on 1, 2.5, 3, 4.5
@@ -122,13 +122,13 @@ def make_music(path: str) -> None:
                 L = int(0.22 * SR)
                 duck[i : i + L] = np.minimum(duck[i : i + L], 0.55 + 0.45 * np.linspace(0, 1, len(duck[i : i + L])))
             if b in (1, 3):
-                place(drums, noise_hit(0.18, 900, 6000, 22), tb, 0.35)
+                place(drums, noise_hit(0.18, 900, 4000, 26), tb, 0.15)
             for h in (0, 0.5):
-                place(drums, noise_hit(0.05, 7000, 16000, 90), tb + h * beat, 0.12 if h else 0.07)
+                place(drums, noise_hit(0.04, 6000, 12000, 110), tb + h * beat, 0.025 if h else 0.015)
 
     pad *= duck
-    left = pluck_l + pad + bass + drums
-    right = pluck_r + pad + bass + drums
+    left = fft_filter(pluck_l + pad + bass + drums, 0, 3500)
+    right = fft_filter(pluck_r + pad + bass + drums, 0, 3500)
     # short fades at the loop seam to avoid clicks
     fade = int(0.01 * SR)
     for ch in (left, right):

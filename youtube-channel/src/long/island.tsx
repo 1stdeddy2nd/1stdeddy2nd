@@ -426,15 +426,26 @@ export const RainBottle: React.FC<{ x: number; y?: number; dur: number; s?: numb
   );
 };
 
-/** Kai's coconut with a straw, held at the hand (actor-relative), used while drinking. */
-export const DrinkCoconut: React.FC = () => (
-  <g transform="translate(96 -330)">
-    <line x1={-4} y1={-46} x2={-70} y2={-84} stroke="#e63946" strokeWidth={7} strokeLinecap="round" />
-    <ellipse cx={0} cy={0} rx={52} ry={46} fill="#80b918" stroke={INK} strokeWidth={5} />
-    <ellipse cx={-4} cy={-36} rx={26} ry={9} fill="#f8f9fa" stroke={INK} strokeWidth={3.5} />
-    <path d="M -30 -10 Q -20 14 0 22" fill="none" stroke="#55a630" strokeWidth={6} strokeLinecap="round" />
-  </g>
-);
+/** A green coconut cracked open on a rock (no straw on a desert island), tipped to Kai's mouth. Actor-relative. */
+export const DrinkCoconut: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <g>
+      <g transform="translate(58 -372) rotate(-35)">
+        <ellipse cx={0} cy={0} rx={54} ry={48} fill="#80b918" stroke={INK} strokeWidth={5} />
+        <path d="M -34 -14 Q -24 16 2 26" fill="none" stroke="#55a630" strokeWidth={6} strokeLinecap="round" />
+        {/* jagged hole knocked into the top with a stone */}
+        <path d="M -20 -42 L -12 -50 L -4 -43 L 4 -52 L 12 -44 L 20 -49 L 22 -40 Q 0 -32 -20 -42 Z" fill="#f8f9fa" stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
+        <ellipse cx={1} cy={-44} rx={11} ry={4} fill="#5c4033" />
+      </g>
+      {/* a drip escaping at the lip */}
+      {(() => {
+        const p = (f % 50) / 50;
+        return <ellipse cx={36} cy={-400 + p * 70} rx={5} ry={7} fill="#90e0ef" stroke={INK} strokeWidth={2} opacity={1 - p} />;
+      })()}
+    </g>
+  );
+};
 
 /** Hand drill: a stick spun between the palms on a wooden board, with a little smoke at the tip. */
 export const HandDrill: React.FC<{ x: number; y?: number; smoke?: boolean; s?: number }> = ({ x, y = 1000, smoke = true, s = 1 }) => {
@@ -482,8 +493,9 @@ export const Campfire: React.FC<{ x: number; y?: number; smoke?: boolean; s?: nu
 export const Coconut: React.FC<{ x: number; y: number; s?: number; open?: boolean }> = ({ x, y, s = 1, open }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
     <ellipse cx={0} cy={0} rx={70} ry={60} fill="#80b918" stroke={INK} strokeWidth={6} />
-    {open && <ellipse cx={0} cy={-46} rx={34} ry={12} fill="#f8f9fa" stroke={INK} strokeWidth={4} />}
-    {open && <line x1={10} y1={-50} x2={40} y2={-140} stroke="#e63946" strokeWidth={8} strokeLinecap="round" />}
+    {open && <path d="M -32 -50 L -22 -62 L -10 -52 L 0 -64 L 12 -53 L 24 -62 L 32 -50 Q 0 -36 -32 -50 Z" fill="#f8f9fa" stroke={INK} strokeWidth={4} strokeLinejoin="round" />}
+    {open && <ellipse cx={0} cy={-52} rx={16} ry={6} fill="#5c4033" />}
+    {open && <path d="M 96 40 Q 92 0 128 -6 Q 168 -4 166 40 Z" fill="#8d99ae" stroke={INK} strokeWidth={5} strokeLinejoin="round" />}
   </g>
 );
 

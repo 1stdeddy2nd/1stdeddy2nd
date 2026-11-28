@@ -93,7 +93,7 @@ export const ThumbEp04: React.FC = () => (
       </g>
     </svg>
     <div style={{ position: "absolute", right: 40, top: 60, width: 620, textAlign: "right" }}>
-      <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 74, color: "#fff", WebkitTextStroke: `7px ${INK}`, paintOrder: "stroke fill", lineHeight: 1, textShadow: `6px 6px 0 ${INK}` }}>STRANDED</div>
+      <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 64, color: "#fff", WebkitTextStroke: `7px ${INK}`, paintOrder: "stroke fill", lineHeight: 1, textShadow: `6px 6px 0 ${INK}`, whiteSpace: "nowrap" }}>HOW TO SURVIVE</div>
       <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 200, color: GOLD, WebkitTextStroke: `11px ${INK}`, paintOrder: "stroke fill", lineHeight: 0.92, marginTop: 6, textShadow: `10px 10px 0 ${INK}` }}>60</div>
       <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 120, color: GOLD, WebkitTextStroke: `9px ${INK}`, paintOrder: "stroke fill", lineHeight: 0.95, textShadow: `8px 8px 0 ${INK}` }}>DAYS</div>
       <div style={{ display: "inline-block", marginTop: 18, fontFamily: "Inter", fontWeight: 900, fontSize: 58, color: "#fff", background: "#e63946", border: `6px solid ${INK}`, borderRadius: 16, padding: "2px 26px", transform: "rotate(-3deg)" }}>ALONE</div>

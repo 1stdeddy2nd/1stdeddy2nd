@@ -58,6 +58,11 @@ function armAngles(pose: Pose, t: number): [number, number, number, number] {
       return [70, -95, 14, -8];
     case "sit":
       return [40, -55, 40, -55];
+    case "drill": {
+      // both hands forward on a spinning stick, rubbing back and forth
+      const r = Math.sin(t / 1.6) * 10;
+      return [72, 18 + r, -62, -28 - r];
+    }
     case "sleep":
       return [10, -20, 6, 0];
     case "walk": {
@@ -345,7 +350,7 @@ export const PersonFigure: React.FC<{
   const blink = (t + seed) % 200 < 7;
   const [ru, rb, lu, lb] = armAngles(pose, t);
   const slump = pose === "slump";
-  const sit = pose === "sit";
+  const sit = pose === "sit" || pose === "drill";
   const sleep = pose === "sleep";
   const legSwing = pose === "walk" ? Math.sin(t / 7) * 20 : pose === "run" ? Math.sin(t / 4) * 38 : 0;
   const bob = pose === "run" ? -Math.abs(Math.sin(t / 4)) * 16 : pose === "cheer" ? -Math.abs(Math.sin(t / 9)) * 18 : pose === "walk" ? -Math.abs(Math.sin(t / 7)) * 8 : Math.sin(t / 20) * 3;

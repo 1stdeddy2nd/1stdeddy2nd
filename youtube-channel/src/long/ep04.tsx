@@ -23,7 +23,7 @@ import { Bucket, Cup, DataBg, Glass, SolarStill } from "../shorts/worlds";
 import { NobodyToldMe } from "../shorts/CatchphrasePreview";
 import { ThreeCards } from "./props";
 import { Confetti } from "./story";
-import { Boulder, Campfire, Coconut, DayCounter, DrinkCoconut, FishTrap, FloodFront, RainBottle, ISLE, Island, PalmTree, Shelter, Ship, SOS, Tally, ThreeFires } from "./island";
+import { Boulder, Campfire, Coconut, DayCounter, DrinkCoconut, HandDrill, FishTrap, FloodFront, RainBottle, ISLE, Island, PalmTree, Shelter, Ship, SOS, Tally, ThreeFires } from "./island";
 import { Fish, TrapTopDown } from "./sea";
 
 const DARK = "#0d1124";
@@ -519,6 +519,11 @@ setShots("So he looked up instead.", [
 setShots("Coconut water helped.", [
   { cam: { x: 1640, y: 560, z: 1.6 }, draw: () => (<><Island /><K x={1600} expr="happy" pose="think"><DrinkCoconut /></K></>) },
   { cam: { x: 1620, y: 560, z: 1.3 }, label: "IN MODERATION", draw: () => (<><Island /><K x={1600} expr="worried" pose="slump" /><Coconut x={1820} y={990} s={0.7} open /></>) },
+]);
+
+setShots("Fire was the hardest part.", [
+  { cam: { x: 1250, y: 680, z: 1.15 }, label: "HARDER THAN IT LOOKS", draw: () => (<><Island seaweedLine={false} /><K x={1150} y={995} scale={1.1} expr="tired" pose="drill" /><HandDrill x={1150 + 206} y={1000} /><Sweat x={1220} y={600} /></>) },
+  { cam: { x: 1300, y: 820, z: 2.1 }, draw: () => (<><Island seaweedLine={false} /><K x={1150} y={995} scale={1.1} expr="determined" pose="drill" /><HandDrill x={1150 + 206} y={1000} /></>) },
 ]);
 
 export const EP04: ShortDef = { id: "ep04", lines: LINES, voice: voice as VoiceData, bg: "#48cae4", landscape: true };

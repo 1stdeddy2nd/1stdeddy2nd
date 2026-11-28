@@ -436,6 +436,29 @@ export const DrinkCoconut: React.FC = () => (
   </g>
 );
 
+/** Hand drill: a stick spun between the palms on a wooden board, with a little smoke at the tip. */
+export const HandDrill: React.FC<{ x: number; y?: number; smoke?: boolean; s?: number }> = ({ x, y = 1000, smoke = true, s = 1 }) => {
+  const f = useCurrentFrame();
+  const spin = Math.sin(f / 1.6) * 9;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <rect x={-90} y={-22} width={180} height={22} rx={6} fill="#a47148" stroke={INK} strokeWidth={5} />
+      <circle cx={0} cy={-22} r={9} fill="#3d2a1e" />
+      <g transform={`rotate(${spin} 0 -22)`}>
+        <rect x={-7} y={-250} width={14} height={230} rx={6} fill="#c8a27a" stroke={INK} strokeWidth={4} />
+        {[0, 1, 2].map((k) => <line key={k} x1={-6} y1={-230 + k * 70} x2={6} y2={-218 + k * 70} stroke="#8d6e63" strokeWidth={3} />)}
+      </g>
+      {smoke &&
+        [0, 1, 2].map((k) => {
+          const p = ((f * 0.8 + k * 22) % 66) / 66;
+          return <circle key={k} cx={14 + p * 30 + Math.sin(f / 7 + k) * 6} cy={-26 - p * 110} r={7 + p * 16} fill="#ced4da" opacity={0.7 * (1 - p)} />;
+        })}
+      {/* sawdust */}
+      {[-30, -12, 16, 34].map((dx, k) => <circle key={k} cx={dx} cy={-4 - (k % 2) * 4} r={4} fill="#6f4518" />)}
+    </g>
+  );
+};
+
 export const Campfire: React.FC<{ x: number; y?: number; smoke?: boolean; s?: number }> = ({ x, y = 760, smoke, s = 1 }) => {
   const f = useCurrentFrame();
   return (

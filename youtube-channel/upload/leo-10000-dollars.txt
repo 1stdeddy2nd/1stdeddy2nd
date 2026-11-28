@@ -1,8 +1,12 @@
 FILE: ep03-leo-10k.mp4
-THUMBNAIL: ThumbEp03.png
+THUMBNAIL: ThumbEp03B.png (main) — add ThumbEp03.png and ThumbEp03C.png in Test & Compare
 
-TITLE:
-He Got $10,000. Six Months Later, He Owed $3,000.
+TITLE (recommended):
+He Turned a $10,000 Bonus Into Debt in 6 Months
+
+Other title options:
+- Where Did His $10,000 Go? (6 Money Mistakes Everyone Makes)
+- He Got $10,000. Six Months Later, He Owed $3,000.
 
 DESCRIPTION:
 Leo got a $10,000 bonus and felt rich for the first time in his life. Six months later, he owed almost $3,000. A new phone, a nicer apartment, buy now pay later, a credit card, a scam text, and one broken car. Here's exactly where the money went, and the 4 rules that turned it around.

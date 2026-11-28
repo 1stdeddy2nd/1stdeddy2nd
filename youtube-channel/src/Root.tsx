@@ -13,7 +13,7 @@ import { EP03, Ep03Video } from "./long/ep03";
 import { EP04, Ep04Video, S04_TRAP, TrapShort } from "./long/ep04";
 import { CatchphrasePreview } from "./shorts/CatchphrasePreview";
 import { LeoOptions } from "./LeoOptions";
-import { Banner, ProfilePic, ThumbEp03, ThumbEp04, ThumbEp04B, ThumbEp04C, ThumbS04, ThumbA3 } from "./Branding";
+import { Banner, ProfilePic, ThumbEp03, ThumbEp04, ThumbEp04B, ThumbEp04C, ThumbS04, ThumbA3, ThumbEp03B, ThumbEp03C } from "./Branding";
 import { SeaLab } from "./long/SeaLab";
 
 const episodes = [ep01];
@@ -49,6 +49,8 @@ export const Root: React.FC = () => (
     <Still id="ProfilePic" component={ProfilePic} width={800} height={800} />
     <Still id="Banner" component={Banner} width={2560} height={1440} />
     <Still id="ThumbEp03" component={ThumbEp03} width={1280} height={720} />
+    <Still id="ThumbEp03B" component={ThumbEp03B} width={1280} height={720} />
+    <Still id="ThumbEp03C" component={ThumbEp03C} width={1280} height={720} />
     <Still id="ThumbEp04" component={ThumbEp04} width={1280} height={720} />
     <Still id="ThumbEp04B" component={ThumbEp04B} width={1280} height={720} />
     <Still id="ThumbEp04C" component={ThumbEp04C} width={1280} height={720} />

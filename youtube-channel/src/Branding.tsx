@@ -3,7 +3,7 @@ import React from "react";
 import { AbsoluteFill } from "remotion";
 import { INK, PersonFigure } from "./components/Person";
 import { Island, Shelter, Campfire, FloodFront, FishTrap, Ship, Tally } from "./long/island";
-import { Apartment } from "./long/story";
+import { Apartment, PhoneScreen } from "./long/story";
 import { TrapTopDown } from "./long/sea";
 import { Ocean, Raft } from "./shorts/worlds";
 
@@ -215,5 +215,59 @@ export const ThumbA3: React.FC = () => (
       <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 116, color: GOLD, WebkitTextStroke: `10px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `10px 10px 0 ${INK}`, marginTop: 10 }}>CAN'T DRINK IT?</div>
       <div style={{ display: "inline-block", marginTop: 28, fontFamily: "Inter", fontWeight: 900, fontSize: 76, color: "#fff", background: "#e63946", border: `8px solid ${INK}`, borderRadius: 22, padding: "4px 34px", transform: "rotate(-3deg)", boxShadow: `8px 8px 0 ${INK}` }}>HERE'S WHY</div>
     </div>
+  </AbsoluteFill>
+);
+
+/** Leo thumbnail B: "WHERE DID IT GO?" with the red bank balance (complements the title instead of repeating it). */
+export const ThumbEp03B: React.FC = () => (
+  <AbsoluteFill style={{ background: "#0d1124" }}>
+    <svg viewBox="0 0 1280 720" width={1280} height={720} style={{ position: "absolute" }}>
+      <g transform="translate(-1150 -200) scale(1.05)">
+        <Apartment night rain upgraded boxes={10} />
+      </g>
+      <rect width={1280} height={720} fill="#0d1124" opacity={0.45} />
+      <g transform="translate(160 -60) scale(0.78)">
+        <PhoneScreen kind="bank" x={1200} y={540} from={-2871} to={-2871} dur={1} />
+      </g>
+      <g transform="translate(300 1050) scale(1.55)">
+        <PersonFigure who="leo" expr="shocked" pose="phone" t={30} />
+      </g>
+    </svg>
+    <div style={{ position: "absolute", left: 40, top: 40, width: 640 }}>
+      <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 104, color: "#fff", WebkitTextStroke: `9px ${INK}`, paintOrder: "stroke fill", lineHeight: 0.98, textShadow: `8px 8px 0 ${INK}` }}>WHERE DID</div>
+      <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 104, color: GOLD, WebkitTextStroke: `9px ${INK}`, paintOrder: "stroke fill", lineHeight: 0.98, textShadow: `8px 8px 0 ${INK}` }}>IT GO?</div>
+    </div>
+  </AbsoluteFill>
+);
+
+/** Leo thumbnail C: month 0 vs month 6 split (contrast format). */
+export const ThumbEp03C: React.FC = () => (
+  <AbsoluteFill>
+    <svg viewBox="0 0 1280 720" width={1280} height={720} style={{ position: "absolute" }}>
+      <defs>
+        <clipPath id="t3L"><path d="M 0 0 L 700 0 L 580 720 L 0 720 Z" /></clipPath>
+        <clipPath id="t3R"><path d="M 700 0 L 1280 0 L 1280 720 L 580 720 Z" /></clipPath>
+      </defs>
+      <g clipPath="url(#t3L)">
+        <rect width={1280} height={720} fill="#2a9d8f" />
+        <g transform="translate(320 1040) scale(1.45)"><PersonFigure who="leo" expr="happy" pose="cheer" t={20} /></g>
+        <text x={300} y={250} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={112} fill="#fff" stroke={INK} strokeWidth={10} paintOrder="stroke">$10,000</text>
+      </g>
+      <g clipPath="url(#t3R)">
+        <rect width={1280} height={720} fill="#3d2040" />
+        <g transform="translate(960 1010) scale(1.45)"><PersonFigure who="leo" expr="sad" pose="slump" t={20} /></g>
+        <text x={985} y={250} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={112} fill="#ff6b6b" stroke={INK} strokeWidth={10} paintOrder="stroke">-$2,900</text>
+      </g>
+      <path d="M 700 0 L 580 720" stroke="#fff" strokeWidth={14} />
+      <path d="M 700 0 L 580 720" stroke={INK} strokeWidth={4} />
+    </svg>
+    {[
+      ["MONTH 0", 50, "#2a9d8f"],
+      ["MONTH 6", 800, "#e63946"],
+    ].map(([t, x, c]) => (
+      <div key={t as string} style={{ position: "absolute", left: x as number, top: 36, fontFamily: "Inter", fontWeight: 900, fontSize: 84, color: "#fff", background: c as string, border: `8px solid ${INK}`, borderRadius: 22, padding: "0 24px", boxShadow: `8px 8px 0 ${INK}` }}>
+        {t}
+      </div>
+    ))}
   </AbsoluteFill>
 );

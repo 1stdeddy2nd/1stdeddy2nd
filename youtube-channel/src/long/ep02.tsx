@@ -176,7 +176,7 @@ const LINES: Line[] = [
   /* ---------------- 3: aquaponics ---------------- */
   Chapter(3, "A food loop that runs itself", "Number three. A food loop that almost runs itself."),
   { text: "It's called aquaponics, and it grows fish and vegetables together.", shots: [{ cam: { x: 1200, y: 560, z: 0.95 }, bg: "#dff3e4", label: "AQUAPONICS", draw: () => <AquaTank step={0} /> }] },
-  { text: "Fish live in the tank. Their waste is full of ammonia, which is toxic to them.", shots: [{ cam: { x: 1200, y: 640, z: 1.1 }, bg: "#dff3e4", label: "AMMONIA", draw: () => <AquaTank step={1} /> }] },
+  { text: "Fish live in the tank. Their waste is full of ammonia, which is toxic to them.", shots: [{ cam: { x: 1200, y: 600, z: 0.95 }, bg: "#dff3e4", label: "AMMONIA", draw: () => <AquaTank step={1} /> }] },
   { text: "But bacteria turn that ammonia into nitrates, and nitrates are plant food.", shots: [{ cam: { x: 1200, y: 480, z: 1.05 }, bg: "#dff3e4", label: "BACTERIA → NITRATES", draw: () => <AquaTank step={2} /> }] },
   {
     text: "Pump the water up to the plants. The roots take in the nitrates and clean the water, and the clean water flows back to the fish.",
@@ -304,7 +304,7 @@ const LINES: Line[] = [
 
   /* ---------------- 9: curved routes ---------------- */
   Chapter(9, "Why planes fly in a curve", "Number nine. Why planes seem to fly in a curve."),
-  { text: "On a flat map, long flights look bent.", shots: [{ cam: wide, bg: "#e7f0f7", draw: () => <MapRoute /> }] },
+  { text: "On a flat map, long flights look bent.", shots: [{ cam: wide, bg: "#e7f0f7", label: "FLAT MAP", draw: () => <MapRoute /> }] },
   { text: "But the Earth is round, and flat maps stretch it, especially near the top and bottom.", shots: [{ cam: wide, bg: "#e7f0f7", label: "MAPS STRETCH", draw: () => <MapRoute /> }] },
   {
     text: "On a globe, that curve is actually the shortest path between two cities. It's called a great circle route, and it saves time and fuel.",
@@ -353,6 +353,23 @@ const LINES: Line[] = [
     shots: [{ cam: wide, bg: "#ffe8d6", label: "INSIDE POCKET", draw: ({ d }) => (<><ColdPhone dur={d} recover /><Actor who="leo" x={1650} y={1000} expr="determined" pose="point" /></>) }],
   },
 ];
+
+/** Move a line (found by its opening words) to right after another line. */
+function moveAfter(lines: Line[], what: string, after: string): Line[] {
+  const i = lines.findIndex((l) => l.text.startsWith(what));
+  if (i < 0) throw new Error(`line not found: ${what}`);
+  const [item] = lines.splice(i, 1);
+  const j = lines.findIndex((l) => l.text.startsWith(after));
+  if (j < 0) throw new Error(`anchor not found: ${after}`);
+  lines.splice(j + 1, 0, item);
+  return lines;
+}
+moveAfter(LINES, "The trick is compound growth", "and you'd put in");
+moveAfter(LINES, "That's why you see nine ninety-nine", "Two ninety-nine feels like");
+moveAfter(LINES, "Stores also often", "And the candy sits");
+moveAfter(LINES, "In the US, if you're bumped", "Most days it works out");
+moveAfter(LINES, "Tip: if you're not in a hurry", "In the US, if you're bumped");
+moveAfter(LINES, "So in freezing weather, keep", "The good news?");
 
 export const EP02: ShortDef = { id: "ep02", lines: LINES, voice: voice as VoiceData, bg: DARK, landscape: true };
 

@@ -140,10 +140,10 @@ export const LeftDigit: React.FC<{ x?: number }> = ({ x = 1200 }) => {
   return (
     <g transform={`translate(${x} 0)`}>
       <g transform="translate(-300 520) rotate(-6)">
-        <path d="M -260 -150 L 200 -150 L 300 0 L 200 150 L -260 150 Z" fill="#e63946" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
-        <circle cx={200} cy={0} r={24} fill="#fff" stroke={INK} strokeWidth={6} />
-        <rect x={-235} y={-120} width={150} height={240} rx={20} fill={GOLD} opacity={glow * 0.9} />
-        <text {...T(230, "#fff")} x={-30} y={80}>$2.99</text>
+        <path d="M -330 -150 L 260 -150 L 360 0 L 260 150 L -330 150 Z" fill="#e63946" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+        <circle cx={262} cy={0} r={24} fill="#fff" stroke={INK} strokeWidth={6} />
+        <rect x={-232} y={-115} width={118} height={210} rx={18} fill={GOLD} opacity={glow * 0.9} />
+        <text {...T(190, "#fff")} x={-40} y={68}>$2.99</text>
       </g>
       <g opacity={think} transform="translate(380 420)">
         <ellipse rx={260} ry={190} fill="#ffc8dd" stroke={INK} strokeWidth={8} />
@@ -203,7 +203,6 @@ export const MapRoute: React.FC<{ x?: number; globe?: boolean }> = ({ x = 1200, 
         <path d="M 60 40 q 120 -60 220 10 q 40 110 -80 170 q -140 10 -140 -180 Z" fill="#80b918" stroke={INK} strokeWidth={6} />
         <ellipse rx={380} ry={130} fill="none" stroke="#ffffff88" strokeWidth={4} />
         <path d="M -200 -120 Q 0 -260 200 80" fill="none" stroke="#e63946" strokeWidth={12} strokeDasharray={900} strokeDashoffset={900 * (1 - p)} strokeLinecap="round" />
-        <text {...T(56, "#fff")} y={480} stroke={INK} strokeWidth={6} paintOrder="stroke">ON A GLOBE: SHORTEST PATH</text>
       </g>
     );
   return (
@@ -215,7 +214,6 @@ export const MapRoute: React.FC<{ x?: number; globe?: boolean }> = ({ x = 1200, 
       <path d="M -420 -60 Q 0 -460 420 -60" fill="none" stroke="#e63946" strokeWidth={14} strokeDasharray={1300} strokeDashoffset={1300 * (1 - p)} strokeLinecap="round" />
       <circle cx={-420} cy={-60} r={22} fill={GOLD} stroke={INK} strokeWidth={5} />
       <circle cx={420} cy={-60} r={22} fill={GOLD} stroke={INK} strokeWidth={5} />
-      <text {...T(56, "#fff")} y={340} stroke={INK} strokeWidth={6} paintOrder="stroke">ON A FLAT MAP: LOOKS CURVED</text>
     </g>
   );
 };

@@ -309,16 +309,66 @@ export const Ep04Video: React.FC = () => (
 import trapVoice from "../../public/audio/s04-trap/voice.json";
 
 const TRAP_LINES: Line[] = [
-  { text: "This circle of rocks catches fish while you sleep.", shots: [{ cam: { x: 620, y: 1000, z: 0.72 }, to: { x: 620, y: 1000, z: 0.85 }, draw: () => (<><Island tide={0} /><FishTrap x={600} tide={0} fish={5} /></>) }] },
-  { text: "It's called a tidal fish trap, and people have used them for thousands of years.", shots: [{ cam: { x: 620, y: 1000, z: 0.72 }, label: "TIDAL FISH TRAP", draw: () => (<><Island tide={0.1} /><FishTrap x={600} tide={0.1} fish={3} /><K x={1050} expr="happy" pose="point" facing="left" /></>) }] },
-  { text: "Pile stones into a half circle in shallow water.", shots: [{ cam: { x: 620, y: 1000, z: 0.72 }, draw: () => (<><Island tide={0.1} /><FishTrap x={600} tide={0.1} fish={0} /></>) }] },
-  { text: "At high tide, the sea covers the wall, and fish swim in to feed.", shots: [{ cam: { x: 620, y: 1000, z: 0.72 }, label: "HIGH TIDE", draw: () => (<><Island tide={1} /><FishTrap x={600} tide={1} fish={5} /></>) }] },
+  {
+    text: "This circle of rocks catches fish while you sleep.",
+    shots: [{ cam: { x: 600, y: 900, z: 1.7 }, to: { x: 640, y: 960, z: 0.85 }, draw: () => (<><Island tide={0} /><FishTrap x={600} tide={0} fish={5} /></>) }],
+  },
+  {
+    text: "It's called a tidal fish trap, and people have used them for thousands of years.",
+    shots: [{ cam: { x: 820, y: 880, z: 0.8 }, label: "TIDAL FISH TRAP", draw: () => (<><Island tide={0.1} /><FishTrap x={600} tide={0.1} fish={3} /><K x={1000} expr="happy" pose="point" facing="left" /></>) }],
+  },
+  {
+    text: "Pile stones into a half circle in shallow water.",
+    shots: [
+      {
+        cam: { x: 700, y: 860, z: 0.95 },
+        draw: ({ d }) => {
+          const f = useCurrentFrame();
+          return (<><Island tide={0.05} /><FishTrap x={600} tide={0.05} fish={0} stones={interpolate(f, [0, d * 0.9], [2, 14])} /><K x={930} expr="determined" pose="type" facing="left" /></>);
+        },
+      },
+    ],
+  },
+  {
+    text: "At high tide, the sea covers the wall, and fish swim in to feed.",
+    shots: [
+      {
+        cam: { x: 600, y: 900, z: 0.8 },
+        label: "HIGH TIDE",
+        draw: ({ d }) => {
+          const f = useCurrentFrame();
+          const tide = interpolate(f, [0, d * 0.7], [0.2, 1], { extrapolateRight: "clamp" });
+          return (<><Island tide={tide} /><FishTrap x={600} tide={tide} fish={Math.round(1 + tide * 4)} /></>);
+        },
+      },
+    ],
+  },
   {
     text: "When the tide goes out, the water drains through the gaps, and the fish stay behind.",
-    shots: [{ cam: { x: 620, y: 1000, z: 0.72 }, label: "LOW TIDE", draw: ({ d }) => { const f = useCurrentFrame(); const tide = interpolate(f, [0, d * 0.8], [1, 0], { extrapolateRight: "clamp" }); return (<><Island tide={tide} /><FishTrap x={600} tide={tide} fish={5} /></>); } }],
+    shots: [
+      {
+        cam: { x: 600, y: 900, z: 0.8 },
+        label: "LOW TIDE",
+        draw: ({ d }) => {
+          const f = useCurrentFrame();
+          const tide = interpolate(f, [0, d * 0.7], [1, 0], { extrapolateRight: "clamp" });
+          return (<><Island tide={tide} /><FishTrap x={600} tide={tide} fish={5} /></>);
+        },
+      },
+      { cam: { x: 820, y: 860, z: 1.0 }, draw: () => (<><Island tide={0} /><FishTrap x={600} tide={0} fish={4} /><K x={980} expr="happy" pose="cheer" facing="left" /></>) },
+    ],
   },
-  { text: "Many beaches get two high tides a day. That's two catches a day, without a fishing rod.", shots: [{ cam: { x: 620, y: 1000, z: 0.72 }, label: "2 CATCHES A DAY", draw: ({ d }) => <TideCycle d={d} cycles={2} /> }] },
-  { text: "A food loop the ocean refills for you.", shots: [{ cam: { x: 620, y: 1000, z: 0.72 }, to: { x: 620, y: 1000, z: 0.85 }, draw: () => (<><Island tide={0} /><FishTrap x={600} tide={0} fish={5} /><SpeedLines x={0} y={0} /></>) }] },
+  {
+    text: "Many beaches get two high tides a day. That's two catches a day, without a fishing rod.",
+    shots: [{ cam: { x: 900, y: 760, z: 0.55 }, label: "2 CATCHES A DAY", draw: ({ d }) => <TideCycle d={d} cycles={2} /> }],
+  },
+  {
+    text: "A food loop the ocean refills for you.",
+    shots: [
+      { cam: { x: 1550, y: 560, z: 1.2 }, draw: () => (<><Island night /><Campfire x={1650} y={980} /><K x={1420} expr="happy" pose="thumbsup" /></>) },
+      { cam: { x: 640, y: 960, z: 0.85 }, to: { x: 600, y: 900, z: 1.7 }, draw: () => (<><Island tide={0} /><FishTrap x={600} tide={0} fish={5} /></>) },
+    ],
+  },
 ];
 
 export const S04_TRAP: ShortDef = { id: "s04-trap", lines: TRAP_LINES, voice: trapVoice as VoiceData, bg: "#48cae4" };

@@ -13,6 +13,7 @@ import { EP03, Ep03Video } from "./long/ep03";
 import { EP04, Ep04Video, S04_TRAP, TrapShort } from "./long/ep04";
 import { CatchphrasePreview } from "./shorts/CatchphrasePreview";
 import { LeoOptions } from "./LeoOptions";
+import { Banner, ProfilePic, ThumbEp03, ThumbEp04 } from "./Branding";
 
 const episodes = [ep01];
 
@@ -43,6 +44,10 @@ export const Root: React.FC = () => (
     <Composition id="Short-s04-trap" component={TrapShort} durationInFrames={timeShort(S04_TRAP).total} fps={FPS} width={1080} height={1920} />
     <Composition id="Ep03" component={Ep03Video} durationInFrames={timeShort(EP03).total} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="Ep02" component={Ep02Video} durationInFrames={timeShort(EP02).total} fps={FPS} width={WIDTH} height={HEIGHT} />
+    <Still id="ProfilePic" component={ProfilePic} width={800} height={800} />
+    <Still id="Banner" component={Banner} width={2560} height={1440} />
+    <Still id="ThumbEp03" component={ThumbEp03} width={1280} height={720} />
+    <Still id="ThumbEp04" component={ThumbEp04} width={1280} height={720} />
     <Still id="KitCast" component={CastSheet} width={WIDTH} height={HEIGHT} />
     <Still id="KitMoods" component={MoodSheet} width={WIDTH} height={HEIGHT} />
     <Still id="KitPlaces" component={PlacesSheet} width={WIDTH} height={HEIGHT} />

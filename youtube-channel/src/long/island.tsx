@@ -127,13 +127,13 @@ export const Coconut: React.FC<{ x: number; y: number; s?: number; open?: boolea
 );
 
 /** Ancient tidal fish trap: a ring of stones in the shallows. Fish swim in at high tide and stay at low tide. */
-export const FishTrap: React.FC<{ x: number; y?: number; tide: number; fish?: number }> = ({ x, y = 900, tide, fish = 4 }) => {
+export const FishTrap: React.FC<{ x: number; y?: number; tide: number; fish?: number; stones?: number }> = ({ x, y = 900, tide, fish = 4, stones = 14 }) => {
   const f = useCurrentFrame();
   const water = 80 + tide * 160;
   return (
     <g transform={`translate(${x} ${y})`}>
       <rect x={-460} y={-water} width={920} height={water + 120} rx={60} fill="#48cae4" opacity={0.3} />
-      {Array.from({ length: 14 }).map((_, i) => {
+      {Array.from({ length: Math.max(0, Math.min(14, Math.round(stones))) }).map((_, i) => {
         const a = Math.PI + (i / 13) * Math.PI;
         return <ellipse key={i} cx={Math.cos(a) * 300} cy={-Math.sin(a) * 90 + 40} rx={46} ry={34} fill="#adb5bd" stroke={INK} strokeWidth={5} />;
       })}

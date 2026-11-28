@@ -27,7 +27,7 @@ import { Boulder, Campfire, Coconut, DayCounter, DrinkCoconut, HandDrill, FishTr
 import { Fish, TrapTopDown } from "./sea";
 
 const DARK = "#0d1124";
-const K = (p: Omit<React.ComponentProps<typeof Actor>, "who">) => <Actor who="leo" look="headphones" {...p} />;
+export const K = (p: Omit<React.ComponentProps<typeof Actor>, "who">) => <Actor who="leo" look="headphones" {...p} />;
 const wideIsle = { x: 1350, y: 540, z: 0.8 };
 const Dark: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <>
@@ -357,10 +357,10 @@ function setShots(prefix: string, shots: Line["shots"]) {
   l.shots = shots;
 }
 /** First (doomed) shelter, below the high-tide line; and the camp shelter, safely up the beach. */
-const FIRST = 1420;
-const CAMP = 1760;
-const front = (x: number) => x - 280; // front post of a shelter at scale 2
-const Flooding: React.FC<{ d: number; from?: number; to?: number; children?: React.ReactNode; banner?: boolean }> = ({ d, from = 1120, to = 990, children }) => {
+export const FIRST = 1420;
+export const CAMP = 1760;
+export const front = (x: number) => x - 280; // front post of a shelter at scale 2
+export const Flooding: React.FC<{ d: number; from?: number; to?: number; children?: React.ReactNode; banner?: boolean }> = ({ d, from = 1120, to = 990, children }) => {
   const f = useCurrentFrame();
   const level = interpolate(f, [0, d * 0.85], [from, to], { extrapolateRight: "clamp" });
   return (
@@ -628,7 +628,7 @@ const Embers: React.FC<{ x: number; y?: number; cover: number }> = ({ x, y = 985
 };
 
 /** A pile of fresh green leaves kept by the signal fire. */
-const LeafPile: React.FC<{ x: number; y?: number }> = ({ x, y = 990 }) => (
+export const LeafPile: React.FC<{ x: number; y?: number }> = ({ x, y = 990 }) => (
   <g transform={`translate(${x} ${y})`}>
     <ellipse cx={0} cy={6} rx={130} ry={20} fill="#00000022" />
     {Array.from({ length: 11 }).map((_, k) => (
@@ -1098,7 +1098,7 @@ const Swim2: React.FC<{ d: number }> = ({ d }) => {
 };
 
 /** A small fishing boat. view "side" faces right; view "bow" is coming straight at the camera. */
-const FishingBoat: React.FC<{ x: number; y?: number; s?: number; view?: "side" | "bow"; squash?: number; wave?: boolean }> = ({ x, y = 640, s = 1, view = "side", squash = 1, wave }) => {
+export const FishingBoat: React.FC<{ x: number; y?: number; s?: number; view?: "side" | "bow"; squash?: number; wave?: boolean }> = ({ x, y = 640, s = 1, view = "side", squash = 1, wave }) => {
   const f = useCurrentFrame();
   const bob = Math.sin(f / 18) * 4;
   return (
@@ -1140,7 +1140,7 @@ const FishingBoat: React.FC<{ x: number; y?: number; s?: number; view?: "side" |
 };
 
 /** One signal fire that lights at `at` (0..1 of d), with thick white smoke once green leaves go on. */
-const SignalFire: React.FC<{ x: number; y?: number; lit: number; s?: number }> = ({ x, y = 990, lit, s = 0.8 }) => {
+export const SignalFire: React.FC<{ x: number; y?: number; lit: number; s?: number }> = ({ x, y = 990, lit, s = 0.8 }) => {
   const f = useCurrentFrame();
   return (
     <g>
@@ -1159,8 +1159,8 @@ const SignalFire: React.FC<{ x: number; y?: number; lit: number; s?: number }> =
   );
 };
 
-const FIRES = [2060, 2270, 2480];
-const fireSet = (lit: number[]) => (
+export const FIRES = [2060, 2270, 2480];
+export const fireSet = (lit: number[]) => (
   <>
     <SignalFire x={FIRES[0]} lit={lit[0]} />
     <SignalFire x={FIRES[2]} lit={lit[2]} />
@@ -1168,7 +1168,7 @@ const fireSet = (lit: number[]) => (
   </>
 );
 /** Kai holding a burning torch (actor-relative, present pose). */
-const Torch: React.FC = () => {
+export const Torch: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <g>
@@ -1253,7 +1253,7 @@ setShots("The crew said later", [
   },
 ]);
 /** Kai on deck under a blanket, the island falling behind. */
-const OnDeck: React.FC<{ d: number }> = ({ d }) => {
+export const OnDeck: React.FC<{ d: number }> = ({ d }) => {
   const f = useCurrentFrame();
   const ix = interpolate(f, [0, d], [520, 360]);
   return (

@@ -1,0 +1,516 @@
+{
+ "voiceId": "iP95p4xoKVk53GoZ742B",
+ "words": [
+  {
+   "word": "Never",
+   "start": 0,
+   "end": 0.372,
+   "line": 0
+  },
+  {
+   "word": "build",
+   "start": 0.464,
+   "end": 0.72,
+   "line": 0
+  },
+  {
+   "word": "your",
+   "start": 0.778,
+   "end": 0.894,
+   "line": 0
+  },
+  {
+   "word": "shelter",
+   "start": 0.929,
+   "end": 1.289,
+   "line": 0
+  },
+  {
+   "word": "here.",
+   "start": 1.37,
+   "end": 1.776,
+   "line": 0
+  },
+  {
+   "word": "This",
+   "start": 2.38,
+   "end": 2.589,
+   "line": 1
+  },
+  {
+   "word": "flat,",
+   "start": 2.659,
+   "end": 2.995,
+   "line": 1
+  },
+  {
+   "word": "soft",
+   "start": 3.03,
+   "end": 3.344,
+   "line": 1
+  },
+  {
+   "word": "sand",
+   "start": 3.39,
+   "end": 3.692,
+   "line": 1
+  },
+  {
+   "word": "near",
+   "start": 3.75,
+   "end": 3.878,
+   "line": 1
+  },
+  {
+   "word": "the",
+   "start": 3.924,
+   "end": 3.994,
+   "line": 1
+  },
+  {
+   "word": "water",
+   "start": 4.04,
+   "end": 4.412,
+   "line": 1
+  },
+  {
+   "word": "looks",
+   "start": 4.853,
+   "end": 5.097,
+   "line": 1
+  },
+  {
+   "word": "perfect.",
+   "start": 5.271,
+   "end": 6.06,
+   "line": 1
+  },
+  {
+   "word": "That's",
+   "start": 6.502,
+   "end": 6.734,
+   "line": 1
+  },
+  {
+   "word": "exactly",
+   "start": 6.78,
+   "end": 7.326,
+   "line": 1
+  },
+  {
+   "word": "the",
+   "start": 7.384,
+   "end": 7.454,
+   "line": 1
+  },
+  {
+   "word": "problem.",
+   "start": 7.5,
+   "end": 8.011,
+   "line": 1
+  },
+  {
+   "word": "It's",
+   "start": 8.452,
+   "end": 8.661,
+   "line": 2
+  },
+  {
+   "word": "flat",
+   "start": 8.707,
+   "end": 8.94,
+   "line": 2
+  },
+  {
+   "word": "because",
+   "start": 8.998,
+   "end": 9.323,
+   "line": 2
+  },
+  {
+   "word": "the",
+   "start": 9.358,
+   "end": 9.427,
+   "line": 2
+  },
+  {
+   "word": "sea",
+   "start": 9.509,
+   "end": 9.868,
+   "line": 2
+  },
+  {
+   "word": "covers",
+   "start": 10.147,
+   "end": 10.519,
+   "line": 2
+  },
+  {
+   "word": "it",
+   "start": 10.577,
+   "end": 10.67,
+   "line": 2
+  },
+  {
+   "word": "at",
+   "start": 10.728,
+   "end": 10.832,
+   "line": 2
+  },
+  {
+   "word": "high",
+   "start": 10.89,
+   "end": 11.041,
+   "line": 2
+  },
+  {
+   "word": "tide.",
+   "start": 11.088,
+   "end": 11.633,
+   "line": 2
+  },
+  {
+   "word": "Look",
+   "start": 12.237,
+   "end": 12.434,
+   "line": 3
+  },
+  {
+   "word": "for",
+   "start": 12.492,
+   "end": 12.585,
+   "line": 3
+  },
+  {
+   "word": "this",
+   "start": 12.632,
+   "end": 12.794,
+   "line": 3
+  },
+  {
+   "word": "instead.",
+   "start": 12.864,
+   "end": 13.468,
+   "line": 3
+  },
+  {
+   "word": "A",
+   "start": 14.071,
+   "end": 14.164,
+   "line": 3
+  },
+  {
+   "word": "line",
+   "start": 14.257,
+   "end": 14.501,
+   "line": 3
+  },
+  {
+   "word": "of",
+   "start": 14.524,
+   "end": 14.582,
+   "line": 3
+  },
+  {
+   "word": "dried",
+   "start": 14.663,
+   "end": 14.965,
+   "line": 3
+  },
+  {
+   "word": "seaweed",
+   "start": 15.023,
+   "end": 15.383,
+   "line": 3
+  },
+  {
+   "word": "and",
+   "start": 15.418,
+   "end": 15.488,
+   "line": 3
+  },
+  {
+   "word": "debris.",
+   "start": 15.523,
+   "end": 16.08,
+   "line": 3
+  },
+  {
+   "word": "That's",
+   "start": 16.521,
+   "end": 16.788,
+   "line": 4
+  },
+  {
+   "word": "roughly",
+   "start": 16.857,
+   "end": 17.148,
+   "line": 4
+  },
+  {
+   "word": "where",
+   "start": 17.183,
+   "end": 17.31,
+   "line": 4
+  },
+  {
+   "word": "the",
+   "start": 17.345,
+   "end": 17.415,
+   "line": 4
+  },
+  {
+   "word": "last",
+   "start": 17.484,
+   "end": 17.786,
+   "line": 4
+  },
+  {
+   "word": "high",
+   "start": 17.833,
+   "end": 17.995,
+   "line": 4
+  },
+  {
+   "word": "tide",
+   "start": 18.03,
+   "end": 18.274,
+   "line": 4
+  },
+  {
+   "word": "reached.",
+   "start": 18.32,
+   "end": 18.773,
+   "line": 4
+  },
+  {
+   "word": "Many",
+   "start": 19.586,
+   "end": 19.795,
+   "line": 5
+  },
+  {
+   "word": "beaches",
+   "start": 19.841,
+   "end": 20.143,
+   "line": 5
+  },
+  {
+   "word": "get",
+   "start": 20.19,
+   "end": 20.329,
+   "line": 5
+  },
+  {
+   "word": "two",
+   "start": 20.364,
+   "end": 20.538,
+   "line": 5
+  },
+  {
+   "word": "high",
+   "start": 20.608,
+   "end": 20.758,
+   "line": 5
+  },
+  {
+   "word": "tides",
+   "start": 20.793,
+   "end": 21.037,
+   "line": 5
+  },
+  {
+   "word": "a",
+   "start": 21.072,
+   "end": 21.095,
+   "line": 5
+  },
+  {
+   "word": "day,",
+   "start": 21.153,
+   "end": 21.536,
+   "line": 5
+  },
+  {
+   "word": "and",
+   "start": 21.71,
+   "end": 21.861,
+   "line": 5
+  },
+  {
+   "word": "some",
+   "start": 21.919,
+   "end": 22.105,
+   "line": 5
+  },
+  {
+   "word": "reach",
+   "start": 22.14,
+   "end": 22.314,
+   "line": 5
+  },
+  {
+   "word": "even",
+   "start": 22.372,
+   "end": 22.558,
+   "line": 5
+  },
+  {
+   "word": "higher.",
+   "start": 22.616,
+   "end": 23.08,
+   "line": 5
+  },
+  {
+   "word": "So",
+   "start": 23.464,
+   "end": 23.731,
+   "line": 6
+  },
+  {
+   "word": "build",
+   "start": 23.847,
+   "end": 24.114,
+   "line": 6
+  },
+  {
+   "word": "well",
+   "start": 24.172,
+   "end": 24.334,
+   "line": 6
+  },
+  {
+   "word": "above",
+   "start": 24.369,
+   "end": 24.601,
+   "line": 6
+  },
+  {
+   "word": "it,",
+   "start": 24.636,
+   "end": 24.868,
+   "line": 6
+  },
+  {
+   "word": "close",
+   "start": 25.019,
+   "end": 25.333,
+   "line": 6
+  },
+  {
+   "word": "to",
+   "start": 25.368,
+   "end": 25.426,
+   "line": 6
+  },
+  {
+   "word": "the",
+   "start": 25.495,
+   "end": 25.565,
+   "line": 6
+  },
+  {
+   "word": "trees",
+   "start": 25.6,
+   "end": 25.913,
+   "line": 6
+  },
+  {
+   "word": "and",
+   "start": 25.948,
+   "end": 26.029,
+   "line": 6
+  },
+  {
+   "word": "out",
+   "start": 26.076,
+   "end": 26.204,
+   "line": 6
+  },
+  {
+   "word": "of",
+   "start": 26.238,
+   "end": 26.296,
+   "line": 6
+  },
+  {
+   "word": "the",
+   "start": 26.343,
+   "end": 26.413,
+   "line": 6
+  },
+  {
+   "word": "wind.",
+   "start": 26.447,
+   "end": 26.889,
+   "line": 6
+  },
+  {
+   "word": "Kai",
+   "start": 27.492,
+   "end": 27.724,
+   "line": 7
+  },
+  {
+   "word": "learned",
+   "start": 27.771,
+   "end": 27.991,
+   "line": 7
+  },
+  {
+   "word": "that",
+   "start": 28.015,
+   "end": 28.177,
+   "line": 7
+  },
+  {
+   "word": "the",
+   "start": 28.224,
+   "end": 28.305,
+   "line": 7
+  },
+  {
+   "word": "hard",
+   "start": 28.386,
+   "end": 28.595,
+   "line": 7
+  },
+  {
+   "word": "way,",
+   "start": 28.653,
+   "end": 28.978,
+   "line": 7
+  },
+  {
+   "word": "at",
+   "start": 29.094,
+   "end": 29.257,
+   "line": 7
+  },
+  {
+   "word": "two",
+   "start": 29.292,
+   "end": 29.431,
+   "line": 7
+  },
+  {
+   "word": "in",
+   "start": 29.478,
+   "end": 29.536,
+   "line": 7
+  },
+  {
+   "word": "the",
+   "start": 29.57,
+   "end": 29.64,
+   "line": 7
+  },
+  {
+   "word": "morning.",
+   "start": 29.675,
+   "end": 30.371,
+   "line": 7
+  }
+ ],
+ "duration": 30.371
+}

@@ -1,0 +1,558 @@
+{
+ "voiceId": "iP95p4xoKVk53GoZ742B",
+ "words": [
+  {
+   "word": "This",
+   "start": 0,
+   "end": 0.232,
+   "line": 0
+  },
+  {
+   "word": "sixty",
+   "start": 0.313,
+   "end": 0.685,
+   "line": 0
+  },
+  {
+   "word": "dollar",
+   "start": 0.731,
+   "end": 0.952,
+   "line": 0
+  },
+  {
+   "word": "payment",
+   "start": 0.998,
+   "end": 1.324,
+   "line": 0
+  },
+  {
+   "word": "is",
+   "start": 1.44,
+   "end": 1.637,
+   "line": 0
+  },
+  {
+   "word": "a",
+   "start": 1.695,
+   "end": 1.73,
+   "line": 0
+  },
+  {
+   "word": "trap.",
+   "start": 1.8,
+   "end": 2.334,
+   "line": 0
+  },
+  {
+   "word": "Leo",
+   "start": 3.03,
+   "end": 3.297,
+   "line": 1
+  },
+  {
+   "word": "owed",
+   "start": 3.355,
+   "end": 3.541,
+   "line": 1
+  },
+  {
+   "word": "two",
+   "start": 3.576,
+   "end": 3.727,
+   "line": 1
+  },
+  {
+   "word": "thousand",
+   "start": 3.796,
+   "end": 4.098,
+   "line": 1
+  },
+  {
+   "word": "dollars",
+   "start": 4.145,
+   "end": 4.447,
+   "line": 1
+  },
+  {
+   "word": "on",
+   "start": 4.481,
+   "end": 4.551,
+   "line": 1
+  },
+  {
+   "word": "his",
+   "start": 4.574,
+   "end": 4.656,
+   "line": 1
+  },
+  {
+   "word": "credit",
+   "start": 4.69,
+   "end": 4.923,
+   "line": 1
+  },
+  {
+   "word": "card,",
+   "start": 4.946,
+   "end": 5.352,
+   "line": 1
+  },
+  {
+   "word": "and",
+   "start": 5.561,
+   "end": 5.689,
+   "line": 1
+  },
+  {
+   "word": "the",
+   "start": 5.724,
+   "end": 5.793,
+   "line": 1
+  },
+  {
+   "word": "minimum",
+   "start": 5.851,
+   "end": 6.188,
+   "line": 1
+  },
+  {
+   "word": "payment",
+   "start": 6.235,
+   "end": 6.513,
+   "line": 1
+  },
+  {
+   "word": "was",
+   "start": 6.56,
+   "end": 6.653,
+   "line": 1
+  },
+  {
+   "word": "only",
+   "start": 6.711,
+   "end": 6.885,
+   "line": 1
+  },
+  {
+   "word": "about",
+   "start": 6.92,
+   "end": 7.105,
+   "line": 1
+  },
+  {
+   "word": "sixty.",
+   "start": 7.198,
+   "end": 7.848,
+   "line": 1
+  },
+  {
+   "word": "Easy,",
+   "start": 8.545,
+   "end": 9.009,
+   "line": 2
+  },
+  {
+   "word": "he",
+   "start": 9.044,
+   "end": 9.114,
+   "line": 2
+  },
+  {
+   "word": "thought.",
+   "start": 9.172,
+   "end": 9.601,
+   "line": 2
+  },
+  {
+   "word": "But",
+   "start": 10.205,
+   "end": 10.344,
+   "line": 2
+  },
+  {
+   "word": "the",
+   "start": 10.368,
+   "end": 10.437,
+   "line": 2
+  },
+  {
+   "word": "card",
+   "start": 10.472,
+   "end": 10.658,
+   "line": 2
+  },
+  {
+   "word": "charged",
+   "start": 10.693,
+   "end": 10.995,
+   "line": 2
+  },
+  {
+   "word": "almost",
+   "start": 11.053,
+   "end": 11.32,
+   "line": 2
+  },
+  {
+   "word": "twenty-five",
+   "start": 11.355,
+   "end": 11.889,
+   "line": 2
+  },
+  {
+   "word": "percent",
+   "start": 11.935,
+   "end": 12.214,
+   "line": 2
+  },
+  {
+   "word": "interest.",
+   "start": 12.26,
+   "end": 12.783,
+   "line": 2
+  },
+  {
+   "word": "So",
+   "start": 13.595,
+   "end": 13.862,
+   "line": 3
+  },
+  {
+   "word": "about",
+   "start": 13.92,
+   "end": 14.141,
+   "line": 3
+  },
+  {
+   "word": "forty",
+   "start": 14.222,
+   "end": 14.513,
+   "line": 3
+  },
+  {
+   "word": "dollars",
+   "start": 14.559,
+   "end": 14.908,
+   "line": 3
+  },
+  {
+   "word": "of",
+   "start": 14.966,
+   "end": 15.035,
+   "line": 3
+  },
+  {
+   "word": "every",
+   "start": 15.093,
+   "end": 15.279,
+   "line": 3
+  },
+  {
+   "word": "payment",
+   "start": 15.326,
+   "end": 15.743,
+   "line": 3
+  },
+  {
+   "word": "was",
+   "start": 15.952,
+   "end": 16.127,
+   "line": 3
+  },
+  {
+   "word": "just",
+   "start": 16.196,
+   "end": 16.463,
+   "line": 3
+  },
+  {
+   "word": "interest.",
+   "start": 16.579,
+   "end": 17.311,
+   "line": 3
+  },
+  {
+   "word": "The",
+   "start": 18.007,
+   "end": 18.124,
+   "line": 3
+  },
+  {
+   "word": "balance",
+   "start": 18.193,
+   "end": 18.611,
+   "line": 3
+  },
+  {
+   "word": "barely",
+   "start": 18.727,
+   "end": 19.134,
+   "line": 3
+  },
+  {
+   "word": "moved.",
+   "start": 19.203,
+   "end": 19.761,
+   "line": 3
+  },
+  {
+   "word": "Paying",
+   "start": 20.457,
+   "end": 20.724,
+   "line": 4
+  },
+  {
+   "word": "only",
+   "start": 20.771,
+   "end": 20.933,
+   "line": 4
+  },
+  {
+   "word": "the",
+   "start": 20.991,
+   "end": 21.061,
+   "line": 4
+  },
+  {
+   "word": "minimum,",
+   "start": 21.131,
+   "end": 21.653,
+   "line": 4
+  },
+  {
+   "word": "it",
+   "start": 21.769,
+   "end": 21.874,
+   "line": 4
+  },
+  {
+   "word": "takes",
+   "start": 21.897,
+   "end": 22.071,
+   "line": 4
+  },
+  {
+   "word": "about",
+   "start": 22.094,
+   "end": 22.28,
+   "line": 4
+  },
+  {
+   "word": "twelve",
+   "start": 22.315,
+   "end": 22.663,
+   "line": 4
+  },
+  {
+   "word": "years,",
+   "start": 22.709,
+   "end": 23.244,
+   "line": 4
+  },
+  {
+   "word": "and",
+   "start": 23.487,
+   "end": 23.627,
+   "line": 4
+  },
+  {
+   "word": "around",
+   "start": 23.661,
+   "end": 23.87,
+   "line": 4
+  },
+  {
+   "word": "three",
+   "start": 23.917,
+   "end": 24.126,
+   "line": 4
+  },
+  {
+   "word": "thousand",
+   "start": 24.184,
+   "end": 24.544,
+   "line": 4
+  },
+  {
+   "word": "dollars",
+   "start": 24.59,
+   "end": 24.95,
+   "line": 4
+  },
+  {
+   "word": "in",
+   "start": 25.008,
+   "end": 25.078,
+   "line": 4
+  },
+  {
+   "word": "interest.",
+   "start": 25.136,
+   "end": 25.763,
+   "line": 4
+  },
+  {
+   "word": "But",
+   "start": 26.459,
+   "end": 26.622,
+   "line": 5
+  },
+  {
+   "word": "just",
+   "start": 26.668,
+   "end": 26.877,
+   "line": 5
+  },
+  {
+   "word": "fifty",
+   "start": 26.97,
+   "end": 27.284,
+   "line": 5
+  },
+  {
+   "word": "dollars",
+   "start": 27.342,
+   "end": 27.737,
+   "line": 5
+  },
+  {
+   "word": "extra",
+   "start": 27.818,
+   "end": 28.131,
+   "line": 5
+  },
+  {
+   "word": "a",
+   "start": 28.178,
+   "end": 28.213,
+   "line": 5
+  },
+  {
+   "word": "month",
+   "start": 28.282,
+   "end": 28.619,
+   "line": 5
+  },
+  {
+   "word": "clears",
+   "start": 29.223,
+   "end": 29.583,
+   "line": 5
+  },
+  {
+   "word": "it",
+   "start": 29.641,
+   "end": 29.722,
+   "line": 5
+  },
+  {
+   "word": "in",
+   "start": 29.78,
+   "end": 29.896,
+   "line": 5
+  },
+  {
+   "word": "under",
+   "start": 30.047,
+   "end": 30.268,
+   "line": 5
+  },
+  {
+   "word": "three",
+   "start": 30.326,
+   "end": 30.558,
+   "line": 5
+  },
+  {
+   "word": "years,",
+   "start": 30.605,
+   "end": 31.15,
+   "line": 5
+  },
+  {
+   "word": "and",
+   "start": 31.429,
+   "end": 31.568,
+   "line": 5
+  },
+  {
+   "word": "saves",
+   "start": 31.626,
+   "end": 31.858,
+   "line": 5
+  },
+  {
+   "word": "over",
+   "start": 31.905,
+   "end": 32.079,
+   "line": 5
+  },
+  {
+   "word": "two",
+   "start": 32.137,
+   "end": 32.288,
+   "line": 5
+  },
+  {
+   "word": "thousand",
+   "start": 32.358,
+   "end": 32.706,
+   "line": 5
+  },
+  {
+   "word": "dollars.",
+   "start": 32.752,
+   "end": 33.275,
+   "line": 5
+  },
+  {
+   "word": "Pay",
+   "start": 33.716,
+   "end": 33.925,
+   "line": 6
+  },
+  {
+   "word": "more",
+   "start": 33.995,
+   "end": 34.146,
+   "line": 6
+  },
+  {
+   "word": "than",
+   "start": 34.18,
+   "end": 34.308,
+   "line": 6
+  },
+  {
+   "word": "the",
+   "start": 34.355,
+   "end": 34.424,
+   "line": 6
+  },
+  {
+   "word": "minimum.",
+   "start": 34.517,
+   "end": 35.086,
+   "line": 6
+  },
+  {
+   "word": "Every",
+   "start": 35.69,
+   "end": 35.98,
+   "line": 6
+  },
+  {
+   "word": "single",
+   "start": 36.015,
+   "end": 36.293,
+   "line": 6
+  },
+  {
+   "word": "month.",
+   "start": 36.328,
+   "end": 36.967,
+   "line": 6
+  }
+ ],
+ "duration": 36.967
+}

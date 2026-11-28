@@ -1,0 +1,606 @@
+{
+ "voiceId": "iP95p4xoKVk53GoZ742B",
+ "words": [
+  {
+   "word": "If",
+   "start": 0,
+   "end": 0.139,
+   "line": 0
+  },
+  {
+   "word": "your",
+   "start": 0.174,
+   "end": 0.29,
+   "line": 0
+  },
+  {
+   "word": "bank",
+   "start": 0.348,
+   "end": 0.546,
+   "line": 0
+  },
+  {
+   "word": "texts",
+   "start": 0.604,
+   "end": 0.824,
+   "line": 0
+  },
+  {
+   "word": "you",
+   "start": 0.859,
+   "end": 0.94,
+   "line": 0
+  },
+  {
+   "word": "this,",
+   "start": 1.01,
+   "end": 1.474,
+   "line": 0
+  },
+  {
+   "word": "don't",
+   "start": 1.718,
+   "end": 1.927,
+   "line": 0
+  },
+  {
+   "word": "click.",
+   "start": 1.962,
+   "end": 2.403,
+   "line": 0
+  },
+  {
+   "word": "Your",
+   "start": 2.844,
+   "end": 3.007,
+   "line": 1
+  },
+  {
+   "word": "account",
+   "start": 3.03,
+   "end": 3.262,
+   "line": 1
+  },
+  {
+   "word": "has",
+   "start": 3.297,
+   "end": 3.379,
+   "line": 1
+  },
+  {
+   "word": "been",
+   "start": 3.413,
+   "end": 3.541,
+   "line": 1
+  },
+  {
+   "word": "locked.",
+   "start": 3.576,
+   "end": 4.063,
+   "line": 1
+  },
+  {
+   "word": "Verify",
+   "start": 4.667,
+   "end": 5.294,
+   "line": 1
+  },
+  {
+   "word": "now.",
+   "start": 5.41,
+   "end": 5.979,
+   "line": 1
+  },
+  {
+   "word": "It",
+   "start": 6.42,
+   "end": 6.548,
+   "line": 2
+  },
+  {
+   "word": "looks",
+   "start": 6.606,
+   "end": 6.827,
+   "line": 2
+  },
+  {
+   "word": "real.",
+   "start": 6.908,
+   "end": 7.442,
+   "line": 2
+  },
+  {
+   "word": "It",
+   "start": 8.139,
+   "end": 8.255,
+   "line": 2
+  },
+  {
+   "word": "has",
+   "start": 8.301,
+   "end": 8.406,
+   "line": 2
+  },
+  {
+   "word": "your",
+   "start": 8.452,
+   "end": 8.557,
+   "line": 2
+  },
+  {
+   "word": "bank's",
+   "start": 8.615,
+   "end": 8.916,
+   "line": 2
+  },
+  {
+   "word": "name,",
+   "start": 8.986,
+   "end": 9.474,
+   "line": 2
+  },
+  {
+   "word": "and",
+   "start": 9.648,
+   "end": 9.799,
+   "line": 2
+  },
+  {
+   "word": "a",
+   "start": 9.857,
+   "end": 9.88,
+   "line": 2
+  },
+  {
+   "word": "deadline.",
+   "start": 9.996,
+   "end": 10.681,
+   "line": 2
+  },
+  {
+   "word": "That",
+   "start": 11.285,
+   "end": 11.552,
+   "line": 3
+  },
+  {
+   "word": "deadline",
+   "start": 11.61,
+   "end": 12.028,
+   "line": 3
+  },
+  {
+   "word": "is",
+   "start": 12.063,
+   "end": 12.167,
+   "line": 3
+  },
+  {
+   "word": "the",
+   "start": 12.237,
+   "end": 12.318,
+   "line": 3
+  },
+  {
+   "word": "trick.",
+   "start": 12.353,
+   "end": 12.841,
+   "line": 3
+  },
+  {
+   "word": "Scammers",
+   "start": 13.653,
+   "end": 14.083,
+   "line": 3
+  },
+  {
+   "word": "want",
+   "start": 14.129,
+   "end": 14.257,
+   "line": 3
+  },
+  {
+   "word": "you",
+   "start": 14.292,
+   "end": 14.362,
+   "line": 3
+  },
+  {
+   "word": "to",
+   "start": 14.408,
+   "end": 14.454,
+   "line": 3
+  },
+  {
+   "word": "panic,",
+   "start": 14.512,
+   "end": 14.896,
+   "line": 3
+  },
+  {
+   "word": "so",
+   "start": 14.919,
+   "end": 15.116,
+   "line": 3
+  },
+  {
+   "word": "you",
+   "start": 15.499,
+   "end": 15.604,
+   "line": 3
+  },
+  {
+   "word": "don't",
+   "start": 15.639,
+   "end": 15.778,
+   "line": 3
+  },
+  {
+   "word": "stop",
+   "start": 15.813,
+   "end": 16.033,
+   "line": 3
+  },
+  {
+   "word": "to",
+   "start": 16.091,
+   "end": 16.149,
+   "line": 3
+  },
+  {
+   "word": "think.",
+   "start": 16.196,
+   "end": 16.672,
+   "line": 3
+  },
+  {
+   "word": "Real",
+   "start": 17.485,
+   "end": 17.694,
+   "line": 4
+  },
+  {
+   "word": "banks",
+   "start": 17.752,
+   "end": 18.019,
+   "line": 4
+  },
+  {
+   "word": "won't",
+   "start": 18.042,
+   "end": 18.193,
+   "line": 4
+  },
+  {
+   "word": "ask",
+   "start": 18.24,
+   "end": 18.425,
+   "line": 4
+  },
+  {
+   "word": "for",
+   "start": 18.472,
+   "end": 18.565,
+   "line": 4
+  },
+  {
+   "word": "your",
+   "start": 18.6,
+   "end": 18.704,
+   "line": 4
+  },
+  {
+   "word": "password",
+   "start": 18.751,
+   "end": 19.296,
+   "line": 4
+  },
+  {
+   "word": "or",
+   "start": 19.366,
+   "end": 19.528,
+   "line": 4
+  },
+  {
+   "word": "a",
+   "start": 19.575,
+   "end": 19.61,
+   "line": 4
+  },
+  {
+   "word": "one-time",
+   "start": 19.668,
+   "end": 20.016,
+   "line": 4
+  },
+  {
+   "word": "code",
+   "start": 20.051,
+   "end": 20.26,
+   "line": 4
+  },
+  {
+   "word": "in",
+   "start": 20.295,
+   "end": 20.353,
+   "line": 4
+  },
+  {
+   "word": "a",
+   "start": 20.411,
+   "end": 20.434,
+   "line": 4
+  },
+  {
+   "word": "text.",
+   "start": 20.492,
+   "end": 21.003,
+   "line": 4
+  },
+  {
+   "word": "So",
+   "start": 21.154,
+   "end": 21.351,
+   "line": 5
+  },
+  {
+   "word": "don't",
+   "start": 21.467,
+   "end": 21.711,
+   "line": 5
+  },
+  {
+   "word": "click",
+   "start": 21.757,
+   "end": 21.943,
+   "line": 5
+  },
+  {
+   "word": "the",
+   "start": 22.001,
+   "end": 22.071,
+   "line": 5
+  },
+  {
+   "word": "link.",
+   "start": 22.129,
+   "end": 22.559,
+   "line": 5
+  },
+  {
+   "word": "Call",
+   "start": 23.069,
+   "end": 23.255,
+   "line": 5
+  },
+  {
+   "word": "the",
+   "start": 23.302,
+   "end": 23.371,
+   "line": 5
+  },
+  {
+   "word": "number",
+   "start": 23.394,
+   "end": 23.569,
+   "line": 5
+  },
+  {
+   "word": "on",
+   "start": 23.592,
+   "end": 23.638,
+   "line": 5
+  },
+  {
+   "word": "the",
+   "start": 23.662,
+   "end": 23.731,
+   "line": 5
+  },
+  {
+   "word": "back",
+   "start": 23.766,
+   "end": 23.94,
+   "line": 5
+  },
+  {
+   "word": "of",
+   "start": 23.987,
+   "end": 24.033,
+   "line": 5
+  },
+  {
+   "word": "your",
+   "start": 24.079,
+   "end": 24.172,
+   "line": 5
+  },
+  {
+   "word": "card,",
+   "start": 24.219,
+   "end": 24.567,
+   "line": 5
+  },
+  {
+   "word": "and",
+   "start": 24.625,
+   "end": 24.776,
+   "line": 5
+  },
+  {
+   "word": "ask",
+   "start": 24.834,
+   "end": 24.985,
+   "line": 5
+  },
+  {
+   "word": "if",
+   "start": 25.032,
+   "end": 25.101,
+   "line": 5
+  },
+  {
+   "word": "it's",
+   "start": 25.136,
+   "end": 25.264,
+   "line": 5
+  },
+  {
+   "word": "real.",
+   "start": 25.333,
+   "end": 25.786,
+   "line": 5
+  },
+  {
+   "word": "And",
+   "start": 26.227,
+   "end": 26.46,
+   "line": 6
+  },
+  {
+   "word": "turn",
+   "start": 26.506,
+   "end": 26.669,
+   "line": 6
+  },
+  {
+   "word": "on",
+   "start": 26.715,
+   "end": 26.785,
+   "line": 6
+  },
+  {
+   "word": "two-factor",
+   "start": 26.843,
+   "end": 27.388,
+   "line": 6
+  },
+  {
+   "word": "authentication,",
+   "start": 27.412,
+   "end": 28.306,
+   "line": 6
+  },
+  {
+   "word": "so",
+   "start": 28.514,
+   "end": 28.7,
+   "line": 6
+  },
+  {
+   "word": "a",
+   "start": 28.782,
+   "end": 28.828,
+   "line": 6
+  },
+  {
+   "word": "stolen",
+   "start": 28.921,
+   "end": 29.269,
+   "line": 6
+  },
+  {
+   "word": "password",
+   "start": 29.316,
+   "end": 29.687,
+   "line": 6
+  },
+  {
+   "word": "alone",
+   "start": 29.722,
+   "end": 30.105,
+   "line": 6
+  },
+  {
+   "word": "isn't",
+   "start": 30.163,
+   "end": 30.477,
+   "line": 6
+  },
+  {
+   "word": "enough.",
+   "start": 30.558,
+   "end": 31.127,
+   "line": 6
+  },
+  {
+   "word": "Leo",
+   "start": 31.731,
+   "end": 32.021,
+   "line": 7
+  },
+  {
+   "word": "learned",
+   "start": 32.079,
+   "end": 32.3,
+   "line": 7
+  },
+  {
+   "word": "this",
+   "start": 32.323,
+   "end": 32.474,
+   "line": 7
+  },
+  {
+   "word": "the",
+   "start": 32.543,
+   "end": 32.636,
+   "line": 7
+  },
+  {
+   "word": "hard",
+   "start": 32.729,
+   "end": 32.938,
+   "line": 7
+  },
+  {
+   "word": "way.",
+   "start": 32.985,
+   "end": 33.286,
+   "line": 7
+  },
+  {
+   "word": "One",
+   "start": 33.565,
+   "end": 33.739,
+   "line": 7
+  },
+  {
+   "word": "click",
+   "start": 33.774,
+   "end": 33.948,
+   "line": 7
+  },
+  {
+   "word": "cost",
+   "start": 33.995,
+   "end": 34.215,
+   "line": 7
+  },
+  {
+   "word": "him",
+   "start": 34.238,
+   "end": 34.331,
+   "line": 7
+  },
+  {
+   "word": "two",
+   "start": 34.389,
+   "end": 34.552,
+   "line": 7
+  },
+  {
+   "word": "thousand",
+   "start": 34.61,
+   "end": 34.923,
+   "line": 7
+  },
+  {
+   "word": "dollars.",
+   "start": 34.97,
+   "end": 35.434,
+   "line": 7
+  }
+ ],
+ "duration": 35.434
+}

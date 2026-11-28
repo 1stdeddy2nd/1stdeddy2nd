@@ -60,7 +60,7 @@ const NewCard: React.FC = () => (
   </g>
 );
 /** His bank card in his free hand while he calls the number on the back (actor-relative, phone pose). */
-const HeldCard: React.FC = () => (
+export const HeldCard: React.FC = () => (
   <g transform="translate(-100 -160) rotate(8)">
     <rect x={-44} y={-28} width={88} height={56} rx={8} fill="#1d4e89" stroke="#1b1b1b" strokeWidth={4} />
     <rect x={-44} y={-16} width={88} height={12} fill="#1b1b1b" />
@@ -68,8 +68,8 @@ const HeldCard: React.FC = () => (
   </g>
 );
 /** Leo sitting on his couch, looking at the phone in his hands. */
-const COUCH_CAM = { x: 1820, y: 560, z: 1.4 };
-const OnCouch: React.FC<{ expr: React.ComponentProps<typeof Actor>["expr"]; sweat?: boolean }> = ({ expr, sweat }) => (
+export const COUCH_CAM = { x: 1820, y: 560, z: 1.4 };
+export const OnCouch: React.FC<{ expr: React.ComponentProps<typeof Actor>["expr"]; sweat?: boolean }> = ({ expr, sweat }) => (
   <>
     <Actor who="leo" x={1820} y={765} scale={0.95} expr={expr} pose="seattext" />
     {sweat && <Sweat x={1880} y={430} />}

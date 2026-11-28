@@ -13,7 +13,7 @@ import { EP03, Ep03Video } from "./long/ep03";
 import { EP04, Ep04Video, S04_TRAP, TrapShort } from "./long/ep04";
 import { CatchphrasePreview } from "./shorts/CatchphrasePreview";
 import { LeoOptions } from "./LeoOptions";
-import { Banner, ProfilePic, ThumbEp03, ThumbEp04, ThumbEp04B, ThumbEp04C, ThumbS04, ThumbA3, ThumbEp03B, ThumbEp03C, ThumbB1 } from "./Branding";
+import { Banner, ProfilePic, ThumbEp03, ThumbEp04, ThumbEp04B, ThumbEp04C, ThumbS04, ThumbA3, ThumbEp03B, ThumbEp03C, ThumbB1, ThumbC2, ThumbD1, ThumbD2, ThumbE1, ThumbE2 } from "./Branding";
 import { SeaLab } from "./long/SeaLab";
 import { PACK2, Pack2Short } from "./shorts/pack2";
 
@@ -61,6 +61,11 @@ export const Root: React.FC = () => (
     <Still id="ThumbS04" component={ThumbS04} width={1080} height={1920} />
     <Still id="ThumbA3" component={ThumbA3} width={1080} height={1920} />
     <Still id="ThumbB1" component={ThumbB1} width={1080} height={1920} />
+    <Composition id="ThumbC2" component={ThumbC2} durationInFrames={120} fps={FPS} width={1080} height={1920} />
+    <Composition id="ThumbD1" component={ThumbD1} durationInFrames={120} fps={FPS} width={1080} height={1920} />
+    <Still id="ThumbD2" component={ThumbD2} width={1080} height={1920} />
+    <Still id="ThumbE1" component={ThumbE1} width={1080} height={1920} />
+    <Still id="ThumbE2" component={ThumbE2} width={1080} height={1920} />
     <Still id="KitCast" component={CastSheet} width={WIDTH} height={HEIGHT} />
     <Still id="KitMoods" component={MoodSheet} width={WIDTH} height={HEIGHT} />
     <Still id="KitPlaces" component={PlacesSheet} width={WIDTH} height={HEIGHT} />

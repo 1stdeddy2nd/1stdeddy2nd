@@ -5,7 +5,11 @@ import { INK, PersonFigure } from "./components/Person";
 import { Island, Shelter, Campfire, FloodFront, FishTrap, Ship, Tally } from "./long/island";
 import { Apartment, PhoneScreen } from "./long/story";
 import { TrapTopDown } from "./long/sea";
-import { Cup, Ocean, Raft } from "./shorts/worlds";
+import { Basket, Cup, Ocean, Raft, Store } from "./shorts/worlds";
+import { Actor } from "./shorts/kit";
+import { Bill } from "./shorts/pack2";
+import { FIRST, fireSet } from "./long/ep04";
+import { SOS } from "./long/island";
 
 const GOLD = "#ffcf5a";
 const NAVY = "#1d2550";
@@ -304,5 +308,86 @@ export const ThumbB1: React.FC = () => (
       <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 130, color: GOLD, WebkitTextStroke: `10px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `10px 10px 0 ${INK}`, marginTop: 6 }}>COFFEE</div>
       <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 72, color: "#fff", WebkitTextStroke: `7px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `6px 6px 0 ${INK}`, marginTop: 6 }}>REALLY COSTS</div>
     </div>
+  </AbsoluteFill>
+);
+
+/** Shared layout for vertical Shorts covers: three-line hook inside the channel-grid safe area. */
+const VText: React.FC<{ l1: string; l2: string; tag: string; tagColor?: string }> = ({ l1, l2, tag, tagColor = "#e63946" }) => (
+  <div style={{ position: "absolute", left: 0, right: 0, top: 290, textAlign: "center" }}>
+    <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 88, color: "#fff", WebkitTextStroke: `8px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `8px 8px 0 ${INK}` }}>{l1}</div>
+    <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: l2.length > 12 ? 96 : 124, color: GOLD, WebkitTextStroke: `10px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `10px 10px 0 ${INK}`, marginTop: 8 }}>{l2}</div>
+    <div style={{ display: "inline-block", marginTop: 26, fontFamily: "Inter", fontWeight: 900, fontSize: 70, color: "#fff", background: tagColor, border: `8px solid ${INK}`, borderRadius: 22, padding: "4px 30px", transform: "rotate(-3deg)", boxShadow: `8px 8px 0 ${INK}` }}>{tag}</div>
+  </div>
+);
+
+export const ThumbC2: React.FC = () => (
+  <AbsoluteFill style={{ background: "#d8dde3" }}>
+    <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute" }}>
+      <g transform="translate(-3240 450) scale(1.2)">
+        <Store glowMilk />
+        <Actor who="leo" x={3000} y={1000} expr="worried">
+          <Basket items={10} every={1} />
+        </Actor>
+      </g>
+    </svg>
+    <VText l1="WHY IS MILK" l2="ALWAYS AT THE BACK?" tag="IT'S A TRICK" />
+  </AbsoluteFill>
+);
+
+export const ThumbD1: React.FC = () => (
+  <AbsoluteFill style={{ background: "#0d1124" }}>
+    <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute" }}>
+      <g transform="translate(-1260 330) scale(1.5)">
+        <PhoneScreen kind="text" scam />
+      </g>
+      <g transform="translate(200 1980) scale(1.3)">
+        <PersonFigure who="leo" expr="shocked" pose="text" t={30} />
+      </g>
+    </svg>
+    <VText l1="IF YOUR BANK" l2="TEXTS THIS" tag="DON'T CLICK" />
+  </AbsoluteFill>
+);
+
+export const ThumbD2: React.FC = () => (
+  <AbsoluteFill style={{ background: "#0d1124" }}>
+    <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute" }}>
+      <g transform="translate(-1020 560) scale(1.3)">
+        <Bill />
+      </g>
+      <g transform="translate(560 1560) rotate(-6)">
+        <path d="M -300 -80 L 250 -80 L 320 0 L 250 80 L -300 80 Z" fill="#e63946" stroke={INK} strokeWidth={10} strokeLinejoin="round" />
+        <text x={-20} y={34} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={92} fill="#fff" stroke={INK} strokeWidth={6} paintOrder="stroke">= 12 YEARS</text>
+      </g>
+    </svg>
+    <VText l1="DON'T PAY" l2="THE MINIMUM" tag="HERE'S WHY" />
+  </AbsoluteFill>
+);
+
+export const ThumbE1: React.FC = () => (
+  <AbsoluteFill style={{ background: "#f1d08a" }}>
+    <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute" }}>
+      <g transform="translate(-1280 330) scale(1.4)">
+        <Island tide={0.3} />
+        <Shelter x={FIRST} y={980} />
+        <FloodFront level={1000} toX={FIRST + 380} night={false} />
+      </g>
+      <g transform="translate(180 1720) scale(1.15)">
+        <PersonFigure who="leo" expr="shocked" pose="cheer" t={22} leoLook="headphones" />
+      </g>
+    </svg>
+    <VText l1="NEVER BUILD" l2="YOUR SHELTER HERE" tag="HERE'S WHY" />
+  </AbsoluteFill>
+);
+
+export const ThumbE2: React.FC = () => (
+  <AbsoluteFill style={{ background: "#bde0fe" }}>
+    <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute" }}>
+      <g transform="translate(-870 757) scale(0.75)">
+        <Island />
+        <SOS x={1490} y={880} done />
+        {fireSet([1, 1, 1])}
+      </g>
+    </svg>
+    <VText l1="HOW TO GET" l2="RESCUED" tag="RULE OF THREE" tagColor="#2a9d8f" />
   </AbsoluteFill>
 );

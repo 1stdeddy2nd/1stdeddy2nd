@@ -53,7 +53,7 @@ const scamLines: Line[] = [
 ];
 
 /* ================= d2: the minimum-payment trap ================= */
-const Bill: React.FC = () => (
+export const Bill: React.FC = () => (
   <g transform="translate(1200 450)">
     <rect x={-300} y={-360} width={600} height={620} rx={30} fill="#fff" stroke="#1b1b1b" strokeWidth={8} />
     <rect x={-300} y={-360} width={600} height={110} rx={30} fill="#3a0ca3" />

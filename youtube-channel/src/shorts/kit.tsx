@@ -18,16 +18,17 @@ export type Cam = { x: number; y: number; z: number };
 /** Interpolated camera; world height 1080 fills the screen at z=1. */
 export const CameraView: React.FC<{ from: Cam; to?: Cam; duration: number; children: React.ReactNode; shake?: number }> = ({ from, to, duration, children, shake = 0 }) => {
   const f = useCurrentFrame();
+  const { width: VW, height: VH } = useVideoConfig(); // works for vertical Shorts and 16:9 long videos
   const p = interpolate(f, [0, Math.max(duration - 1, 1)], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
   const t = to ?? from;
   const x = from.x + (t.x - from.x) * p;
   const y = from.y + (t.y - from.y) * p;
   const z = from.z + (t.z - from.z) * p;
-  const s = (SH / 1080) * z;
+  const s = (VH / 1080) * z;
   const sh = shake ? Math.sin(f * 1.7) * shake * Math.max(0, 1 - f / 20) : 0;
   return (
-    <svg viewBox={`0 0 ${SW} ${SH}`} width={SW} height={SH} style={{ position: "absolute" }}>
-      <g transform={`translate(${SW / 2 - x * s + sh} ${SH / 2 - y * s}) scale(${s})`}>{children}</g>
+    <svg viewBox={`0 0 ${VW} ${VH}`} width={VW} height={VH} style={{ position: "absolute" }}>
+      <g transform={`translate(${VW / 2 - x * s + sh} ${VH / 2 - y * s}) scale(${s})`}>{children}</g>
     </svg>
   );
 };
@@ -188,7 +189,7 @@ export const StickyNote: React.FC<{ x: number; y: number; text: string; at?: num
   );
 };
 
-export const Calendar: React.FC<{ x: number; y: number; weeks: number; perWeek: number }> = ({ x, y, weeks, perWeek }) => {
+export const Calendar: React.FC<{ x: number; y: number; weeks: number; perWeek: number; title?: string }> = ({ x, y, weeks, perWeek, title = "WEEK" }) => {
   const f = useCurrentFrame();
   const n = Math.min(weeks, 1 + Math.floor(f / perWeek));
   const flip = (f % perWeek) / perWeek;
@@ -196,7 +197,7 @@ export const Calendar: React.FC<{ x: number; y: number; weeks: number; perWeek: 
     <g transform={`translate(${x} ${y})`}>
       <rect x={-80} y={-20} width={160} height={190} rx={10} fill="#fff" stroke={INK} strokeWidth={6} />
       <rect x={-80} y={-20} width={160} height={50} rx={10} fill="#e63946" stroke={INK} strokeWidth={6} />
-      <text x={0} y={16} textAnchor="middle" fill="#fff" fontFamily="Inter" fontWeight={900} fontSize={28}>WEEK</text>
+      <text x={0} y={16} textAnchor="middle" fill="#fff" fontFamily="Inter" fontWeight={900} fontSize={28}>{title}</text>
       <text x={0} y={140} textAnchor="middle" fill={INK} fontFamily="Inter" fontWeight={900} fontSize={110}>{n}</text>
       {n < weeks && flip > 0.75 && <rect x={-80} y={30} width={160} height={140 * (1 - (flip - 0.75) * 4)} fill="#f1f1f1" stroke={INK} strokeWidth={4} />}
     </g>
@@ -320,10 +321,11 @@ export const WBubble: React.FC<{ x: number; y: number; lines: string[]; at?: num
 /* ---------------- screen overlays ---------------- */
 export const TopLabel: React.FC<{ text: string }> = ({ text }) => {
   const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const top = height > width ? 300 : 60;
   const p = spring({ frame: f - 2, fps, config: { damping: 12 } });
   return (
-    <div style={{ position: "absolute", top: 300, left: 0, right: 0, display: "flex", justifyContent: "center", transform: `scale(${p}) rotate(-3deg)` }}>
+    <div style={{ position: "absolute", top, left: 0, right: 0, display: "flex", justifyContent: "center", transform: `scale(${p}) rotate(-3deg)` }}>
       <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 84, color: INK, background: GOLD, padding: "6px 34px", borderRadius: 16, border: `7px solid ${INK}`, boxShadow: `9px 9px 0 ${INK}` }}>{text}</div>
     </div>
   );

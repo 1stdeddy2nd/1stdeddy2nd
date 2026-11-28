@@ -5,6 +5,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, interpolate, Sequence, staticFile } from "remotion";
 import { estimateWords } from "../timing";
+import { Captions } from "../components/Captions";
 import { BigCaption, Cam, CameraView, TopLabel, Word } from "./kit";
 
 export const FPS = 60;
@@ -16,7 +17,8 @@ export type Shot = { w?: number; cam: Cam; to?: Cam; label?: string; shake?: num
 export type Line = { text: string; shots: Shot[] };
 export type VoiceWord = { word: string; start: number; end: number; line: number };
 export type VoiceData = { words: VoiceWord[]; duration?: number };
-export type ShortDef = { id: string; lines: Line[]; voice: VoiceData; bg?: string };
+/** landscape = 16:9 long video (subtitle-style captions); default is a vertical Short. */
+export type ShortDef = { id: string; lines: Line[]; voice: VoiceData; bg?: string; landscape?: boolean };
 
 type TimedLine = Line & { from: number; dur: number; words: Word[] };
 
@@ -114,7 +116,7 @@ export const ShortVideo: React.FC<{ def: ShortDef }> = ({ def }) => {
       ))}
       {lines.map((l, li) => (
         <Sequence key={`cap${li}`} from={l.from} durationInFrames={l.dur} name={`cap ${li + 1}`}>
-          <BigCaption words={l.words} />
+          {def.landscape ? <Captions words={l.words} /> : <BigCaption words={l.words} />}
         </Sequence>
       ))}
     </AbsoluteFill>

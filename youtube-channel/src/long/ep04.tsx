@@ -539,10 +539,10 @@ const full = (x: number, z: number, feet = 1000) => ({ x, y: Math.round(feet + (
 /** Small wooden boat rocking in the storm, then capsizing with Kai in it. */
 const Capsize: React.FC<{ d: number }> = ({ d }) => {
   const f = useCurrentFrame();
-  const flip = interpolate(f, [d * 0.45, d * 0.75], [0, -150], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const flip = interpolate(f, [d * 0.6, d * 0.85], [0, -150], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const rock = Math.sin(f / 9) * 10 * (flip === 0 ? 1 : 0.3);
   const bob = Math.sin(f / 13) * 14;
-  const splash = interpolate(f, [d * 0.62, d * 0.95], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const splash = interpolate(f, [d * 0.72, d * 1.0], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <>
       <Island stormy tide={0.4} />
@@ -615,8 +615,9 @@ const Embers: React.FC<{ x: number; y?: number; cover: number }> = ({ x, y = 985
       {Array.from({ length: 9 }).map((_, k) => (
         <circle key={k} cx={-70 + k * 18} cy={-20 - (k % 3) * 8} r={9} fill="#ff7b00" opacity={0.6 + 0.4 * Math.sin(f / 6 + k)} />
       ))}
-      <path d={`M -120 0 Q -60 ${-20 - 60 * cover} 0 ${-26 - 70 * cover} Q 60 ${-20 - 60 * cover} 120 0 Z`} fill="#adb5bd" stroke="#1b1b1b" strokeWidth={5} opacity={Math.min(1, cover * 1.4)} />
-      {cover > 0.6 && [-40, 10, 45].map((dx, k) => <circle key={`g${k}`} cx={dx} cy={-30 - (k % 2) * 16} r={6} fill="#ff9e00" opacity={0.5 + 0.5 * Math.sin(f / 8 + k * 2)} />)}
+      <ellipse cx={0} cy={-20} rx={170} ry={60} fill="#ff7b00" opacity={0.18 + 0.06 * Math.sin(f / 7)} />
+      <path d={`M -120 0 Q -60 ${-20 - 60 * cover} 0 ${-26 - 70 * cover} Q 60 ${-20 - 60 * cover} 120 0 Z`} fill="#6c757d" stroke="#1b1b1b" strokeWidth={5} opacity={Math.min(1, cover * 1.4)} />
+      {cover > 0.5 && [[-70, -14, -40, -40], [-20, -30, 10, -60], [30, -40, 70, -18]].map(([x1, y1, x2, y2], k) => <path key={`c${k}`} d={`M ${x1} ${y1} L ${(x1 + x2) / 2} ${(y1 + y2) / 2 + 8} L ${x2} ${y2}`} fill="none" stroke="#ff9e00" strokeWidth={5} strokeLinecap="round" opacity={0.55 + 0.45 * Math.sin(f / 8 + k * 2)} />)}
       {[0, 1].map((k) => {
         const p = ((f * 0.6 + k * 40) % 80) / 80;
         return <circle key={`sm${k}`} cx={Math.sin(f / 10 + k) * 10} cy={-80 - p * 160} r={8 + p * 18} fill="#ced4da" opacity={0.45 * (1 - p)} />;
@@ -671,19 +672,35 @@ const RoastClose: React.FC = () => {
   );
 };
 
+/** Day marks scratched into the palm trunk: groups of five, stacked up the trunk. */
+const TrunkTally: React.FC<{ n: number; x?: number; y?: number }> = ({ n, x = 2048, y = 740 }) => (
+  <g>
+    {Array.from({ length: Math.ceil(n / 5) }).map((_, g) => {
+      const k = Math.min(5, n - g * 5);
+      const gy = y - g * 30;
+      return (
+        <g key={g} transform={`translate(${x + Math.sin(g) * 2} ${gy})`}>
+          {Array.from({ length: Math.min(4, k) }).map((_, i) => <line key={i} x1={-10 + i * 6} y1={-11} x2={-10 + i * 6} y2={9} stroke="#3d2a1e" strokeWidth={3} strokeLinecap="round" />)}
+          {k === 5 && <line x1={-14} y1={6} x2={12} y2={-8} stroke="#3d2a1e" strokeWidth={3} strokeLinecap="round" />}
+        </g>
+      );
+    })}
+  </g>
+);
+
 setShots("No phone signal.", [
-  { cam: full(1180, 1.25), draw: () => (<><Island /><K x={1150} expr="worried" pose="phone" /><WBubble x={1380} y={330} lines={["No signal..."]} thought size={50} at={6} /></>) },
+  { cam: full(1180, 1.25), draw: () => (<><Island /><K x={1150} expr="worried" pose="phone" /><WBubble x={1380} y={390} lines={["No signal..."]} thought size={50} at={6} /></>) },
   { cam: { x: 900, y: 540, z: 0.55 }, to: { x: 1700, y: 540, z: 0.55 }, draw: () => (<><Island /><K x={1150} expr="worried" scale={0.9} /></>) },
 ]);
 setShots("His headphones still worked.", [
   { cam: { x: 1150, y: 440, z: 2.4 }, draw: () => (<><Island /><K x={1150} expr="tired"><Notes /></K></>) },
 ]);
 setShots("The boat trip was supposed", [
-  { cam: { x: 760, y: 600, z: 1.1 }, shake: 8, draw: ({ d }) => <Capsize d={d} /> },
+  { w: 1.3, cam: { x: 760, y: 600, z: 1.1 }, shake: 8, draw: ({ d }) => <Capsize d={d} /> },
   { cam: { x: 700, y: 640, z: 1.3 }, to: { x: 820, y: 640, z: 1.3 }, shake: 4, draw: ({ d }) => <Swim d={d} /> },
 ]);
 setShots("Now he was hungry", [
-  { cam: full(1270, 1.25), draw: () => (<><Island /><K x={1250} expr="worried" pose="think" /><WBubble x={1470} y={330} lines={["Food first?"]} thought size={50} at={6} /></>) },
+  { cam: full(1270, 1.25), draw: () => (<><Island /><K x={1250} expr="worried" pose="think" /><WBubble x={1470} y={390} lines={["Food first?"]} thought size={50} at={6} /></>) },
 ]);
 setShots("Why shelter first?", [
   { cam: full(1250, 1.25), label: "HYPOTHERMIA", draw: () => { const f = useCurrentFrame(); return (<><Island night stormy /><K x={1250 + Math.sin(f * 1.4) * 3} expr="tired" pose="slump" /></>); } },
@@ -736,7 +753,7 @@ setShots("He learned that the secret isn't strength", [
   { cam: { x: 1760, y: 800, z: 1.35 }, draw: () => (<><Island /><Tinder /><K x={1860} y={995} scale={1.0} expr="determined" pose="sit" facing="left" /></>) },
 ]);
 setShots("It took Kai three days", [
-  { cam: { x: 1420, y: 690, z: 1.15 }, draw: () => (<><Island seaweedLine={false} /><K x={1300} y={995} scale={1.1} expr="tired" pose="drill" /><HandDrill x={1300 + 206} y={1000} smoke={false} /><Sweat x={1370} y={600} /><DayCounter x={1900} y={300} day={3} /></>) },
+  { cam: { x: 1420, y: 690, z: 1.15 }, draw: () => (<><Island seaweedLine={false} /><K x={1300} y={995} scale={1.1} expr="tired" pose="drill" /><HandDrill x={1300 + 206} y={1000} smoke={false} /><Sweat x={1370} y={600} /><DayCounter x={1850} y={390} day={3} /></>) },
   { cam: { x: 1440, y: 790, z: 1.5 }, draw: () => (<><Island seaweedLine={false} /><K x={1300} y={995} scale={1.1} expr="shocked" pose="drill" /><HandDrill x={1300 + 206} y={1000} /></>) },
 ]);
 setShots("So he never let it die again.", [
@@ -757,10 +774,10 @@ setShots("By day thirty-five", [
   { cam: full(1500, 1.1), draw: () => (<><Island night /><Campfire x={1650} y={980} s={0.7} /><K x={1400} expr="sad" pose="slump" /><DayCounter x={1000} y={330} day={35} /></>) },
 ]);
 setShots("He talked to himself", [
-  { cam: full(1960, 1.2), draw: () => (<><Island /><Tally x={2010} y={560} n={35} /><K x={1860} expr="tired" pose="type" /></>) },
+  { cam: full(1980, 1.2), draw: () => (<><Island /><TrunkTally n={35} /><K x={1915} expr="tired" pose="type" /></>) },
 ]);
 setShots("Survival experts say mindset matters", [
-  { cam: full(1960, 1.2), draw: () => (<><Island /><Tally x={2018} y={600} n={10} /><K x={1860} expr="determined" pose="type" /></>) },
+  { cam: full(1980, 1.2), draw: () => (<><Island /><TrunkTally n={36} /><K x={1915} expr="determined" pose="type" /></>) },
   { cam: { x: 1200, y: 600, z: 1 }, draw: () => <TrapTopDown tide={0} enter={1} basket /> },
   { cam: full(1250, 1.0), label: "MINDSET MATTERS", draw: () => (<><Island sunset tide={0.2} /><K x={1250} expr="happy" pose="cheer" /></>) },
 ]);
@@ -772,7 +789,7 @@ setShots("So Kai stopped waiting", [
   { cam: full(1320, 1.2), label: "SIGNAL", draw: () => (<><Island /><K x={1300} expr="determined" pose="point" /></>) },
 ]);
 setShots("And he kept a pile of green leaves", [
-  { cam: { x: 1620, y: 470, z: 0.75 }, label: "GREEN LEAVES = SMOKE", draw: () => (<><Island /><Campfire x={1550} y={980} smoke s={1.3} /><LeafPile x={1800} /><K x={2000} expr="determined" pose="present" facing="left" /></>) },
+  { cam: { x: 1640, y: 560, z: 0.8 }, label: "GREEN LEAVES = SMOKE", draw: () => (<><Island /><Campfire x={1550} y={980} smoke s={1.3} /><LeafPile x={1800} /><K x={2000} expr="determined" pose="present" facing="left" /></>) },
 ]);
 setShots("He was going home.", [
   { cam: full(1200, 1.2), draw: () => (<><Island /><Confetti /><K x={1200} expr="happy" pose="cheer" /></>) },

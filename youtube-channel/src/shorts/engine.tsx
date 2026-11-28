@@ -19,7 +19,7 @@ export type Line = { text: string; shots: Shot[] };
 export type VoiceWord = { word: string; start: number; end: number; line: number };
 export type VoiceData = { words: VoiceWord[]; duration?: number };
 /** landscape = 16:9 long video (subtitle-style captions); default is a vertical Short. */
-export type ShortDef = { id: string; lines: Line[]; voice: VoiceData; bg?: string; landscape?: boolean };
+export type ShortDef = { id: string; lines: Line[]; voice: VoiceData; bg?: string; landscape?: boolean; /** cap on camera zoom, so no shot is ever too close */ maxZoom?: number };
 
 type TimedLine = Line & { from: number; dur: number; words: Word[] };
 
@@ -67,7 +67,9 @@ export function shotRanges(def: ShortDef) {
   return out;
 }
 
-const ShotView: React.FC<{ shot: Shot; d: number; bg: string }> = ({ shot, d, bg }) => {
+const ShotView: React.FC<{ shot: Shot; d: number; bg: string; maxZoom?: number }> = ({ shot: raw, d, bg, maxZoom }) => {
+  const cap = (c?: Cam) => (c && maxZoom ? { ...c, z: Math.min(c.z, maxZoom) } : c);
+  const shot = { ...raw, cam: cap(raw.cam)!, to: cap(raw.to) };
   const Draw = shot.draw;
   const Overlay = shot.overlay;
   return (
@@ -115,7 +117,7 @@ export const ShortVideo: React.FC<{ def: ShortDef }> = ({ def }) => {
       ))}
       {ranges.map((r) => (
         <Sequence key={`${r.line}-${r.shot}`} from={r.from} durationInFrames={r.d} name={`L${r.line + 1}.${r.shot + 1}`}>
-          <ShotView shot={lines[r.line].shots[r.shot]} d={r.d} bg={bg} />
+          <ShotView shot={lines[r.line].shots[r.shot]} d={r.d} bg={bg} maxZoom={def.maxZoom} />
         </Sequence>
       ))}
       {lines.map((l, li) => (

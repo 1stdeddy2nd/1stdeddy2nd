@@ -526,7 +526,12 @@ setShots("Fire was the hardest part.", [
   { cam: { x: 1300, y: 820, z: 2.1 }, draw: () => (<><Island seaweedLine={false} /><K x={1150} y={995} scale={1.1} expr="determined" pose="drill" /><HandDrill x={1150 + 206} y={1000} /></>) },
 ]);
 
-export const EP04: ShortDef = { id: "ep04", lines: LINES, voice: voice as VoiceData, bg: "#48cae4", landscape: true };
+/* ---------- realism pass ---------- */
+setShots("Day one. Kai woke up", [
+  { cam: { x: 1120, y: 760, z: 1.3 }, to: { x: 1300, y: 560, z: 0.75 }, draw: () => (<><Island tide={0.25} /><K x={1250} y={1010} scale={1.1} expr="tired" pose="sleep" /></>) },
+]);
+
+export const EP04: ShortDef = { id: "ep04", lines: LINES, voice: voice as VoiceData, bg: "#48cae4", landscape: true, maxZoom: 1.3 };
 export const Ep04Video: React.FC = () => (
   <AbsoluteFill>
     <ShortVideo def={EP04} />

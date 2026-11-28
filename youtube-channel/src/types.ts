@@ -5,7 +5,8 @@ export type Expression =
   | "shocked"
   | "worried"
   | "determined"
-  | "tired";
+  | "tired"
+  | "asleep";
 
 export type Pose =
   | "idle"
@@ -20,7 +21,9 @@ export type Pose =
   | "present"
   | "type"
   | "run"
-  | "thumbsup";
+  | "thumbsup"
+  | "sit"
+  | "sleep";
 
 export type Who = "leo" | "boss" | "coworker" | "extraA" | "extraB" | "extraC";
 

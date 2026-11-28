@@ -56,6 +56,10 @@ function armAngles(pose: Pose, t: number): [number, number, number, number] {
     }
     case "thumbsup":
       return [70, -95, 14, -8];
+    case "sit":
+      return [40, -55, 40, -55];
+    case "sleep":
+      return [10, -20, 6, 0];
     case "walk": {
       const w = Math.sin(t / 7) * 22;
       return [w, -10, -w, -10];
@@ -107,6 +111,13 @@ function Face({ expr, blink }: { expr: Expression; blink: boolean }) {
         </>
       );
     switch (expr) {
+      case "asleep":
+        return (
+          <>
+            <path d={`M -34 ${ey - 2} Q -24 ${ey + 10} -14 ${ey - 2}`} fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+            <path d={`M 14 ${ey - 2} Q 24 ${ey + 10} 34 ${ey - 2}`} fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+          </>
+        );
       case "happy":
         return (
           <>
@@ -177,6 +188,8 @@ function Face({ expr, blink }: { expr: Expression; blink: boolean }) {
   const my = -313;
   const mouth = (() => {
     switch (expr) {
+      case "asleep":
+        return <ellipse cx={4} cy={my + 2} rx={7} ry={6} fill="#7a2232" stroke={INK} strokeWidth={3} />;
       case "happy":
         return <path d={`M -22 ${my - 4} Q 0 ${my + 22} 22 ${my - 4} Z`} fill="#b5384a" stroke={INK} strokeWidth={4} strokeLinejoin="round" />;
       case "sad":
@@ -332,6 +345,8 @@ export const PersonFigure: React.FC<{
   const blink = (t + seed) % 200 < 7;
   const [ru, rb, lu, lb] = armAngles(pose, t);
   const slump = pose === "slump";
+  const sit = pose === "sit";
+  const sleep = pose === "sleep";
   const legSwing = pose === "walk" ? Math.sin(t / 7) * 20 : pose === "run" ? Math.sin(t / 4) * 38 : 0;
   const bob = pose === "run" ? -Math.abs(Math.sin(t / 4)) * 16 : pose === "cheer" ? -Math.abs(Math.sin(t / 9)) * 18 : pose === "walk" ? -Math.abs(Math.sin(t / 7)) * 8 : Math.sin(t / 20) * 3;
   const shrugLift = pose === "shrug" ? -10 : 0;
@@ -349,12 +364,35 @@ export const PersonFigure: React.FC<{
     );
   };
 
+  // sitting on the ground with knees up: hip → knee → foot
+  const sitLeg = (side: 1 | -1) => {
+    const pts = `${18 * side},-10 ${92 + side * 10},-118 ${150 + side * 10},0`;
+    return (
+      <g key={`s${side}`}>
+        <polyline points={pts} fill="none" stroke={INK} strokeWidth={17} strokeLinecap="round" strokeLinejoin="round" />
+        <polyline points={pts} fill="none" stroke={look.pants} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
+        <ellipse cx={165 + side * 10} cy={0} rx={22} ry={10} fill={INK} />
+      </g>
+    );
+  };
+  const breathe = sleep ? Math.sin(t / 30) * 3 : 0;
+
   return (
-    <g transform={`translate(0 ${bob})`}>
-      <ellipse cx={0} cy={-bob + 4} rx={80} ry={14} fill="#000" opacity={0.12} />
-      {leg(-1, -legSwing)}
-      {leg(1, legSwing)}
-      <g transform={`rotate(${slump ? 6 : 0} 0 -150)`}>
+    <g>
+    <g transform={`translate(0 ${sit || sleep ? 0 : bob})${sleep ? ` translate(0 ${-60 - breathe}) rotate(-90)` : ""}`}>
+      {!sleep && <ellipse cx={sit ? 60 : 0} cy={(sit ? 0 : -bob) + 4} rx={sit ? 150 : 80} ry={14} fill="#000" opacity={0.12} />}
+      {sit ? (
+        <>
+          {sitLeg(-1)}
+          {sitLeg(1)}
+        </>
+      ) : (
+        <>
+          {leg(-1, -legSwing)}
+          {leg(1, legSwing)}
+        </>
+      )}
+      <g transform={`translate(0 ${sit ? 140 : 0}) rotate(${slump ? 6 : 0} 0 -150)`}>
         {/* headphone band runs behind the neck, so it is drawn before the torso and head */}
         {who === "leo" && leoLook === "headphones" && (
           <path d="M -66 -276 Q -70 -318 0 -322 Q 70 -318 66 -276" fill="none" stroke={INK} strokeWidth={13} strokeLinecap="round" />
@@ -399,6 +437,16 @@ export const PersonFigure: React.FC<{
           )}
         </g>
       </g>
+    </g>
+    {sleep &&
+      [0, 1, 2].map((k) => {
+        const p = ((t * 0.6 + k * 40) % 120) / 120;
+        return (
+          <text key={k} x={-300 + p * 90 + k * 10} y={-170 - p * 160} fontFamily="Inter" fontWeight={900} fontSize={40 + k * 12} fill="#fff" stroke={INK} strokeWidth={5} paintOrder="stroke" opacity={1 - p}>
+            z
+          </text>
+        );
+      })}
     </g>
   );
 };

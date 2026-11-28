@@ -87,22 +87,34 @@ const Gull: React.FC<{ x: number; y: number; t: number; s?: number }> = ({ x, y,
 };
 
 /** Side-view island. `tide` 0..1 moves the sea up the beach. */
-export const Island: React.FC<{ night?: boolean; tide?: number; stormy?: boolean; seaweedLine?: boolean }> = ({ night, tide = 0.2, stormy, seaweedLine = true }) => {
+export const Island: React.FC<{ night?: boolean; tide?: number; stormy?: boolean; seaweedLine?: boolean; sunset?: boolean }> = ({ night, tide = 0.2, stormy, seaweedLine = true, sunset }) => {
   const f = useCurrentFrame();
   const swash = Math.sin(f / 30) * 26;
   const waterEdge = ISLE.shore + tide * 600 + swash;
-  const skyTop = night ? "#0b132b" : stormy ? "#4a5568" : "#3fb4e5";
-  const skyBot = night ? "#1c2541" : stormy ? "#8d99ae" : "#d8f3ff";
-  const seaFar = night ? "#14315a" : stormy ? "#3d5a80" : "#0096c7";
-  const seaNear = night ? "#1d3557" : stormy ? "#4f6d8f" : "#00b4d8";
-  const sand = night ? "#b5a27a" : "#f4d58d";
-  const wet = night ? "#9c8a62" : "#dcbc74";
-  // the shoreline edge, wavy and moving
-  let edge = `M -4000 735 L ${waterEdge - 160} 735`;
-  for (let yy = 735; yy <= 1500; yy += 30) edge += ` L ${waterEdge + Math.sin(yy / 40 + f / 12) * 14 + (yy - 735) * 0.06} ${yy}`;
+  const skyTop = night ? "#0b132b" : stormy ? "#4a5568" : sunset ? "#5e548e" : "#3fb4e5";
+  const skyBot = night ? "#1c2541" : stormy ? "#8d99ae" : sunset ? "#ff9e6d" : "#d8f3ff";
+  const seaFar = night ? "#14315a" : stormy ? "#3d5a80" : sunset ? "#4a4e8c" : "#0096c7";
+  const seaNear = night ? "#1d3557" : stormy ? "#4f6d8f" : sunset ? "#6d6ea8" : "#00b4d8";
+  const sand = night ? "#b5a27a" : sunset ? "#f2b880" : "#f4d58d";
+  const wet = night ? "#9c8a62" : sunset ? "#d9976a" : "#dcbc74";
+  // Natural shoreline seen from the side: it runs from the bottom-left, curves, and recedes toward the horizon.
+  const shoreX = (y: number) => waterEdge - 0.25 * (y - 1000) + 470 * Math.exp(-(y - 712) / 80);
+  const wig = (y: number) => Math.sin(y / 40 + f / 12) * 12 * Math.min(1, (y - 712) / 120);
+  const ys: number[] = [];
+  for (let y = 712; y <= 1500; y += 16) ys.push(y);
+  const curve = ys.map((y) => `${shoreX(y) + wig(y)} ${y}`);
+  let edge = `M -4000 712 L ${curve[0]}`;
+  curve.forEach((c) => (edge += ` L ${c}`));
   edge += ` L -4000 1500 Z`;
-  let foam = "";
-  for (let yy = 745; yy <= 1500; yy += 20) foam += `${foam ? " L" : "M"} ${waterEdge + Math.sin(yy / 40 + f / 12) * 14 + (yy - 735) * 0.06 + 4} ${yy}`;
+  let foam = `M ${curve[2]}`;
+  curve.slice(2).forEach((c) => (foam += ` L ${c}`));
+  let sandD = `M ${shoreX(712)} 712 Q ${ISLE.shore + 900} 700 ${ISLE.jungle} 690 L 6000 690 L 6000 3000 L ${shoreX(1500)} 3000`;
+  [...ys].reverse().forEach((y) => (sandD += ` L ${shoreX(y) - 4} ${y}`));
+  sandD += " Z";
+  let wetD = `M ${shoreX(730)} 730`;
+  ys.filter((y) => y >= 730).forEach((y) => (wetD += ` L ${shoreX(y) + 40 + 30 * Math.min(1, (y - 712) / 200)} ${y}`));
+  [...ys].reverse().filter((y) => y >= 730).forEach((y) => (wetD += ` L ${shoreX(y) - 4} ${y}`));
+  wetD += " Z";
   return (
     <g>
       <defs>
@@ -110,7 +122,7 @@ export const Island: React.FC<{ night?: boolean; tide?: number; stormy?: boolean
           <stop offset="0" stopColor={skyTop} />
           <stop offset="1" stopColor={skyBot} />
         </linearGradient>
-        <linearGradient id="isleShallow" x1="0" y1="735" x2="0" y2="960" gradientUnits="userSpaceOnUse">
+        <linearGradient id="isleShallow" x1="0" y1="712" x2="0" y2="900" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor={seaNear} stopOpacity={0} />
           <stop offset="1" stopColor={seaNear} stopOpacity={0.95} />
         </linearGradient>
@@ -129,6 +141,12 @@ export const Island: React.FC<{ night?: boolean; tide?: number; stormy?: boolean
           <circle cx={500} cy={150} r={58} fill="#fff6d5" />
           <circle cx={520} cy={140} r={12} fill="#e9e3c6" />
         </>
+      ) : sunset ? (
+        <>
+          <circle cx={600} cy={540} r={260} fill="#ffb26b" opacity={0.25} />
+          <circle cx={600} cy={540} r={150} fill="#ffd166" opacity={0.35} />
+          <circle cx={600} cy={555} r={95} fill="#ff7b39" />
+        </>
       ) : !stormy ? (
         <>
           <circle cx={500} cy={170} r={150} fill="#fff3b0" opacity={0.25} />
@@ -138,7 +156,7 @@ export const Island: React.FC<{ night?: boolean; tide?: number; stormy?: boolean
       {/* drifting clouds */}
       {!night &&
         [0, 1, 2, 3].map((i) => (
-          <Cloud key={i} x={((i * 760 + f * (0.4 + i * 0.12)) % 3600) - 700} y={90 + (i % 2) * 110} s={0.8 + (i % 3) * 0.25} o={stormy ? 0.55 : 0.92} />
+          <Cloud key={i} x={((i * 760 + f * (0.4 + i * 0.12)) % 3600) - 700} y={90 + (i % 2) * 110} s={0.8 + (i % 3) * 0.25} o={stormy ? 0.55 : sunset ? 0.5 : 0.92} />
         ))}
       {/* seagulls */}
       {!night && !stormy && [0, 1, 2].map((i) => <Gull key={i} x={((f * 2.2 + i * 160) % 3000) - 600} y={230 + i * 40 + Math.sin(f / 30 + i) * 20} t={f + i * 7} s={0.8 - i * 0.12} />)}
@@ -153,14 +171,14 @@ export const Island: React.FC<{ night?: boolean; tide?: number; stormy?: boolean
       })}
       {!stormy &&
         [0, 1, 2, 3, 4, 5].map((i) => (
-          <ellipse key={i} cx={500 + Math.sin(f / 10 + i) * 10} cy={600 + i * 26} rx={70 - i * 8} ry={5} fill={night ? "#fff6d5" : "#fff3b0"} opacity={0.6 - i * 0.07} />
+          <ellipse key={i} cx={(sunset ? 600 : 500) + Math.sin(f / 10 + i) * 10} cy={600 + i * 26} rx={(sunset ? 120 : 70) - i * 8} ry={sunset ? 7 : 5} fill={night ? "#fff6d5" : sunset ? "#ff9e5e" : "#fff3b0"} opacity={(sunset ? 0.9 : 0.6) - i * 0.07} />
         ))}
       {/* sand, texture, wet band */}
-      <path d={`M ${waterEdge - 60} 752 Q ${ISLE.shore + 500} 700 ${ISLE.jungle} 690 L 6000 690 L 6000 3000 L ${waterEdge - 60} 3000 Z`} fill={sand} />
+      <path d={sandD} fill={sand} />
       {Array.from({ length: 120 }).map((_, i) => (
         <circle key={i} cx={ISLE.shore - 300 + rnd(i + 200) * 2600} cy={720 + rnd(i + 300) * 420} r={2 + rnd(i + 400) * 3} fill={night ? "#8f7d55" : "#d9b77a"} opacity={0.7} />
       ))}
-      <path d={`M ${waterEdge - 60} 754 Q ${waterEdge + 40} 746 ${waterEdge + 100} 760 L ${waterEdge + 150} 1500 L ${waterEdge - 60} 1500 Z`} fill={wet} opacity={0.75} />
+      <path d={wetD} fill={wet} opacity={0.75} />
       {/* seaweed/debris line = where the last high tide reached */}
       {seaweedLine &&
         Array.from({ length: 18 }).map((_, i) => (
@@ -172,7 +190,7 @@ export const Island: React.FC<{ night?: boolean; tide?: number; stormy?: boolean
       {/* the sea washing up the sand, with foam */}
       <path d={edge} fill="url(#isleShallow)" />
       <path d={foam} fill="none" stroke="#fff" strokeWidth={12} strokeLinecap="round" opacity={0.9} />
-      <path d={foam} fill="none" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.5} transform="translate(-40 0)" />
+      <path d={foam} fill="none" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.5} transform="translate(-36 6)" />
       {Array.from({ length: 14 }).map((_, i) => {
         const x = waterEdge - 200 - ((i * 233 + f * 2.5) % 2600);
         return <path key={i} d={`M ${x} ${790 + (i % 5) * 70} q 30 -12 60 0 q 30 12 60 0`} stroke="#caf0f8" strokeWidth={5} fill="none" opacity={0.6} />;
@@ -205,7 +223,7 @@ export const Island: React.FC<{ night?: boolean; tide?: number; stormy?: boolean
 };
 
 /** Lean-to shelter seen from the side: a front post, a roof sloping down to the ground, overlapping fronds, a dark inside and a leaf bed. */
-export const Shelter: React.FC<{ x: number; y?: number; build?: number; s?: number; flip?: boolean }> = ({ x, y = 760, build = 1, s = 1.6, flip = true }) => {
+export const Shelter: React.FC<{ x: number; y?: number; build?: number; s?: number; flip?: boolean }> = ({ x, y = 760, build = 1, s = 2.0, flip = false }) => {
   const b = Math.max(0, Math.min(1, build));
   const show = (t: number) => (b >= t ? 1 : 0);
   const top = { x: -130, y: -210 };
@@ -241,6 +259,43 @@ export const Shelter: React.FC<{ x: number; y?: number; build?: number; s?: numb
     </g>
   );
 };
+
+/**
+ * Foreground flood water: drawn AFTER the shelter and actors, so the sea covers their lower parts.
+ * `level` is the water surface height (world y); waves roll in from the left.
+ */
+export const FloodFront: React.FC<{ level?: number; toX?: number; night?: boolean }> = ({ level = 930, toX = 1800, night = true }) => {
+  const f = useCurrentFrame();
+  const col = night ? "#1d4e89" : "#00b4d8";
+  let surf = `M -4000 ${level}`;
+  for (let x = -4000; x <= toX; x += 30) surf += ` L ${x} ${level + Math.sin(x / 45 + f / 7) * 10 + Math.sin(x / 17 - f / 5) * 4}`;
+  const edge = toX + Math.sin(f / 14) * 40;
+  return (
+    <g>
+      <path d={`${surf} L ${edge} ${level + 20} Q ${edge + 60} ${level + 80} ${edge} 3000 L -4000 3000 Z`} fill={col} opacity={0.82} />
+      <path d={surf} fill="none" stroke="#e0fbfc" strokeWidth={8} opacity={0.9} />
+      {/* rolling wave crests */}
+      {Array.from({ length: 6 }).map((_, i) => {
+        const x = ((f * 6 + i * 420) % 3000) - 1200;
+        return x < toX - 80 ? <path key={i} d={`M ${x} ${level + 6} q 50 -46 110 -14 q -40 0 -50 18`} fill="#e0fbfc" stroke={INK} strokeWidth={3} opacity={0.85} /> : null;
+      })}
+      {/* splashes */}
+      {Array.from({ length: 16 }).map((_, i) => {
+        const p = ((f * 1.6 + i * 23) % 60) / 60;
+        const x = 700 + ((i * 97) % 1100);
+        return x < toX ? <circle key={`s${i}`} cx={x + Math.sin(i) * 20} cy={level - Math.sin(p * Math.PI) * 70} r={6 + (i % 3) * 3} fill="#e0fbfc" opacity={1 - p} /> : null;
+      })}
+    </g>
+  );
+};
+
+/** A big boulder to sit or stand on. */
+export const Boulder: React.FC<{ x: number; y?: number; s?: number }> = ({ x, y = 1000, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M -170 0 Q -180 -90 -90 -120 Q 0 -150 90 -118 Q 180 -90 170 0 Z" fill="#8d99ae" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+    <path d="M -110 -90 Q -40 -128 40 -112" fill="none" stroke="#ffffff55" strokeWidth={14} strokeLinecap="round" />
+  </g>
+);
 
 export const Campfire: React.FC<{ x: number; y?: number; smoke?: boolean; s?: number }> = ({ x, y = 760, smoke, s = 1 }) => {
   const f = useCurrentFrame();

@@ -72,7 +72,8 @@ const ShotView: React.FC<{ shot: Shot; d: number; bg: string }> = ({ shot, d, bg
   const Overlay = shot.overlay;
   return (
     <AbsoluteFill style={{ background: shot.bg ?? bg }}>
-      <CameraView from={shot.cam} to={shot.to} duration={d} shake={shot.shake}>
+      {/* shots without their own camera move get a slow push-in, so nothing looks frozen */}
+      <CameraView from={shot.cam} to={shot.to ?? { ...shot.cam, z: shot.cam.z * (d > 240 ? 1.08 : 1.05) }} duration={d} shake={shot.shake}>
         <Draw d={d} />
       </CameraView>
       {Overlay && <Overlay d={d} />}

@@ -65,19 +65,32 @@ export const ThumbEp03: React.FC = () => (
   </AbsoluteFill>
 );
 
-/** Thumbnail: Kai's island survival story. */
+/** Thumbnail: Kai's island survival story (warm sunset, big worried face, bold text). */
 export const ThumbEp04: React.FC = () => (
   <AbsoluteFill>
     <svg viewBox="0 0 1280 720" width={1280} height={720} style={{ position: "absolute" }}>
-      <g transform="translate(-700 -200) scale(1.1)">
-        <Island night tide={0.9} />
-        <Shelter x={1080} y={980} />
-        <Campfire x={1650} y={980} />
+      <g transform="translate(1280 0) scale(-1 1)">
+        <g transform="translate(-500 -340) scale(1.05)">
+          <Island sunset tide={0.2} />
+          <Shelter x={1750} y={980} />
+        </g>
       </g>
-      <g transform="translate(330 960) scale(1.5)">
-        <PersonFigure who="leo" expr="shocked" pose="idle" t={30} leoLook="headphones" />
+      <rect width={1280} height={720} fill="url(#thVignette)" />
+      <defs>
+        <radialGradient id="thVignette" cx="0.3" cy="0.5" r="0.9">
+          <stop offset="0.55" stopColor="#000" stopOpacity={0} />
+          <stop offset="1" stopColor="#000" stopOpacity={0.45} />
+        </radialGradient>
+      </defs>
+      <g transform="translate(330 1190) scale(2.3)">
+        <PersonFigure who="leo" expr="worried" pose="idle" t={30} leoLook="headphones" />
       </g>
     </svg>
-    <ThumbText top="STRANDED" big="60 DAYS" color={GOLD} tag="ALONE" />
+    <div style={{ position: "absolute", right: 40, top: 60, width: 620, textAlign: "right" }}>
+      <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 74, color: "#fff", WebkitTextStroke: `7px ${INK}`, paintOrder: "stroke fill", lineHeight: 1, textShadow: `6px 6px 0 ${INK}` }}>STRANDED</div>
+      <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 200, color: GOLD, WebkitTextStroke: `11px ${INK}`, paintOrder: "stroke fill", lineHeight: 0.92, marginTop: 6, textShadow: `10px 10px 0 ${INK}` }}>60</div>
+      <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 120, color: GOLD, WebkitTextStroke: `9px ${INK}`, paintOrder: "stroke fill", lineHeight: 0.95, textShadow: `8px 8px 0 ${INK}` }}>DAYS</div>
+      <div style={{ display: "inline-block", marginTop: 18, fontFamily: "Inter", fontWeight: 900, fontSize: 58, color: "#fff", background: "#e63946", border: `6px solid ${INK}`, borderRadius: 16, padding: "2px 26px", transform: "rotate(-3deg)" }}>ALONE</div>
+    </div>
   </AbsoluteFill>
 );

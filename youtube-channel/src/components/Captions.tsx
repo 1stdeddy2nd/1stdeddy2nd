@@ -2,6 +2,9 @@ import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import type { TimedWord } from "../timing";
 
+/** Captions show no punctuation (. , : ; ! ? quotes); apostrophes, %, $ and hyphens stay. */
+const clean = (word: string) => word.replace(/[.,:;!?"“”…]/g, "");
+
 /** Split words into caption chunks (max ~6 words, break after punctuation). */
 function chunk(words: TimedWord[]): TimedWord[][] {
   const out: TimedWord[][] = [];
@@ -64,13 +67,13 @@ export const Captions: React.FC<{ words: TimedWord[] }> = ({ words }) => {
             <span
               key={i}
               style={{
-                color: current ? "#ffd23f" : on ? "#ffffff" : "rgba(255,255,255,0.45)",
+                color: current ? "#ffcf5a" : on ? "#ffffff" : "rgba(255,255,255,0.45)",
                 display: "inline-block",
                 transform: current ? "scale(1.08)" : "none",
                 margin: "0 8px",
               }}
             >
-              {w.word}
+              {clean(w.word)}
             </span>
           );
         })}

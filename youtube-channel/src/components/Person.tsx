@@ -29,7 +29,7 @@ function armAngles(pose: Pose, t: number): [number, number, number, number] {
     case "present":
       return [55 + s * 4, 25, 14, -8];
     case "think":
-      return [15, -175, 14, -8];
+      return [60, -195, 14, -8];
     case "phone":
       return [60, -200, 14, -8];
     case "shrug":

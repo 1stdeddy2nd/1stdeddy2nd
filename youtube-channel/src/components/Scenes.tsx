@@ -4,12 +4,17 @@ import type { Expression, Visual } from "../types";
 import { Background, Props } from "./Backgrounds";
 import { INK, Person } from "./Person";
 
-const YELLOW = "#ffd23f";
+export const YELLOW = "#ffcf5a"; // brand gold
+const GLOW = "0 0 40px rgba(255,207,90,0.55)";
+/** Length of the current scene in frames (useVideoConfig would return the whole video). */
+export const SceneLength = React.createContext(300);
+const useSceneLength = () => React.useContext(SceneLength);
+
 const font: React.CSSProperties = { fontFamily: "Inter", fontWeight: 900 };
 
 const Stage: React.FC<{ children: React.ReactNode; zoom?: boolean }> = ({ children, zoom = true }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const durationInFrames = useSceneLength();
   const s = zoom ? interpolate(frame, [0, durationInFrames], [1, 1.045]) : 1;
   return (
     <AbsoluteFill style={{ transform: `scale(${s})` }}>
@@ -43,14 +48,15 @@ const Label: React.FC<{ text: string }> = ({ text }) => {
   );
 };
 
-const Bubble: React.FC<{ text: string; type: "speech" | "thought"; x: number; startFrame: number }> = ({ text, type, x, startFrame }) => {
+const Bubble: React.FC<{ text: string; type: "speech" | "thought"; x: number; startFrame: number; top: number }> = ({ text, type, x, startFrame, top }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = spring({ frame: frame - startFrame, fps, config: { damping: 12 } });
   if (frame < startFrame) return null;
-  const left = Math.min(Math.max(x * 1920 + 40, 60), 1920 - 760);
+  const flip = x > 0.55; // speaker on the right: bubble sits to their left
+  const pos: React.CSSProperties = flip ? { right: Math.max(1920 - x * 1920 - 40, 60) } : { left: Math.min(Math.max(x * 1920 + 40, 60), 1920 - 760) };
   return (
-    <div style={{ position: "absolute", left, top: 170, transform: `scale(${p})`, transformOrigin: "bottom left" }}>
+    <div style={{ position: "absolute", ...pos, top, transform: `scale(${p})`, transformOrigin: flip ? "bottom right" : "bottom left" }}>
       <div
         style={{
           ...font,
@@ -69,11 +75,11 @@ const Bubble: React.FC<{ text: string; type: "speech" | "thought"; x: number; st
       </div>
       {type === "thought" ? (
         <>
-          <div style={{ position: "absolute", left: 40, bottom: -40, width: 30, height: 30, borderRadius: 30, background: "#fff", border: `5px solid ${INK}` }} />
-          <div style={{ position: "absolute", left: 18, bottom: -72, width: 18, height: 18, borderRadius: 18, background: "#fff", border: `5px solid ${INK}` }} />
+          <div style={{ position: "absolute", [flip ? "right" : "left"]: 40, bottom: -40, width: 30, height: 30, borderRadius: 30, background: "#fff", border: `5px solid ${INK}` }} />
+          <div style={{ position: "absolute", [flip ? "right" : "left"]: 18, bottom: -72, width: 18, height: 18, borderRadius: 18, background: "#fff", border: `5px solid ${INK}` }} />
         </>
       ) : (
-        <svg width={70} height={60} style={{ position: "absolute", left: 30, bottom: -54 }}>
+        <svg width={70} height={60} style={{ position: "absolute", [flip ? "right" : "left"]: 30, bottom: -54, transform: flip ? "scaleX(-1)" : undefined }}>
           <path d="M 4 0 L 20 52 L 50 0" fill="#fff" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
           <rect x={8} y={0} width={38} height={6} fill="#fff" />
         </svg>
@@ -84,7 +90,8 @@ const Bubble: React.FC<{ text: string; type: "speech" | "thought"; x: number; st
 
 function useStagger(count: number, startFrac = 0.08, endFrac = 0.6) {
   const frame = useCurrentFrame();
-  const { durationInFrames, fps } = useVideoConfig();
+  const durationInFrames = useSceneLength();
+  const { fps } = useVideoConfig();
   return Array.from({ length: count }).map((_, i) => {
     const at = durationInFrames * (startFrac + ((endFrac - startFrac) * i) / Math.max(count, 1));
     return spring({ frame: frame - at, fps, config: { damping: 14 } });
@@ -174,27 +181,42 @@ const Compare: React.FC<{ left: { title: string; items: string[] }; right: { tit
   );
 };
 
+const PeopleGrid: React.FC<{ lit: number }> = ({ lit }) => (
+  <g>
+    {Array.from({ length: 100 }).map((_, i) => {
+      const on = i < lit;
+      const c = on ? YELLOW : "#ffffff22";
+      return (
+        <g key={i} transform={`translate(${1080 + (i % 10) * 64} ${210 + Math.floor(i / 10) * 64})`}>
+          <circle r={14} cy={-10} fill={c} style={{ filter: on ? "drop-shadow(0 0 8px #ffcf5a)" : undefined }} />
+          <rect x={-14} y={6} width={28} height={22} rx={10} fill={c} />
+        </g>
+      );
+    })}
+  </g>
+);
+
 const Stat: React.FC<{ value: number; prefix?: string; suffix?: string; label: string; source?: string; expr?: Expression }> = ({ value, prefix = "", suffix = "", label, source, expr }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const p = interpolate(frame, [6, 70], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
-  const pop = spring({ frame: frame - 4, fps, config: { damping: 10 } });
+  const p = interpolate(frame, [6, 80], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
+  const pop = spring({ frame: frame - 4, fps, config: { damping: 12 } });
   const decimals = Number.isInteger(value) ? 0 : 1;
+  const percent = suffix === "%" && value <= 100;
   return (
     <AbsoluteFill>
       <Stage>
         <Background setting="abstract" />
-        <circle cx={760} cy={430} r={300 * pop} fill={YELLOW} opacity={0.12} />
-        <SideLeo expr={expr} pose="point" x={0.84} />
+        {percent ? <PeopleGrid lit={Math.round(value * p)} /> : <SideLeo expr={expr} pose="point" x={0.84} />}
       </Stage>
-      <div style={{ position: "absolute", left: 120, top: 150, width: 1300, textAlign: "center" }}>
-        <div style={{ ...font, fontSize: 300, color: YELLOW, transform: `scale(${pop})`, textShadow: `10px 10px 0 ${INK}` }}>
+      <div style={{ position: "absolute", left: 150, top: percent ? 230 : 160, width: percent ? 820 : 1300, textAlign: percent ? "left" : "center" }}>
+        <div style={{ ...font, fontSize: percent ? 260 : 240, lineHeight: 1, color: YELLOW, transform: `scale(${pop})`, transformOrigin: percent ? "left center" : "center", textShadow: GLOW }}>
           {prefix}
           {(value * p).toFixed(decimals)}
-          {suffix && <span style={{ fontSize: suffix.length > 2 ? 120 : 220 }}>{suffix}</span>}
+          {suffix && <span style={{ fontSize: suffix.length > 2 ? 110 : undefined }}>{suffix}</span>}
         </div>
-        <div style={{ ...font, fontWeight: 800, fontSize: 60, color: "#fff", marginTop: 10, opacity: p }}>{label}</div>
-        {source && <div style={{ fontFamily: "Inter", fontWeight: 500, fontSize: 32, color: "#aab0d0", marginTop: 26, opacity: p }}>{source}</div>}
+        <div style={{ ...font, fontWeight: 700, fontSize: 52, color: "#fff", marginTop: 20, opacity: p, lineHeight: 1.2 }}>{label}</div>
+        {source && <div style={{ fontFamily: "Inter", fontWeight: 500, fontSize: 30, color: "#8f96c0", marginTop: 22, opacity: p }}>{source}</div>}
       </div>
     </AbsoluteFill>
   );
@@ -202,7 +224,7 @@ const Stat: React.FC<{ value: number; prefix?: string; suffix?: string; label: s
 
 const Growth: React.FC<{ title: string; monthly: number; rate: number; endAge: number; starts: number[]; note?: string }> = ({ title, monthly, rate, endAge, starts, note }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const durationInFrames = useSceneLength();
   const minAge = 22;
   const X0 = 200, X1 = 1500, Y0 = 880, Y1 = 260;
   const yearly = monthly * 12;
@@ -298,8 +320,8 @@ const Title: React.FC<{ text: string; sub?: string }> = ({ text, sub }) => {
       </Stage>
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", flexDirection: "column", paddingBottom: 110 }}>
         <div style={{ position: "relative", transform: `scale(${p})` }}>
-          <div style={{ position: "absolute", left: -20, right: -20, top: "55%", height: "38%", background: YELLOW, opacity: 0.9, clipPath: `inset(0 ${100 - hl}% 0 0)`, borderRadius: 8 }} />
-          <div style={{ ...font, position: "relative", fontSize: 120, color: "#fff", textAlign: "center", maxWidth: 1600, lineHeight: 1.08, textShadow: `6px 6px 0 ${INK}` }}>{text}</div>
+          <div style={{ position: "absolute", left: -20, right: -20, top: "100%", height: 14, marginTop: 6, background: YELLOW, opacity: 1, clipPath: `inset(0 ${100 - hl}% 0 0)`, borderRadius: 8 }} />
+          <div style={{ ...font, position: "relative", fontSize: 120, color: "#fff", textAlign: "center", maxWidth: 1600, lineHeight: 1.08, textShadow: GLOW }}>{text}</div>
         </div>
         {sub && <div style={{ ...font, fontWeight: 700, fontSize: 52, color: "#aab0d0", marginTop: 40, opacity: interpolate(frame, [30, 50], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>{sub}</div>}
       </AbsoluteFill>
@@ -334,10 +356,10 @@ const EndCard: React.FC<{ question: string; next: string }> = ({ question, next 
 };
 
 export const SceneVisual: React.FC<{ visual: Visual }> = ({ visual }) => {
-  const { durationInFrames } = useVideoConfig();
+  const durationInFrames = useSceneLength();
   switch (visual.kind) {
     case "scene": {
-      const anchor = visual.people[0];
+      const anchor = visual.people[visual.bubble?.speaker ?? 0];
       return (
         <AbsoluteFill>
           <Stage>
@@ -349,7 +371,7 @@ export const SceneVisual: React.FC<{ visual: Visual }> = ({ visual }) => {
           </Stage>
           {visual.label && <Label text={visual.label} />}
           {visual.bubble && (
-            <Bubble text={visual.bubble.text} type={visual.bubble.type} x={anchor.x} startFrame={Math.round(durationInFrames * visual.bubble.from)} />
+            <Bubble text={visual.bubble.text} type={visual.bubble.type} x={anchor.x} top={visual.label ? 230 : 170} startFrame={Math.round(durationInFrames * visual.bubble.from)} />
           )}
         </AbsoluteFill>
       );

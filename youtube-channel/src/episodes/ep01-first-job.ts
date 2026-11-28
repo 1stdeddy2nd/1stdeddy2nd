@@ -98,7 +98,7 @@ export const ep01: Episode = {
           { who: "leo", expr: "neutral", pose: "idle", x: 0.32 },
           { who: "boss", expr: "happy", pose: "wave", x: 0.7, facing: "left", enter: "right" },
         ],
-        bubble: { text: "Let me know if you need anything!", type: "speech", from: 0.15 },
+        bubble: { text: "Let me know if you need anything!", type: "speech", from: 0.15, speaker: 1 },
       },
     },
     {

@@ -45,7 +45,7 @@ export type Visual =
       people: PersonSpec[];
       props?: PropName[];
       label?: string;
-      bubble?: { text: string; type: "speech" | "thought"; from: number };
+      bubble?: { text: string; type: "speech" | "thought"; from: number; speaker?: number };
     }
   | {
       kind: "stat";

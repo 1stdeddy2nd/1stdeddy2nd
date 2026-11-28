@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, interpolate, Sequence, useCurrentFrame } from "remotion";
 import { Captions } from "./components/Captions";
-import { SceneVisual } from "./components/Scenes";
+import { SceneLength, SceneVisual } from "./components/Scenes";
 import { timeline } from "./timing";
 import type { Episode } from "./types";
 
@@ -17,9 +17,11 @@ export const EpisodeVideo: React.FC<{ episode: Episode }> = ({ episode }) => {
     <AbsoluteFill style={{ background: "#0d1124" }}>
       {scenes.map((s, i) => (
         <Sequence key={i} from={s.from} durationInFrames={s.durationInFrames} name={`${i + 1}. ${s.visual.kind}`}>
-          <FadeIn>
-            <SceneVisual visual={s.visual} />
-          </FadeIn>
+          <SceneLength.Provider value={s.durationInFrames}>
+            <FadeIn>
+              <SceneVisual visual={s.visual} />
+            </FadeIn>
+          </SceneLength.Provider>
           <Captions words={s.words} />
         </Sequence>
       ))}

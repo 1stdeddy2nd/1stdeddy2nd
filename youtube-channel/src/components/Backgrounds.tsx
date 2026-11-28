@@ -98,6 +98,10 @@ const Bathroom = () => (
     <rect x={300} y={120} width={40} height={700} fill="#6c8f86" stroke={INK} strokeWidth={6} />
     <rect x={1580} y={120} width={40} height={700} fill="#6c8f86" stroke={INK} strokeWidth={6} />
     <rect x={300} y={100} width={1320} height={30} fill="#5a7c73" stroke={INK} strokeWidth={6} />
+    {/* toilet */}
+    <rect x={880} y={520} width={160} height={190} rx={18} fill="#fff" stroke={INK} strokeWidth={6} />
+    <ellipse cx={960} cy={730} rx={130} ry={40} fill="#fff" stroke={INK} strokeWidth={6} />
+    <path d="M 870 740 Q 960 860 1050 740" fill="#fff" stroke={INK} strokeWidth={6} />
     {/* toilet paper */}
     <rect x={1500} y={480} width={60} height={14} fill="#888" />
     <circle cx={1530} cy={520} r={34} fill="#fff" stroke={INK} strokeWidth={5} />
@@ -148,8 +152,8 @@ const Abstract = () => {
     <g>
       <defs>
         <radialGradient id="abs" cx="0.5" cy="0.4" r="0.8">
-          <stop offset="0" stopColor="#25315e" />
-          <stop offset="1" stopColor="#0d1124" />
+          <stop offset="0" stopColor="#1d2550" />
+          <stop offset="1" stopColor="#070914" />
         </radialGradient>
       </defs>
       <rect width={W} height={H} fill="url(#abs)" />

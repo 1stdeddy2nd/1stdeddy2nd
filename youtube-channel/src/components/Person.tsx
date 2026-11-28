@@ -254,13 +254,81 @@ function Hair({ who: w, color }: { who: Who; color: string }) {
   );
 }
 
+/** Candidate signature looks for Leo (character exploration). */
+export type LeoLook = "beanie" | "glasses" | "hoodie" | "cap" | "headphones";
+const LEO_SHIRT: Record<LeoLook, string> = { beanie: "#3a86ff", glasses: "#2a9d8f", hoodie: "#e63946", cap: "#fb8500", headphones: "#ffcf5a" };
+
+/** Head pieces for Leo's alternative looks. `behind` = drawn before the head is finished, `front` = over the face. */
+function LeoHead({ look, hair, shirt, behind, front }: { look: LeoLook; hair: string; shirt: string; behind?: boolean; front?: boolean }) {
+  if (behind) return null;
+  if (look === "glasses") {
+    if (front)
+      return (
+        <g fill="none" stroke={INK} strokeWidth={6}>
+          <circle cx={-26} cy={-350} r={22} fill="#ffffff55" />
+          <circle cx={26} cy={-350} r={22} fill="#ffffff55" />
+          <line x1={-4} y1={-352} x2={4} y2={-352} />
+          <line x1={-48} y1={-354} x2={-66} y2={-360} />
+          <line x1={48} y1={-354} x2={66} y2={-360} />
+        </g>
+      );
+    // big curly hair
+    return (
+      <g fill={hair} stroke={INK} strokeWidth={5}>
+        {[-60, -36, -12, 12, 36, 60].map((x, i) => (
+          <circle key={x} cx={x} cy={-395 - (i % 2) * 14 - (Math.abs(x) < 30 ? 12 : 0)} r={30} />
+        ))}
+        <path d="M -70 -372 Q 0 -400 70 -372 L 70 -390 L -70 -390 Z" stroke="none" />
+      </g>
+    );
+  }
+  if (look === "hoodie") {
+    if (front) return <path d="M -40 -282 L -34 -250 M 40 -282 L 34 -250" stroke="#fff" strokeWidth={6} strokeLinecap="round" />;
+    // hood framing the face
+    return (
+      <g>
+        <path d="M -84 -300 Q -96 -440 0 -446 Q 96 -440 84 -300 Q 70 -270 50 -282 Q 72 -360 0 -404 Q -72 -360 -50 -282 Q -70 -270 -84 -300 Z" fill={shirt} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        <path d="M -40 -392 Q 0 -414 40 -392" fill="none" stroke={hair} strokeWidth={14} strokeLinecap="round" />
+      </g>
+    );
+  }
+  if (look === "cap") {
+    if (front) return null;
+    // backwards cap: dome + strap, brim pointing back
+    return (
+      <g>
+        <path d="M 52 -392 Q 110 -392 118 -378 L 60 -372 Z" fill="#2a9d8f" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+        <path d="M -68 -362 Q -72 -440 0 -442 Q 72 -440 68 -362 Z" fill="#2a9d8f" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+        <rect x={-30} y={-382} width={60} height={14} rx={6} fill="#fff" stroke={INK} strokeWidth={3} />
+        <path d="M -64 -362 Q -76 -340 -66 -322 L -54 -362 Z M 64 -362 Q 76 -340 66 -322 L 54 -362 Z" fill={hair} stroke={INK} strokeWidth={4} />
+      </g>
+    );
+  }
+  // headphones around the neck + messy hair with a cowlick
+  if (front)
+    return (
+      <g>
+        <path d="M -62 -286 Q 0 -250 62 -286" fill="none" stroke={INK} strokeWidth={12} strokeLinecap="round" />
+        <rect x={-84} y={-306} width={34} height={46} rx={14} fill="#e63946" stroke={INK} strokeWidth={5} />
+        <rect x={50} y={-306} width={34} height={46} rx={14} fill="#e63946" stroke={INK} strokeWidth={5} />
+      </g>
+    );
+  return (
+    <g>
+      <path d="M -66 -360 Q -66 -424 -20 -428 Q 0 -440 24 -428 Q 70 -422 66 -360 Q 46 -392 20 -384 Q 0 -402 -22 -386 Q -46 -398 -66 -360 Z" fill={hair} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M 4 -430 Q 20 -480 46 -470 Q 24 -462 18 -430 Z" fill={hair} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+    </g>
+  );
+}
+
 export const PersonFigure: React.FC<{
   who: Who;
   expr: Expression;
   pose: Pose;
   t: number;
-}> = ({ who, expr, pose, t }) => {
-  const look = LOOKS[who];
+  leoLook?: LeoLook;
+}> = ({ who, expr, pose, t, leoLook = "beanie" }) => {
+  const look = who === "leo" ? { ...LOOKS.leo, shirt: LEO_SHIRT[leoLook] } : LOOKS[who];
   const seed = who === "leo" ? 0 : who === "boss" ? 70 : 140;
   const blink = (t + seed) % 200 < 7;
   const [ru, rb, lu, lb] = armAngles(pose, t);
@@ -315,8 +383,10 @@ export const PersonFigure: React.FC<{
         {/* head */}
         <g transform={`translate(0 ${slump ? 14 : shrugLift / 2}) rotate(${slump ? 10 : Math.sin(t / 37) * 3} 0 -300)`}>
           <circle cx={0} cy={-345} r={68} fill={SKIN} stroke={INK} strokeWidth={5} />
-          <Hair who={who} color={look.hair} />
+          {who === "leo" && leoLook !== "beanie" ? <LeoHead look={leoLook} hair={look.hair} shirt={look.shirt} behind /> : null}
+          {who === "leo" && leoLook !== "beanie" ? <LeoHead look={leoLook} hair={look.hair} shirt={look.shirt} /> : <Hair who={who} color={look.hair} />}
           <Face expr={expr} blink={blink} />
+          {who === "leo" && leoLook !== "beanie" && <LeoHead look={leoLook} hair={look.hair} shirt={look.shirt} front />}
           {who === "boss" && (
             <g fill="none" stroke={INK} strokeWidth={4}>
               <circle cx={-24} cy={-350} r={18} />

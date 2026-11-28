@@ -17,9 +17,12 @@ export type Pose =
   | "shrug"
   | "slump"
   | "walk"
-  | "present";
+  | "present"
+  | "type"
+  | "run"
+  | "thumbsup";
 
-export type Who = "leo" | "boss" | "coworker";
+export type Who = "leo" | "boss" | "coworker" | "extraA" | "extraB" | "extraC";
 
 export type PersonSpec = {
   who: Who;

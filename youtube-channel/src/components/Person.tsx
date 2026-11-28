@@ -10,6 +10,18 @@ const LOOKS: Record<Who, Look> = {
   leo: { shirt: "#3a86ff", pants: "#2b3a55", hair: "#5a3825", accent: "#ffffff" },
   boss: { shirt: "#e85d75", pants: "#3b2f45", hair: "#2d1e2f", accent: "#fff4e6" },
   coworker: { shirt: "#2ec4b6", pants: "#41464f", hair: "#f4a259", accent: "#e8fff9" },
+  extraA: { shirt: "#9b5de5", pants: "#3d3d4e", hair: "#1f1a17", accent: "#ffffff" },
+  extraB: { shirt: "#f4a261", pants: "#2f3e46", hair: "#8d5524", accent: "#ffffff" },
+  extraC: { shirt: "#90be6d", pants: "#33415c", hair: "#c9b79c", accent: "#ffffff" },
+};
+/** Extras reuse the main cast's hair shapes. */
+const HAIR_SHAPE: Record<Who, "leo" | "boss" | "coworker"> = {
+  leo: "leo",
+  boss: "boss",
+  coworker: "coworker",
+  extraA: "leo",
+  extraB: "boss",
+  extraC: "coworker",
 };
 
 const rad = (d: number) => (d * Math.PI) / 180;
@@ -36,6 +48,14 @@ function armAngles(pose: Pose, t: number): [number, number, number, number] {
       return [40 + s * 3, 90, 40 + s * 3, 90];
     case "slump":
       return [4, 0, 4, 0];
+    case "type":
+      return [38, -70 + Math.sin(t / 2.5) * 10, 38, -70 + Math.cos(t / 2.5) * 10];
+    case "run": {
+      const r = Math.sin(t / 4) * 50;
+      return [r, -70, -r, -70];
+    }
+    case "thumbsup":
+      return [70, -95, 14, -8];
     case "walk": {
       const w = Math.sin(t / 7) * 22;
       return [w, -10, -w, -10];
@@ -190,7 +210,8 @@ function Face({ expr, blink }: { expr: Expression; blink: boolean }) {
   );
 }
 
-function Hair({ who, color }: { who: Who; color: string }) {
+function Hair({ who: w, color }: { who: Who; color: string }) {
+  const who = HAIR_SHAPE[w];
   if (who === "leo")
     return (
       <path
@@ -230,8 +251,8 @@ export const PersonFigure: React.FC<{
   const blink = (t + seed) % 200 < 7;
   const [ru, rb, lu, lb] = armAngles(pose, t);
   const slump = pose === "slump";
-  const legSwing = pose === "walk" ? Math.sin(t / 7) * 20 : 0;
-  const bob = pose === "cheer" ? -Math.abs(Math.sin(t / 9)) * 18 : pose === "walk" ? -Math.abs(Math.sin(t / 7)) * 8 : Math.sin(t / 20) * 3;
+  const legSwing = pose === "walk" ? Math.sin(t / 7) * 20 : pose === "run" ? Math.sin(t / 4) * 38 : 0;
+  const bob = pose === "run" ? -Math.abs(Math.sin(t / 4)) * 16 : pose === "cheer" ? -Math.abs(Math.sin(t / 9)) * 18 : pose === "walk" ? -Math.abs(Math.sin(t / 7)) * 8 : Math.sin(t / 20) * 3;
   const shrugLift = pose === "shrug" ? -10 : 0;
 
   const leg = (side: 1 | -1, swing: number) => {

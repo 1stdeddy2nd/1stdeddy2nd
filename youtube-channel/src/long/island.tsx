@@ -71,20 +71,90 @@ const Cloud: React.FC<{ x: number; y: number; s?: number; o?: number }> = ({ x, 
   </g>
 );
 
-const Gull: React.FC<{ x: number; y: number; t: number; s?: number }> = ({ x, y, t, s = 1 }) => {
-  const flap = Math.sin(t / 4) * 16;
+const Gull: React.FC<{ x: number; y: number; t: number; s?: number; dark?: boolean }> = ({ x, y, t, s = 1, dark }) => {
+  const flap = Math.sin(t / 4);
+  const wy = -flap * 26;
+  const body = dark ? "#2b2d42" : "#fff";
+  const wing = dark ? "#2b2d42" : "#dee2e6";
   return (
-    <path
-      transform={`translate(${x} ${y}) scale(${s})`}
-      d={`M -40 ${flap} Q -20 ${-14 + flap * 0.3} 0 4 Q 20 ${-14 + flap * 0.3} 40 ${flap}`}
-      fill="none"
-      stroke={INK}
-      strokeWidth={6}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <path d={`M -4 0 Q -30 ${wy - 10} -62 ${wy + 4} L -50 ${wy + 10} Q -26 ${wy + 6} -4 8 Z`} fill={wing} stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
+      <path d={`M 4 0 Q 30 ${wy - 10} 62 ${wy + 4} L 50 ${wy + 10} Q 26 ${wy + 6} 4 8 Z`} fill={wing} stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
+      <path d={`M -60 ${wy + 4} L -50 ${wy + 10} M 60 ${wy + 4} L 50 ${wy + 10}`} stroke={INK} strokeWidth={6} strokeLinecap="round" />
+      <ellipse cx={0} cy={4} rx={16} ry={9} fill={body} stroke={INK} strokeWidth={3.5} />
+      <path d="M 14 2 L 24 5 L 14 8 Z" fill="#ffb703" stroke={INK} strokeWidth={2} />
+    </g>
   );
 };
+
+/** Twinkling 4-point glints on the water. */
+const Glints: React.FC<{ f: number; color: string; cx: number; spread: number; n: number; seed: number }> = ({ f, color, cx, spread, n, seed }) => (
+  <g>
+    {Array.from({ length: n }).map((_, i) => {
+      const x = cx + (rnd(i + seed) - 0.5) * spread;
+      const y = 585 + rnd(i + seed + 40) * 160;
+      const tw = Math.max(0, Math.sin(f / 7 + i * 1.9));
+      const r = (12 + rnd(i + seed + 80) * 14) * tw;
+      return tw > 0.05 ? <path key={i} d={`M ${x} ${y - r} L ${x + r * 0.22} ${y} L ${x} ${y + r} L ${x - r * 0.22} ${y} Z M ${x - r} ${y} L ${x} ${y - r * 0.22} L ${x + r} ${y} L ${x} ${y + r * 0.22} Z`} fill={color} opacity={0.9} /> : null;
+    })}
+  </g>
+);
+
+/** A fish leaping out of the sea every few seconds. */
+const JumpingFish: React.FC<{ f: number }> = ({ f }) => {
+  const period = 230;
+  const k = Math.floor(f / period);
+  const p = (f % period) / 50;
+  if (p > 1) {
+    const q = (p - 1) * 2;
+    return q < 1 ? <ellipse cx={200 + rnd(k) * 900 + 120} cy={640 + rnd(k + 3) * 60} rx={30 + q * 50} ry={6 + q * 8} fill="none" stroke="#fff" strokeWidth={4} opacity={1 - q} /> : null;
+  }
+  const x0 = 200 + rnd(k) * 900;
+  const y0 = 640 + rnd(k + 3) * 60;
+  const x = x0 + p * 120;
+  const y = y0 - Math.sin(p * Math.PI) * 110;
+  const ang = Math.cos(p * Math.PI) * -50;
+  return (
+    <g>
+      <g transform={`translate(${x} ${y}) rotate(${ang}) scale(0.8)`}>
+        <path d="M -30 0 Q -6 -16 26 -8 Q 38 0 26 8 Q -6 16 -30 0 Z" fill="#90e0ef" stroke={INK} strokeWidth={4} />
+        <path d="M -28 0 L -48 -14 L -48 14 Z" fill="#48cae4" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      </g>
+      {p < 0.15 && <ellipse cx={x0} cy={y0} rx={30} ry={6} fill="none" stroke="#fff" strokeWidth={4} />}
+    </g>
+  );
+};
+
+const Hibiscus: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    {[0, 72, 144, 216, 288].map((a) => (
+      <ellipse key={a} cx={0} cy={-14} rx={11} ry={15} fill="#ef476f" stroke={INK} strokeWidth={2.5} transform={`rotate(${a})`} />
+    ))}
+    <circle r={6} fill="#ffd166" stroke={INK} strokeWidth={2} />
+  </g>
+);
+
+const GrassTuft: React.FC<{ x: number; y: number; t: number; s?: number; color: string }> = ({ x, y, t, s = 1, color }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    {[-18, -8, 2, 12, 20].map((dx, i) => (
+      <path key={i} d={`M ${dx} 0 Q ${dx + Math.sin(t / 25 + i) * 6} -30 ${dx + (i - 2) * 9 + Math.sin(t / 20 + i) * 8} -${50 + (i % 3) * 14}`} fill="none" stroke={color} strokeWidth={6} strokeLinecap="round" />
+    ))}
+  </g>
+);
+
+const Crab: React.FC<{ x: number; y: number; t: number }> = ({ x, y, t }) => (
+  <g transform={`translate(${x} ${y}) scale(0.9)`}>
+    {[-1, 1].map((sd) => [0, 1, 2].map((l) => (
+      <line key={`${sd}${l}`} x1={sd * 18} y1={-6 + l * 6} x2={sd * (36 + Math.abs(Math.sin(t / 3 + l)) * 6)} y2={6 + l * 6} stroke={INK} strokeWidth={4} strokeLinecap="round" />
+    )))}
+    <ellipse rx={26} ry={16} fill="#e63946" stroke={INK} strokeWidth={4} />
+    <line x1={-8} y1={-14} x2={-10} y2={-28} stroke={INK} strokeWidth={3} />
+    <line x1={8} y1={-14} x2={10} y2={-28} stroke={INK} strokeWidth={3} />
+    <circle cx={-10} cy={-30} r={5} fill="#fff" stroke={INK} strokeWidth={2} />
+    <circle cx={10} cy={-30} r={5} fill="#fff" stroke={INK} strokeWidth={2} />
+    <path d={`M -24 -8 q -18 ${-14 - Math.sin(t / 5) * 4} -26 4 M 24 -8 q 18 ${-14 - Math.cos(t / 5) * 4} 26 4`} fill="#e63946" stroke={INK} strokeWidth={4} />
+  </g>
+);
 
 /** Side-view island. `tide` 0..1 moves the sea up the beach. */
 export const Island: React.FC<{ night?: boolean; tide?: number; stormy?: boolean; seaweedLine?: boolean; sunset?: boolean }> = ({ night, tide = 0.2, stormy, seaweedLine = true, sunset }) => {
@@ -159,7 +229,11 @@ export const Island: React.FC<{ night?: boolean; tide?: number; stormy?: boolean
           <Cloud key={i} x={((i * 760 + f * (0.4 + i * 0.12)) % 3600) - 700} y={90 + (i % 2) * 110} s={0.8 + (i % 3) * 0.25} o={stormy ? 0.55 : sunset ? 0.5 : 0.92} />
         ))}
       {/* seagulls */}
-      {!night && !stormy && [0, 1, 2].map((i) => <Gull key={i} x={((f * 2.2 + i * 160) % 3000) - 600} y={230 + i * 40 + Math.sin(f / 30 + i) * 20} t={f + i * 7} s={0.8 - i * 0.12} />)}
+      {!night &&
+        !stormy &&
+        [0, 1, 2, 3, 4, 5].map((i) => (
+          <Gull key={i} x={((f * (1.6 + (i % 3) * 0.5) + i * 260) % 3400) - 700} y={200 + (i % 3) * 60 + Math.sin(f / 30 + i) * 20} t={f + i * 7} s={0.9 - (i % 3) * 0.2} dark={sunset} />
+        ))}
       {/* sea + distant islands */}
       <rect x={-4000} y={560} width={10000} height={2500} fill="url(#isleSea)" />
       <path d="M -300 562 Q -150 500 40 562 Z M 2600 562 Q 2800 480 3050 562 Z" fill={night ? "#16324f" : "#5aa9c5"} opacity={0.8} />
@@ -173,6 +247,9 @@ export const Island: React.FC<{ night?: boolean; tide?: number; stormy?: boolean
         [0, 1, 2, 3, 4, 5].map((i) => (
           <ellipse key={i} cx={(sunset ? 600 : 500) + Math.sin(f / 10 + i) * 10} cy={600 + i * 26} rx={(sunset ? 120 : 70) - i * 8} ry={sunset ? 7 : 5} fill={night ? "#fff6d5" : sunset ? "#ff9e5e" : "#fff3b0"} opacity={(sunset ? 0.9 : 0.6) - i * 0.07} />
         ))}
+      {!night && !stormy && <Glints f={f} color={sunset ? "#ffe8c2" : "#ffffff"} cx={sunset ? 600 : 700} spread={sunset ? 700 : 2200} n={sunset ? 14 : 22} seed={7} />}
+      {night && <Glints f={f} color="#fff6d5" cx={500} spread={400} n={8} seed={3} />}
+      {!stormy && <JumpingFish f={f} />}
       {/* sand, texture, wet band */}
       <path d={sandD} fill={sand} />
       {Array.from({ length: 120 }).map((_, i) => (
@@ -195,6 +272,9 @@ export const Island: React.FC<{ night?: boolean; tide?: number; stormy?: boolean
         const x = waterEdge - 200 - ((i * 233 + f * 2.5) % 2600);
         return <path key={i} d={`M ${x} ${790 + (i % 5) * 70} q 30 -12 60 0 q 30 12 60 0`} stroke="#caf0f8" strokeWidth={5} fill="none" opacity={0.6} />;
       })}
+      {/* island interior hills behind the jungle */}
+      <path d="M 1950 700 Q 2250 260 2650 330 Q 2950 220 3300 420 Q 3600 560 3800 700 Z" fill={night ? "#0b2a1c" : sunset ? "#3a5a40" : "#3d8b5a"} opacity={0.9} />
+      <path d="M 2350 700 Q 2700 400 3100 470 Q 3400 520 3700 700 Z" fill={night ? "#0f3324" : sunset ? "#4f7a52" : "#52a36d"} opacity={0.9} />
       {/* jungle: back layer, then front layer */}
       {[2150, 2400, 2650, 2900].map((x, i) => (
         <ellipse key={`b${x}`} cx={x + 60} cy={520 - (i % 2) * 50} rx={230} ry={200} fill={night ? "#10301f" : "#1b7a50"} stroke={INK} strokeWidth={6} />
@@ -207,8 +287,26 @@ export const Island: React.FC<{ night?: boolean; tide?: number; stormy?: boolean
           ))}
         </g>
       ))}
+      <PalmTree x={2780} y={690} s={0.75} coconuts={1} night={night} />
       <PalmTree x={2050} coconuts={3} night={night} />
       <PalmTree x={2480} y={700} s={0.9} coconuts={2} night={night} />
+      {!night && [[2230, 600], [2420, 560], [2610, 610], [2820, 590], [2330, 650]].map(([hx, hy], i) => <Hibiscus key={i} x={hx} y={hy} s={0.9 + (i % 2) * 0.3} />)}
+      {[1960, 2140, 2320, 2500, 2700, 2900, 1880].map((gx, i) => (
+        <GrassTuft key={i} x={gx} y={735 + (i % 3) * 12} t={f + i * 9} s={0.9 + (i % 2) * 0.3} color={night ? "#2d6a4f" : sunset ? "#6a994e" : "#74c69d"} />
+      ))}
+      {/* driftwood, shells, starfish */}
+      <g transform="translate(1720 800) rotate(-6)">
+        <path d="M -110 0 Q 0 -22 110 -4 L 112 14 Q 0 0 -110 18 Z" fill="#c8a27a" stroke={INK} strokeWidth={5} />
+        <path d="M -60 4 L -20 2 M 20 2 L 70 6" stroke="#8d6e63" strokeWidth={3} />
+        <path d="M 60 -6 L 86 -34" stroke="#c8a27a" strokeWidth={10} strokeLinecap="round" />
+      </g>
+      {[[1500, 905, 0], [2150, 980, 1], [1300, 1040, 2]].map(([sx, sy, k]) => (
+        <g key={`sh${k}`} transform={`translate(${sx} ${sy}) rotate(${k * 40 - 20})`}>
+          <path d="M 0 -16 Q 16 -4 12 12 L -12 12 Q -16 -4 0 -16 Z" fill={["#ffe5ec", "#ffd6a5", "#f8edeb"][k]} stroke={INK} strokeWidth={2.5} />
+        </g>
+      ))}
+      <path transform="translate(1950 930) rotate(20)" d="M 0 -22 L 6 -7 L 22 -7 L 9 3 L 14 20 L 0 10 L -14 20 L -9 3 L -22 -7 L -6 -7 Z" fill="#f4a261" stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />
+      {!stormy && <Crab x={2200 + Math.sin(f / 90) * 160} y={890} t={f} />}
       {/* rocks */}
       <ellipse cx={1900} cy={760} rx={70} ry={30} fill="#adb5bd" stroke={INK} strokeWidth={5} />
       <ellipse cx={1885} cy={750} rx={30} ry={10} fill="#ffffff55" />
@@ -294,6 +392,47 @@ export const Boulder: React.FC<{ x: number; y?: number; s?: number }> = ({ x, y 
   <g transform={`translate(${x} ${y}) scale(${s})`}>
     <path d="M -170 0 Q -180 -90 -90 -120 Q 0 -150 90 -118 Q 180 -90 170 0 Z" fill="#8d99ae" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
     <path d="M -110 -90 Q -40 -128 40 -112" fill="none" stroke="#ffffff55" strokeWidth={14} strokeLinecap="round" />
+  </g>
+);
+
+/** An old plastic bottle with a leaf funnel, filling up with rain. */
+export const RainBottle: React.FC<{ x: number; y?: number; dur: number; s?: number }> = ({ x, y = 1000, dur, s = 1.3 }) => {
+  const f = useCurrentFrame();
+  const lvl = interpolate(f, [5, dur - 5], [0.06, 0.85], clamp);
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      {/* drops falling into the funnel */}
+      {Array.from({ length: 6 }).map((_, i) => {
+        const p = ((f * 2 + i * 21) % 60) / 60;
+        return <path key={i} d={`M ${-50 + i * 20} ${-420 + p * 170} q 6 10 0 16 q -6 -6 0 -16`} fill="#90e0ef" stroke={INK} strokeWidth={2} opacity={p < 0.95 ? 1 : 0} />;
+      })}
+      {/* leaf funnel */}
+      <path d="M -95 -250 Q 0 -300 95 -250 L 14 -178 L -14 -178 Z" fill="#52b788" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M -70 -252 Q 0 -275 70 -252" fill="none" stroke={INK} strokeWidth={2.5} opacity={0.5} />
+      {/* bottle */}
+      <rect x={-14} y={-185} width={28} height={30} rx={6} fill="#caf0f8" stroke={INK} strokeWidth={4} />
+      <path d="M -14 -160 Q -46 -150 -46 -110 L -46 -12 Q -46 0 -32 0 L 32 0 Q 46 0 46 -12 L 46 -110 Q 46 -150 14 -160 Z" fill="#e0fbfc" opacity={0.55} />
+      <clipPath id="rbClip">
+        <path d="M -14 -160 Q -46 -150 -46 -110 L -46 -12 Q -46 0 -32 0 L 32 0 Q 46 0 46 -12 L 46 -110 Q 46 -150 14 -160 Z" />
+      </clipPath>
+      <g clipPath="url(#rbClip)">
+        <rect x={-50} y={-150 * lvl - 4} width={100} height={170} fill="#4cc9f0" />
+        <path d={`M -50 ${-150 * lvl - 4} q 25 ${-6 + Math.sin(f / 4) * 4} 50 0 t 50 0`} fill="#90e0ef" />
+      </g>
+      <path d="M -14 -160 Q -46 -150 -46 -110 L -46 -12 Q -46 0 -32 0 L 32 0 Q 46 0 46 -12 L 46 -110 Q 46 -150 14 -160 Z" fill="none" stroke={INK} strokeWidth={5} />
+      <path d="M -30 -120 L -30 -40" stroke="#fff" strokeWidth={8} strokeLinecap="round" opacity={0.6} />
+      <rect x={-46} y={-95} width={92} height={30} fill="#e63946" opacity={0.8} />
+    </g>
+  );
+};
+
+/** Kai's coconut with a straw, held at the hand (actor-relative), used while drinking. */
+export const DrinkCoconut: React.FC = () => (
+  <g transform="translate(96 -330)">
+    <line x1={-4} y1={-46} x2={-70} y2={-84} stroke="#e63946" strokeWidth={7} strokeLinecap="round" />
+    <ellipse cx={0} cy={0} rx={52} ry={46} fill="#80b918" stroke={INK} strokeWidth={5} />
+    <ellipse cx={-4} cy={-36} rx={26} ry={9} fill="#f8f9fa" stroke={INK} strokeWidth={3.5} />
+    <path d="M -30 -10 Q -20 14 0 22" fill="none" stroke="#55a630" strokeWidth={6} strokeLinecap="round" />
   </g>
 );
 

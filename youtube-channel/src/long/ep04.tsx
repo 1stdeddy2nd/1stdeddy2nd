@@ -23,7 +23,7 @@ import { Bucket, Cup, DataBg, Glass, SolarStill } from "../shorts/worlds";
 import { NobodyToldMe } from "../shorts/CatchphrasePreview";
 import { ThreeCards } from "./props";
 import { Confetti } from "./story";
-import { Boulder, Campfire, Coconut, DayCounter, FishTrap, FloodFront, ISLE, Island, PalmTree, Shelter, Ship, SOS, Tally, ThreeFires } from "./island";
+import { Boulder, Campfire, Coconut, DayCounter, DrinkCoconut, FishTrap, FloodFront, RainBottle, ISLE, Island, PalmTree, Shelter, Ship, SOS, Tally, ThreeFires } from "./island";
 import { Fish, TrapTopDown } from "./sea";
 
 const DARK = "#0d1124";
@@ -506,6 +506,19 @@ setShots("Back home, he was thinner", [
 ]);
 setShots("Kai survived because", [
   { cam: { x: 1200, y: 540, z: 1 }, bg: DARK, draw: ({ d }) => (<Dark><RecapIcons d={d} /></Dark>) },
+]);
+
+/* ---------- detail pass: rain bottle, coconut drinking, camera tilt up to the coconuts ---------- */
+setShots("When the first rain came", [
+  { cam: { x: 1500, y: 540, z: 0.9 }, label: "CATCH THE RAIN", draw: () => (<><Island stormy /><Shelter x={CAMP} y={980} /><K x={front(CAMP) - 150} expr="happy" pose="cheer" /><RainBottle x={front(CAMP) - 400} dur={300} /></>) },
+  { cam: { x: front(CAMP) - 400, y: 760, z: 2.3 }, draw: ({ d }) => (<><Island stormy /><RainBottle x={front(CAMP) - 400} dur={d + 200} /></>) },
+]);
+setShots("So he looked up instead.", [
+  { cam: { x: 1880, y: 560, z: 1.5 }, to: { x: 2080, y: 330, z: 1.8 }, draw: () => (<><Island /><K x={1880} expr="happy" pose="point" /></>) },
+]);
+setShots("Coconut water helped.", [
+  { cam: { x: 1640, y: 560, z: 1.6 }, draw: () => (<><Island /><K x={1600} expr="happy" pose="think"><DrinkCoconut /></K></>) },
+  { cam: { x: 1620, y: 560, z: 1.3 }, label: "IN MODERATION", draw: () => (<><Island /><K x={1600} expr="worried" pose="slump" /><Coconut x={1820} y={990} s={0.7} open /></>) },
 ]);
 
 export const EP04: ShortDef = { id: "ep04", lines: LINES, voice: voice as VoiceData, bg: "#48cae4", landscape: true };

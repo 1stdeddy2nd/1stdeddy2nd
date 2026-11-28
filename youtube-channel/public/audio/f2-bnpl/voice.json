@@ -1,0 +1,586 @@
+{
+ "voiceId": "iP95p4xoKVk53GoZ742B",
+ "words": [
+  {
+   "word": "Buy",
+   "start": 0.0,
+   "end": 0.279,
+   "line": 0
+  },
+  {
+   "word": "now,",
+   "start": 0.36,
+   "end": 0.647,
+   "line": 0
+  },
+  {
+   "word": "pay",
+   "start": 0.654,
+   "end": 0.863,
+   "line": 0
+  },
+  {
+   "word": "later",
+   "start": 0.921,
+   "end": 1.211,
+   "line": 0
+  },
+  {
+   "word": "sounds",
+   "start": 1.362,
+   "end": 1.699,
+   "line": 0
+  },
+  {
+   "word": "free.",
+   "start": 1.757,
+   "end": 2.012,
+   "line": 0
+  },
+  {
+   "word": "Here's",
+   "start": 2.023,
+   "end": 2.336,
+   "line": 0
+  },
+  {
+   "word": "the",
+   "start": 2.383,
+   "end": 2.452,
+   "line": 0
+  },
+  {
+   "word": "catch.",
+   "start": 2.487,
+   "end": 2.921,
+   "line": 0
+  },
+  {
+   "word": "You",
+   "start": 2.927,
+   "end": 3.055,
+   "line": 1
+  },
+  {
+   "word": "split",
+   "start": 3.124,
+   "end": 3.333,
+   "line": 1
+  },
+  {
+   "word": "a",
+   "start": 3.368,
+   "end": 3.391,
+   "line": 1
+  },
+  {
+   "word": "purchase",
+   "start": 3.438,
+   "end": 3.763,
+   "line": 1
+  },
+  {
+   "word": "into",
+   "start": 3.798,
+   "end": 3.925,
+   "line": 1
+  },
+  {
+   "word": "four",
+   "start": 3.983,
+   "end": 4.146,
+   "line": 1
+  },
+  {
+   "word": "payments,",
+   "start": 4.192,
+   "end": 4.757,
+   "line": 1
+  },
+  {
+   "word": "and",
+   "start": 4.757,
+   "end": 4.834,
+   "line": 1
+  },
+  {
+   "word": "if",
+   "start": 4.869,
+   "end": 4.916,
+   "line": 1
+  },
+  {
+   "word": "you",
+   "start": 4.95,
+   "end": 5.02,
+   "line": 1
+  },
+  {
+   "word": "pay",
+   "start": 5.09,
+   "end": 5.217,
+   "line": 1
+  },
+  {
+   "word": "on",
+   "start": 5.264,
+   "end": 5.334,
+   "line": 1
+  },
+  {
+   "word": "time,",
+   "start": 5.392,
+   "end": 5.791,
+   "line": 1
+  },
+  {
+   "word": "there's",
+   "start": 5.791,
+   "end": 6.05,
+   "line": 1
+  },
+  {
+   "word": "usually",
+   "start": 6.119,
+   "end": 6.456,
+   "line": 1
+  },
+  {
+   "word": "no",
+   "start": 6.526,
+   "end": 6.63,
+   "line": 1
+  },
+  {
+   "word": "interest.",
+   "start": 6.7,
+   "end": 7.157,
+   "line": 1
+  },
+  {
+   "word": "But",
+   "start": 7.157,
+   "end": 7.355,
+   "line": 2
+  },
+  {
+   "word": "it",
+   "start": 7.401,
+   "end": 7.483,
+   "line": 2
+  },
+  {
+   "word": "makes",
+   "start": 7.517,
+   "end": 7.692,
+   "line": 2
+  },
+  {
+   "word": "a",
+   "start": 7.726,
+   "end": 7.761,
+   "line": 2
+  },
+  {
+   "word": "big",
+   "start": 7.842,
+   "end": 8.005,
+   "line": 2
+  },
+  {
+   "word": "price",
+   "start": 8.063,
+   "end": 8.33,
+   "line": 2
+  },
+  {
+   "word": "feel",
+   "start": 8.365,
+   "end": 8.539,
+   "line": 2
+  },
+  {
+   "word": "small.",
+   "start": 8.597,
+   "end": 8.946,
+   "line": 2
+  },
+  {
+   "word": "Seventy-five",
+   "start": 9.036,
+   "end": 9.628,
+   "line": 2
+  },
+  {
+   "word": "dollars",
+   "start": 9.663,
+   "end": 10.011,
+   "line": 2
+  },
+  {
+   "word": "feels",
+   "start": 10.069,
+   "end": 10.302,
+   "line": 2
+  },
+  {
+   "word": "easier",
+   "start": 10.395,
+   "end": 10.708,
+   "line": 2
+  },
+  {
+   "word": "than",
+   "start": 10.743,
+   "end": 10.859,
+   "line": 2
+  },
+  {
+   "word": "three",
+   "start": 10.917,
+   "end": 11.091,
+   "line": 2
+  },
+  {
+   "word": "hundred.",
+   "start": 11.126,
+   "end": 11.484,
+   "line": 2
+  },
+  {
+   "word": "So",
+   "start": 11.539,
+   "end": 11.678,
+   "line": 3
+  },
+  {
+   "word": "people",
+   "start": 11.736,
+   "end": 11.991,
+   "line": 3
+  },
+  {
+   "word": "buy",
+   "start": 12.038,
+   "end": 12.363,
+   "line": 3
+  },
+  {
+   "word": "more",
+   "start": 12.463,
+   "end": 12.707,
+   "line": 3
+  },
+  {
+   "word": "than",
+   "start": 12.73,
+   "end": 12.846,
+   "line": 3
+  },
+  {
+   "word": "they",
+   "start": 12.881,
+   "end": 12.997,
+   "line": 3
+  },
+  {
+   "word": "planned.",
+   "start": 13.043,
+   "end": 13.487,
+   "line": 3
+  },
+  {
+   "word": "Then",
+   "start": 13.502,
+   "end": 13.804,
+   "line": 4
+  },
+  {
+   "word": "the",
+   "start": 13.955,
+   "end": 14.071,
+   "line": 4
+  },
+  {
+   "word": "plans",
+   "start": 14.129,
+   "end": 14.408,
+   "line": 4
+  },
+  {
+   "word": "stack",
+   "start": 14.431,
+   "end": 14.71,
+   "line": 4
+  },
+  {
+   "word": "up.",
+   "start": 14.78,
+   "end": 14.885,
+   "line": 4
+  },
+  {
+   "word": "One",
+   "start": 14.905,
+   "end": 15.079,
+   "line": 4
+  },
+  {
+   "word": "for",
+   "start": 15.114,
+   "end": 15.207,
+   "line": 4
+  },
+  {
+   "word": "shoes,",
+   "start": 15.242,
+   "end": 15.602,
+   "line": 4
+  },
+  {
+   "word": "one",
+   "start": 15.648,
+   "end": 15.799,
+   "line": 4
+  },
+  {
+   "word": "for",
+   "start": 15.834,
+   "end": 15.938,
+   "line": 4
+  },
+  {
+   "word": "a",
+   "start": 15.985,
+   "end": 16.008,
+   "line": 4
+  },
+  {
+   "word": "phone,",
+   "start": 16.054,
+   "end": 16.437,
+   "line": 4
+  },
+  {
+   "word": "one",
+   "start": 16.53,
+   "end": 16.693,
+   "line": 4
+  },
+  {
+   "word": "for",
+   "start": 16.728,
+   "end": 16.832,
+   "line": 4
+  },
+  {
+   "word": "furniture.",
+   "start": 16.879,
+   "end": 17.354,
+   "line": 4
+  },
+  {
+   "word": "Until",
+   "start": 17.378,
+   "end": 17.668,
+   "line": 5
+  },
+  {
+   "word": "three",
+   "start": 17.715,
+   "end": 17.889,
+   "line": 5
+  },
+  {
+   "word": "payments",
+   "start": 17.935,
+   "end": 18.26,
+   "line": 5
+  },
+  {
+   "word": "are",
+   "start": 18.295,
+   "end": 18.388,
+   "line": 5
+  },
+  {
+   "word": "due",
+   "start": 18.423,
+   "end": 18.62,
+   "line": 5
+  },
+  {
+   "word": "in",
+   "start": 18.678,
+   "end": 18.759,
+   "line": 5
+  },
+  {
+   "word": "the",
+   "start": 18.794,
+   "end": 18.864,
+   "line": 5
+  },
+  {
+   "word": "same",
+   "start": 18.91,
+   "end": 19.108,
+   "line": 5
+  },
+  {
+   "word": "week.",
+   "start": 19.143,
+   "end": 19.425,
+   "line": 5
+  },
+  {
+   "word": "Miss",
+   "start": 19.463,
+   "end": 19.672,
+   "line": 5
+  },
+  {
+   "word": "one,",
+   "start": 19.742,
+   "end": 20.027,
+   "line": 5
+  },
+  {
+   "word": "and",
+   "start": 20.027,
+   "end": 20.164,
+   "line": 5
+  },
+  {
+   "word": "many",
+   "start": 20.234,
+   "end": 20.419,
+   "line": 5
+  },
+  {
+   "word": "apps",
+   "start": 20.477,
+   "end": 20.675,
+   "line": 5
+  },
+  {
+   "word": "charge",
+   "start": 20.71,
+   "end": 21.035,
+   "line": 5
+  },
+  {
+   "word": "a",
+   "start": 21.081,
+   "end": 21.139,
+   "line": 5
+  },
+  {
+   "word": "late",
+   "start": 21.255,
+   "end": 21.453,
+   "line": 5
+  },
+  {
+   "word": "fee.",
+   "start": 21.499,
+   "end": 21.786,
+   "line": 5
+  },
+  {
+   "word": "Before",
+   "start": 21.799,
+   "end": 22.101,
+   "line": 6
+  },
+  {
+   "word": "you",
+   "start": 22.148,
+   "end": 22.217,
+   "line": 6
+  },
+  {
+   "word": "split",
+   "start": 22.275,
+   "end": 22.519,
+   "line": 6
+  },
+  {
+   "word": "it,",
+   "start": 22.554,
+   "end": 22.671,
+   "line": 6
+  },
+  {
+   "word": "ask",
+   "start": 22.702,
+   "end": 22.946,
+   "line": 6
+  },
+  {
+   "word": "one",
+   "start": 23.039,
+   "end": 23.178,
+   "line": 6
+  },
+  {
+   "word": "question.",
+   "start": 23.213,
+   "end": 23.607,
+   "line": 6
+  },
+  {
+   "word": "Could",
+   "start": 23.607,
+   "end": 23.779,
+   "line": 6
+  },
+  {
+   "word": "I",
+   "start": 23.814,
+   "end": 23.837,
+   "line": 6
+  },
+  {
+   "word": "pay",
+   "start": 23.918,
+   "end": 24.058,
+   "line": 6
+  },
+  {
+   "word": "for",
+   "start": 24.116,
+   "end": 24.197,
+   "line": 6
+  },
+  {
+   "word": "this",
+   "start": 24.232,
+   "end": 24.348,
+   "line": 6
+  },
+  {
+   "word": "in",
+   "start": 24.406,
+   "end": 24.476,
+   "line": 6
+  },
+  {
+   "word": "full",
+   "start": 24.545,
+   "end": 24.743,
+   "line": 6
+  },
+  {
+   "word": "today?",
+   "start": 24.801,
+   "end": 25.231,
+   "line": 6
+  }
+ ],
+ "duration": 25.281,
+ "tightened": {
+  "max_gap": 0.18,
+  "keep_gap": 0.12
+ }
+}

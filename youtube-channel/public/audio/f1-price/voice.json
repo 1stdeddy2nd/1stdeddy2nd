@@ -1,0 +1,490 @@
+{
+ "voiceId": "iP95p4xoKVk53GoZ742B",
+ "words": [
+  {
+   "word": "Why",
+   "start": 0.0,
+   "end": 0.186,
+   "line": 0
+  },
+  {
+   "word": "does",
+   "start": 0.232,
+   "end": 0.36,
+   "line": 0
+  },
+  {
+   "word": "everything",
+   "start": 0.418,
+   "end": 0.743,
+   "line": 0
+  },
+  {
+   "word": "cost",
+   "start": 0.813,
+   "end": 1.126,
+   "line": 0
+  },
+  {
+   "word": "nine",
+   "start": 1.242,
+   "end": 1.509,
+   "line": 0
+  },
+  {
+   "word": "ninety-nine,",
+   "start": 1.556,
+   "end": 2.216,
+   "line": 0
+  },
+  {
+   "word": "instead",
+   "start": 2.246,
+   "end": 2.618,
+   "line": 0
+  },
+  {
+   "word": "of",
+   "start": 2.652,
+   "end": 2.71,
+   "line": 0
+  },
+  {
+   "word": "ten",
+   "start": 2.78,
+   "end": 2.966,
+   "line": 0
+  },
+  {
+   "word": "dollars?",
+   "start": 3.024,
+   "end": 3.585,
+   "line": 0
+  },
+  {
+   "word": "Because",
+   "start": 3.6,
+   "end": 3.879,
+   "line": 1
+  },
+  {
+   "word": "your",
+   "start": 3.914,
+   "end": 4.03,
+   "line": 1
+  },
+  {
+   "word": "brain",
+   "start": 4.065,
+   "end": 4.308,
+   "line": 1
+  },
+  {
+   "word": "reads",
+   "start": 4.378,
+   "end": 4.61,
+   "line": 1
+  },
+  {
+   "word": "prices",
+   "start": 4.668,
+   "end": 5.075,
+   "line": 1
+  },
+  {
+   "word": "from",
+   "start": 5.133,
+   "end": 5.272,
+   "line": 1
+  },
+  {
+   "word": "left",
+   "start": 5.33,
+   "end": 5.527,
+   "line": 1
+  },
+  {
+   "word": "to",
+   "start": 5.562,
+   "end": 5.632,
+   "line": 1
+  },
+  {
+   "word": "right.",
+   "start": 5.713,
+   "end": 6.069,
+   "line": 1
+  },
+  {
+   "word": "It",
+   "start": 6.099,
+   "end": 6.25,
+   "line": 2
+  },
+  {
+   "word": "sees",
+   "start": 6.308,
+   "end": 6.54,
+   "line": 2
+  },
+  {
+   "word": "the",
+   "start": 6.598,
+   "end": 6.668,
+   "line": 2
+  },
+  {
+   "word": "nine",
+   "start": 6.737,
+   "end": 6.981,
+   "line": 2
+  },
+  {
+   "word": "first,",
+   "start": 7.039,
+   "end": 7.461,
+   "line": 2
+  },
+  {
+   "word": "and",
+   "start": 7.464,
+   "end": 7.615,
+   "line": 2
+  },
+  {
+   "word": "files",
+   "start": 7.708,
+   "end": 8.103,
+   "line": 2
+  },
+  {
+   "word": "the",
+   "start": 8.161,
+   "end": 8.23,
+   "line": 2
+  },
+  {
+   "word": "price",
+   "start": 8.288,
+   "end": 8.579,
+   "line": 2
+  },
+  {
+   "word": "as",
+   "start": 8.613,
+   "end": 8.706,
+   "line": 2
+  },
+  {
+   "word": "nine-something,",
+   "start": 8.822,
+   "end": 9.519,
+   "line": 2
+  },
+  {
+   "word": "not",
+   "start": 9.542,
+   "end": 9.693,
+   "line": 2
+  },
+  {
+   "word": "ten.",
+   "start": 9.728,
+   "end": 10.059,
+   "line": 2
+  },
+  {
+   "word": "That",
+   "start": 10.067,
+   "end": 10.276,
+   "line": 3
+  },
+  {
+   "word": "one",
+   "start": 10.345,
+   "end": 10.531,
+   "line": 3
+  },
+  {
+   "word": "cent",
+   "start": 10.577,
+   "end": 10.81,
+   "line": 3
+  },
+  {
+   "word": "makes",
+   "start": 10.868,
+   "end": 11.065,
+   "line": 3
+  },
+  {
+   "word": "it",
+   "start": 11.111,
+   "end": 11.169,
+   "line": 3
+  },
+  {
+   "word": "feel",
+   "start": 11.204,
+   "end": 11.401,
+   "line": 3
+  },
+  {
+   "word": "noticeably",
+   "start": 11.483,
+   "end": 12.098,
+   "line": 3
+  },
+  {
+   "word": "cheaper.",
+   "start": 12.156,
+   "end": 12.602,
+   "line": 3
+  },
+  {
+   "word": "Researchers",
+   "start": 12.659,
+   "end": 13.194,
+   "line": 3
+  },
+  {
+   "word": "call",
+   "start": 13.252,
+   "end": 13.414,
+   "line": 3
+  },
+  {
+   "word": "it",
+   "start": 13.461,
+   "end": 13.519,
+   "line": 3
+  },
+  {
+   "word": "the",
+   "start": 13.565,
+   "end": 13.658,
+   "line": 3
+  },
+  {
+   "word": "left-digit",
+   "start": 13.774,
+   "end": 14.366,
+   "line": 3
+  },
+  {
+   "word": "effect.",
+   "start": 14.413,
+   "end": 14.822,
+   "line": 3
+  },
+  {
+   "word": "It",
+   "start": 14.842,
+   "end": 14.981,
+   "line": 4
+  },
+  {
+   "word": "works",
+   "start": 15.028,
+   "end": 15.248,
+   "line": 4
+  },
+  {
+   "word": "so",
+   "start": 15.283,
+   "end": 15.445,
+   "line": 4
+  },
+  {
+   "word": "well",
+   "start": 15.515,
+   "end": 15.701,
+   "line": 4
+  },
+  {
+   "word": "that",
+   "start": 15.747,
+   "end": 15.875,
+   "line": 4
+  },
+  {
+   "word": "stores",
+   "start": 15.945,
+   "end": 16.374,
+   "line": 4
+  },
+  {
+   "word": "use",
+   "start": 16.456,
+   "end": 16.653,
+   "line": 4
+  },
+  {
+   "word": "it",
+   "start": 16.699,
+   "end": 16.757,
+   "line": 4
+  },
+  {
+   "word": "everywhere.",
+   "start": 16.804,
+   "end": 17.364,
+   "line": 4
+  },
+  {
+   "word": "Nine",
+   "start": 17.418,
+   "end": 17.72,
+   "line": 4
+  },
+  {
+   "word": "ninety-nine.",
+   "start": 17.766,
+   "end": 18.479,
+   "line": 4
+  },
+  {
+   "word": "Nineteen",
+   "start": 18.58,
+   "end": 19.23,
+   "line": 4
+  },
+  {
+   "word": "ninety-nine.",
+   "start": 19.311,
+   "end": 20.113,
+   "line": 4
+  },
+  {
+   "word": "Forty-nine",
+   "start": 20.224,
+   "end": 21.013,
+   "line": 4
+  },
+  {
+   "word": "ninety-nine.",
+   "start": 21.094,
+   "end": 21.959,
+   "line": 4
+  },
+  {
+   "word": "So",
+   "start": 22.026,
+   "end": 22.211,
+   "line": 5
+  },
+  {
+   "word": "next",
+   "start": 22.293,
+   "end": 22.478,
+   "line": 5
+  },
+  {
+   "word": "time,",
+   "start": 22.513,
+   "end": 22.896,
+   "line": 5
+  },
+  {
+   "word": "round",
+   "start": 23.053,
+   "end": 23.355,
+   "line": 5
+  },
+  {
+   "word": "it",
+   "start": 23.413,
+   "end": 23.482,
+   "line": 5
+  },
+  {
+   "word": "up",
+   "start": 23.529,
+   "end": 23.645,
+   "line": 5
+  },
+  {
+   "word": "in",
+   "start": 23.691,
+   "end": 23.749,
+   "line": 5
+  },
+  {
+   "word": "your",
+   "start": 23.808,
+   "end": 23.912,
+   "line": 5
+  },
+  {
+   "word": "head.",
+   "start": 23.958,
+   "end": 24.244,
+   "line": 5
+  },
+  {
+   "word": "Nine",
+   "start": 24.311,
+   "end": 24.636,
+   "line": 5
+  },
+  {
+   "word": "ninety-nine",
+   "start": 24.683,
+   "end": 25.287,
+   "line": 5
+  },
+  {
+   "word": "is",
+   "start": 25.333,
+   "end": 25.438,
+   "line": 5
+  },
+  {
+   "word": "ten",
+   "start": 25.496,
+   "end": 25.693,
+   "line": 5
+  },
+  {
+   "word": "dollars.",
+   "start": 25.751,
+   "end": 26.259,
+   "line": 5
+  },
+  {
+   "word": "And",
+   "start": 26.267,
+   "end": 26.429,
+   "line": 6
+  },
+  {
+   "word": "forty-nine",
+   "start": 26.522,
+   "end": 26.975,
+   "line": 6
+  },
+  {
+   "word": "ninety-nine?",
+   "start": 27.01,
+   "end": 27.509,
+   "line": 6
+  },
+  {
+   "word": "That's",
+   "start": 27.532,
+   "end": 27.753,
+   "line": 6
+  },
+  {
+   "word": "fifty.",
+   "start": 27.869,
+   "end": 28.67,
+   "line": 6
+  }
+ ],
+ "duration": 28.72,
+ "tightened": {
+  "max_gap": 0.18,
+  "keep_gap": 0.12
+ }
+}

@@ -8,8 +8,9 @@
     "render:ep1": "remotion render src/index.ts Ep01 out/ep01-first-job.mp4",
     "check:ep1": "tsx scripts/check-episode.ts",
     "qa": "scripts/qa.sh out/ep01-first-job.mp4",
-    "voice:short01": "NODE_USE_ENV_PROXY=1 tsx scripts/voice.ts",
-    "render:short01": "remotion render src/index.ts Short01 out/short01.mp4"
+    "voice:short01": "NODE_USE_ENV_PROXY=1 tsx scripts/voice.ts short01",
+    "render:short01": "remotion render src/index.ts Short01 out/short01.mp4",
+    "voice": "NODE_USE_ENV_PROXY=1 tsx scripts/voice.ts"
   },
   "dependencies": {
     "@fontsource/caveat": "^5.3.0",

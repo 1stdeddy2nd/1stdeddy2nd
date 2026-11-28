@@ -6,6 +6,8 @@ import { FPS, HEIGHT, timeline, WIDTH } from "./timing";
 import { EpisodeVideo } from "./Video";
 import { StyleDemo } from "./StyleDemo";
 import { Short01, SHORT01_FRAMES } from "./shorts/Short01";
+import { timeShort } from "./shorts/engine";
+import { NICHE_SHORTS, NicheShort } from "./shorts/niche";
 
 const episodes = [ep01];
 
@@ -27,6 +29,9 @@ export const Root: React.FC = () => (
       <Composition key={v} id={`Style${v}`} component={StyleDemo} durationInFrames={300} fps={FPS} width={WIDTH} height={HEIGHT} defaultProps={{ variant: v }} />
     ))}
     <Composition id="Short01" component={Short01} durationInFrames={SHORT01_FRAMES} fps={FPS} width={1080} height={1920} />
+    {NICHE_SHORTS.map((def) => (
+      <Composition key={def.id} id={`Short-${def.id}`} component={NicheShort} durationInFrames={timeShort(def).total} fps={FPS} width={1080} height={1920} defaultProps={{ id: def.id }} />
+    ))}
     <Still id="KitCast" component={CastSheet} width={WIDTH} height={HEIGHT} />
     <Still id="KitMoods" component={MoodSheet} width={WIDTH} height={HEIGHT} />
     <Still id="KitPlaces" component={PlacesSheet} width={WIDTH} height={HEIGHT} />

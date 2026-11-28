@@ -1,0 +1,464 @@
+/**
+ * One test Short per channel niche:
+ *  A3 (survival)  "Why can't you drink the ocean?"
+ *  B1 (money)     "This coffee costs $172,000"
+ *  C2 (how life works) "Why is the milk always at the back?"
+ * Every one opens on its strongest image and ends on the frame it started with (loop).
+ */
+import React from "react";
+import { useCurrentFrame } from "remotion";
+import oceanVoice from "../../public/audio/a3-ocean/voice.json";
+import coffeeVoice from "../../public/audio/b1-coffee/voice.json";
+import milkVoice from "../../public/audio/c2-milk/voice.json";
+import { Actor, Sweat, WBubble } from "./kit";
+import { ShortVideo, type Line, type ShortDef, type VoiceData } from "./engine";
+import {
+  Basket,
+  CAFE,
+  Cafe,
+  CountUp,
+  Counter,
+  Cup,
+  DataBg,
+  Glass,
+  GrowthPanel,
+  Jar,
+  Kidneys,
+  Milk,
+  OCEAN,
+  Ocean,
+  PriceTag,
+  Raft,
+  Receipt,
+  STORE,
+  Store,
+  Truck,
+  WaterMeter,
+} from "./worlds";
+
+/* ============ A3: Why can't you drink the ocean? ============ */
+const R = OCEAN.raft;
+const G = OCEAN.ground;
+const OnRaft: React.FC<{ expr?: any; pose?: any; children?: React.ReactNode; sweat?: boolean }> = ({ expr = "tired", pose = "idle", children, sweat = true }) => (
+  <>
+    <Ocean />
+    <Raft />
+    <Actor who="leo" x={R} y={G} expr={expr} pose={pose}>
+      {children}
+    </Actor>
+    {sweat && <Sweat x={R + 80} y={G - 520} />}
+  </>
+);
+
+const oceanLines: Line[] = [
+  {
+    text: "Surrounded by water, dying of thirst.",
+    shots: [{ cam: { x: R, y: G - 430, z: 2.3 }, to: { x: R, y: 560, z: 0.38 }, draw: () => <OnRaft /> }],
+  },
+  {
+    text: "Why can't you just drink the ocean?",
+    shots: [
+      {
+        cam: { x: R + 80, y: 560, z: 1.0 },
+        label: "WHY NOT?",
+        draw: () => (
+          <OnRaft expr="worried" pose="think">
+            <WBubble x={70} y={-560} lines={["Just drink it?"]} thought size={46} at={6} />
+          </OnRaft>
+        ),
+      },
+    ],
+  },
+  {
+    text: "Seawater is about three and a half percent salt.",
+    shots: [
+      {
+        cam: { x: R, y: 520, z: 1.25 },
+        label: "3.5% SALT",
+        draw: () => (
+          <>
+            <Ocean />
+            <Glass x={R} y={760} salt={34} grow label="SEAWATER" />
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    text: "Your kidneys have to flush that salt out,",
+    shots: [
+      {
+        cam: { x: R, y: 570, z: 1.3 },
+        label: "KIDNEYS",
+        draw: () => (
+          <OnRaft expr="worried" sweat={false}>
+            <Kidneys />
+          </OnRaft>
+        ),
+      },
+    ],
+  },
+  {
+    text: "but they can only make urine that's less salty than seawater.",
+    shots: [
+      {
+        cam: { x: 1200, y: 620, z: 1.0 },
+        draw: () => {
+          const f = useCurrentFrame();
+          return (
+            <>
+              <DataBg />
+              <Glass x={1040} y={640} salt={34} label="SEAWATER" labelColor="#fff" />
+              <Glass x={1360} y={640} salt={14} label="URINE" color="#ffd166" labelColor="#fff" />
+              <text x={1200} y={640} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={110} fill="#ffcf5a" opacity={f > 20 ? 1 : 0} transform="translate(0 -120)">
+                &gt;
+              </text>
+              <text x={1200} y={230} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={52} fill="#fff">
+                SALTIER THAN
+              </text>
+              <text x={1200} y={290} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={52} fill="#fff">
+                YOU CAN MAKE
+              </text>
+            </>
+          );
+        },
+      },
+    ],
+  },
+  {
+    text: "So to get rid of the salt from one cup, your body has to spend more water than the cup gave you.",
+    shots: [
+      {
+        cam: { x: R + 100, y: 560, z: 1.0 },
+        label: "+1 CUP IN",
+        draw: ({ d }) => (
+          <>
+            <OnRaft expr="neutral" pose="think" sweat={false}>
+              <Cup x={86} y={-318} s={0.32} />
+            </OnRaft>
+            <WaterMeter x={R + 255} y={900} from={0.6} to={0.7} dur={d} />
+          </>
+        ),
+      },
+      {
+        w: 1.3,
+        cam: { x: R + 100, y: 560, z: 1.0 },
+        label: "MORE THAN 1 CUP OUT",
+        draw: ({ d }) => (
+          <>
+            <OnRaft expr="worried" />
+            <WaterMeter x={R + 255} y={900} from={0.7} to={0.45} dur={d} />
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    text: "Every sip makes you more dehydrated.",
+    shots: [
+      {
+        cam: { x: R + 100, y: 560, z: 1.0 },
+        shake: 10,
+        draw: ({ d }) => (
+          <>
+            <OnRaft expr="tired" pose="slump" />
+            <WaterMeter x={R + 255} y={900} from={0.45} to={0.12} dur={d} />
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    text: "The more you drink, the thirstier you get.",
+    // ends on the same close-up the video opens with, so the loop is seamless
+    shots: [{ cam: { x: R, y: 560, z: 0.38 }, to: { x: R, y: G - 430, z: 2.3 }, draw: () => <OnRaft /> }],
+  },
+];
+
+/* ============ B1: This coffee costs $172,000 ============ */
+const C = CAFE.counter;
+const CafeScene: React.FC<{ leo?: any; children?: React.ReactNode; sam?: boolean }> = ({ leo, children, sam = true }) => (
+  <>
+    <Cafe />
+    {sam && <Actor who="coworker" x={CAFE.barista} expr="happy" facing="left" />}
+    <Counter />
+    {leo && <Actor who="leo" x={CAFE.leo} y={1050} {...leo} />}
+    {children}
+  </>
+);
+const BIG = "$172,391";
+
+const coffeeLines: Line[] = [
+  {
+    text: "This coffee costs a hundred and seventy-two thousand dollars.",
+    shots: [
+      {
+        cam: { x: C, y: 560, z: 1.05 },
+        shake: 12,
+        draw: () => (
+          <CafeScene sam={false}>
+            <Cup x={C} y={770} s={1.7} />
+            <PriceTag x={C} y={330} text={BIG} at={3} />
+          </CafeScene>
+        ),
+      },
+    ],
+  },
+  {
+    text: "Here's how.",
+    shots: [
+      {
+        cam: { x: 1150, y: 600, z: 0.85 },
+        draw: () => (
+          <CafeScene leo={{ expr: "shocked", pose: "idle" }}>
+            <Cup x={1060} y={770} s={0.7} />
+          </CafeScene>
+        ),
+      },
+    ],
+  },
+  {
+    text: "Five dollars a day is about eighteen hundred dollars a year.",
+    shots: [
+      {
+        cam: { x: C, y: 560, z: 1.1 },
+        label: "EVERY DAY",
+        draw: () => (
+          <CafeScene sam={false}>
+            <Cup x={C} y={770} s={1.4} />
+            <PriceTag x={C} y={380} text="$5" />
+          </CafeScene>
+        ),
+      },
+      {
+        w: 1.3,
+        cam: { x: 1200, y: 540, z: 1.0 },
+        bg: "#0d1124",
+        draw: ({ d }) => (
+          <>
+            <DataBg />
+            <CountUp x={1200} y={560} from={5} to={1825} prefix="$" size={170} dur={Math.round(d * 0.7)} caption="PER YEAR" />
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    text: "Now imagine investing that instead, every year, for thirty years, at a seven percent average return.",
+    shots: [
+      {
+        cam: { x: 1170, y: 560, z: 1.0 },
+        label: "7% A YEAR",
+        draw: ({ d }) => (
+          <>
+            <DataBg />
+            <Actor who="leo" x={1000} expr="determined" pose="present" />
+            <Jar x={1330} y={860} dur={d} />
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    text: "You'd put in about fifty-five thousand dollars.",
+    shots: [
+      {
+        cam: { x: 1200, y: 540, z: 1.0 },
+        draw: ({ d }) => (
+          <>
+            <DataBg />
+            <CountUp x={1200} y={560} to={54750} prefix="$" size={118} color="#ffffff" dur={Math.round(d * 0.7)} caption="YOU PUT IN" />
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    text: "But compound growth turns it into over a hundred and seventy thousand.",
+    shots: [{ cam: { x: 1200, y: 560, z: 0.88 }, draw: ({ d }) => (<><DataBg /><GrowthPanel x={1200} y={580} dur={d} /></>) }],
+  },
+  {
+    text: "So the real price of a daily coffee isn't five dollars.",
+    shots: [
+      {
+        cam: { x: C, y: 560, z: 1.1 },
+        draw: () => (
+          <CafeScene sam={false}>
+            <Cup x={C} y={770} s={1.4} />
+            <PriceTag x={C} y={380} text="$5" strike={30} />
+          </CafeScene>
+        ),
+      },
+    ],
+  },
+  {
+    text: "It's what that five dollars could have become.",
+    shots: [
+      {
+        cam: { x: C, y: 560, z: 1.05 },
+        draw: () => (
+          <CafeScene sam={false}>
+            <Cup x={C} y={770} s={1.7} />
+            <PriceTag x={C} y={330} text={BIG} at={8} />
+          </CafeScene>
+        ),
+      },
+    ],
+  },
+];
+
+/* ============ C2: Why is the milk always at the back? ============ */
+const M = STORE.milk;
+const milkLines: Line[] = [
+  {
+    text: "Why is the milk always at the very back of the supermarket?",
+    shots: [
+      {
+        cam: { x: 420, y: 560, z: 1.0 },
+        to: { x: M, y: 520, z: 1.0 },
+        draw: () => (
+          <>
+            <Store glowMilk />
+            <Actor who="leo" x={330} expr="worried" pose="think" />
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    text: "There are two reasons, and one is sneaky.",
+    shots: [
+      {
+        cam: { x: 520, y: 600, z: 1.05 },
+        label: "2 REASONS",
+        draw: () => (
+          <>
+            <Store />
+            <Actor who="leo" x={520} expr="determined" pose="shrug" />
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    text: "The practical one: milk arrives by truck at the back, and goes straight into the big fridges there.",
+    shots: [
+      {
+        cam: { x: 3380, y: 640, z: 0.85 },
+        label: "#1 PRACTICAL",
+        draw: () => (
+          <>
+            <Store />
+            <Truck x={3480} y={1040} />
+          </>
+        ),
+      },
+      {
+        w: 1.2,
+        cam: { x: 3300, y: 560, z: 0.95 },
+        draw: ({ d }) => (
+          <>
+            <Store />
+            <Actor who="coworker" x={3560} to={3330} start={0} end={Math.round(d * 0.8)} facing="left" pose="present" expr="happy">
+              <g transform="translate(-130 -300)">
+                <Milk x={0} y={0} s={0.9} />
+                <Milk x={50} y={0} s={0.9} />
+              </g>
+            </Actor>
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    text: "The sneaky one: almost everyone needs milk.",
+    shots: [
+      {
+        cam: { x: 2000, y: 600, z: 0.62 },
+        to: { x: 2400, y: 600, z: 0.62 },
+        label: "#2 SNEAKY",
+        draw: ({ d }) => (
+          <>
+            <Store glowMilk />
+            {(
+              [
+                ["extraA", 1100],
+                ["boss", 1450],
+                ["extraB", 1800],
+                ["extraC", 2150],
+                ["leo", 2500],
+              ] as const
+            ).map(([who, x]) => (
+              <Actor key={who} who={who} x={x} to={x + 500} start={0} end={d} expr="neutral" />
+            ))}
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    text: "So to get it, you walk past everything else.",
+    shots: [
+      {
+        cam: { x: 500, y: 600, z: 0.95 },
+        to: { x: 1500, y: 600, z: 0.95 },
+        draw: ({ d }) => (
+          <>
+            <Store />
+            <Actor who="leo" x={500} to={1500} start={0} end={d} expr="neutral">
+              <Basket items={0} />
+            </Actor>
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    text: "Snacks. Offers. Things you didn't plan to buy.",
+    shots: [
+      {
+        cam: { x: 1500, y: 600, z: 1.05 },
+        to: { x: 2500, y: 600, z: 1.05 },
+        draw: ({ d }) => (
+          <>
+            <Store />
+            <Actor who="leo" x={1500} to={2500} start={0} end={d} expr="happy">
+              <Basket items={9} at={6} every={Math.max(10, Math.round(d / 10))} />
+            </Actor>
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    text: "You came in for one thing, and you leave with ten.",
+    shots: [
+      {
+        cam: { x: 3000, y: 560, z: 0.95 },
+        to: { x: M, y: 520, z: 1.0 },
+        draw: ({ d }) => (
+          <>
+            <Store glowMilk />
+            <Actor who="leo" x={2950} expr="worried">
+              <Basket items={10} every={1} />
+            </Actor>
+            <Receipt x={3250} y={250} dur={d} />
+          </>
+        ),
+      },
+    ],
+  },
+];
+
+export const NICHE_SHORTS: ShortDef[] = [
+  { id: "a3-ocean", lines: oceanLines, voice: oceanVoice as VoiceData, bg: "#023047" },
+  { id: "b1-coffee", lines: coffeeLines, voice: coffeeVoice as VoiceData, bg: "#4a3428" },
+  { id: "c2-milk", lines: milkLines, voice: milkVoice as VoiceData, bg: "#eef3f7" },
+];
+
+/** Composition component: takes only the id, because Remotion serializes props to JSON (functions would be lost). */
+export const NicheShort: React.FC<{ id: string }> = ({ id }) => {
+  const def = NICHE_SHORTS.find((d) => d.id === id);
+  if (!def) throw new Error(`Unknown short ${id}`);
+  return <ShortVideo def={def} />;
+};

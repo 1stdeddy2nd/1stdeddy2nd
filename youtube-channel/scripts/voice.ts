@@ -2,20 +2,24 @@
  * Generate the voice-over for a Short with ElevenLabs, including per-word timings.
  * The API key is injected by the environment's network proxy, so no key lives in code.
  *
- * Usage: npx tsx scripts/voice.ts <voiceId>
- * Writes public/audio/short01/voice.mp3 and voice.json
+ * Usage: npx tsx scripts/voice.ts <shortId> <voiceId>
+ * Writes public/audio/<shortId>/voice.mp3 and voice.json
  */
 import fs from "node:fs";
 import path from "node:path";
 import { SHORT01_LINES } from "../src/shorts/Short01";
+import { NICHE_SHORTS } from "../src/shorts/niche";
 
-const voiceId = process.argv[2];
-if (!voiceId) throw new Error("Usage: npx tsx scripts/voice.ts <voiceId>");
-const outDir = path.join("public", "audio", "short01");
+// Usage: npx tsx scripts/voice.ts <shortId> <voiceId>   (shortId: short01, a3-ocean, b1-coffee, c2-milk)
+const [shortId, voiceId] = process.argv.slice(2);
+if (!shortId || !voiceId) throw new Error("Usage: npx tsx scripts/voice.ts <shortId> <voiceId>");
+const LINES = shortId === "short01" ? SHORT01_LINES : NICHE_SHORTS.find((s) => s.id === shortId)?.lines;
+if (!LINES) throw new Error(`Unknown short ${shortId}`);
+const outDir = path.join("public", "audio", shortId);
 fs.mkdirSync(outDir, { recursive: true });
 
 // Lines are joined with a space so the voice reads them as one natural take.
-const texts = SHORT01_LINES.map((l) => l.text);
+const texts = LINES.map((l) => l.text);
 const full = texts.join(" ");
 
 async function main() {

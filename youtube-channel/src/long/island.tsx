@@ -490,9 +490,12 @@ export const Campfire: React.FC<{ x: number; y?: number; smoke?: boolean; s?: nu
 };
 
 /** Opened green coconut. */
-export const Coconut: React.FC<{ x: number; y: number; s?: number; open?: boolean }> = ({ x, y, s = 1, open }) => (
+export const Coconut: React.FC<{ x: number; y: number; s?: number; open?: boolean; dry?: boolean }> = ({ x, y, s = 1, open, dry }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <ellipse cx={0} cy={0} rx={70} ry={60} fill="#80b918" stroke={INK} strokeWidth={6} />
+    <ellipse cx={0} cy={0} rx={70} ry={60} fill={dry ? "#9c6644" : "#80b918"} stroke={INK} strokeWidth={6} />
+    {/* an old fallen coconut: brown husk, fibers pulled loose for tinder */}
+    {dry && [-40, -15, 10, 35].map((dx, k) => <path key={k} d={`M ${dx} -50 q ${8 - k * 4} 50 ${dx / 3} 100`} fill="none" stroke="#6f4518" strokeWidth={4} strokeLinecap="round" />)}
+    {dry && [0, 1, 2, 3, 4].map((k) => <path key={`f${k}`} d={`M ${50 + k * 6} ${-20 + k * 8} q ${30 + k * 6} ${-10 + k * 4} ${60 + k * 10} ${10 + k * 6}`} fill="none" stroke="#c9a66b" strokeWidth={4} strokeLinecap="round" />)}
     {open && <path d="M -32 -50 L -22 -62 L -10 -52 L 0 -64 L 12 -53 L 24 -62 L 32 -50 Q 0 -36 -32 -50 Z" fill="#f8f9fa" stroke={INK} strokeWidth={4} strokeLinejoin="round" />}
     {open && <ellipse cx={0} cy={-52} rx={16} ry={6} fill="#5c4033" />}
     {open && <path d="M 96 40 Q 92 0 128 -6 Q 168 -4 166 40 Z" fill="#8d99ae" stroke={INK} strokeWidth={5} strokeLinejoin="round" />}

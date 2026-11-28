@@ -34,6 +34,11 @@ function armAngles(pose: Pose, t: number): [number, number, number, number] {
   switch (pose) {
     case "cheer":
       return [150 + s * 8, 15, 150 - s * 8, 15];
+    case "swim": {
+      // front crawl seen from the front: one arm reaches overhead while the other pulls through the water
+      const k = Math.sin(t / 8);
+      return [95 + k * 75, 20, 95 - k * 75, 20];
+    }
     case "wave":
       return [140, 25 + Math.sin(t / 5) * 25, 14, -8];
     case "point":
@@ -444,7 +449,7 @@ export const PersonFigure: React.FC<{
         </>
       )}
     </g>
-    {sleep &&
+    {sleep && expr === "asleep" &&
       [0, 1, 2].map((k) => {
         const p = ((t * 0.6 + k * 40) % 120) / 120;
         return (

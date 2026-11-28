@@ -41,6 +41,7 @@ import {
   Rain,
   ShoppingList,
   SolarStill,
+  BackDock,
 } from "./worlds";
 
 /* ============ A3: Why can't you drink the ocean? ============ */
@@ -483,14 +484,9 @@ const milkLines: Line[] = [
     text: "The practical one: milk arrives by truck at the back, and goes straight into the big fridges there.",
     shots: [
       {
-        cam: { x: 3380, y: 640, z: 0.85 },
+        cam: { x: 3420, y: 640, z: 0.72 },
         label: "#1 PRACTICAL",
-        draw: () => (
-          <>
-            <Store />
-            <Truck x={3480} y={1040} />
-          </>
-        ),
+        draw: ({ d }) => <BackDock d={d} />,
       },
       {
         w: 1.2,
@@ -519,17 +515,20 @@ const milkLines: Line[] = [
         draw: ({ d }) => (
           <>
             <Store glowMilk />
+            {/* shoppers from all over the store heading for the dairy at different paces; one already walking back with milk */}
             {(
               [
-                ["extraA", 1100],
-                ["boss", 1450],
-                ["extraB", 1800],
-                ["extraC", 2150],
-                ["leo", 2500],
+                ["extraA", 700, 2700, 0, 1.0],
+                ["boss", 1500, 2850, 0.15, 0.9],
+                ["extraB", 2100, 2950, 0.05, 0.7],
+                ["leo", 1050, 2400, 0.3, 1.0],
               ] as const
-            ).map(([who, x]) => (
-              <Actor key={who} who={who} x={x} to={x + 500} start={0} end={d} expr="neutral" />
+            ).map(([who, x, to, s0, s1]) => (
+              <Actor key={who} who={who} x={x} to={to} start={Math.round(d * s0)} end={Math.round(d * s1)} expr="neutral" />
             ))}
+            <Actor who="extraC" x={3000} to={1900} start={0} end={d} facing="left" expr="happy">
+              <g transform="translate(-95 -170)"><Milk x={0} y={0} s={0.7} /></g>
+            </Actor>
           </>
         ),
       },
@@ -591,8 +590,8 @@ const milkLines: Line[] = [
     text: "And it's not just milk. Bread and eggs are often near the back too.",
     shots: [
       {
-        cam: { x: 2600, y: 560, z: 0.8 },
-        to: { x: 3100, y: 560, z: 0.8 },
+        cam: { x: 3150, y: 560, z: 0.8 },
+        to: { x: 3800, y: 560, z: 0.8 },
         label: "ALSO AT THE BACK",
         draw: () => <Store glowMilk />,
       },
@@ -607,6 +606,9 @@ const milkLines: Line[] = [
         draw: () => (
           <>
             <Store />
+            {/* cashier behind the till, a customer being served, Leo waiting next to the candy */}
+            <Actor who="extraB" x={1480} y={880} scale={1.1} expr="happy" facing="left" />
+            <Actor who="extraA" x={1080} expr="neutral" facing="right" />
             <Actor who="leo" x={690} expr="happy" pose="think">
               <Basket items={6} every={1} />
             </Actor>
@@ -637,7 +639,7 @@ const milkLines: Line[] = [
   },
   {
     text: "Now you know why the milk is always at the back.",
-    shots: [{ cam: { x: 420, y: 560, z: 1.0 }, to: { x: M, y: 520, z: 1.0 }, draw: () => (<><Store glowMilk /><Actor who="leo" x={330} expr="happy" pose="wave" /></>) }],
+    shots: [{ cam: { x: 1500, y: 600, z: 0.95 }, to: { x: 700, y: 600, z: 0.95 }, draw: ({ d }) => (<><Store /><Actor who="leo" x={1600} to={600} start={0} end={d} expr="happy" facing="left"><g transform="translate(-95 -170)"><Milk x={0} y={0} s={0.7} /></g><ShoppingList /></Actor></>) }],
   },
 ];
 

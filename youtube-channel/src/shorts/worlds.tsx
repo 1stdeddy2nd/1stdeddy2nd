@@ -2,6 +2,7 @@
 import React from "react";
 import { Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { INK } from "../components/Person";
+import { Actor } from "./kit";
 
 const GOLD = "#ffcf5a";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -305,9 +306,33 @@ export const Store: React.FC<{ glowMilk?: boolean }> = ({ glowMilk }) => {
       {[0, 1].map((r) =>
         Array.from({ length: 6 }).map((_, k) => <Milk key={`${r}-${k}`} x={STORE.milk - 200 + k * 80} y={420 + r * 200} s={0.8} />)
       )}
+      {/* eggs and bread, also kept toward the back */}
+      <rect x={3720} y={300} width={300} height={420} rx={10} fill="#fff3d6" stroke={INK} strokeWidth={6} />
+      <rect x={3720} y={250} width={300} height={56} rx={8} fill="#e9a23b" />
+      <text {...txt(38, "#fff")} x={3870} y={292}>EGGS</text>
+      {[0, 1, 2].map((r) =>
+        [0, 1].map((k) => (
+          <g key={`e${r}${k}`} transform={`translate(${3760 + k * 130} ${360 + r * 120})`}>
+            <rect x={0} y={0} width={110} height={70} rx={8} fill="#c9a66b" stroke={INK} strokeWidth={4} />
+            {[0, 1, 2].map((c) => <ellipse key={c} cx={20 + c * 35} cy={20} rx={14} ry={11} fill="#fff8ee" stroke={INK} strokeWidth={2} />)}
+          </g>
+        ))
+      )}
+      <rect x={4060} y={300} width={380} height={420} rx={10} fill="#f8f9fa" stroke={INK} strokeWidth={6} />
+      <rect x={4060} y={250} width={380} height={56} rx={8} fill="#9c6644" />
+      <text {...txt(38, "#fff")} x={4250} y={292}>BREAD</text>
+      {[0, 1, 2].map((r) =>
+        [0, 1, 2].map((k) => (
+          <g key={`b${r}${k}`} transform={`translate(${4120 + k * 120} ${400 + r * 120})`}>
+            <ellipse cx={0} cy={0} rx={50} ry={30} fill="#d4a373" stroke={INK} strokeWidth={4} />
+            {[-20, 0, 20].map((c) => <line key={c} x1={c - 6} y1={-16} x2={c + 6} y2={-2} stroke="#9c6644" strokeWidth={4} />)}
+          </g>
+        ))
+      )}
       {/* back door */}
       <rect x={STORE.door - 90} y={300} width={180} height={420} fill="#6c757d" stroke={INK} strokeWidth={6} />
       <text {...txt(30, "#fff")} x={STORE.door} y={360}>STAFF</text>
+      <text {...txt(22, "#fff")} x={STORE.door} y={392}>DELIVERIES</text>
     </g>
   );
 };
@@ -505,3 +530,46 @@ export const ShoppingList: React.FC = () => (
     <text x={0} y={0} textAnchor="middle" fontFamily="Caveat" fontWeight={700} fontSize={44} fill={INK}>☐ milk</text>
   </g>
 );
+
+/** Behind the store: the loading dock where the milk truck backs in, straight next to the dairy cold room. */
+export const BackDock: React.FC<{ d: number }> = ({ d }) => {
+  const f = useCurrentFrame();
+  const back = interpolate(f, [0, d * 0.45], [900, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const walk = interpolate(f, [d * 0.45, d], [0, 1], clamp);
+  return (
+    <g>
+      <rect x={2400} y={-400} width={2600} height={900} fill="#bde0fe" />
+      <rect x={2400} y={500} width={2600} height={1200} fill="#adb5bd" />
+      {/* back wall of the store */}
+      <rect x={2600} y={60} width={1300} height={660} fill="#c9a27a" stroke={INK} strokeWidth={7} />
+      {Array.from({ length: 12 }).map((_, i) => <line key={i} x1={2600} y1={110 + i * 52} x2={3900} y2={110 + i * 52} stroke="#a47148" strokeWidth={3} />)}
+      <rect x={2950} y={0} width={420} height={70} rx={10} fill="#0077b6" stroke={INK} strokeWidth={6} />
+      <text {...txt(40, "#fff")} x={3160} y={50}>DELIVERIES</text>
+      {/* open roll-up door, cold room with milk crates inside */}
+      <rect x={2900} y={230} width={520} height={490} fill="#caf0f8" stroke={INK} strokeWidth={7} />
+      <rect x={2900} y={200} width={520} height={44} fill="#6c757d" stroke={INK} strokeWidth={5} />
+      {[0, 1].map((r) => [0, 1, 2].map((k) => (
+        <g key={`c${r}${k}`} transform={`translate(${2960 + k * 150} ${560 - r * 140})`}>
+          <rect x={0} y={0} width={120} height={110} rx={6} fill="#1d4e89" stroke={INK} strokeWidth={4} />
+          {[0, 1, 2].map((m) => <Milk key={m} x={22 + m * 38} y={60} s={0.45} />)}
+        </g>
+      )))}
+      <rect x={2860} y={720} width={600} height={60} fill="#6c757d" stroke={INK} strokeWidth={6} />
+      {/* the milk truck reversing up to the dock */}
+      <g transform={`translate(${back} 0)`}>
+        <Truck x={3850} y={1060} />
+      </g>
+      {/* a worker wheeling a crate in */}
+      {walk > 0 && (
+        <g transform={`translate(${3700 - walk * 420} 0)`}>
+          <Actor who="coworker" x={0} y={1000} expr="happy" facing="left" pose="present">
+            <g transform="translate(-220 -300)">
+              <rect x={-60} y={-40} width={120} height={100} rx={6} fill="#1d4e89" stroke={INK} strokeWidth={4} />
+              {[0, 1, 2].map((m) => <Milk key={m} x={-38 + m * 38} y={20} s={0.45} />)}
+            </g>
+          </Actor>
+        </g>
+      )}
+    </g>
+  );
+};

@@ -9,11 +9,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { SHORT01_LINES } from "../src/shorts/Short01";
 import { NICHE_SHORTS } from "../src/shorts/niche";
+import { EP02 } from "../src/long/ep02";
+import { EP03 } from "../src/long/ep03";
+import { EP04, S04_TRAP } from "../src/long/ep04";
 
 // Usage: npx tsx scripts/voice.ts <shortId> <voiceId>   (shortId: short01, a3-ocean, b1-coffee, c2-milk)
 const [shortId, voiceId] = process.argv.slice(2);
 if (!shortId || !voiceId) throw new Error("Usage: npx tsx scripts/voice.ts <shortId> <voiceId>");
-const LINES = shortId === "short01" ? SHORT01_LINES : NICHE_SHORTS.find((s) => s.id === shortId)?.lines;
+const LINES = shortId === "short01" ? SHORT01_LINES : [...NICHE_SHORTS, EP02, EP03, EP04, S04_TRAP].find((s) => s.id === shortId)?.lines;
 if (!LINES) throw new Error(`Unknown short ${shortId}`);
 const outDir = path.join("public", "audio", shortId);
 fs.mkdirSync(outDir, { recursive: true });

@@ -1,0 +1,534 @@
+{
+ "voiceId": "iP95p4xoKVk53GoZ742B",
+ "words": [
+  {
+   "word": "This",
+   "start": 0,
+   "end": 0.221,
+   "line": 0
+  },
+  {
+   "word": "circle",
+   "start": 0.279,
+   "end": 0.604,
+   "line": 0
+  },
+  {
+   "word": "of",
+   "start": 0.639,
+   "end": 0.697,
+   "line": 0
+  },
+  {
+   "word": "rocks",
+   "start": 0.778,
+   "end": 1.149,
+   "line": 0
+  },
+  {
+   "word": "catches",
+   "start": 1.591,
+   "end": 1.997,
+   "line": 0
+  },
+  {
+   "word": "fish",
+   "start": 2.09,
+   "end": 2.357,
+   "line": 0
+  },
+  {
+   "word": "while",
+   "start": 2.403,
+   "end": 2.554,
+   "line": 0
+  },
+  {
+   "word": "you",
+   "start": 2.589,
+   "end": 2.659,
+   "line": 0
+  },
+  {
+   "word": "sleep.",
+   "start": 2.705,
+   "end": 3.135,
+   "line": 0
+  },
+  {
+   "word": "It's",
+   "start": 3.738,
+   "end": 3.924,
+   "line": 1
+  },
+  {
+   "word": "called",
+   "start": 3.959,
+   "end": 4.145,
+   "line": 1
+  },
+  {
+   "word": "a",
+   "start": 4.168,
+   "end": 4.191,
+   "line": 1
+  },
+  {
+   "word": "tidal",
+   "start": 4.272,
+   "end": 4.644,
+   "line": 1
+  },
+  {
+   "word": "fish",
+   "start": 4.714,
+   "end": 4.934,
+   "line": 1
+  },
+  {
+   "word": "trap,",
+   "start": 4.981,
+   "end": 5.433,
+   "line": 1
+  },
+  {
+   "word": "and",
+   "start": 5.759,
+   "end": 5.886,
+   "line": 1
+  },
+  {
+   "word": "people",
+   "start": 5.921,
+   "end": 6.118,
+   "line": 1
+  },
+  {
+   "word": "have",
+   "start": 6.142,
+   "end": 6.235,
+   "line": 1
+  },
+  {
+   "word": "used",
+   "start": 6.281,
+   "end": 6.432,
+   "line": 1
+  },
+  {
+   "word": "them",
+   "start": 6.455,
+   "end": 6.571,
+   "line": 1
+  },
+  {
+   "word": "for",
+   "start": 6.618,
+   "end": 6.711,
+   "line": 1
+  },
+  {
+   "word": "thousands",
+   "start": 6.792,
+   "end": 7.291,
+   "line": 1
+  },
+  {
+   "word": "of",
+   "start": 7.326,
+   "end": 7.384,
+   "line": 1
+  },
+  {
+   "word": "years.",
+   "start": 7.442,
+   "end": 7.883,
+   "line": 1
+  },
+  {
+   "word": "Pile",
+   "start": 8.394,
+   "end": 8.696,
+   "line": 2
+  },
+  {
+   "word": "stones",
+   "start": 8.731,
+   "end": 9.067,
+   "line": 2
+  },
+  {
+   "word": "into",
+   "start": 9.114,
+   "end": 9.265,
+   "line": 2
+  },
+  {
+   "word": "a",
+   "start": 9.334,
+   "end": 9.369,
+   "line": 2
+  },
+  {
+   "word": "half",
+   "start": 9.451,
+   "end": 9.648,
+   "line": 2
+  },
+  {
+   "word": "circle",
+   "start": 9.706,
+   "end": 10.043,
+   "line": 2
+  },
+  {
+   "word": "in",
+   "start": 10.077,
+   "end": 10.147,
+   "line": 2
+  },
+  {
+   "word": "shallow",
+   "start": 10.228,
+   "end": 10.577,
+   "line": 2
+  },
+  {
+   "word": "water.",
+   "start": 10.623,
+   "end": 11.076,
+   "line": 2
+  },
+  {
+   "word": "At",
+   "start": 11.68,
+   "end": 11.807,
+   "line": 3
+  },
+  {
+   "word": "high",
+   "start": 11.865,
+   "end": 12.016,
+   "line": 3
+  },
+  {
+   "word": "tide,",
+   "start": 12.051,
+   "end": 12.574,
+   "line": 3
+  },
+  {
+   "word": "the",
+   "start": 12.783,
+   "end": 12.899,
+   "line": 3
+  },
+  {
+   "word": "sea",
+   "start": 12.957,
+   "end": 13.119,
+   "line": 3
+  },
+  {
+   "word": "covers",
+   "start": 13.166,
+   "end": 13.444,
+   "line": 3
+  },
+  {
+   "word": "the",
+   "start": 13.491,
+   "end": 13.56,
+   "line": 3
+  },
+  {
+   "word": "wall,",
+   "start": 13.607,
+   "end": 14.141,
+   "line": 3
+  },
+  {
+   "word": "and",
+   "start": 14.385,
+   "end": 14.524,
+   "line": 3
+  },
+  {
+   "word": "fish",
+   "start": 14.617,
+   "end": 14.837,
+   "line": 3
+  },
+  {
+   "word": "swim",
+   "start": 14.907,
+   "end": 15.197,
+   "line": 3
+  },
+  {
+   "word": "in",
+   "start": 15.267,
+   "end": 15.325,
+   "line": 3
+  },
+  {
+   "word": "to",
+   "start": 15.383,
+   "end": 15.441,
+   "line": 3
+  },
+  {
+   "word": "feed.",
+   "start": 15.511,
+   "end": 15.998,
+   "line": 3
+  },
+  {
+   "word": "When",
+   "start": 16.509,
+   "end": 16.683,
+   "line": 4
+  },
+  {
+   "word": "the",
+   "start": 16.718,
+   "end": 16.788,
+   "line": 4
+  },
+  {
+   "word": "tide",
+   "start": 16.823,
+   "end": 17.043,
+   "line": 4
+  },
+  {
+   "word": "goes",
+   "start": 17.078,
+   "end": 17.241,
+   "line": 4
+  },
+  {
+   "word": "out,",
+   "start": 17.299,
+   "end": 17.728,
+   "line": 4
+  },
+  {
+   "word": "the",
+   "start": 18.007,
+   "end": 18.111,
+   "line": 4
+  },
+  {
+   "word": "water",
+   "start": 18.17,
+   "end": 18.46,
+   "line": 4
+  },
+  {
+   "word": "drains",
+   "start": 18.506,
+   "end": 18.785,
+   "line": 4
+  },
+  {
+   "word": "through",
+   "start": 18.808,
+   "end": 18.994,
+   "line": 4
+  },
+  {
+   "word": "the",
+   "start": 19.017,
+   "end": 19.087,
+   "line": 4
+  },
+  {
+   "word": "gaps,",
+   "start": 19.122,
+   "end": 19.748,
+   "line": 4
+  },
+  {
+   "word": "and",
+   "start": 19.841,
+   "end": 19.981,
+   "line": 4
+  },
+  {
+   "word": "the",
+   "start": 20.015,
+   "end": 20.085,
+   "line": 4
+  },
+  {
+   "word": "fish",
+   "start": 20.155,
+   "end": 20.375,
+   "line": 4
+  },
+  {
+   "word": "stay",
+   "start": 20.422,
+   "end": 20.631,
+   "line": 4
+  },
+  {
+   "word": "behind.",
+   "start": 20.7,
+   "end": 21.304,
+   "line": 4
+  },
+  {
+   "word": "Many",
+   "start": 22.117,
+   "end": 22.349,
+   "line": 5
+  },
+  {
+   "word": "beaches",
+   "start": 22.396,
+   "end": 22.744,
+   "line": 5
+  },
+  {
+   "word": "get",
+   "start": 22.802,
+   "end": 22.941,
+   "line": 5
+  },
+  {
+   "word": "two",
+   "start": 22.976,
+   "end": 23.15,
+   "line": 5
+  },
+  {
+   "word": "high",
+   "start": 23.243,
+   "end": 23.417,
+   "line": 5
+  },
+  {
+   "word": "tides",
+   "start": 23.464,
+   "end": 23.777,
+   "line": 5
+  },
+  {
+   "word": "a",
+   "start": 23.824,
+   "end": 23.847,
+   "line": 5
+  },
+  {
+   "word": "day.",
+   "start": 23.905,
+   "end": 24.3,
+   "line": 5
+  },
+  {
+   "word": "That's",
+   "start": 24.903,
+   "end": 25.182,
+   "line": 5
+  },
+  {
+   "word": "two",
+   "start": 25.24,
+   "end": 25.403,
+   "line": 5
+  },
+  {
+   "word": "catches",
+   "start": 25.472,
+   "end": 25.867,
+   "line": 5
+  },
+  {
+   "word": "a",
+   "start": 25.937,
+   "end": 25.971,
+   "line": 5
+  },
+  {
+   "word": "day,",
+   "start": 26.029,
+   "end": 26.413,
+   "line": 5
+  },
+  {
+   "word": "without",
+   "start": 26.529,
+   "end": 26.865,
+   "line": 5
+  },
+  {
+   "word": "a",
+   "start": 26.9,
+   "end": 26.923,
+   "line": 5
+  },
+  {
+   "word": "fishing",
+   "start": 26.981,
+   "end": 27.295,
+   "line": 5
+  },
+  {
+   "word": "rod.",
+   "start": 27.353,
+   "end": 27.794,
+   "line": 5
+  },
+  {
+   "word": "A",
+   "start": 28.491,
+   "end": 28.572,
+   "line": 6
+  },
+  {
+   "word": "food",
+   "start": 28.688,
+   "end": 28.944,
+   "line": 6
+  },
+  {
+   "word": "loop",
+   "start": 29.002,
+   "end": 29.176,
+   "line": 6
+  },
+  {
+   "word": "the",
+   "start": 29.234,
+   "end": 29.315,
+   "line": 6
+  },
+  {
+   "word": "ocean",
+   "start": 29.385,
+   "end": 29.64,
+   "line": 6
+  },
+  {
+   "word": "refills",
+   "start": 29.71,
+   "end": 30.174,
+   "line": 6
+  },
+  {
+   "word": "for",
+   "start": 30.232,
+   "end": 30.418,
+   "line": 6
+  },
+  {
+   "word": "you.",
+   "start": 30.499,
+   "end": 30.975,
+   "line": 6
+  }
+ ],
+ "duration": 30.975
+}

@@ -308,9 +308,8 @@ function LeoHead({ look, hair, shirt, behind, front }: { look: LeoLook; hair: st
   if (front)
     return (
       <g>
-        <path d="M -62 -286 Q 0 -250 62 -286" fill="none" stroke={INK} strokeWidth={12} strokeLinecap="round" />
-        <rect x={-84} y={-306} width={34} height={46} rx={14} fill="#e63946" stroke={INK} strokeWidth={5} />
-        <rect x={50} y={-306} width={34} height={46} rx={14} fill="#e63946" stroke={INK} strokeWidth={5} />
+        <rect x={-86} y={-300} width={34} height={46} rx={14} fill="#e63946" stroke={INK} strokeWidth={5} transform="rotate(-12 -69 -277)" />
+        <rect x={52} y={-300} width={34} height={46} rx={14} fill="#e63946" stroke={INK} strokeWidth={5} transform="rotate(12 69 -277)" />
       </g>
     );
   return (
@@ -356,6 +355,10 @@ export const PersonFigure: React.FC<{
       {leg(-1, -legSwing)}
       {leg(1, legSwing)}
       <g transform={`rotate(${slump ? 6 : 0} 0 -150)`}>
+        {/* headphone band runs behind the neck, so it is drawn before the torso and head */}
+        {who === "leo" && leoLook === "headphones" && (
+          <path d="M -66 -276 Q -70 -318 0 -322 Q 70 -318 66 -276" fill="none" stroke={INK} strokeWidth={13} strokeLinecap="round" />
+        )}
         {/* torso */}
         <rect x={-56} y={-292} width={112} height={160} rx={52} fill={look.shirt} stroke={INK} strokeWidth={5} />
         {who === "leo" && <path d="M -20 -290 L 0 -262 L 20 -290 Z" fill={look.accent} stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />}

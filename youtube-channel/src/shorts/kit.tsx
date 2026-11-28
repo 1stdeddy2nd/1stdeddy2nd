@@ -4,7 +4,7 @@
  */
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { INK, PersonFigure } from "../components/Person";
+import { INK, LeoLook, PersonFigure } from "../components/Person";
 import type { Expression, Pose, Who } from "../types";
 
 export const SW = 1080;
@@ -47,8 +47,10 @@ export const Actor: React.FC<{
   start?: number;
   end?: number;
   pop?: boolean;
+  /** Alternative main-character look (only applies to who="leo"). */
+  look?: LeoLook;
   children?: React.ReactNode;
-}> = ({ who, x, y = 1000, expr = "neutral", pose = "idle", facing = "right", scale = 1.25, to, start = 0, end = 30, pop, children }) => {
+}> = ({ who, x, y = 1000, expr = "neutral", pose = "idle", facing = "right", scale = 1.25, to, start = 0, end = 30, pop, look, children }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const px = to === undefined ? x : interpolate(f, [start, end], [x, to], { ...clamp, easing: Easing.inOut(Easing.quad) });
@@ -58,7 +60,7 @@ export const Actor: React.FC<{
   return (
     <g transform={`translate(${px} ${y})`}>
       <g transform={`scale(${scale * sc * flip} ${scale * sc})`}>
-        <PersonFigure who={who} expr={expr} pose={moving && pose === "idle" ? "walk" : pose} t={f} />
+        <PersonFigure who={who} expr={expr} pose={moving && pose === "idle" ? "walk" : pose} t={f} leoLook={look} />
       </g>
       {children}
     </g>

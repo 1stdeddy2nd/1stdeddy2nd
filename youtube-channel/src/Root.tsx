@@ -10,6 +10,7 @@ import { timeShort } from "./shorts/engine";
 import { NICHE_SHORTS, NicheShort } from "./shorts/niche";
 import { EP02, Ep02Video } from "./long/ep02";
 import { EP03, Ep03Video } from "./long/ep03";
+import { EP04, Ep04Video, S04_TRAP, TrapShort } from "./long/ep04";
 import { CatchphrasePreview } from "./shorts/CatchphrasePreview";
 import { LeoOptions } from "./LeoOptions";
 
@@ -38,6 +39,8 @@ export const Root: React.FC = () => (
     ))}
     <Composition id="LeoOptions" component={LeoOptions} durationInFrames={300} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="CatchphrasePreview" component={CatchphrasePreview} durationInFrames={300} fps={FPS} width={1080} height={1920} />
+    <Composition id="Ep04" component={Ep04Video} durationInFrames={timeShort(EP04).total} fps={FPS} width={WIDTH} height={HEIGHT} />
+    <Composition id="Short-s04-trap" component={TrapShort} durationInFrames={timeShort(S04_TRAP).total} fps={FPS} width={1080} height={1920} />
     <Composition id="Ep03" component={Ep03Video} durationInFrames={timeShort(EP03).total} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="Ep02" component={Ep02Video} durationInFrames={timeShort(EP02).total} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Still id="KitCast" component={CastSheet} width={WIDTH} height={HEIGHT} />

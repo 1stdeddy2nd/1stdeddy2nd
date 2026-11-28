@@ -1,0 +1,325 @@
+/**
+ * Long story video with a new lead, Kai (headphones look):
+ * "Kai Was Stranded on an Island. Here's How He Survived 60 Days."
+ * Story arc: hook → wrong instinct → peak mistake (tide floods the shelter, "Nobody told me!") → water → fire
+ * → a food loop (tidal fish trap) → low point (ship passes) → signals → rescue.
+ *
+ * Fact notes:
+ *  - Rule of threes is a rough teaching guide (script says "about"/"around").
+ *  - The seaweed/debris line marks roughly how far the last high tide reached.
+ *  - Many coasts get two high tides a day; heights vary (spring/neap).
+ *  - Seawater makes dehydration worse (kidneys need more water than it provides).
+ *  - Coconut water hydrates, but large amounts can upset the stomach.
+ *  - Friction fire is hard without practice.
+ *  - Tidal stone fish traps are an ancient technique used in many cultures.
+ *  - Three fires/three signals = widely recognized distress signal; green leaves make thick white smoke.
+ */
+import React from "react";
+import { AbsoluteFill, useCurrentFrame, interpolate } from "remotion";
+import voice from "../../public/audio/ep04/voice.json";
+import { Actor, SpeedLines, Sweat, WBubble } from "../shorts/kit";
+import { ShortVideo, type Line, type ShortDef, type VoiceData } from "../shorts/engine";
+import { Bucket, DataBg, Glass, SolarStill } from "../shorts/worlds";
+import { NobodyToldMe } from "../shorts/CatchphrasePreview";
+import { ThreeCards } from "./props";
+import { Confetti } from "./story";
+import { Campfire, Coconut, DayCounter, FishTrap, ISLE, Island, PalmTree, Shelter, Ship, SOS, Tally, ThreeFires } from "./island";
+
+const DARK = "#0d1124";
+const K = (p: Omit<React.ComponentProps<typeof Actor>, "who">) => <Actor who="leo" look="headphones" {...p} />;
+const wideIsle = { x: 1350, y: 540, z: 0.8 };
+const Dark: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <>
+    <DataBg />
+    {children}
+  </>
+);
+const TideCycle: React.FC<{ d: number; cycles?: number; x?: number }> = ({ d, cycles = 1, x = 600 }) => {
+  const f = useCurrentFrame();
+  const tide = 0.5 - 0.5 * Math.cos((f / d) * Math.PI * 2 * cycles);
+  return (
+    <>
+      <Island tide={tide} />
+      <FishTrap x={x} tide={tide} fish={Math.round(1 + tide * 4)} />
+    </>
+  );
+};
+
+const LINES: Line[] = [
+  /* ================= HOOK ================= */
+  { text: "Day one. Kai woke up on a beach he'd never seen before.", shots: [{ cam: { x: 1150, y: 520, z: 2.2 }, to: { x: 1300, y: 540, z: 0.7 }, draw: () => (<><Island /><K x={1150} expr="shocked" /></>) }] },
+  {
+    text: "No phone signal. No boat. Just sand, palm trees, and the sea in every direction.",
+    shots: [
+      { cam: { x: 1150, y: 480, z: 1.8 }, draw: () => (<><Island /><K x={1150} expr="worried" pose="phone" /><WBubble x={1350} y={210} lines={["No signal..."]} thought size={50} at={6} /></>) },
+      { cam: { x: 900, y: 540, z: 0.55 }, to: { x: 1700, y: 540, z: 0.55 }, draw: () => (<><Island /><K x={1150} expr="worried" scale={0.9} /></>) },
+    ],
+  },
+  { text: "His headphones still worked. Nothing else did.", shots: [{ cam: { x: 1150, y: 440, z: 2.4 }, draw: () => (<><Island /><K x={1150} expr="tired" /></>) }] },
+  {
+    text: "Most people in his position make the same deadly mistake in the first few hours. Kai almost did too.",
+    shots: [{ cam: wideIsle, label: "DAY 1", draw: () => (<><Island /><K x={1150} expr="neutral" pose="think" /><DayCounter x={1700} y={260} day={1} /></>) }],
+  },
+  { text: "This is how he survived sixty days.", shots: [{ cam: { x: 1350, y: 540, z: 0.8 }, to: { x: 1350, y: 540, z: 0.6 }, bg: DARK, draw: () => (<><Island night /><Campfire x={1650} y={980} /><K x={1400} expr="determined" /></>) }] },
+
+  /* ================= ACT 1: WRONG INSTINCT ================= */
+  {
+    text: "The boat trip was supposed to last one afternoon. Then a sudden storm flipped the small boat, and Kai swam for what felt like hours.",
+    shots: [
+      { cam: { x: 900, y: 540, z: 0.9 }, shake: 8, draw: () => (<><Island stormy tide={0.4} /><K x={1000} to={1250} start={0} end={120} expr="tired" /></>) },
+      { cam: { x: 1250, y: 470, z: 1.7 }, draw: () => (<><Island stormy tide={0.4} /><K x={1250} expr="tired" pose="slump" /><Sweat x={1330} y={420} /></>) },
+    ],
+  },
+  { text: "Now he was hungry, thirsty, and scared. His first instinct was to look for food.", shots: [{ cam: { x: 1250, y: 480, z: 1.5 }, draw: () => (<><Island /><K x={1250} expr="worried" pose="think" /><WBubble x={1450} y={200} lines={["Food first?"]} thought size={50} at={6} /></>) }] },
+  { text: "That instinct is wrong. Survival instructors teach a rough guide called the rule of threes.", shots: [{ cam: { x: 1200, y: 540, z: 1 }, bg: DARK, label: "THE RULE OF THREES", draw: ({ d }) => (<Dark><ThreeCards dur={d * 2} /></Dark>) }] },
+  {
+    text: "In bad weather, you can die in about three hours without shelter. About three days without water. But around three weeks without food.",
+    shots: [{ cam: { x: 1200, y: 540, z: 1 }, bg: DARK, draw: ({ d }) => (<Dark><ThreeCards dur={d} /></Dark>) }],
+  },
+  { text: "So Kai's real job wasn't food. It was shelter first, then water.", shots: [{ cam: wideIsle, label: "SHELTER → WATER → FOOD", draw: () => (<><Island /><K x={1250} expr="determined" pose="point" /></>) }] },
+
+  /* ================= ACT 2: THE PEAK MISTAKE ================= */
+  {
+    text: "He found long sticks and palm leaves, and built a lean-to right by the water, where the sand was flat and soft.",
+    shots: [
+      { cam: { x: 1150, y: 560, z: 1.0 }, draw: ({ d }) => (<><Island tide={0.1} /><K x={2000} to={1300} start={0} end={Math.round(d * 0.6)} expr="determined" pose="present" /></>) },
+      {
+        cam: { x: 1150, y: 560, z: 1.0 },
+        draw: ({ d }) => {
+          const f = useCurrentFrame();
+          return (<><Island tide={0.1} /><Shelter x={1080} y={980} build={interpolate(f, [0, d * 0.8], [0, 1])} /><K x={1330} expr="happy" pose="type" /></>);
+        },
+      },
+    ],
+  },
+  { text: "It looked perfect. He watched the sunset from it, feeling proud.", shots: [{ cam: { x: 1150, y: 540, z: 0.9 }, draw: () => (<><Island tide={0.15} /><Shelter x={1080} y={980} /><K x={1330} expr="happy" pose="cheer" /></>) }] },
+  {
+    text: "At two in the morning, Kai woke up soaking wet.",
+    shots: [{ cam: { x: 1150, y: 520, z: 1.2 }, shake: 10, label: "2:00 AM", draw: () => (<><Island night tide={0.85} /><Shelter x={1080} y={980} /><K x={1200} expr="shocked" /></>) }],
+  },
+  {
+    text: "The tide had come in, right through his shelter.",
+    shots: [
+      {
+        cam: { x: 1150, y: 480, z: 1.6 },
+        shake: 10,
+        overlay: () => <NobodyToldMe at={10} />,
+        draw: () => (<><Island night tide={0.95} /><Shelter x={1080} y={980} /><K x={1200} expr="shocked" pose="cheer" /></>),
+      },
+    ],
+  },
+  {
+    text: "Here's what nobody told him. Look for the line of dried seaweed and debris on the beach. That's roughly where the last high tide reached. Build well above it.",
+    shots: [
+      { cam: { x: ISLE.highTide, y: 700, z: 1.4 }, label: "THE SEAWEED LINE", draw: () => (<><Island tide={0.1} /><ellipse cx={ISLE.highTide} cy={900} rx={130} ry={240} fill="#ffcf5a" opacity={0.35} /><K x={ISLE.highTide + 230} expr="determined" pose="point" facing="left" /></>) },
+      { cam: wideIsle, label: "BUILD ABOVE IT", draw: () => (<><Island tide={0.1} /><Shelter x={ISLE.camp} y={980} /><K x={ISLE.camp + 250} expr="happy" pose="thumbsup" /></>) },
+    ],
+  },
+  {
+    text: "Many beaches get two high tides a day, and some tides reach much higher than others.",
+    shots: [{ cam: wideIsle, label: "2 HIGH TIDES A DAY", draw: ({ d }) => { const f = useCurrentFrame(); return <Island tide={0.5 - 0.5 * Math.cos((f / d) * Math.PI * 4)} />; } }],
+  },
+  {
+    text: "So the next morning, he rebuilt far up the beach, close to the trees and out of the wind.",
+    shots: [{ cam: { x: ISLE.camp, y: 560, z: 1.0 }, draw: ({ d }) => { const f = useCurrentFrame(); return (<><Island tide={0.2} /><Shelter x={ISLE.camp} y={980} build={interpolate(f, [0, d * 0.8], [0, 1])} /><K x={ISLE.camp + 250} expr="determined" pose="type" /></>); } }],
+  },
+
+  /* ================= ACT 3: WATER ================= */
+  { text: "Next, water. The sea was everywhere, but Kai knew one rule: never drink seawater.", shots: [{ cam: { x: 1000, y: 520, z: 1.2 }, label: "NEVER DRINK SEAWATER", draw: () => (<><Island tide={0.3} /><K x={1050} expr="worried" pose="think" /></>) }] },
+  {
+    text: "It's so salty that your kidneys need more water to flush the salt out than the seawater gives you. It makes you thirstier.",
+    shots: [{ cam: { x: 1200, y: 560, z: 1 }, bg: DARK, draw: () => (<Dark><Glass x={960} y={700} salt={34} label="SEAWATER" labelColor="#fff" /><Glass x={1440} y={700} salt={4} label="WHAT YOU NEED" color="#90e0ef" labelColor="#fff" /></Dark>) }],
+  },
+  {
+    text: "So he looked up instead. Green coconuts are full of water, and they were hanging right above him.",
+    shots: [{ cam: { x: 2050, y: 420, z: 1.0 }, to: { x: 2050, y: 520, z: 0.9 }, draw: () => (<><Island /><K x={1880} expr="happy" pose="point" /></>) }],
+  },
+  {
+    text: "Coconut water helped. But drinking too much can upset your stomach, so it couldn't be his only source.",
+    shots: [{ cam: { x: 1700, y: 540, z: 1.1 }, label: "IN MODERATION", draw: () => (<><Island /><K x={1600} expr="happy" /><Coconut x={1850} y={820} open /></>) }],
+  },
+  {
+    text: "When the first rain came, he caught every drop with big leaves and an old bottle that had washed ashore.",
+    shots: [{ cam: { x: 1650, y: 540, z: 1.0 }, label: "CATCH THE RAIN", draw: ({ d }) => (<><Island stormy /><Shelter x={ISLE.camp - 300} y={980} /><K x={1650} expr="happy" pose="cheer" /><Bucket x={1880} y={1000} dur={d} /></>) }],
+  },
+  { text: "Rainwater became his safest drink. And once he had fire, he could boil any water that looked questionable.", shots: [{ cam: { x: 1650, y: 520, z: 1.2 }, draw: () => (<><Island night /><Campfire x={1650} y={980} /><K x={1400} expr="determined" /></>) }] },
+
+  /* ================= ACT 4: FIRE ================= */
+  { text: "Fire was the hardest part. Rubbing sticks together looks easy in movies. It isn't.", shots: [{ cam: { x: 1650, y: 480, z: 1.6 }, label: "HARDER THAN IT LOOKS", draw: () => (<><Island /><K x={1650} expr="tired" pose="type" /><Sweat x={1730} y={430} /></>) }] },
+  {
+    text: "It took Kai three days of blisters and failed tries before the first thin wisp of smoke appeared.",
+    shots: [
+      { cam: { x: 2050, y: 500, z: 1.5 }, draw: () => (<><Island /><Tally x={2010} y={560} n={3} /></>) },
+      { cam: { x: 1650, y: 600, z: 1.6 }, draw: () => (<><Island /><Campfire x={1650} y={980} s={0.5} /><K x={1450} expr="shocked" /></>) },
+    ],
+  },
+  {
+    text: "Fire changed everything. Warmth at night, boiled water, cooked food, and a way to be seen.",
+    shots: [{ cam: { x: 1550, y: 540, z: 1.0 }, label: "FIRE = LIFE", draw: () => (<><Island night /><Shelter x={ISLE.camp + 350} y={980} /><Campfire x={1650} y={980} /><K x={1400} expr="happy" pose="cheer" /></>) }],
+  },
+
+  /* ================= ACT 5: THE FOOD LOOP ================= */
+  { text: "Now, finally, food. At low tide, Kai noticed small fish trapped in pools between the rocks.", shots: [{ cam: { x: 760, y: 760, z: 1.15 }, draw: () => (<><Island tide={0} /><FishTrap x={600} tide={0} fish={2} /><K x={1050} expr="happy" pose="point" facing="left" /></>) }] },
+  { text: "That gave him an idea people have used for thousands of years: a tidal fish trap.", shots: [{ cam: { x: 620, y: 780, z: 1.25 }, label: "TIDAL FISH TRAP", draw: () => (<><Island tide={0.1} /><FishTrap x={600} tide={0.1} fish={3} /></>) }] },
+  {
+    text: "He piled stones into a half circle in the shallow water. At high tide, the sea covers the wall, and fish swim in to feed.",
+    shots: [{ cam: { x: 620, y: 780, z: 1.25 }, label: "HIGH TIDE", draw: () => (<><Island tide={1} /><FishTrap x={600} tide={1} fish={5} /></>) }],
+  },
+  {
+    text: "When the tide goes out, the water drains through the gaps between the stones, and the fish stay behind.",
+    shots: [{ cam: { x: 700, y: 760, z: 1.1 }, label: "LOW TIDE", draw: ({ d }) => { const f = useCurrentFrame(); const tide = interpolate(f, [0, d * 0.8], [1, 0], { extrapolateRight: "clamp" }); return (<><Island tide={tide} /><FishTrap x={600} tide={tide} fish={5} /><K x={1050} expr="happy" pose="cheer" facing="left" /></>); } }],
+  },
+  {
+    text: "Two tides a day meant two chances at a meal, without fishing at all. A food loop the ocean refilled for him.",
+    shots: [{ cam: { x: 620, y: 780, z: 1.2 }, label: "A FOOD LOOP", draw: ({ d }) => <TideCycle d={d} cycles={2} /> }],
+  },
+  {
+    text: "With fish, coconuts, and crabs from the rocks, Kai finally had enough to eat. He kept one strict rule: if he didn't know a plant, he didn't eat it.",
+    shots: [
+      { cam: { x: 1550, y: 540, z: 1.1 }, draw: () => (<><Island night /><Campfire x={1650} y={980} /><K x={1400} expr="happy" pose="thumbsup" /></>) },
+      { cam: { x: 2300, y: 560, z: 1.0 }, label: "UNKNOWN PLANT? DON'T.", draw: () => (<><Island /><K x={2150} expr="determined" pose="shrug" /></>) },
+    ],
+  },
+
+  /* ================= ACT 6: LOW POINT ================= */
+  { text: "By day thirty-five, the routine was working. But being alone was getting harder than being hungry.", shots: [{ cam: { x: 1550, y: 540, z: 1.1 }, draw: () => (<><Island night /><Campfire x={1650} y={980} s={0.7} /><K x={1400} expr="sad" pose="slump" /><DayCounter x={900} y={260} day={35} /></>) }] },
+  { text: "Then, one morning, he saw a ship on the horizon.", shots: [{ cam: { x: 600, y: 520, z: 1.6 }, draw: () => (<><Island /><Ship x={500} s={0.5} /></>) }, { cam: { x: 1200, y: 460, z: 2.0 }, draw: () => (<><Island /><K x={1200} expr="shocked" /></>) }] },
+  { text: "He waved, shouted, and jumped. The ship kept going.", shots: [{ cam: { x: 900, y: 540, z: 0.9 }, draw: () => (<><Island /><Ship x={500} s={0.5} moving={1.2} /><K x={1150} expr="happy" pose="wave" /></>) }] },
+  { text: "From out there, one person on a beach is almost impossible to see.", shots: [{ cam: { x: 1200, y: 540, z: 1.3 }, to: { x: 1300, y: 540, z: 0.35 }, draw: () => (<><Island /><K x={1150} expr="sad" scale={0.9} /></>) }] },
+
+  /* ================= ACT 7: SIGNAL & RESCUE ================= */
+  { text: "So Kai stopped waiting and started signaling.", shots: [{ cam: { x: 1300, y: 500, z: 1.4 }, label: "SIGNAL", draw: () => (<><Island /><K x={1300} expr="determined" pose="point" /></>) }] },
+  {
+    text: "He spelled SOS in huge letters on the sand, using rocks and logs so the wind and tide couldn't erase it.",
+    shots: [{ cam: { x: 1550, y: 760, z: 0.75 }, label: "SOS", draw: ({ d }) => (<><Island /><SOS x={1550} y={980} dur={d} /><K x={2100} expr="determined" pose="present" /></>) }],
+  },
+  {
+    text: "Then he built three signal fires in a triangle. Three of anything, like fires or whistle blasts, is widely recognized as a call for help.",
+    shots: [{ cam: { x: 1550, y: 600, z: 0.85 }, label: "3 FIRES = HELP", draw: () => (<><Island /><ThreeFires x={1550} y={980} /><K x={2050} expr="determined" /></>) }],
+  },
+  {
+    text: "And he kept a pile of green leaves next to them. Green leaves on a fire make thick white smoke, which is much easier to spot in daylight.",
+    shots: [{ cam: { x: 1550, y: 420, z: 0.7 }, label: "GREEN LEAVES = SMOKE", draw: () => (<><Island /><Campfire x={1550} y={980} smoke s={1.3} /></>) }],
+  },
+  { text: "On day sixty, a fishing boat came close enough to see the smoke.", shots: [{ cam: { x: 900, y: 540, z: 1.0 }, draw: () => (<><Island /><Ship x={700} s={0.8} /><DayCounter x={1350} y={260} day={60} /></>) }] },
+  {
+    text: "Kai lit all three fires at once, and this time, the boat turned toward the island.",
+    shots: [
+      { cam: { x: 1550, y: 560, z: 0.85 }, draw: () => (<><Island /><ThreeFires x={1550} y={980} /><K x={2050} expr="happy" pose="cheer" /></>) },
+      { cam: { x: 900, y: 540, z: 1.0 }, draw: ({ d }) => { const f = useCurrentFrame(); return (<><Island /><Ship x={800} s={interpolate(f, [0, d], [0.8, 1.6])} /></>); } },
+    ],
+  },
+  { text: "He was going home.", shots: [{ cam: { x: 1200, y: 520, z: 1.2 }, draw: () => (<><Island /><Confetti /><K x={1200} expr="happy" pose="cheer" /></>) }] },
+
+  /* ================= OUTRO ================= */
+  {
+    text: "Kai survived because he learned the right order: shelter, water, fire, food, and signal. And because he fixed his mistakes fast.",
+    shots: [{ cam: { x: 1200, y: 540, z: 1 }, bg: DARK, label: "SHELTER · WATER · FIRE · FOOD · SIGNAL", draw: () => (<Dark><K x={1200} expr="determined" pose="thumbsup" /></Dark>) }],
+  },
+  {
+    text: "Which mistake would you have made first? Tell me in the comments, and subscribe for Kai's next adventure.",
+    shots: [
+      {
+        cam: { x: 1200, y: 540, z: 1 },
+        bg: DARK,
+        label: "SUBSCRIBE",
+        draw: () => (
+          <Dark>
+            <K x={700} expr="happy" pose="wave" />
+            <rect x={1050} y={330} width={900} height={500} rx={30} fill="none" stroke="#ffffff66" strokeWidth={6} strokeDasharray="24 16" />
+            <text x={1500} y={600} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={56} fill="#aab0d0">NEXT VIDEO</text>
+          </Dark>
+        ),
+      },
+    ],
+  },
+];
+
+function insertAfter(after: string, line: Line) {
+  const j = LINES.findIndex((l) => l.text.startsWith(after));
+  if (j < 0) throw new Error(`anchor not found: ${after}`);
+  LINES.splice(j + 1, 0, line);
+}
+insertAfter("This is how he survived sixty days.", {
+  text: "And the mistake that almost ended it on the very first night.",
+  shots: [{ cam: { x: 1150, y: 500, z: 1.4 }, shake: 6, draw: () => (<><Island night tide={0.9} /><Shelter x={1080} y={980} /></>) }],
+});
+insertAfter("Now he was hungry, thirsty, and scared.", {
+  text: "He walked the beach for an hour looking for fruit, sweating out water he had no way to replace.",
+  shots: [{ cam: { x: 1500, y: 540, z: 0.9 }, to: { x: 2000, y: 540, z: 0.9 }, draw: ({ d }) => (<><Island /><K x={1300} to={2200} start={0} end={d} expr="tired"><Sweat x={90} y={-560} /></K></>) }],
+});
+insertAfter("In bad weather, you can die in about three hours", {
+  text: "Why shelter first? Because being cold and wet can lead to hypothermia, even on a tropical island. Wet skin loses heat much faster than dry skin, especially in wind.",
+  shots: [{ cam: { x: 1250, y: 480, z: 1.5 }, label: "HYPOTHERMIA", draw: () => (<><Island night stormy /><K x={1250} expr="tired" pose="slump" /></>) }],
+});
+insertAfter("So the next morning, he rebuilt far up the beach", {
+  text: "He also made a bed of dry leaves, so he wasn't lying on bare sand. The ground pulls heat out of your body all night long.",
+  shots: [{ cam: { x: ISLE.camp, y: 560, z: 1.3 }, label: "INSULATE FROM THE GROUND", draw: () => (<><Island night tide={0.2} /><Shelter x={ISLE.camp} y={980} /><K x={ISLE.camp + 250} expr="happy" pose="thumbsup" /></>) }],
+});
+insertAfter("Rainwater became his safest drink.", {
+  text: "And he sipped water throughout the day instead of waiting to feel thirsty. In the heat, thirst can lag behind what your body actually needs.",
+  shots: [{ cam: { x: 1700, y: 480, z: 1.6 }, label: "SIP, DON'T WAIT", draw: () => (<><Island /><K x={1700} expr="determined" pose="think" /></>) }],
+});
+insertAfter("Fire was the hardest part.", {
+  text: "He learned that the secret isn't strength. It's dry material. Coconut husk fibers, dead grass, and tiny dry twigs catch a spark far more easily than green wood.",
+  shots: [{ cam: { x: 1650, y: 600, z: 1.5 }, label: "DRY TINDER", draw: () => (<><Island /><Coconut x={1500} y={960} s={0.7} /><K x={1750} expr="determined" pose="present" /></>) }],
+});
+insertAfter("Fire changed everything.", {
+  text: "So he never let it die again. At night, he covered the glowing embers with ash to keep them alive until morning.",
+  shots: [{ cam: { x: 1650, y: 600, z: 1.6 }, label: "KEEP THE EMBERS", draw: () => (<><Island night /><Campfire x={1650} y={980} s={0.5} /><K x={1450} expr="happy" pose="type" /></>) }],
+});
+insertAfter("With fish, coconuts, and crabs", {
+  text: "And he cooked every fish all the way through. Raw seafood can carry parasites and bacteria, and getting sick out there, with no doctor, could be deadly.",
+  shots: [{ cam: { x: 1600, y: 560, z: 1.3 }, label: "COOK IT THROUGH", draw: () => (<><Island night /><Campfire x={1650} y={980} /><K x={1400} expr="determined" pose="present" /></>) }],
+});
+insertAfter("By day thirty-five", {
+  text: "He talked to himself, gave names to the crabs, and scratched a mark on the palm tree every morning, just to keep track of the days.",
+  shots: [{ cam: { x: 2120, y: 500, z: 1.3 }, draw: () => (<><Island /><Tally x={2010} y={480} n={35} /><K x={1850} expr="tired" pose="type" /></>) }],
+});
+insertAfter("He talked to himself", {
+  text: "Survival experts say mindset matters as much as skills. A daily routine, small goals, and a reason to keep going help people last far longer.",
+  shots: [{ cam: { x: 1200, y: 540, z: 1 }, bg: DARK, label: "MINDSET MATTERS", draw: () => (<Dark><K x={1200} expr="determined" pose="present" /></Dark>) }],
+});
+insertAfter("Kai lit all three fires at once", {
+  text: "The crew said later they had spotted the smoke from miles away. Without those fires, they would have sailed right past.",
+  shots: [{ cam: { x: 1500, y: 420, z: 0.6 }, draw: () => (<><Island /><ThreeFires x={1550} y={980} /><Ship x={700} s={1.2} /></>) }],
+});
+
+insertAfter("The tide had come in, right through his shelter.", {
+  text: "He spent the rest of that night shivering on a rock, waiting for the sun to come up.",
+  shots: [{ cam: { x: 1900, y: 560, z: 1.4 }, draw: () => (<><Island night tide={0.9} /><K x={1900} expr="sad" pose="slump" /></>) }],
+});
+insertAfter("And he sipped water throughout the day", {
+  text: "On dry days with no rain, he built a simple solar still. The sun heats seawater under a cover, fresh water condenses on it and drips into a cup, and the salt stays behind.",
+  shots: [{ cam: { x: 1200, y: 500, z: 1.0 }, label: "SOLAR STILL", draw: () => (<><Island /><SolarStill x={1200} y={720} /></>) }],
+});
+insertAfter("He was going home.", {
+  text: "Back home, he was thinner, sunburned, and exhausted. But he was alive, because he did things in the right order.",
+  shots: [{ cam: { x: 1200, y: 480, z: 1.6 }, bg: DARK, draw: () => (<Dark><K x={1200} expr="happy" /></Dark>) }],
+});
+
+export const EP04: ShortDef = { id: "ep04", lines: LINES, voice: voice as VoiceData, bg: "#48cae4", landscape: true };
+export const Ep04Video: React.FC = () => (
+  <AbsoluteFill>
+    <ShortVideo def={EP04} />
+  </AbsoluteFill>
+);
+
+/* ================= RELATED SHORT: the tidal fish trap ================= */
+import trapVoice from "../../public/audio/s04-trap/voice.json";
+
+const TRAP_LINES: Line[] = [
+  { text: "This circle of rocks catches fish while you sleep.", shots: [{ cam: { x: 620, y: 1000, z: 0.72 }, to: { x: 620, y: 1000, z: 0.85 }, draw: () => (<><Island tide={0} /><FishTrap x={600} tide={0} fish={5} /></>) }] },
+  { text: "It's called a tidal fish trap, and people have used them for thousands of years.", shots: [{ cam: { x: 620, y: 1000, z: 0.72 }, label: "TIDAL FISH TRAP", draw: () => (<><Island tide={0.1} /><FishTrap x={600} tide={0.1} fish={3} /><K x={1050} expr="happy" pose="point" facing="left" /></>) }] },
+  { text: "Pile stones into a half circle in shallow water.", shots: [{ cam: { x: 620, y: 1000, z: 0.72 }, draw: () => (<><Island tide={0.1} /><FishTrap x={600} tide={0.1} fish={0} /></>) }] },
+  { text: "At high tide, the sea covers the wall, and fish swim in to feed.", shots: [{ cam: { x: 620, y: 1000, z: 0.72 }, label: "HIGH TIDE", draw: () => (<><Island tide={1} /><FishTrap x={600} tide={1} fish={5} /></>) }] },
+  {
+    text: "When the tide goes out, the water drains through the gaps, and the fish stay behind.",
+    shots: [{ cam: { x: 620, y: 1000, z: 0.72 }, label: "LOW TIDE", draw: ({ d }) => { const f = useCurrentFrame(); const tide = interpolate(f, [0, d * 0.8], [1, 0], { extrapolateRight: "clamp" }); return (<><Island tide={tide} /><FishTrap x={600} tide={tide} fish={5} /></>); } }],
+  },
+  { text: "Many beaches get two high tides a day. That's two catches a day, without a fishing rod.", shots: [{ cam: { x: 620, y: 1000, z: 0.72 }, label: "2 CATCHES A DAY", draw: ({ d }) => <TideCycle d={d} cycles={2} /> }] },
+  { text: "A food loop the ocean refills for you.", shots: [{ cam: { x: 620, y: 1000, z: 0.72 }, to: { x: 620, y: 1000, z: 0.85 }, draw: () => (<><Island tide={0} /><FishTrap x={600} tide={0} fish={5} /><SpeedLines x={0} y={0} /></>) }] },
+];
+
+export const S04_TRAP: ShortDef = { id: "s04-trap", lines: TRAP_LINES, voice: trapVoice as VoiceData, bg: "#48cae4" };
+export const TrapShort: React.FC = () => <ShortVideo def={S04_TRAP} />;

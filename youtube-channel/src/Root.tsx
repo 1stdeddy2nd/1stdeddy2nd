@@ -3,6 +3,7 @@ import { Composition } from "remotion";
 import { ep01 } from "./episodes/ep01-first-job";
 import { FPS, HEIGHT, timeline, WIDTH } from "./timing";
 import { EpisodeVideo } from "./Video";
+import { StyleDemo } from "./StyleDemo";
 
 const episodes = [ep01];
 
@@ -19,6 +20,9 @@ export const Root: React.FC = () => (
         height={HEIGHT}
         defaultProps={{ episode: ep }}
       />
+    ))}
+    {[1, 2, 3, 4, 5].map((v) => (
+      <Composition key={v} id={`Style${v}`} component={StyleDemo} durationInFrames={300} fps={FPS} width={WIDTH} height={HEIGHT} defaultProps={{ variant: v }} />
     ))}
   </>
 );

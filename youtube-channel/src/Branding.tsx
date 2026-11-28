@@ -169,16 +169,16 @@ export const ThumbEp04C: React.FC = () => (
 export const ThumbS04: React.FC = () => (
   <AbsoluteFill style={{ background: "#48cae4" }}>
     <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute" }}>
-      <g transform="translate(-900 200) scale(1.2)">
+      <g transform="translate(-900 420) scale(1.2)">
         <TrapTopDown tide={0} enter={1} fish={8} basket />
       </g>
       {/* glow around the trapped fish */}
       
-      <g transform="translate(250 1890) scale(1.25)">
+      <g transform="translate(250 1960) scale(1.25)">
         <PersonFigure who="leo" expr="happy" pose="cheer" t={30} leoLook="headphones" />
       </g>
     </svg>
-    <div style={{ position: "absolute", left: 0, right: 0, top: 110, textAlign: "center" }}>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 290, textAlign: "center" }}>
       <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 92, color: "#fff", WebkitTextStroke: `8px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `8px 8px 0 ${INK}` }}>THIS ROCK CIRCLE</div>
       <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 128, color: GOLD, WebkitTextStroke: `10px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `10px 10px 0 ${INK}`, marginTop: 10 }}>CATCHES FISH</div>
       <div style={{ display: "inline-block", marginTop: 28, fontFamily: "Inter", fontWeight: 900, fontSize: 80, color: "#fff", background: "#e63946", border: `8px solid ${INK}`, borderRadius: 22, padding: "4px 34px", transform: "rotate(-3deg)", boxShadow: `8px 8px 0 ${INK}` }}>WHILE YOU SLEEP</div>
@@ -190,11 +190,11 @@ export const ThumbS04: React.FC = () => (
 export const ThumbA3: React.FC = () => (
   <AbsoluteFill style={{ background: "#ffe8b0" }}>
     <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute" }}>
-      <g transform="translate(-1140 300) scale(1.4)">
+      <g transform="translate(-1140 400) scale(1.4)">
         <Ocean />
         <Raft />
       </g>
-      <g transform="translate(500 1567) scale(1.95)">
+      <g transform="translate(500 1667) scale(1.95)">
         <PersonFigure who="leo" expr="worried" pose="think" t={30} />
         {/* the glass of salty seawater at his lips */}
         <g transform="translate(64 -262)">
@@ -205,12 +205,12 @@ export const ThumbA3: React.FC = () => (
         <path d="M 52 -360 q -6 14 0 20 q 6 -6 0 -20 Z" fill="#90e0ef" stroke={INK} strokeWidth={2} />
       </g>
       {/* big red "don't" mark on the glass */}
-      <g transform="translate(880 960)">
+      <g transform="translate(880 1060)">
         <circle r={95} fill="none" stroke="#e63946" strokeWidth={22} />
         <line x1={-66} y1={66} x2={66} y2={-66} stroke="#e63946" strokeWidth={22} strokeLinecap="round" />
       </g>
     </svg>
-    <div style={{ position: "absolute", left: 0, right: 0, top: 120, textAlign: "center" }}>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 290, textAlign: "center" }}>
       <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 84, color: "#fff", WebkitTextStroke: `8px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `8px 8px 0 ${INK}` }}>WATER EVERYWHERE</div>
       <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 116, color: GOLD, WebkitTextStroke: `10px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `10px 10px 0 ${INK}`, marginTop: 10 }}>CAN'T DRINK IT?</div>
       <div style={{ display: "inline-block", marginTop: 28, fontFamily: "Inter", fontWeight: 900, fontSize: 76, color: "#fff", background: "#e63946", border: `8px solid ${INK}`, borderRadius: 22, padding: "4px 34px", transform: "rotate(-3deg)", boxShadow: `8px 8px 0 ${INK}` }}>HERE'S WHY</div>
@@ -277,29 +277,29 @@ export const ThumbB1: React.FC = () => (
   <AbsoluteFill style={{ background: "linear-gradient(180deg, #6f4e37 0%, #3b2618 100%)" }}>
     <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute" }}>
       {/* cafe counter */}
-      <rect x={0} y={1330} width={1080} height={590} fill="#8d5a3b" stroke={INK} strokeWidth={8} />
-      <rect x={0} y={1310} width={1080} height={40} fill="#b07d62" stroke={INK} strokeWidth={8} />
+      <rect x={0} y={1430} width={1080} height={590} fill="#8d5a3b" stroke={INK} strokeWidth={8} />
+      <rect x={0} y={1410} width={1080} height={40} fill="#b07d62" stroke={INK} strokeWidth={8} />
       {/* the coffee */}
-      <g transform="translate(560 1320) scale(2.6)">
+      <g transform="translate(560 1420) scale(2.4)">
         <Cup x={0} y={0} />
       </g>
       {/* crossed-out $5 */}
-      <g transform="translate(190 1010) rotate(-10)">
+      <g transform="translate(190 1150) rotate(-10)">
         <rect x={-120} y={-62} width={240} height={124} rx={18} fill="#fff" stroke={INK} strokeWidth={8} />
         <text x={0} y={36} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={100} fill={INK}>$5</text>
         <line x1={-100} y1={10} x2={100} y2={-14} stroke="#e63946" strokeWidth={16} strokeLinecap="round" />
       </g>
       {/* the real price tag */}
-      <g transform="translate(600 640) rotate(-8)">
-        <path d="M -360 -95 L 300 -95 L 380 0 L 300 95 L -360 95 Z" fill="#e63946" stroke={INK} strokeWidth={10} strokeLinejoin="round" />
-        <circle cx={300} cy={0} r={18} fill="#fff" stroke={INK} strokeWidth={6} />
-        <text x={-30} y={44} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={130} fill="#fff" stroke={INK} strokeWidth={6} paintOrder="stroke">$172,391</text>
+      <g transform="translate(560 790) rotate(-8)">
+        <path d="M -330 -90 L 280 -90 L 360 0 L 280 90 L -330 90 Z" fill="#e63946" stroke={INK} strokeWidth={10} strokeLinejoin="round" />
+        <circle cx={280} cy={0} r={18} fill="#fff" stroke={INK} strokeWidth={6} />
+        <text x={-30} y={42} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={120} fill="#fff" stroke={INK} strokeWidth={6} paintOrder="stroke">$172,391</text>
       </g>
-      <g transform="translate(830 2020) scale(1.6)">
+      <g transform="translate(850 2080) scale(1.5)">
         <PersonFigure who="leo" expr="shocked" pose="idle" t={30} />
       </g>
     </svg>
-    <div style={{ position: "absolute", left: 0, right: 0, top: 120, textAlign: "center" }}>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 290, textAlign: "center" }}>
       <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 96, color: "#fff", WebkitTextStroke: `8px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `8px 8px 0 ${INK}` }}>YOUR DAILY</div>
       <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 130, color: GOLD, WebkitTextStroke: `10px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `10px 10px 0 ${INK}`, marginTop: 6 }}>COFFEE</div>
       <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 72, color: "#fff", WebkitTextStroke: `7px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `6px 6px 0 ${INK}`, marginTop: 6 }}>REALLY COSTS</div>

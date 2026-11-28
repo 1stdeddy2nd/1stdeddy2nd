@@ -27,7 +27,7 @@ export function timeShort(def: ShortDef): { lines: TimedLine[]; total: number } 
       const w = voice.words.find((x) => x.line === i);
       return w ? Math.max(0, w.start - 0.08) : 0;
     });
-    const end = (voice.duration ?? voice.words[voice.words.length - 1].end) + 0.5;
+    const end = (voice.duration ?? voice.words[voice.words.length - 1].end) + 0.3;
     return {
       lines: lines.map((l, i) => {
         const from = i === 0 ? 0 : Math.round(starts[i] * FPS);

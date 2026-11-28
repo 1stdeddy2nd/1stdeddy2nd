@@ -1,0 +1,444 @@
+{
+ "voiceId": "iP95p4xoKVk53GoZ742B",
+ "words": [
+  {
+   "word": "Why",
+   "start": 0,
+   "end": 0.244,
+   "line": 0
+  },
+  {
+   "word": "is",
+   "start": 0.302,
+   "end": 0.395,
+   "line": 0
+  },
+  {
+   "word": "the",
+   "start": 0.453,
+   "end": 0.522,
+   "line": 0
+  },
+  {
+   "word": "milk",
+   "start": 0.58,
+   "end": 0.766,
+   "line": 0
+  },
+  {
+   "word": "always",
+   "start": 0.836,
+   "end": 1.103,
+   "line": 0
+  },
+  {
+   "word": "at",
+   "start": 1.138,
+   "end": 1.207,
+   "line": 0
+  },
+  {
+   "word": "the",
+   "start": 1.242,
+   "end": 1.312,
+   "line": 0
+  },
+  {
+   "word": "very",
+   "start": 1.358,
+   "end": 1.544,
+   "line": 0
+  },
+  {
+   "word": "back",
+   "start": 1.66,
+   "end": 2.02,
+   "line": 0
+  },
+  {
+   "word": "of",
+   "start": 2.078,
+   "end": 2.136,
+   "line": 0
+  },
+  {
+   "word": "the",
+   "start": 2.194,
+   "end": 2.264,
+   "line": 0
+  },
+  {
+   "word": "supermarket?",
+   "start": 2.299,
+   "end": 3.111,
+   "line": 0
+  },
+  {
+   "word": "There",
+   "start": 3.924,
+   "end": 4.122,
+   "line": 1
+  },
+  {
+   "word": "are",
+   "start": 4.145,
+   "end": 4.272,
+   "line": 1
+  },
+  {
+   "word": "two",
+   "start": 4.307,
+   "end": 4.481,
+   "line": 1
+  },
+  {
+   "word": "reasons,",
+   "start": 4.563,
+   "end": 5.004,
+   "line": 1
+  },
+  {
+   "word": "and",
+   "start": 5.027,
+   "end": 5.143,
+   "line": 1
+  },
+  {
+   "word": "one",
+   "start": 5.224,
+   "end": 5.364,
+   "line": 1
+  },
+  {
+   "word": "is",
+   "start": 5.399,
+   "end": 5.48,
+   "line": 1
+  },
+  {
+   "word": "sneaky.",
+   "start": 5.538,
+   "end": 6.211,
+   "line": 1
+  },
+  {
+   "word": "The",
+   "start": 6.908,
+   "end": 7.036,
+   "line": 2
+  },
+  {
+   "word": "practical",
+   "start": 7.094,
+   "end": 7.57,
+   "line": 2
+  },
+  {
+   "word": "one:",
+   "start": 7.639,
+   "end": 7.941,
+   "line": 2
+  },
+  {
+   "word": "milk",
+   "start": 8.638,
+   "end": 8.928,
+   "line": 2
+  },
+  {
+   "word": "arrives",
+   "start": 8.986,
+   "end": 9.369,
+   "line": 2
+  },
+  {
+   "word": "by",
+   "start": 9.427,
+   "end": 9.601,
+   "line": 2
+  },
+  {
+   "word": "truck",
+   "start": 9.683,
+   "end": 9.938,
+   "line": 2
+  },
+  {
+   "word": "at",
+   "start": 9.985,
+   "end": 10.043,
+   "line": 2
+  },
+  {
+   "word": "the",
+   "start": 10.089,
+   "end": 10.159,
+   "line": 2
+  },
+  {
+   "word": "back,",
+   "start": 10.228,
+   "end": 10.832,
+   "line": 2
+  },
+  {
+   "word": "and",
+   "start": 11.111,
+   "end": 11.262,
+   "line": 2
+  },
+  {
+   "word": "goes",
+   "start": 11.331,
+   "end": 11.517,
+   "line": 2
+  },
+  {
+   "word": "straight",
+   "start": 11.575,
+   "end": 11.947,
+   "line": 2
+  },
+  {
+   "word": "into",
+   "start": 11.981,
+   "end": 12.144,
+   "line": 2
+  },
+  {
+   "word": "the",
+   "start": 12.214,
+   "end": 12.283,
+   "line": 2
+  },
+  {
+   "word": "big",
+   "start": 12.365,
+   "end": 12.539,
+   "line": 2
+  },
+  {
+   "word": "fridges",
+   "start": 12.608,
+   "end": 12.992,
+   "line": 2
+  },
+  {
+   "word": "there.",
+   "start": 13.05,
+   "end": 13.468,
+   "line": 2
+  },
+  {
+   "word": "The",
+   "start": 14.28,
+   "end": 14.431,
+   "line": 3
+  },
+  {
+   "word": "sneaky",
+   "start": 14.489,
+   "end": 14.826,
+   "line": 3
+  },
+  {
+   "word": "one:",
+   "start": 14.907,
+   "end": 15.116,
+   "line": 3
+  },
+  {
+   "word": "almost",
+   "start": 15.139,
+   "end": 15.522,
+   "line": 3
+  },
+  {
+   "word": "everyone",
+   "start": 15.673,
+   "end": 16.219,
+   "line": 3
+  },
+  {
+   "word": "needs",
+   "start": 16.265,
+   "end": 16.532,
+   "line": 3
+  },
+  {
+   "word": "milk.",
+   "start": 16.613,
+   "end": 17.066,
+   "line": 3
+  },
+  {
+   "word": "So",
+   "start": 18.018,
+   "end": 18.285,
+   "line": 4
+  },
+  {
+   "word": "to",
+   "start": 18.366,
+   "end": 18.459,
+   "line": 4
+  },
+  {
+   "word": "get",
+   "start": 18.541,
+   "end": 18.715,
+   "line": 4
+  },
+  {
+   "word": "it,",
+   "start": 18.761,
+   "end": 18.97,
+   "line": 4
+  },
+  {
+   "word": "you",
+   "start": 19.121,
+   "end": 19.226,
+   "line": 4
+  },
+  {
+   "word": "walk",
+   "start": 19.319,
+   "end": 19.551,
+   "line": 4
+  },
+  {
+   "word": "past",
+   "start": 19.632,
+   "end": 20.038,
+   "line": 4
+  },
+  {
+   "word": "everything",
+   "start": 20.282,
+   "end": 20.735,
+   "line": 4
+  },
+  {
+   "word": "else.",
+   "start": 20.793,
+   "end": 21.199,
+   "line": 4
+  },
+  {
+   "word": "Snacks.",
+   "start": 21.896,
+   "end": 22.651,
+   "line": 5
+  },
+  {
+   "word": "Offers.",
+   "start": 22.86,
+   "end": 23.614,
+   "line": 5
+  },
+  {
+   "word": "Things",
+   "start": 24.125,
+   "end": 24.415,
+   "line": 5
+  },
+  {
+   "word": "you",
+   "start": 24.439,
+   "end": 24.508,
+   "line": 5
+  },
+  {
+   "word": "didn't",
+   "start": 24.555,
+   "end": 24.752,
+   "line": 5
+  },
+  {
+   "word": "plan",
+   "start": 24.787,
+   "end": 24.996,
+   "line": 5
+  },
+  {
+   "word": "to",
+   "start": 25.054,
+   "end": 25.1,
+   "line": 5
+  },
+  {
+   "word": "buy.",
+   "start": 25.17,
+   "end": 25.669,
+   "line": 5
+  },
+  {
+   "word": "You",
+   "start": 26.482,
+   "end": 26.61,
+   "line": 6
+  },
+  {
+   "word": "came",
+   "start": 26.668,
+   "end": 26.842,
+   "line": 6
+  },
+  {
+   "word": "in",
+   "start": 26.865,
+   "end": 26.935,
+   "line": 6
+  },
+  {
+   "word": "for",
+   "start": 26.993,
+   "end": 27.109,
+   "line": 6
+  },
+  {
+   "word": "one",
+   "start": 27.19,
+   "end": 27.353,
+   "line": 6
+  },
+  {
+   "word": "thing,",
+   "start": 27.387,
+   "end": 27.62,
+   "line": 6
+  },
+  {
+   "word": "and",
+   "start": 27.643,
+   "end": 27.736,
+   "line": 6
+  },
+  {
+   "word": "you",
+   "start": 27.852,
+   "end": 27.968,
+   "line": 6
+  },
+  {
+   "word": "leave",
+   "start": 28.061,
+   "end": 28.27,
+   "line": 6
+  },
+  {
+   "word": "with",
+   "start": 28.293,
+   "end": 28.444,
+   "line": 6
+  },
+  {
+   "word": "ten.",
+   "start": 28.502,
+   "end": 29.21,
+   "line": 6
+  }
+ ],
+ "duration": 29.21
+}

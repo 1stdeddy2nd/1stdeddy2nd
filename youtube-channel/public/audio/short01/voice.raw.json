@@ -1,0 +1,684 @@
+{
+ "voiceId": "iP95p4xoKVk53GoZ742B",
+ "words": [
+  {
+   "word": "This",
+   "start": 0,
+   "end": 0.244,
+   "line": 0
+  },
+  {
+   "word": "is",
+   "start": 0.302,
+   "end": 0.406,
+   "line": 0
+  },
+  {
+   "word": "Leo.",
+   "start": 0.499,
+   "end": 0.894,
+   "line": 0
+  },
+  {
+   "word": "First",
+   "start": 0.929,
+   "end": 1.196,
+   "line": 1
+  },
+  {
+   "word": "day.",
+   "start": 1.231,
+   "end": 1.602,
+   "line": 1
+  },
+  {
+   "word": "First",
+   "start": 1.927,
+   "end": 2.194,
+   "line": 1
+  },
+  {
+   "word": "real",
+   "start": 2.252,
+   "end": 2.415,
+   "line": 1
+  },
+  {
+   "word": "job.",
+   "start": 2.473,
+   "end": 2.891,
+   "line": 1
+  },
+  {
+   "word": "He",
+   "start": 3.135,
+   "end": 3.239,
+   "line": 2
+  },
+  {
+   "word": "expected",
+   "start": 3.286,
+   "end": 3.68,
+   "line": 2
+  },
+  {
+   "word": "a",
+   "start": 3.727,
+   "end": 3.75,
+   "line": 2
+  },
+  {
+   "word": "plan.",
+   "start": 3.796,
+   "end": 4.156,
+   "line": 2
+  },
+  {
+   "word": "A",
+   "start": 4.191,
+   "end": 4.238,
+   "line": 2
+  },
+  {
+   "word": "mentor.",
+   "start": 4.319,
+   "end": 4.923,
+   "line": 2
+  },
+  {
+   "word": "A",
+   "start": 5.097,
+   "end": 5.166,
+   "line": 2
+  },
+  {
+   "word": "manual.",
+   "start": 5.248,
+   "end": 5.735,
+   "line": 2
+  },
+  {
+   "word": "Instead,",
+   "start": 6.06,
+   "end": 6.467,
+   "line": 3
+  },
+  {
+   "word": "he",
+   "start": 6.49,
+   "end": 6.536,
+   "line": 3
+  },
+  {
+   "word": "got",
+   "start": 6.583,
+   "end": 6.699,
+   "line": 3
+  },
+  {
+   "word": "a",
+   "start": 6.745,
+   "end": 6.769,
+   "line": 3
+  },
+  {
+   "word": "laptop,",
+   "start": 6.838,
+   "end": 7.338,
+   "line": 3
+  },
+  {
+   "word": "a",
+   "start": 7.361,
+   "end": 7.407,
+   "line": 4
+  },
+  {
+   "word": "password,",
+   "start": 7.5,
+   "end": 8.104,
+   "line": 4
+  },
+  {
+   "word": "and",
+   "start": 8.278,
+   "end": 8.429,
+   "line": 5
+  },
+  {
+   "word": "a",
+   "start": 8.487,
+   "end": 8.522,
+   "line": 5
+  },
+  {
+   "word": "manager",
+   "start": 8.58,
+   "end": 8.975,
+   "line": 5
+  },
+  {
+   "word": "who",
+   "start": 9.021,
+   "end": 9.114,
+   "line": 5
+  },
+  {
+   "word": "said,",
+   "start": 9.16,
+   "end": 9.474,
+   "line": 5
+  },
+  {
+   "word": "let",
+   "start": 9.799,
+   "end": 9.938,
+   "line": 5
+  },
+  {
+   "word": "me",
+   "start": 9.973,
+   "end": 10.031,
+   "line": 5
+  },
+  {
+   "word": "know",
+   "start": 10.066,
+   "end": 10.17,
+   "line": 5
+  },
+  {
+   "word": "if",
+   "start": 10.205,
+   "end": 10.263,
+   "line": 5
+  },
+  {
+   "word": "you",
+   "start": 10.298,
+   "end": 10.368,
+   "line": 5
+  },
+  {
+   "word": "need",
+   "start": 10.414,
+   "end": 10.565,
+   "line": 5
+  },
+  {
+   "word": "anything.",
+   "start": 10.6,
+   "end": 11.064,
+   "line": 5
+  },
+  {
+   "word": "Then",
+   "start": 11.761,
+   "end": 12.074,
+   "line": 6
+  },
+  {
+   "word": "she",
+   "start": 12.249,
+   "end": 12.411,
+   "line": 6
+  },
+  {
+   "word": "vanished",
+   "start": 12.504,
+   "end": 12.899,
+   "line": 6
+  },
+  {
+   "word": "into",
+   "start": 12.945,
+   "end": 13.108,
+   "line": 6
+  },
+  {
+   "word": "meetings.",
+   "start": 13.166,
+   "end": 13.804,
+   "line": 6
+  },
+  {
+   "word": "For",
+   "start": 13.955,
+   "end": 14.106,
+   "line": 6
+  },
+  {
+   "word": "three",
+   "start": 14.164,
+   "end": 14.385,
+   "line": 6
+  },
+  {
+   "word": "weeks.",
+   "start": 14.42,
+   "end": 14.977,
+   "line": 6
+  },
+  {
+   "word": "Leo",
+   "start": 15.581,
+   "end": 15.813,
+   "line": 7
+  },
+  {
+   "word": "didn't",
+   "start": 15.848,
+   "end": 16.022,
+   "line": 7
+  },
+  {
+   "word": "want",
+   "start": 16.045,
+   "end": 16.161,
+   "line": 7
+  },
+  {
+   "word": "to",
+   "start": 16.184,
+   "end": 16.231,
+   "line": 7
+  },
+  {
+   "word": "look",
+   "start": 16.266,
+   "end": 16.393,
+   "line": 7
+  },
+  {
+   "word": "stupid.",
+   "start": 16.451,
+   "end": 16.962,
+   "line": 7
+  },
+  {
+   "word": "So",
+   "start": 17.171,
+   "end": 17.415,
+   "line": 7
+  },
+  {
+   "word": "he",
+   "start": 17.473,
+   "end": 17.531,
+   "line": 7
+  },
+  {
+   "word": "never",
+   "start": 17.589,
+   "end": 17.752,
+   "line": 7
+  },
+  {
+   "word": "asked.",
+   "start": 17.821,
+   "end": 18.263,
+   "line": 7
+  },
+  {
+   "word": "He",
+   "start": 18.506,
+   "end": 18.611,
+   "line": 8
+  },
+  {
+   "word": "guessed.",
+   "start": 18.669,
+   "end": 19.226,
+   "line": 8
+  },
+  {
+   "word": "And",
+   "start": 19.435,
+   "end": 19.598,
+   "line": 8
+  },
+  {
+   "word": "guessed",
+   "start": 19.667,
+   "end": 19.923,
+   "line": 8
+  },
+  {
+   "word": "wrong.",
+   "start": 19.946,
+   "end": 20.352,
+   "line": 8
+  },
+  {
+   "word": "Here's",
+   "start": 20.736,
+   "end": 21.003,
+   "line": 9
+  },
+  {
+   "word": "the",
+   "start": 21.037,
+   "end": 21.107,
+   "line": 9
+  },
+  {
+   "word": "secret.",
+   "start": 21.142,
+   "end": 21.56,
+   "line": 9
+  },
+  {
+   "word": "Every",
+   "start": 22.001,
+   "end": 22.198,
+   "line": 10
+  },
+  {
+   "word": "time",
+   "start": 22.233,
+   "end": 22.373,
+   "line": 10
+  },
+  {
+   "word": "you",
+   "start": 22.396,
+   "end": 22.465,
+   "line": 10
+  },
+  {
+   "word": "get",
+   "start": 22.523,
+   "end": 22.616,
+   "line": 10
+  },
+  {
+   "word": "a",
+   "start": 22.663,
+   "end": 22.686,
+   "line": 10
+  },
+  {
+   "word": "task,",
+   "start": 22.732,
+   "end": 23.197,
+   "line": 10
+  },
+  {
+   "word": "ask",
+   "start": 23.348,
+   "end": 23.615,
+   "line": 10
+  },
+  {
+   "word": "three",
+   "start": 23.684,
+   "end": 23.893,
+   "line": 10
+  },
+  {
+   "word": "questions.",
+   "start": 23.928,
+   "end": 24.544,
+   "line": 10
+  },
+  {
+   "word": "What",
+   "start": 24.718,
+   "end": 24.915,
+   "line": 11
+  },
+  {
+   "word": "exactly?",
+   "start": 24.973,
+   "end": 25.53,
+   "line": 11
+  },
+  {
+   "word": "By",
+   "start": 25.972,
+   "end": 26.123,
+   "line": 11
+  },
+  {
+   "word": "when?",
+   "start": 26.169,
+   "end": 26.575,
+   "line": 11
+  },
+  {
+   "word": "And",
+   "start": 27.017,
+   "end": 27.133,
+   "line": 11
+  },
+  {
+   "word": "what",
+   "start": 27.167,
+   "end": 27.284,
+   "line": 11
+  },
+  {
+   "word": "does",
+   "start": 27.318,
+   "end": 27.458,
+   "line": 11
+  },
+  {
+   "word": "done",
+   "start": 27.504,
+   "end": 27.667,
+   "line": 11
+  },
+  {
+   "word": "look",
+   "start": 27.69,
+   "end": 27.829,
+   "line": 11
+  },
+  {
+   "word": "like?",
+   "start": 27.876,
+   "end": 28.212,
+   "line": 11
+  },
+  {
+   "word": "A",
+   "start": 28.654,
+   "end": 28.735,
+   "line": 12
+  },
+  {
+   "word": "question",
+   "start": 28.804,
+   "end": 29.095,
+   "line": 12
+  },
+  {
+   "word": "in",
+   "start": 29.13,
+   "end": 29.176,
+   "line": 12
+  },
+  {
+   "word": "week",
+   "start": 29.246,
+   "end": 29.408,
+   "line": 12
+  },
+  {
+   "word": "one",
+   "start": 29.489,
+   "end": 29.652,
+   "line": 12
+  },
+  {
+   "word": "looks",
+   "start": 29.687,
+   "end": 29.884,
+   "line": 12
+  },
+  {
+   "word": "curious.",
+   "start": 29.977,
+   "end": 30.755,
+   "line": 12
+  },
+  {
+   "word": "In",
+   "start": 30.964,
+   "end": 31.103,
+   "line": 12
+  },
+  {
+   "word": "month",
+   "start": 31.161,
+   "end": 31.347,
+   "line": 12
+  },
+  {
+   "word": "six,",
+   "start": 31.405,
+   "end": 31.684,
+   "line": 12
+  },
+  {
+   "word": "it",
+   "start": 31.707,
+   "end": 31.765,
+   "line": 12
+  },
+  {
+   "word": "looks",
+   "start": 31.8,
+   "end": 31.985,
+   "line": 12
+  },
+  {
+   "word": "careless.",
+   "start": 32.067,
+   "end": 32.775,
+   "line": 12
+  },
+  {
+   "word": "So",
+   "start": 33.216,
+   "end": 33.448,
+   "line": 13
+  },
+  {
+   "word": "ask",
+   "start": 33.889,
+   "end": 34.18,
+   "line": 13
+  },
+  {
+   "word": "early.",
+   "start": 34.226,
+   "end": 34.667,
+   "line": 13
+  },
+  {
+   "word": "Six",
+   "start": 35.364,
+   "end": 35.561,
+   "line": 14
+  },
+  {
+   "word": "months",
+   "start": 35.608,
+   "end": 35.794,
+   "line": 14
+  },
+  {
+   "word": "later,",
+   "start": 35.828,
+   "end": 36.211,
+   "line": 14
+  },
+  {
+   "word": "a",
+   "start": 36.293,
+   "end": 36.339,
+   "line": 14
+  },
+  {
+   "word": "new",
+   "start": 36.42,
+   "end": 36.525,
+   "line": 14
+  },
+  {
+   "word": "guy",
+   "start": 36.56,
+   "end": 36.676,
+   "line": 14
+  },
+  {
+   "word": "walked",
+   "start": 36.722,
+   "end": 36.955,
+   "line": 14
+  },
+  {
+   "word": "in.",
+   "start": 36.989,
+   "end": 37.256,
+   "line": 14
+  },
+  {
+   "word": "And",
+   "start": 37.698,
+   "end": 37.814,
+   "line": 15
+  },
+  {
+   "word": "Leo",
+   "start": 37.883,
+   "end": 38.116,
+   "line": 15
+  },
+  {
+   "word": "was",
+   "start": 38.15,
+   "end": 38.243,
+   "line": 15
+  },
+  {
+   "word": "the",
+   "start": 38.278,
+   "end": 38.348,
+   "line": 15
+  },
+  {
+   "word": "one",
+   "start": 38.394,
+   "end": 38.533,
+   "line": 15
+  },
+  {
+   "word": "saying,",
+   "start": 38.568,
+   "end": 38.847,
+   "line": 15
+  },
+  {
+   "word": "ask",
+   "start": 38.87,
+   "end": 39.126,
+   "line": 15
+  },
+  {
+   "word": "me",
+   "start": 39.195,
+   "end": 39.3,
+   "line": 15
+  },
+  {
+   "word": "anything.",
+   "start": 39.358,
+   "end": 40.17,
+   "line": 15
+  }
+ ],
+ "duration": 40.17
+}

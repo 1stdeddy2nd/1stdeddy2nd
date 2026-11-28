@@ -3,7 +3,7 @@
  "words": [
   {
    "word": "This",
-   "start": 0,
+   "start": 0.0,
    "end": 0.221,
    "line": 0
   },
@@ -52,411 +52,415 @@
   {
    "word": "dollars.",
    "start": 2.299,
-   "end": 2.868,
+   "end": 2.83,
    "line": 0
   },
   {
    "word": "Here's",
-   "start": 3.309,
-   "end": 3.576,
+   "start": 2.835,
+   "end": 3.102,
    "line": 1
   },
   {
    "word": "how.",
-   "start": 3.622,
-   "end": 3.971,
+   "start": 3.148,
+   "end": 3.378,
    "line": 1
   },
   {
    "word": "Five",
-   "start": 4.667,
-   "end": 4.946,
+   "start": 3.463,
+   "end": 3.742,
    "line": 2
   },
   {
    "word": "dollars",
-   "start": 4.981,
-   "end": 5.236,
+   "start": 3.777,
+   "end": 4.032,
    "line": 2
   },
   {
    "word": "a",
-   "start": 5.271,
-   "end": 5.294,
+   "start": 4.067,
+   "end": 4.09,
    "line": 2
   },
   {
    "word": "day",
-   "start": 5.341,
-   "end": 5.445,
+   "start": 4.137,
+   "end": 4.241,
    "line": 2
   },
   {
    "word": "is",
-   "start": 5.48,
-   "end": 5.55,
+   "start": 4.276,
+   "end": 4.346,
    "line": 2
   },
   {
    "word": "about",
-   "start": 5.584,
-   "end": 5.782,
+   "start": 4.38,
+   "end": 4.578,
    "line": 2
   },
   {
    "word": "eighteen",
-   "start": 5.84,
-   "end": 6.188,
+   "start": 4.636,
+   "end": 4.984,
    "line": 2
   },
   {
    "word": "hundred",
-   "start": 6.223,
-   "end": 6.444,
+   "start": 5.019,
+   "end": 5.24,
    "line": 2
   },
   {
    "word": "dollars",
-   "start": 6.467,
-   "end": 6.757,
+   "start": 5.263,
+   "end": 5.553,
    "line": 2
   },
   {
    "word": "a",
-   "start": 6.803,
-   "end": 6.827,
+   "start": 5.599,
+   "end": 5.623,
    "line": 2
   },
   {
    "word": "year.",
-   "start": 6.908,
-   "end": 7.361,
+   "start": 5.704,
+   "end": 6.049,
    "line": 2
   },
   {
    "word": "Now",
-   "start": 8.057,
-   "end": 8.197,
+   "start": 6.07,
+   "end": 6.21,
    "line": 3
   },
   {
    "word": "imagine",
-   "start": 8.231,
-   "end": 8.522,
+   "start": 6.244,
+   "end": 6.535,
    "line": 3
   },
   {
    "word": "investing",
-   "start": 8.557,
-   "end": 8.94,
+   "start": 6.57,
+   "end": 6.953,
    "line": 3
   },
   {
    "word": "that",
-   "start": 8.975,
-   "end": 9.091,
+   "start": 6.988,
+   "end": 7.104,
    "line": 3
   },
   {
    "word": "instead,",
-   "start": 9.137,
-   "end": 9.567,
+   "start": 7.15,
+   "end": 7.58,
    "line": 3
   },
   {
    "word": "every",
-   "start": 9.613,
-   "end": 9.927,
+   "start": 7.626,
+   "end": 7.94,
    "line": 3
   },
   {
    "word": "year,",
-   "start": 9.985,
-   "end": 10.321,
+   "start": 7.998,
+   "end": 8.334,
    "line": 3
   },
   {
    "word": "for",
-   "start": 10.379,
-   "end": 10.519,
+   "start": 8.392,
+   "end": 8.532,
    "line": 3
   },
   {
    "word": "thirty",
-   "start": 10.588,
-   "end": 10.89,
+   "start": 8.601,
+   "end": 8.903,
    "line": 3
   },
   {
    "word": "years,",
-   "start": 10.96,
-   "end": 11.505,
+   "start": 8.973,
+   "end": 9.439,
    "line": 3
   },
   {
    "word": "at",
-   "start": 11.68,
-   "end": 11.831,
+   "start": 9.439,
+   "end": 9.59,
    "line": 3
   },
   {
    "word": "a",
-   "start": 11.865,
-   "end": 11.889,
+   "start": 9.624,
+   "end": 9.648,
    "line": 3
   },
   {
    "word": "seven",
-   "start": 11.947,
-   "end": 12.167,
+   "start": 9.706,
+   "end": 9.926,
    "line": 3
   },
   {
    "word": "percent",
-   "start": 12.214,
-   "end": 12.481,
+   "start": 9.973,
+   "end": 10.24,
    "line": 3
   },
   {
    "word": "average",
-   "start": 12.527,
-   "end": 12.817,
+   "start": 10.286,
+   "end": 10.576,
    "line": 3
   },
   {
    "word": "return.",
-   "start": 12.852,
-   "end": 13.409,
+   "start": 10.611,
+   "end": 11.068,
    "line": 3
   },
   {
    "word": "You'd",
-   "start": 13.85,
-   "end": 14.059,
+   "start": 11.068,
+   "end": 11.274,
    "line": 4
   },
   {
    "word": "put",
-   "start": 14.094,
-   "end": 14.21,
+   "start": 11.309,
+   "end": 11.425,
    "line": 4
   },
   {
    "word": "in",
-   "start": 14.245,
-   "end": 14.303,
+   "start": 11.46,
+   "end": 11.518,
    "line": 4
   },
   {
    "word": "about",
-   "start": 14.338,
-   "end": 14.512,
+   "start": 11.553,
+   "end": 11.727,
    "line": 4
   },
   {
    "word": "fifty-five",
-   "start": 14.57,
-   "end": 15.104,
+   "start": 11.785,
+   "end": 12.319,
    "line": 4
   },
   {
    "word": "thousand",
-   "start": 15.139,
-   "end": 15.429,
+   "start": 12.354,
+   "end": 12.644,
    "line": 4
   },
   {
    "word": "dollars.",
-   "start": 15.464,
-   "end": 15.998,
+   "start": 12.679,
+   "end": 13.141,
    "line": 4
   },
   {
    "word": "But",
-   "start": 16.277,
-   "end": 16.439,
+   "start": 13.141,
+   "end": 13.293,
    "line": 5
   },
   {
    "word": "compound",
-   "start": 16.497,
-   "end": 16.939,
+   "start": 13.351,
+   "end": 13.793,
    "line": 5
   },
   {
    "word": "growth",
-   "start": 16.997,
-   "end": 17.252,
+   "start": 13.851,
+   "end": 14.106,
    "line": 5
   },
   {
    "word": "turns",
-   "start": 17.298,
-   "end": 17.565,
+   "start": 14.152,
+   "end": 14.419,
    "line": 5
   },
   {
    "word": "it",
-   "start": 17.612,
-   "end": 17.67,
+   "start": 14.466,
+   "end": 14.524,
    "line": 5
   },
   {
    "word": "into",
-   "start": 17.705,
-   "end": 17.844,
+   "start": 14.559,
+   "end": 14.698,
    "line": 5
   },
   {
    "word": "over",
-   "start": 17.914,
-   "end": 18.146,
+   "start": 14.768,
+   "end": 15.0,
    "line": 5
   },
   {
    "word": "a",
-   "start": 18.192,
-   "end": 18.216,
+   "start": 15.046,
+   "end": 15.07,
    "line": 5
   },
   {
    "word": "hundred",
-   "start": 18.262,
-   "end": 18.506,
+   "start": 15.116,
+   "end": 15.36,
    "line": 5
   },
   {
    "word": "and",
-   "start": 18.529,
-   "end": 18.599,
+   "start": 15.383,
+   "end": 15.453,
    "line": 5
   },
   {
    "word": "seventy",
-   "start": 18.68,
-   "end": 19.052,
+   "start": 15.534,
+   "end": 15.906,
    "line": 5
   },
   {
    "word": "thousand.",
-   "start": 19.098,
-   "end": 19.586,
+   "start": 15.952,
+   "end": 16.362,
    "line": 5
   },
   {
    "word": "So",
-   "start": 20.027,
-   "end": 20.282,
+   "start": 16.413,
+   "end": 16.668,
    "line": 6
   },
   {
    "word": "the",
-   "start": 20.607,
-   "end": 20.735,
+   "start": 16.751,
+   "end": 16.878,
    "line": 6
   },
   {
    "word": "real",
-   "start": 20.816,
-   "end": 20.99,
+   "start": 16.959,
+   "end": 17.133,
    "line": 6
   },
   {
    "word": "price",
-   "start": 21.037,
-   "end": 21.269,
+   "start": 17.18,
+   "end": 17.412,
    "line": 6
   },
   {
    "word": "of",
-   "start": 21.304,
-   "end": 21.35,
+   "start": 17.447,
+   "end": 17.493,
    "line": 6
   },
   {
    "word": "a",
-   "start": 21.385,
-   "end": 21.408,
+   "start": 17.528,
+   "end": 17.551,
    "line": 6
   },
   {
    "word": "daily",
-   "start": 21.466,
-   "end": 21.675,
+   "start": 17.609,
+   "end": 17.818,
    "line": 6
   },
   {
    "word": "coffee",
-   "start": 21.733,
-   "end": 22.024,
+   "start": 17.876,
+   "end": 18.167,
    "line": 6
   },
   {
    "word": "isn't",
-   "start": 22.059,
-   "end": 22.244,
+   "start": 18.202,
+   "end": 18.387,
    "line": 6
   },
   {
    "word": "five",
-   "start": 22.279,
-   "end": 22.488,
+   "start": 18.422,
+   "end": 18.631,
    "line": 6
   },
   {
    "word": "dollars.",
-   "start": 22.523,
-   "end": 23.057,
+   "start": 18.666,
+   "end": 19.15,
    "line": 6
   },
   {
    "word": "It's",
-   "start": 23.301,
-   "end": 23.463,
+   "start": 19.15,
+   "end": 19.305,
    "line": 7
   },
   {
    "word": "what",
-   "start": 23.487,
-   "end": 23.603,
+   "start": 19.329,
+   "end": 19.445,
    "line": 7
   },
   {
    "word": "that",
-   "start": 23.637,
-   "end": 23.777,
+   "start": 19.479,
+   "end": 19.619,
    "line": 7
   },
   {
    "word": "five",
-   "start": 23.846,
-   "end": 24.102,
+   "start": 19.688,
+   "end": 19.944,
    "line": 7
   },
   {
    "word": "dollars",
-   "start": 24.137,
-   "end": 24.427,
+   "start": 19.979,
+   "end": 20.269,
    "line": 7
   },
   {
    "word": "could",
-   "start": 24.462,
-   "end": 24.59,
+   "start": 20.304,
+   "end": 20.432,
    "line": 7
   },
   {
    "word": "have",
-   "start": 24.613,
-   "end": 24.706,
+   "start": 20.455,
+   "end": 20.548,
    "line": 7
   },
   {
    "word": "become.",
-   "start": 24.729,
-   "end": 25.402,
+   "start": 20.571,
+   "end": 21.244,
    "line": 7
   }
  ],
- "duration": 25.402
+ "duration": 21.294,
+ "tightened": {
+  "max_gap": 0.18,
+  "keep_gap": 0.12
+ }
 }

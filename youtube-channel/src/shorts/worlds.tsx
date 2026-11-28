@@ -363,7 +363,7 @@ export const Basket: React.FC<{ items: number; at?: number; every?: number }> = 
   const { fps } = useVideoConfig();
   const shown = Math.max(0, Math.min(items, Math.floor((f - at) / every) + 1));
   return (
-    <g transform="translate(120 -250)">
+    <g transform="translate(100 -84)">
       {Array.from({ length: shown }).map((_, i) => {
         const p = spring({ frame: f - at - i * every, fps, config: { damping: 10 } });
         const col = PRODUCTS[i % PRODUCTS.length];
@@ -376,9 +376,26 @@ export const Basket: React.FC<{ items: number; at?: number; every?: number }> = 
         <line key={lx} x1={lx} y1={-10} x2={lx * 0.85} y2={70} stroke="#ffb3b8" strokeWidth={5} />
       ))}
       <path d="M -80 -20 Q 0 -120 80 -20" fill="none" stroke={INK} strokeWidth={8} />
+      {/* his hand gripping the handle (actor uses pose "basket") */}
+      <circle cx={0} cy={-70} r={14} fill="#ffd9b8" stroke={INK} strokeWidth={5} />
     </g>
   );
 };
+
+/** A milk carton gripped in the hand of an actor using pose "basket" (side -1 when the actor faces left). */
+export const HeldMilk: React.FC<{ side?: 1 | -1 }> = ({ side = 1 }) => (
+  <g transform={`translate(${side * 100} 0)`}>
+    <Milk x={0} y={-64} s={0.7} />
+    <circle cx={0} cy={-150} r={14} fill="#ffd9b8" stroke={INK} strokeWidth={5} />
+  </g>
+);
+/** Hands drawn over something held in front of the chest by an actor using pose "hold" (default scale). */
+export const HoldHands: React.FC = () => (
+  <>
+    <circle cx={-31} cy={-206} r={14} fill="#ffd9b8" stroke={INK} strokeWidth={5} />
+    <circle cx={31} cy={-206} r={14} fill="#ffd9b8" stroke={INK} strokeWidth={5} />
+  </>
+);
 
 export const Receipt: React.FC<{ x: number; y: number; dur: number }> = ({ x, y, dur }) => {
   const f = useCurrentFrame();
@@ -565,11 +582,12 @@ export const BackDock: React.FC<{ d: number }> = ({ d }) => {
       {/* a worker wheeling a crate in */}
       {walk > 0 && (
         <g transform={`translate(${3420 - walk * 330} 0)`}>
-          <Actor who="coworker" x={0} y={1000} expr="happy" facing="left" pose="present">
-            <g transform="translate(-220 -300)">
-              <rect x={-60} y={-40} width={120} height={100} rx={6} fill="#1d4e89" stroke={INK} strokeWidth={4} />
-              {[0, 1, 2].map((m) => <Milk key={m} x={-38 + m * 38} y={20} s={0.45} />)}
+          <Actor who="coworker" x={0} y={1000} expr="happy" facing="left" pose="hold">
+            <g transform="translate(0 -196)">
+              <rect x={-70} y={-40} width={140} height={100} rx={6} fill="#1d4e89" stroke={INK} strokeWidth={4} />
+              {[0, 1, 2].map((m) => <Milk key={m} x={-42 + m * 42} y={20} s={0.45} />)}
             </g>
+            <HoldHands />
           </Actor>
         </g>
       )}

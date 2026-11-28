@@ -14,6 +14,8 @@ import { Actor, Sweat, WBubble, SpeedLines } from "./kit";
 import { ShortVideo, type Line, type ShortDef, type VoiceData } from "./engine";
 import {
   Basket,
+  HeldMilk,
+  HoldHands,
   CAFE,
   Cafe,
   CountUp,
@@ -494,11 +496,12 @@ const milkLines: Line[] = [
         draw: ({ d }) => (
           <>
             <Store />
-            <Actor who="coworker" x={3560} to={3330} start={0} end={Math.round(d * 0.8)} facing="left" pose="present" expr="happy">
-              <g transform="translate(-130 -300)">
-                <Milk x={0} y={0} s={0.9} />
-                <Milk x={50} y={0} s={0.9} />
+            <Actor who="coworker" x={3560} to={3330} start={0} end={Math.round(d * 0.8)} facing="left" pose="hold" expr="happy">
+              <g transform="translate(0 -150)">
+                <Milk x={-26} y={0} s={0.7} />
+                <Milk x={26} y={0} s={0.7} />
               </g>
+              <HoldHands />
             </Actor>
           </>
         ),
@@ -526,8 +529,8 @@ const milkLines: Line[] = [
             ).map(([who, x, to, s0, s1]) => (
               <Actor key={who} who={who} x={x} to={to} start={Math.round(d * s0)} end={Math.round(d * s1)} expr="neutral" />
             ))}
-            <Actor who="extraC" x={3000} to={1900} start={0} end={d} facing="left" expr="happy">
-              <g transform="translate(-95 -170)"><Milk x={0} y={0} s={0.7} /></g>
+            <Actor who="extraC" x={3000} to={1900} start={0} end={d} facing="left" expr="happy" pose="basket">
+              <HeldMilk side={-1} />
             </Actor>
           </>
         ),
@@ -543,7 +546,7 @@ const milkLines: Line[] = [
         draw: ({ d }) => (
           <>
             <Store />
-            <Actor who="leo" x={500} to={1500} start={0} end={d} expr="neutral">
+            <Actor who="leo" x={500} to={1500} start={0} end={d} expr="neutral" pose="basket">
               <Basket items={0} />
             </Actor>
           </>
@@ -560,7 +563,7 @@ const milkLines: Line[] = [
         draw: ({ d }) => (
           <>
             <Store />
-            <Actor who="leo" x={1500} to={2500} start={0} end={d} expr="happy">
+            <Actor who="leo" x={1500} to={2500} start={0} end={d} expr="happy" pose="basket">
               <Basket items={9} at={6} every={Math.max(10, Math.round(d / 10))} />
             </Actor>
           </>
@@ -577,7 +580,7 @@ const milkLines: Line[] = [
         draw: ({ d }) => (
           <>
             <Store glowMilk />
-            <Actor who="leo" x={2950} expr="worried">
+            <Actor who="leo" x={2950} expr="worried" pose="basket">
               <Basket items={10} every={1} />
             </Actor>
             <Receipt x={3250} y={250} dur={d} />
@@ -609,7 +612,7 @@ const milkLines: Line[] = [
             {/* cashier behind the till, a customer being served, Leo waiting next to the candy */}
             <Actor who="extraB" x={1480} y={880} scale={1.1} expr="happy" facing="left" />
             <Actor who="extraA" x={1080} expr="neutral" facing="right" />
-            <Actor who="leo" x={690} expr="happy" pose="think">
+            <Actor who="leo" x={690} expr="happy" pose="basket">
               <Basket items={6} every={1} />
             </Actor>
             <Checkout x={1250} glow />
@@ -628,8 +631,9 @@ const milkLines: Line[] = [
         draw: ({ d }) => (
           <>
             <Store />
-            <Actor who="leo" x={1400} to={2600} start={0} end={d} pose="run" expr="determined">
-              <ShoppingList />
+            <Actor who="leo" x={1400} to={2600} start={0} end={d} pose="hold" expr="determined">
+              <g transform="translate(-150 110)"><ShoppingList /></g>
+              <HoldHands />
               <SpeedLines x={0} y={0} />
             </Actor>
           </>
@@ -639,7 +643,7 @@ const milkLines: Line[] = [
   },
   {
     text: "Now you know why the milk is always at the back.",
-    shots: [{ cam: { x: 1500, y: 600, z: 0.95 }, to: { x: 700, y: 600, z: 0.95 }, draw: ({ d }) => (<><Store /><Actor who="leo" x={1600} to={600} start={0} end={d} expr="happy" facing="left"><g transform="translate(-95 -170)"><Milk x={0} y={0} s={0.7} /></g><ShoppingList /></Actor></>) }],
+    shots: [{ cam: { x: 1500, y: 600, z: 0.95 }, to: { x: 700, y: 600, z: 0.95 }, draw: ({ d }) => (<><Store /><Actor who="leo" x={1600} to={600} start={0} end={d} expr="happy" facing="left" pose="basket"><HeldMilk side={-1} /></Actor></>) }],
   },
 ];
 

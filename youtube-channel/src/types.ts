@@ -30,7 +30,9 @@ export type Pose =
   | "text"
   | "seat"
   | "seattext"
-  | "write";
+  | "write"
+  | "basket"
+  | "hold";
 
 export type Who = "leo" | "boss" | "coworker" | "extraA" | "extraB" | "extraC";
 

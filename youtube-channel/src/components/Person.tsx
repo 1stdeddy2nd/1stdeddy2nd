@@ -39,6 +39,12 @@ function armAngles(pose: Pose, t: number): [number, number, number, number] {
     case "write":
       // both hands together in front of the chest, holding a phone or a notebook
       return [30, -90, 30, -90];
+    case "basket":
+      // right arm hanging straight, a little out from the body, gripping a handle
+      return [12, 0, 14 + s * 2, -8];
+    case "hold":
+      // both hands together in front of the chest, holding something with both hands
+      return [30, -90, 30, -90];
     case "seat":
       return [14, -6, 14, -6];
     case "carry":

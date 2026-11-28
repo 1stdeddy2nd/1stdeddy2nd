@@ -325,7 +325,7 @@ export const ThumbC2: React.FC = () => (
     <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute" }}>
       <g transform="translate(-3240 450) scale(1.2)">
         <Store glowMilk />
-        <Actor who="leo" x={3000} y={1000} expr="worried">
+        <Actor who="leo" x={3000} y={1000} expr="worried" pose="basket">
           <Basket items={10} every={1} />
         </Actor>
       </g>

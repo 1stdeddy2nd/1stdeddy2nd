@@ -220,7 +220,7 @@ const priceLines: Line[] = [
   },
   {
     text: "It works so well that stores use it everywhere. Nine ninety-nine. Nineteen ninety-nine. Forty-nine ninety-nine.",
-    shots: [{ cam: { x: 1300, y: 600, z: 0.8 }, draw: ({ d }) => { const f = useCurrentFrame(); const show = (k: number) => f > (d * (0.1 + k * 0.25)); return (<><Store />{show(0) && <BigTag x={1150} y={200} text="$9.99" s={0.6} />}{show(1) && <BigTag x={1380} y={380} text="$19.99" s={0.6} rot={4} />}{show(2) && <BigTag x={1180} y={560} text="$49.99" s={0.6} rot={-3} />}<Leo x={1500} expr="shocked"><Basket items={4} every={1} /></Leo></>); } }],
+    shots: [{ cam: { x: 1300, y: 600, z: 0.8 }, draw: ({ d }) => { const f = useCurrentFrame(); const show = (k: number) => f > (d * (0.1 + k * 0.25)); return (<><Store />{show(0) && <BigTag x={1150} y={200} text="$9.99" s={0.6} />}{show(1) && <BigTag x={1380} y={380} text="$19.99" s={0.6} rot={4} />}{show(2) && <BigTag x={1180} y={560} text="$49.99" s={0.6} rot={-3} />}<Leo x={1500} expr="shocked" pose="basket"><Basket items={4} every={1} /></Leo></>); } }],
   },
   {
     text: "So next time, round it up in your head. Nine ninety-nine is ten dollars.",

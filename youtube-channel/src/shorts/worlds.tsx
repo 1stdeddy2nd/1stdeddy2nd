@@ -437,25 +437,34 @@ export const Bucket: React.FC<{ x: number; y: number; dur: number }> = ({ x, y, 
 
 /** Solar still: sun heats seawater, fresh water condenses on a cover and drips into a cup. */
 export const SolarStill: React.FC<{ x: number; y: number }> = ({ x, y }) => {
+  // How a real still works: the sun heats the seawater, vapour condenses on the underside of the cover,
+  // and the drops run DOWN the cover to collecting gutters at its edges. The salt stays in the seawater.
   const f = useCurrentFrame();
   return (
     <g transform={`translate(${x} ${y})`}>
-      {Array.from({ length: 8 }).map((_, i) => (
-        <line key={i} x1={0} y1={-560} x2={0} y2={-610} stroke={GOLD} strokeWidth={8} strokeLinecap="round" transform={`rotate(${i * 45} 0 -500)`} />
+      {[-120, 0, 120].map((dx, k) => (
+        <path key={k} d={`M ${dx} -250 q 12 -20 0 -40 q -12 -20 0 -40`} fill="none" stroke="#ffffffaa" strokeWidth={5} strokeLinecap="round" transform={`translate(0 ${-((f * 0.8 + k * 20) % 60)})`} />
       ))}
-      <circle cx={0} cy={-500} r={50} fill="#fff3b0" stroke={INK} strokeWidth={5} />
       <path d="M -260 0 Q 0 120 260 0 Z" fill="#219ebc" stroke={INK} strokeWidth={6} />
       <text {...txt(28, "#fff")} y={42}>SEAWATER</text>
+      {/* rising vapour */}
+      {[0, 1, 2, 3].map((i) => {
+        const p = ((f * 0.8 + i * 25) % 100) / 100;
+        return <circle key={`v${i}`} cx={-120 + i * 80} cy={-10 - p * 140} r={6 + p * 6} fill="#ffffff" opacity={0.5 * (1 - p)} />;
+      })}
       <path d="M -270 0 L 0 -200 L 270 0" fill="#ffffff55" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      {/* fresh-water gutters at the lower edges of the cover */}
+      {[-1, 1].map((side) => (
+        <g key={side}>
+          <path d={`M ${side * 300} -6 Q ${side * 300} 40 ${side * 250} 40 L ${side * 220} 40 Q ${side * 210} 10 ${side * 230} -6 Z`} fill="#caf0f8" stroke={INK} strokeWidth={5} />
+          <text {...txt(20, INK)} x={side * 262} y={30}>FRESH</text>
+        </g>
+      ))}
+      {/* drops form under the cover near the top and slide down to the gutters */}
       {Array.from({ length: 6 }).map((_, i) => {
         const p = ((f * 0.9 + i * 30) % 120) / 120;
         const side = i % 2 ? 1 : -1;
-        return <circle key={i} cx={side * 250 * (1 - p)} cy={-185 * p - 8 * (1 - p)} r={9} fill="#90e0ef" stroke={INK} strokeWidth={2} />;
-      })}
-      <path d="M -45 -40 L 45 -40 L 36 30 L -36 30 Z" fill="#caf0f8" stroke={INK} strokeWidth={5} />
-      {[0, 1].map((i) => {
-        const p = ((f * 1.4 + i * 40) % 80) / 80;
-        return <circle key={i} cx={0} cy={-190 + p * 160} r={8} fill="#90e0ef" />;
+        return <circle key={i} cx={side * (40 + 220 * p)} cy={-170 + 170 * p + 10} r={9} fill="#90e0ef" stroke={INK} strokeWidth={2} />;
       })}
     </g>
   );

@@ -141,7 +141,12 @@ const oceanLines: Line[] = [
         draw: ({ d }) => (
           <>
             <OnRaft expr="neutral" pose="think" sweat={false}>
-              <Cup x={86} y={-318} s={0.32} />
+              {/* a glass of seawater, not a coffee cup */}
+              <g transform="translate(96 -330)">
+                <path d="M -26 -44 L 26 -44 L 20 30 L -20 30 Z" fill="#ffffff66" stroke="#1b1b1b" strokeWidth={4} />
+                <path d="M -24 -20 L 24 -20 L 20 28 L -20 28 Z" fill="#219ebc" opacity={0.85} />
+                {[0, 1, 2].map((k) => <rect key={k} x={-12 + k * 9} y={-6 + (k % 2) * 12} width={4} height={4} fill="#fff" />)}
+              </g>
             </OnRaft>
             <WaterMeter x={R + 255} y={900} from={0.6} to={0.7} dur={d} />
           </>
@@ -213,6 +218,12 @@ const oceanLines: Line[] = [
             <Ocean heat={false} />
             <Rain />
             <Raft />
+            {/* a tarp held up behind him, sloping down so the rain runs into the bucket */}
+            <path d={`M ${R - 200} ${G - 500} L ${R + 80} ${G - 510} L ${R + 215} ${G - 150} L ${R + 95} ${G - 150} Z`} fill="#2a9d8f" stroke="#1b1b1b" strokeWidth={6} strokeLinejoin="round" />
+            {[0, 1, 2].map((k) => {
+              const p = ((d > 0 ? 1 : 0) * 0 + ((k * 23) % 60)) / 60;
+              return <line key={k} x1={R - 120 + k * 70} y1={G - 470} x2={R + 120 + k * 25} y2={G - 190} stroke="#ffffff66" strokeWidth={4} opacity={0.6 + p * 0.2} />;
+            })}
             <Actor who="leo" x={R - 60} y={G} expr="happy" pose="cheer" />
             <Bucket x={R + 150} y={G + 5} dur={d} />
           </>
@@ -226,7 +237,7 @@ const oceanLines: Line[] = [
       { cam: { x: R, y: 560, z: 0.95 }, label: "NO RAIN?", draw: () => <OnRaft expr="worried" pose="shrug" /> },
       {
         w: 2.2,
-        cam: { x: R, y: 520, z: 1.05 },
+        cam: { x: R, y: 520, z: 0.85 },
         label: "SOLAR STILL",
         draw: () => (
           <>

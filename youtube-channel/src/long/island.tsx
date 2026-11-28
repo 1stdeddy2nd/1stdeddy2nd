@@ -102,25 +102,35 @@ const Glints: React.FC<{ f: number; color: string; cx: number; spread: number; n
 
 /** A fish leaping out of the sea every few seconds. */
 const JumpingFish: React.FC<{ f: number }> = ({ f }) => {
-  const period = 230;
+  // rare and varied: a slot every ~6 s, most slots empty, never in a shot's first seconds
+  const period = 360;
   const k = Math.floor(f / period);
-  const p = (f % period) / 50;
+  if (k === 0 || rnd(k * 7 + 1) > 0.45) return null;
+  const start = 40 + rnd(k * 7 + 2) * 200;
+  const dur = 38 + rnd(k * 7 + 3) * 26;
+  const p = ((f % period) - start) / dur;
+  if (p < 0 || p > 2) return null;
+  const dir = rnd(k * 7 + 4) > 0.5 ? 1 : -1;
+  const x0 = 150 + rnd(k * 7 + 5) * 900;
+  const y0 = 620 + rnd(k * 7 + 6) * 90;
+  const sc = 0.55 + rnd(k * 7 + 8) * 0.5;
+  const h = 70 + rnd(k * 7 + 9) * 90;
+  const len = 90 + rnd(k * 7 + 10) * 90;
+  const col = ["#90e0ef", "#ffd166", "#c0c0c0"][Math.floor(rnd(k * 7 + 11) * 3)];
   if (p > 1) {
-    const q = (p - 1) * 2;
-    return q < 1 ? <ellipse cx={200 + rnd(k) * 900 + 120} cy={640 + rnd(k + 3) * 60} rx={30 + q * 50} ry={6 + q * 8} fill="none" stroke="#fff" strokeWidth={4} opacity={1 - q} /> : null;
+    const q = p - 1;
+    return <ellipse cx={x0 + dir * len} cy={y0} rx={(20 + q * 50) * sc} ry={(5 + q * 8) * sc} fill="none" stroke="#fff" strokeWidth={4} opacity={1 - q} />;
   }
-  const x0 = 200 + rnd(k) * 900;
-  const y0 = 640 + rnd(k + 3) * 60;
-  const x = x0 + p * 120;
-  const y = y0 - Math.sin(p * Math.PI) * 110;
-  const ang = Math.cos(p * Math.PI) * -50;
+  const x = x0 + dir * p * len;
+  const y = y0 - Math.sin(p * Math.PI) * h;
+  const ang = Math.cos(p * Math.PI) * -50 * dir;
   return (
     <g>
-      <g transform={`translate(${x} ${y}) rotate(${ang}) scale(0.8)`}>
-        <path d="M -30 0 Q -6 -16 26 -8 Q 38 0 26 8 Q -6 16 -30 0 Z" fill="#90e0ef" stroke={INK} strokeWidth={4} />
+      <g transform={`translate(${x} ${y}) rotate(${ang}) scale(${sc * dir} ${sc})`}>
+        <path d="M -30 0 Q -6 -16 26 -8 Q 38 0 26 8 Q -6 16 -30 0 Z" fill={col} stroke={INK} strokeWidth={4} />
         <path d="M -28 0 L -48 -14 L -48 14 Z" fill="#48cae4" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
       </g>
-      {p < 0.15 && <ellipse cx={x0} cy={y0} rx={30} ry={6} fill="none" stroke="#fff" strokeWidth={4} />}
+      {p < 0.2 && <ellipse cx={x0} cy={y0} rx={30 * sc} ry={6 * sc} fill="none" stroke="#fff" strokeWidth={4} opacity={1 - p * 5} />}
     </g>
   );
 };
@@ -542,16 +552,31 @@ export const FishTrap: React.FC<{ x: number; y?: number; tide: number; fish?: nu
   );
 };
 
-export const SOS: React.FC<{ x: number; y?: number; dur: number }> = ({ x, y = 900, dur }) => {
+export const SOS: React.FC<{ x: number; y?: number; dur?: number; done?: boolean; s?: number }> = ({ x, y = 900, dur = 60, done, s = 1 }) => {
   const f = useCurrentFrame();
-  const p = interpolate(f, [5, dur * 0.7], [0, 1], clamp);
+  const p = done ? 1 : interpolate(f, [5, dur * 0.8], [0, 1], clamp);
+  // S as a line of stones: upper arc then lower arc
+  const sPts: [number, number][] = [];
+  for (let i = 0; i < 12; i++) { const a = ((-20 - (250 * i) / 11) * Math.PI) / 180; sPts.push([Math.cos(a) * 80, -75 + Math.sin(a) * 80]); }
+  for (let i = 1; i < 12; i++) { const a = ((-90 + (290 * i) / 11) * Math.PI) / 180; sPts.push([Math.cos(a) * 80, 85 + Math.sin(a) * 80]); }
+  const stones = (dx: number, base: number) =>
+    sPts.map(([px, py], i) => {
+      const on = p * 3 - base > i / sPts.length;
+      return on ? <ellipse key={`${dx}-${i}`} cx={dx + px} cy={py} rx={24 + rnd(i + dx) * 8} ry={20} fill={i % 3 ? "#8d99ae" : "#adb5bd"} stroke={INK} strokeWidth={5} /> : null;
+    });
+  const logs = Array.from({ length: 10 }).map((_, i) => {
+    const a = (i / 10) * Math.PI * 2;
+    const on = p * 3 - 1 > i / 10;
+    const cx = Math.cos(a) * 95;
+    const cy = Math.sin(a) * 150;
+    const rot = (Math.atan2(Math.cos(a) * 150, -Math.sin(a) * 95) * 180) / Math.PI;
+    return on ? <rect key={`o${i}`} x={cx - 50} y={cy - 14} width={100} height={28} rx={12} fill={i % 2 ? "#a47148" : "#8d6e63"} stroke={INK} strokeWidth={5} transform={`rotate(${rot} ${cx} ${cy})`} /> : null;
+  });
   return (
-    <g transform={`translate(${x} ${y}) scale(1 0.45)`}>
-      {["S", "O", "S"].map((c, i) => (
-        <text key={i} {...T(300, "#6c757d")} x={(i - 1) * 260} y={0} opacity={p > i / 3 ? 1 : 0.1} stroke={INK} strokeWidth={8} paintOrder="stroke">
-          {c}
-        </text>
-      ))}
+    <g transform={`translate(${x} ${y}) scale(${s} ${s * 0.45})`}>
+      <g>{stones(-280, 0)}</g>
+      <g>{logs}</g>
+      <g>{stones(280, 2)}</g>
     </g>
   );
 };

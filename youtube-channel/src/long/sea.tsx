@@ -165,7 +165,19 @@ export const TrapTopDown: React.FC<{ cx?: number; tide: number; enter?: number; 
       {/* foam along the waterline */}
       <path d={foamD(seaEdge, 10, f / 18)} fill="none" stroke="#fff" strokeWidth={10} strokeLinecap="round" opacity={0.9} />
       <path d={foamD(seaEdge - 26, 8, f / 18 + 1.4)} fill="none" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.5} />
-      {/* fish: swim from open water into the pool */}
+      {/* stone wall */}
+      {stoneList.slice(0, stoneN).map((st, k) => {
+        const under = seaEdge > st.y + st.r * 0.6;
+        return (
+          <g key={k}>
+            <ellipse cx={st.x + 6} cy={st.y + 8} rx={st.r} ry={st.r * 0.85} fill="#00000033" />
+            <ellipse cx={st.x} cy={st.y} rx={st.r} ry={st.r * 0.85} fill="url(#tdStone)" stroke={INK} strokeWidth={4} />
+            {under && <ellipse cx={st.x} cy={st.y} rx={st.r} ry={st.r * 0.85} fill="#00b4d8" opacity={0.45} />}
+            {under && <ellipse cx={st.x} cy={st.y} rx={st.r + 10 + ((f + k * 7) % 40) * 0.6} ry={(st.r + 10 + ((f + k * 7) % 40) * 0.6) * 0.85} fill="none" stroke="#fff" strokeWidth={3} opacity={0.5 * (1 - ((f + k * 7) % 40) / 40)} />}
+          </g>
+        );
+      })}
+      {/* fish: swim from open water over the submerged wall into the pool (drawn above the stones) */}
       {Array.from({ length: fish }).map((_, k) => {
         const delay = k * 0.09;
         const p = Math.max(0, Math.min(1, (enter - delay) / (1 - delay)));
@@ -191,18 +203,6 @@ export const TrapTopDown: React.FC<{ cx?: number; tide: number; enter?: number; 
             <TopFish i={k} t={f} s={1.35} />
           </g>
         ) : null;
-      })}
-      {/* stone wall */}
-      {stoneList.slice(0, stoneN).map((st, k) => {
-        const under = seaEdge > st.y + st.r * 0.6;
-        return (
-          <g key={k}>
-            <ellipse cx={st.x + 6} cy={st.y + 8} rx={st.r} ry={st.r * 0.85} fill="#00000033" />
-            <ellipse cx={st.x} cy={st.y} rx={st.r} ry={st.r * 0.85} fill="url(#tdStone)" stroke={INK} strokeWidth={4} />
-            {under && <ellipse cx={st.x} cy={st.y} rx={st.r} ry={st.r * 0.85} fill="#00b4d8" opacity={0.45} />}
-            {under && <ellipse cx={st.x} cy={st.y} rx={st.r + 10 + ((f + k * 7) % 40) * 0.6} ry={(st.r + 10 + ((f + k * 7) % 40) * 0.6) * 0.85} fill="none" stroke="#fff" strokeWidth={3} opacity={0.5 * (1 - ((f + k * 7) % 40) / 40)} />}
-          </g>
-        );
       })}
       {/* sparkles on the water */}
       {Array.from({ length: 14 }).map((_, k) => {

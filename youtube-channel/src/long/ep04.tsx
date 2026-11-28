@@ -985,6 +985,299 @@ setShots("Back home, he was thinner", [
   { cam: full(1300, 1.0), draw: () => (<><Apartment /><HomeKai /></>) },
 ]);
 
+/* ---------- storm at sea and the rescue, redrawn ---------- */
+
+/** Height of one swell layer at x (open sea, framed for cam {x:960,y:540,z:1}). */
+const swell = (x: number, f: number, base: number, amp: number, len: number, speed: number) =>
+  base + Math.sin(x / len + f * speed) * amp + Math.sin(x / (len * 0.43) - f * speed * 1.7) * amp * 0.28;
+
+const SwellLayer: React.FC<{ f: number; base: number; amp: number; len: number; speed: number; fill: string; foam?: boolean }> = ({ f, base, amp, len, speed, fill, foam }) => {
+  let d = `M -300 1400 L -300 ${swell(-300, f, base, amp, len, speed)}`;
+  for (let x = -300; x <= 2300; x += 20) d += ` L ${x} ${swell(x, f, base, amp, len, speed).toFixed(1)}`;
+  d += " L 2300 1400 Z";
+  // white caps where the swell peaks
+  const caps: React.ReactNode[] = [];
+  if (foam) {
+    for (let x = -280; x <= 2280; x += 20) {
+      const y = swell(x, f, base, amp, len, speed);
+      if (y < swell(x - 20, f, base, amp, len, speed) && y < swell(x + 20, f, base, amp, len, speed)) {
+        caps.push(<path key={x} d={`M ${x - 70} ${y + 14} Q ${x - 20} ${y - 18} ${x + 30} ${y + 4} Q ${x + 10} ${y - 4} ${x + 60} ${y + 16}`} fill="#e9f5fb" stroke="#1b1b1b" strokeWidth={3} />);
+        for (let k = 0; k < 4; k++) caps.push(<circle key={`${x}-${k}`} cx={x - 30 + k * 22} cy={y - 12 - ((f * 2 + k * 9) % 30)} r={5} fill="#e9f5fb" opacity={1 - ((f * 2 + k * 9) % 30) / 30} />);
+      }
+    }
+  }
+  return (
+    <g>
+      <path d={d} fill={fill} stroke="#1b1b1b" strokeWidth={4} />
+      {caps}
+    </g>
+  );
+};
+
+/** Open ocean in a storm: dark sky, rain, lightning, three layers of rolling swell. */
+const StormSea: React.FC<{ f: number; children?: React.ReactNode; front?: React.ReactNode; island?: boolean; rough?: number }> = ({ f, children, front, island, rough = 1 }) => {
+  const flash = f % 170 > 120 && f % 170 < 128;
+  return (
+    <>
+      <defs>
+        <linearGradient id="stormSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#1b2030" />
+          <stop offset="1" stopColor="#56607a" />
+        </linearGradient>
+      </defs>
+      <rect x={-300} y={-300} width={2600} height={1000} fill="url(#stormSky)" />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <ellipse key={i} cx={((i * 520 + f * 0.8) % 2600) - 300} cy={90 + (i % 2) * 70} rx={340} ry={90} fill="#2b2f3f" opacity={0.85} />
+      ))}
+      {flash && <path d="M 1380 40 L 1330 190 L 1380 190 L 1300 380" fill="none" stroke="#fff3b0" strokeWidth={10} strokeLinejoin="round" />}
+      <rect x={-300} y={470} width={2600} height={900} fill="#2c3e50" />
+      {island && (
+        <g transform="translate(1620 486)">
+          <path d="M -120 0 Q -60 -40 0 -44 Q 70 -40 130 0 Z" fill="#1f3b2d" />
+          <path d="M -10 -40 Q 0 -80 6 -96 M 6 -96 q -30 4 -40 18 M 6 -96 q 30 0 40 16 M 6 -96 q -6 -20 -20 -26" fill="none" stroke="#1f3b2d" strokeWidth={6} strokeLinecap="round" />
+        </g>
+      )}
+      <SwellLayer f={f} base={560} amp={18 * rough} len={90} speed={0.05} fill="#34495e" />
+      <SwellLayer f={f} base={690} amp={38 * rough} len={150} speed={0.04} fill="#2f4a66" foam />
+      {children}
+      <SwellLayer f={f} base={900} amp={62 * rough} len={210} speed={0.035} fill="#1f3b57" foam />
+      {front}
+      {Array.from({ length: 70 }).map((_, i) => {
+        const x = ((i * 137 + f * 14) % 2400) - 200;
+        const y = ((i * 251 + f * 26) % 1300) - 100;
+        return <line key={i} x1={x} y1={y} x2={x - 14} y2={y + 46} stroke="#d0d7e5" strokeWidth={3} opacity={0.45} />;
+      })}
+      {flash && <rect x={-300} y={-300} width={2600} height={1800} fill="#fff" opacity={0.28} />}
+    </>
+  );
+};
+
+/** The small boat rides the middle swell, gets lifted by a big wave and flips. */
+const Capsize2: React.FC<{ d: number }> = ({ d }) => {
+  const f = useCurrentFrame();
+  const rough = interpolate(f, [0, d * 0.6], [1, 1.9], { extrapolateRight: "clamp" });
+  const flip = interpolate(f, [d * 0.62, d * 0.86], [0, -160], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const bx = 820;
+  const by = swell(bx, f, 690, 38 * rough, 150, 0.04);
+  const slope = (swell(bx + 30, f, 690, 38 * rough, 150, 0.04) - swell(bx - 30, f, 690, 38 * rough, 150, 0.04)) / 60;
+  const tilt = (Math.atan(slope) * 180) / Math.PI;
+  const splash = interpolate(f, [d * 0.75, d], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <StormSea
+      f={f}
+      rough={rough}
+      front={
+        splash > 0 ? (
+          <>
+            {Array.from({ length: 12 }).map((_, i) => (
+              <circle key={i} cx={bx + Math.cos(i * 0.52) * 200 * splash} cy={by - Math.sin((i * 0.52) % Math.PI) * 170 * Math.sin(splash * Math.PI)} r={10 + (i % 3) * 6} fill="#e9f5fb" stroke="#1b1b1b" strokeWidth={2} opacity={1 - splash} />
+            ))}
+          </>
+        ) : null
+      }
+    >
+      <g transform={`translate(${bx} ${by - 6}) rotate(${tilt + flip})`}>
+        {flip > -70 && <g transform="translate(0 -26)"><Actor who="leo" look="headphones" x={0} y={0} scale={0.6} expr="shocked" pose="sit" /></g>}
+        <path d="M -170 -40 L 170 -40 Q 150 40 90 50 L -100 50 Q -160 40 -170 -40 Z" fill="#a47148" stroke="#1b1b1b" strokeWidth={7} strokeLinejoin="round" />
+        <path d="M -150 -10 L 150 -10" stroke="#7f5539" strokeWidth={6} />
+      </g>
+    </StormSea>
+  );
+};
+
+/** Kai swimming between swells, the island a dark shape far away. */
+const Swim2: React.FC<{ d: number }> = ({ d }) => {
+  const f = useCurrentFrame();
+  const kx = interpolate(f, [0, d], [820, 1000]);
+  const wy = swell(kx, f, 900, 62, 210, 0.035);
+  return (
+    <StormSea f={f} island>
+      <K x={kx} y={wy + 150} scale={0.85} expr="tired" pose="swim" />
+    </StormSea>
+  );
+};
+
+/** A small fishing boat. view "side" faces right; view "bow" is coming straight at the camera. */
+const FishingBoat: React.FC<{ x: number; y?: number; s?: number; view?: "side" | "bow"; squash?: number; wave?: boolean }> = ({ x, y = 640, s = 1, view = "side", squash = 1, wave }) => {
+  const f = useCurrentFrame();
+  const bob = Math.sin(f / 18) * 4;
+  return (
+    <g transform={`translate(${x} ${y + bob}) scale(${s * squash} ${s})`}>
+      {view === "side" ? (
+        <>
+          <line x1={60} y1={-70} x2={60} y2={-330} stroke="#1b1b1b" strokeWidth={10} />
+          <line x1={60} y1={-300} x2={240} y2={-160} stroke="#1b1b1b" strokeWidth={7} />
+          <path d="M 240 -160 L 200 -70 L 280 -70 Z" fill="none" stroke="#6c757d" strokeWidth={4} />
+          <path d="M 210 -140 L 270 -80 M 230 -150 L 260 -90 M 205 -110 L 275 -110" stroke="#6c757d" strokeWidth={3} />
+          <rect x={-180} y={-190} width={150} height={120} rx={8} fill="#f8f9fa" stroke="#1b1b1b" strokeWidth={6} />
+          {[0, 1, 2].map((k) => <rect key={k} x={-165 + k * 46} y={-170} width={34} height={34} rx={5} fill="#90e0ef" stroke="#1b1b1b" strokeWidth={4} />)}
+          <rect x={-190} y={-206} width={170} height={20} rx={6} fill="#e63946" stroke="#1b1b1b" strokeWidth={5} />
+          <path d="M -260 -70 L 300 -90 L 250 30 L -230 30 Z" fill="#1d4e89" stroke="#1b1b1b" strokeWidth={7} strokeLinejoin="round" />
+          <path d="M -250 -52 L 292 -70" stroke="#f8f9fa" strokeWidth={8} />
+          <path d="M -238 12 L 258 12 L 250 30 L -230 30 Z" fill="#c1121f" />
+          {/* a crew member at the rail */}
+          <g transform="translate(150 -78)"><Actor who="extraA" x={0} y={0} scale={0.32} expr="happy" pose={wave ? "wave" : "idle"} /></g>
+        </>
+      ) : (
+        <>
+          <line x1={0} y1={-70} x2={0} y2={-330} stroke="#1b1b1b" strokeWidth={10} />
+          <rect x={-90} y={-200} width={180} height={130} rx={8} fill="#f8f9fa" stroke="#1b1b1b" strokeWidth={6} />
+          {[0, 1, 2].map((k) => <rect key={k} x={-72 + k * 52} y={-178} width={40} height={36} rx={5} fill="#90e0ef" stroke="#1b1b1b" strokeWidth={4} />)}
+          <rect x={-100} y={-216} width={200} height={20} rx={6} fill="#e63946" stroke="#1b1b1b" strokeWidth={5} />
+          <g transform="translate(-130 -82)"><Actor who="extraA" x={0} y={0} scale={0.32} expr="happy" pose="wave" /></g>
+          <path d="M -150 -70 L 150 -70 L 70 30 L -70 30 Z" fill="#1d4e89" stroke="#1b1b1b" strokeWidth={7} strokeLinejoin="round" />
+          <path d="M 0 -70 L 0 30" stroke="#16416f" strokeWidth={5} />
+          <path d="M -60 12 L 60 12 L 70 30 L -70 30 Z" fill="#c1121f" />
+          {/* bow wave pushed out on both sides */}
+          {[-1, 1].map((side) => (
+            <path key={side} d={`M ${side * 60} 24 Q ${side * 150} ${10 + Math.sin(f / 5) * 6} ${side * 230} 34`} fill="none" stroke="#e9f5fb" strokeWidth={12} strokeLinecap="round" />
+          ))}
+        </>
+      )}
+      <ellipse cx={0} cy={30} rx={view === "side" ? 300 : 120} ry={10} fill="#e9f5fb" opacity={0.7} />
+    </g>
+  );
+};
+
+/** One signal fire that lights at `at` (0..1 of d), with thick white smoke once green leaves go on. */
+const SignalFire: React.FC<{ x: number; y?: number; lit: number; s?: number }> = ({ x, y = 990, lit, s = 0.8 }) => {
+  const f = useCurrentFrame();
+  return (
+    <g>
+      {/* unlit stack of wood with green leaves on top */}
+      <g transform={`translate(${x} ${y}) scale(${s})`}>
+        <path d="M -70 0 L 0 -90 L 70 0 Z" fill="#7f5539" stroke="#1b1b1b" strokeWidth={5} strokeLinejoin="round" />
+        {[-40, 0, 40].map((dx, k) => <ellipse key={k} cx={dx} cy={-60 + Math.abs(dx) * 0.6} rx={34} ry={13} fill="#40916c" stroke="#1b1b1b" strokeWidth={3} opacity={1 - lit * 0.7} />)}
+      </g>
+      {lit > 0 && <g opacity={Math.min(1, lit * 3)}><Campfire x={x} y={y} s={s * Math.min(1, 0.4 + lit)} /></g>}
+      {lit > 0.15 &&
+        Array.from({ length: 9 }).map((_, i) => {
+          const p = ((f * 0.55 + i * 15) % 135) / 135;
+          return <circle key={i} cx={x + Math.sin(f / 15 + i) * 18 + p * 70} cy={y - 120 - p * 520} r={(26 + p * 60) * s} fill="#f1f3f5" stroke="#ced4da" strokeWidth={3} opacity={Math.min(1, (lit - 0.15) * 3) * 0.85 * (1 - p)} />;
+        })}
+    </g>
+  );
+};
+
+const FIRES = [2060, 2270, 2480];
+const fireSet = (lit: number[]) => (
+  <>
+    <SignalFire x={FIRES[0]} lit={lit[0]} />
+    <SignalFire x={FIRES[2]} lit={lit[2]} />
+    <SignalFire x={FIRES[1]} y={915} lit={lit[1]} />
+  </>
+);
+/** Kai holding a burning torch (actor-relative, present pose). */
+const Torch: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <g>
+      {/* held low, the burning tip pushed into the wood */}
+      <line x1={214} y1={-258} x2={300} y2={-96} stroke="#7f5539" strokeWidth={11} strokeLinecap="round" />
+      <path d={`M 300 -96 Q ${276 + Math.sin(f / 3) * 6} -130 ${304 + Math.sin(f / 4) * 8} -170 Q 330 -126 300 -96 Z`} fill="#fb8500" stroke="#1b1b1b" strokeWidth={3} />
+      <path d="M 300 -102 Q 292 -122 304 -140 Q 316 -122 300 -102 Z" fill="#ffd166" />
+    </g>
+  );
+};
+
+setShots("The boat trip was supposed", [
+  { w: 1.3, cam: { x: 960, y: 540, z: 1.0 }, shake: 6, draw: ({ d }) => <Capsize2 d={d} /> },
+  { cam: { x: 960, y: 600, z: 1.15 }, shake: 3, draw: ({ d }) => <Swim2 d={d} /> },
+]);
+setShots("He spelled SOS", [
+  { cam: { x: 1550, y: 700, z: 0.8 }, label: "SOS", draw: ({ d }) => (<><Island /><SOS x={1490} y={880} dur={d} /><K x={2160} expr="determined" pose="present" facing="left" /></>) },
+]);
+setShots("Then he built three signal fires", [
+  { cam: { x: 1900, y: 620, z: 0.85 }, label: "3 FIRES = HELP", draw: () => (<><Island /><SOS x={1490} y={880} done />{fireSet([0, 0, 0])}<K x={1900} expr="determined" pose="point" /></>) },
+]);
+setShots("And he kept a pile of green leaves", [
+  { cam: { x: 2000, y: 560, z: 0.8 }, label: "GREEN LEAVES = SMOKE", draw: () => (<><Island /><SOS x={1490} y={880} done /><SignalFire x={2230} y={990} lit={1} s={1} /><LeafPile x={2470} /><K x={1940} expr="determined" pose="present" /></>) },
+]);
+setShots("On day sixty, a fishing boat", [
+  { cam: { x: 1450, y: 560, z: 0.72 }, draw: ({ d }) => { const f = useCurrentFrame(); return (<><Island /><FishingBoat x={interpolate(f, [0, d], [250, 520])} y={600} s={0.55} /><SOS x={1490} y={880} done />{fireSet([0, 0, 0])}<K x={1900} expr="shocked" /><DayCounter x={760} y={300} day={60} /></>); } },
+]);
+setShots("Kai lit all three fires at once", [
+  {
+    cam: { x: 2120, y: 640, z: 0.95 },
+    draw: ({ d }) => {
+      const f = useCurrentFrame();
+      const lit = [0.1, 0.32, 0.54].map((a) => interpolate(f, [d * a, d * a + 40], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+      const kx = interpolate(f, [0, d * 0.1, d * 0.32, d * 0.54, d * 0.75], [1700, FIRES[0] - 300, FIRES[1] - 300, FIRES[2] - 300, 1860], { extrapolateRight: "clamp" });
+      return (<><Island /><SOS x={1490} y={880} done />{fireSet(lit)}<K x={kx} expr="determined" pose="present"><Torch /></K></>);
+    },
+  },
+  {
+    cam: { x: 760, y: 560, z: 1.0 },
+    draw: ({ d }) => {
+      const f = useCurrentFrame();
+      const turn = interpolate(f, [d * 0.15, d * 0.45], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      const near = interpolate(f, [d * 0.45, d], [0.6, 1.15], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      const side = turn < 0.5;
+      const squash = side ? 1 - turn * 2 : (turn - 0.5) * 2;
+      return (<><Island />{side ? <FishingBoat x={700} y={620} s={0.6} squash={Math.max(0.02, squash)} /> : <FishingBoat x={760} y={interpolate(near, [0.6, 1.15], [620, 700])} s={near} view="bow" squash={Math.max(0.02, squash)} />}</>);
+    },
+  },
+]);
+setShots("The crew said later", [
+  {
+    cam: { x: 960, y: 540, z: 1.0 },
+    draw: () => {
+      const f = useCurrentFrame();
+      return (
+        <>
+          <rect x={-300} y={-300} width={2600} height={800} fill="#bde0fe" />
+          <rect x={-300} y={500} width={2600} height={900} fill="#0096c7" />
+          {Array.from({ length: 16 }).map((_, i) => <path key={i} d={`M ${(i * 173) % 2000} ${560 + (i % 5) * 70} q 30 -10 60 0`} fill="none" stroke="#ffffff88" strokeWidth={4} />)}
+          {/* the island, miles away, with three tall smoke columns */}
+          <g transform="translate(1420 500)">
+            <path d="M -170 0 Q -90 -46 0 -52 Q 100 -46 180 0 Z" fill="#2d6a4f" stroke="#1b1b1b" strokeWidth={4} />
+            <path d="M -150 0 Q 0 -14 160 0" fill="none" stroke="#f1d08a" strokeWidth={8} />
+            {[-40, 0, 40].map((dx, k) => (
+              <g key={k}>
+                {Array.from({ length: 8 }).map((_, i) => {
+                  const p = ((f * 0.5 + i * 17 + k * 9) % 136) / 136;
+                  return <circle key={i} cx={dx + p * 50 + Math.sin(f / 20 + i) * 6} cy={-50 - p * 330} r={10 + p * 26} fill="#f8f9fa" opacity={0.85 * (1 - p)} />;
+                })}
+              </g>
+            ))}
+          </g>
+          {/* on deck: railing and a crew member pointing at the smoke */}
+          <rect x={-300} y={930} width={2600} height={300} fill="#1d4e89" stroke="#1b1b1b" strokeWidth={6} />
+          <line x1={-300} y1={860} x2={2300} y2={860} stroke="#adb5bd" strokeWidth={14} />
+          {Array.from({ length: 14 }).map((_, i) => <line key={i} x1={i * 160} y1={860} x2={i * 160} y2={930} stroke="#adb5bd" strokeWidth={10} />)}
+          <Actor who="extraA" x={560} y={1000} expr="shocked" pose="point" />
+          <Actor who="extraB" x={300} y={1010} expr="happy" pose="think" />
+        </>
+      );
+    },
+  },
+]);
+/** Kai on deck under a blanket, the island falling behind. */
+const OnDeck: React.FC<{ d: number }> = ({ d }) => {
+  const f = useCurrentFrame();
+  const ix = interpolate(f, [0, d], [520, 360]);
+  return (
+    <>
+      <rect x={-300} y={-300} width={2600} height={800} fill="#ffd6a5" />
+      <circle cx={1500} cy={420} r={90} fill="#ffb703" opacity={0.85} />
+      <rect x={-300} y={500} width={2600} height={900} fill="#5e8fb5" />
+      <g transform={`translate(${ix} 500) scale(${interpolate(f, [0, d], [1, 0.8])})`}>
+        <path d="M -150 0 Q -80 -40 0 -46 Q 90 -40 160 0 Z" fill="#2d6a4f" stroke="#1b1b1b" strokeWidth={4} />
+        {[-30, 10, 50].map((dx, k) => <path key={k} d={`M ${dx} -46 q ${10 + k * 4} -60 ${-6} -130`} fill="none" stroke="#ffffffaa" strokeWidth={10} strokeLinecap="round" />)}
+      </g>
+      <rect x={-300} y={930} width={2600} height={300} fill="#1d4e89" stroke="#1b1b1b" strokeWidth={6} />
+      <line x1={-300} y1={860} x2={2300} y2={860} stroke="#adb5bd" strokeWidth={14} />
+      {Array.from({ length: 14 }).map((_, i) => <line key={i} x1={i * 160} y1={860} x2={i * 160} y2={930} stroke="#adb5bd" strokeWidth={10} />)}
+      <K x={900} y={990} scale={1.15} expr="happy" pose="sit" />
+      {/* grey blanket around his shoulders */}
+      <path d="M 826 818 Q 900 790 974 818 L 1000 978 Q 900 998 800 978 Z" fill="#8d99ae" stroke="#1b1b1b" strokeWidth={6} strokeLinejoin="round" />
+      <path d="M 900 806 L 900 990" stroke="#6c757d" strokeWidth={5} />
+      <Actor who="extraA" x={1200} y={1000} expr="happy" pose="thumbsup" />
+    </>
+  );
+};
+setShots("He was going home.", [{ cam: { x: 960, y: 540, z: 1.0 }, draw: ({ d }) => <OnDeck d={d} /> }]);
+
 export const EP04: ShortDef = { id: "ep04", lines: LINES, voice: voice as VoiceData, bg: "#48cae4", landscape: true };
 export const Ep04Video: React.FC = () => (
   <AbsoluteFill>

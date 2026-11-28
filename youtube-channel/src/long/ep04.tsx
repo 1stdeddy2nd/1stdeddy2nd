@@ -531,7 +531,254 @@ setShots("Day one. Kai woke up", [
   { cam: { x: 1120, y: 760, z: 1.3 }, to: { x: 1300, y: 560, z: 0.75 }, draw: () => (<><Island tide={0.25} /><K x={1250} y={1010} scale={1.1} expr="tired" pose="sleep" /></>) },
 ]);
 
-export const EP04: ShortDef = { id: "ep04", lines: LINES, voice: voice as VoiceData, bg: "#48cae4", landscape: true, maxZoom: 1.3 };
+/* ---------- framing pass: close-ups only for small details (drinking, bottle, tinder, roast);
+   every action and gesture is framed full body, feet clear of the captions ---------- */
+/** Camera that keeps a standing actor (feet at y=1000) fully in frame above the captions. */
+const full = (x: number, z: number, feet = 1000) => ({ x, y: Math.round(feet + (0.14 * 1080) / z + 10 - 540 / z), z });
+
+/** Small wooden boat rocking in the storm, then capsizing with Kai in it. */
+const Capsize: React.FC<{ d: number }> = ({ d }) => {
+  const f = useCurrentFrame();
+  const flip = interpolate(f, [d * 0.45, d * 0.75], [0, -150], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const rock = Math.sin(f / 9) * 10 * (flip === 0 ? 1 : 0.3);
+  const bob = Math.sin(f / 13) * 14;
+  const splash = interpolate(f, [d * 0.62, d * 0.95], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <>
+      <Island stormy tide={0.4} />
+      <g transform={`translate(560 ${760 + bob}) rotate(${rock + flip})`}>
+        {flip > -70 && <g transform="translate(0 -18) scale(0.55)"><PersonFigureKai /></g>}
+        <path d="M -170 -40 L 170 -40 Q 150 40 90 50 L -100 50 Q -160 40 -170 -40 Z" fill="#a47148" stroke="#1b1b1b" strokeWidth={7} strokeLinejoin="round" />
+        <path d="M -150 -10 L 150 -10" stroke="#7f5539" strokeWidth={6} />
+      </g>
+      {splash > 0 &&
+        Array.from({ length: 10 }).map((_, i) => (
+          <circle key={i} cx={560 + Math.cos(i * 0.63) * 160 * splash} cy={760 - Math.sin((i * 0.63) % Math.PI) * 150 * Math.sin(splash * Math.PI)} r={10 + (i % 3) * 5} fill="#e0fbfc" opacity={1 - splash} />
+        ))}
+      <FloodFront level={790} toX={1000} />
+    </>
+  );
+};
+const PersonFigureKai: React.FC = () => <Actor who="leo" look="headphones" x={0} y={0} scale={1} expr="shocked" pose="sit" />;
+
+/** Kai swimming toward the shore, water up to his chest. */
+const Swim: React.FC<{ d: number }> = ({ d }) => (
+  <>
+    <Island stormy tide={0.4} />
+    <K x={520} to={820} start={0} end={d} y={1000} scale={1.0} expr="tired" pose="cheer" />
+    <FloodFront level={735} toX={1080} />
+  </>
+);
+
+/** A tin can of water boiling over the campfire, on two stones. */
+const BoilCan: React.FC<{ x: number; y?: number }> = ({ x, y = 980 }) => {
+  const f = useCurrentFrame();
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <ellipse cx={-80} cy={-24} rx={38} ry={30} fill="#8d99ae" stroke="#1b1b1b" strokeWidth={5} />
+      <ellipse cx={80} cy={-24} rx={38} ry={30} fill="#8d99ae" stroke="#1b1b1b" strokeWidth={5} />
+      <g transform="translate(0 -50)">
+        <rect x={-62} y={-110} width={124} height={110} rx={6} fill="#adb5bd" stroke="#1b1b1b" strokeWidth={6} />
+        <path d="M -62 -80 L 62 -80 M -62 -40 L 62 -40" stroke="#868e96" strokeWidth={3} />
+        <ellipse cx={0} cy={-110} rx={62} ry={14} fill="#48cae4" stroke="#1b1b1b" strokeWidth={5} />
+        {[0, 1, 2, 3].map((k) => {
+          const p = ((f * 1.2 + k * 11) % 44) / 44;
+          return <circle key={k} cx={-36 + k * 24} cy={-110 - p * 8} r={4 + p * 5} fill="#e0fbfc" opacity={1 - p} />;
+        })}
+        {[0, 1, 2].map((k) => {
+          const p = ((f * 0.8 + k * 26) % 78) / 78;
+          return <path key={`st${k}`} d={`M ${-30 + k * 30} ${-130 - p * 140} q 16 -20 0 -40 q -16 -20 0 -40`} fill="none" stroke="#f8f9fa" strokeWidth={6} strokeLinecap="round" opacity={0.75 * (1 - p)} />;
+        })}
+      </g>
+    </g>
+  );
+};
+
+/** Kai sipping from his rain bottle (actor-relative, like DrinkCoconut). */
+const SipBottle: React.FC = () => (
+  <g transform="translate(50 -396) rotate(-55)">
+    <rect x={-8} y={-24} width={16} height={26} rx={3} fill="#dee2e6" stroke="#1b1b1b" strokeWidth={3.5} />
+    <rect x={-24} y={0} width={48} height={120} rx={14} fill="#e9f5fb" stroke="#1b1b1b" strokeWidth={5} />
+    <rect x={-20} y={8} width={40} height={60} rx={10} fill="#48cae4" opacity={0.85} />
+    <rect x={-24} y={70} width={48} height={20} fill="#e63946" stroke="#1b1b1b" strokeWidth={3} />
+    <path d="M -12 18 L -12 104" stroke="#ffffff" strokeWidth={5} strokeLinecap="round" opacity={0.7} />
+  </g>
+);
+
+/** The fire banked for the night: a mound of ash with embers glowing through. */
+const Embers: React.FC<{ x: number; y?: number; cover: number }> = ({ x, y = 985, cover }) => {
+  const f = useCurrentFrame();
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <ellipse cx={0} cy={0} rx={130} ry={24} fill="#00000033" />
+      {[-60, -20, 20, 60].map((dx, k) => <line key={k} x1={dx - 30} y1={-6} x2={dx + 30} y2={-26} stroke="#3d2a1e" strokeWidth={14} strokeLinecap="round" />)}
+      {Array.from({ length: 9 }).map((_, k) => (
+        <circle key={k} cx={-70 + k * 18} cy={-20 - (k % 3) * 8} r={9} fill="#ff7b00" opacity={0.6 + 0.4 * Math.sin(f / 6 + k)} />
+      ))}
+      <path d={`M -120 0 Q -60 ${-20 - 60 * cover} 0 ${-26 - 70 * cover} Q 60 ${-20 - 60 * cover} 120 0 Z`} fill="#adb5bd" stroke="#1b1b1b" strokeWidth={5} opacity={Math.min(1, cover * 1.4)} />
+      {cover > 0.6 && [-40, 10, 45].map((dx, k) => <circle key={`g${k}`} cx={dx} cy={-30 - (k % 2) * 16} r={6} fill="#ff9e00" opacity={0.5 + 0.5 * Math.sin(f / 8 + k * 2)} />)}
+      {[0, 1].map((k) => {
+        const p = ((f * 0.6 + k * 40) % 80) / 80;
+        return <circle key={`sm${k}`} cx={Math.sin(f / 10 + k) * 10} cy={-80 - p * 160} r={8 + p * 18} fill="#ced4da" opacity={0.45 * (1 - p)} />;
+      })}
+    </g>
+  );
+};
+
+/** A pile of fresh green leaves kept by the signal fire. */
+const LeafPile: React.FC<{ x: number; y?: number }> = ({ x, y = 990 }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <ellipse cx={0} cy={6} rx={130} ry={20} fill="#00000022" />
+    {Array.from({ length: 11 }).map((_, k) => (
+      <ellipse key={k} cx={-90 + (k * 53) % 180} cy={-14 - (k % 4) * 16} rx={46} ry={16} fill={k % 2 ? "#2d6a4f" : "#40916c"} stroke="#1b1b1b" strokeWidth={4} transform={`rotate(${(k * 37) % 60 - 30} ${-90 + (k * 53) % 180} ${-14 - (k % 4) * 16})`} />
+    ))}
+  </g>
+);
+
+/** Music notes drifting up from his headphones. */
+const Notes: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <>
+      {[0, 1, 2].map((k) => {
+        const p = ((f * 0.7 + k * 30) % 90) / 90;
+        return (
+          <text key={k} x={90 + k * 24 + Math.sin(f / 10 + k) * 12} y={-470 - p * 160} fontSize={46} fontWeight={900} fill="#1d2550" opacity={Math.sin(p * Math.PI)}>
+            {k % 2 ? "♫" : "♪"}
+          </text>
+        );
+      })}
+    </>
+  );
+};
+
+/** Roast close-up: only the fish on its stick over the flames. */
+const RoastClose: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <>
+      <Island night />
+      <Campfire x={1650} y={980} />
+      <line x1={1480} y1={700} x2={1700} y2={850} stroke="#7f5539" strokeWidth={9} strokeLinecap="round" />
+      <g transform="translate(1690 832) rotate(60)">
+        <Fish i={0} t={0} s={0.9} />
+      </g>
+      {[0, 1, 2].map((k) => {
+        const p = ((f * 0.9 + k * 25) % 75) / 75;
+        return <path key={k} d={`M ${1680 + k * 14} ${790 - p * 120} q 10 -14 0 -28`} fill="none" stroke="#fff" strokeWidth={4} opacity={0.7 * (1 - p)} strokeLinecap="round" />;
+      })}
+    </>
+  );
+};
+
+setShots("No phone signal.", [
+  { cam: full(1180, 1.25), draw: () => (<><Island /><K x={1150} expr="worried" pose="phone" /><WBubble x={1380} y={330} lines={["No signal..."]} thought size={50} at={6} /></>) },
+  { cam: { x: 900, y: 540, z: 0.55 }, to: { x: 1700, y: 540, z: 0.55 }, draw: () => (<><Island /><K x={1150} expr="worried" scale={0.9} /></>) },
+]);
+setShots("His headphones still worked.", [
+  { cam: { x: 1150, y: 440, z: 2.4 }, draw: () => (<><Island /><K x={1150} expr="tired"><Notes /></K></>) },
+]);
+setShots("The boat trip was supposed", [
+  { cam: { x: 760, y: 600, z: 1.1 }, shake: 8, draw: ({ d }) => <Capsize d={d} /> },
+  { cam: { x: 700, y: 640, z: 1.3 }, to: { x: 820, y: 640, z: 1.3 }, shake: 4, draw: ({ d }) => <Swim d={d} /> },
+]);
+setShots("Now he was hungry", [
+  { cam: full(1270, 1.25), draw: () => (<><Island /><K x={1250} expr="worried" pose="think" /><WBubble x={1470} y={330} lines={["Food first?"]} thought size={50} at={6} /></>) },
+]);
+setShots("Why shelter first?", [
+  { cam: full(1250, 1.25), label: "HYPOTHERMIA", draw: () => { const f = useCurrentFrame(); return (<><Island night stormy /><K x={1250 + Math.sin(f * 1.4) * 3} expr="tired" pose="slump" /></>); } },
+  { cam: { x: 1300, y: 560, z: 0.85 }, draw: () => { const f = useCurrentFrame(); return (<><Island night stormy /><K x={1300 + Math.sin(f * 1.4) * 3} y={985} expr="sad" pose="sit" /></>); } },
+]);
+setShots("It looked perfect.", [
+  { cam: { x: 1150, y: 560, z: 0.8 }, draw: () => (<><Island sunset tide={0.15} /><Shelter x={FIRST} y={980} /><K x={front(FIRST) + 110} y={975} scale={1.0} expr="happy" pose="sit" facing="left" /></>) },
+  { cam: { x: 1200, y: 760, z: 1.25 }, draw: () => (<><Island sunset tide={0.15} /><Shelter x={FIRST} y={980} /><K x={front(FIRST) + 110} y={975} scale={1.0} expr="happy" pose="sit" facing="left" /></>) },
+]);
+setShots("At two in the morning", [
+  { w: 1.4, cam: { x: 1350, y: 600, z: 1.1 }, to: { x: 1300, y: 580, z: 0.8 }, label: "2:00 AM", draw: ({ d }) => (<Flooding d={d} from={1150} to={1010}><K x={FIRST + 80} y={985} scale={1.0} expr="asleep" pose="sleep" /></Flooding>) },
+  { cam: { x: front(FIRST) + 150, y: 800, z: 1.5 }, shake: 12, draw: ({ d }) => (<Flooding d={d} from={1005} to={990}><K x={front(FIRST) + 110} y={985} scale={1.0} expr="shocked" pose="sit" facing="left" /></Flooding>) },
+]);
+setShots("He spent the rest of that night shivering", [
+  {
+    cam: { x: 1950, y: 690, z: 1.25 },
+    draw: () => {
+      const f = useCurrentFrame();
+      return (<><Island night tide={0.85} /><Boulder x={1950} y={1000} s={1.1} /><K x={1950 + Math.sin(f * 1.3) * 3} y={880} scale={1.0} expr="sad" pose="sit" facing="left" /></>);
+    },
+  },
+]);
+setShots("Here's what nobody told him.", [
+  { cam: full(1400, 1.2), label: "THE SEAWEED LINE", draw: () => (<><Island tide={0.1} /><ellipse cx={ISLE.highTide} cy={900} rx={130} ry={240} fill="#ffcf5a" opacity={0.35} /><K x={ISLE.highTide + 230} expr="determined" pose="point" facing="left" /></>) },
+  { cam: { x: 1500, y: 560, z: 0.8 }, label: "BUILD ABOVE IT", draw: () => (<><Island tide={0.1} /><Shelter x={CAMP} y={980} /><K x={front(CAMP) - 120} expr="happy" pose="thumbsup" /></>) },
+]);
+setShots("Next, water.", [
+  { cam: full(1020, 1.2), label: "NEVER DRINK SEAWATER", draw: () => (<><Island tide={0.3} /><K x={1050} expr="worried" pose="think" /></>) },
+]);
+setShots("So he looked up instead.", [
+  { cam: full(1900, 1.15), to: { x: 2060, y: 380, z: 1.5 }, draw: () => (<><Island /><K x={1880} expr="happy" pose="point" /></>) },
+]);
+setShots("Coconut water helped.", [
+  { cam: { x: 1640, y: 560, z: 1.6 }, draw: () => (<><Island /><K x={1600} expr="happy" pose="think"><DrinkCoconut /></K></>) },
+  { cam: full(1660, 1.2), label: "IN MODERATION", draw: () => (<><Island /><K x={1600} expr="worried" pose="slump" /><Coconut x={1820} y={990} s={0.7} open /></>) },
+]);
+setShots("Rainwater became his safest drink.", [
+  { cam: full(1560, 1.15), draw: () => (<><Island night /><Campfire x={1650} y={980} /><BoilCan x={1650} /><K x={1400} expr="determined" pose="present" /></>) },
+]);
+setShots("And he sipped water throughout the day", [
+  { cam: { x: 1700, y: 480, z: 1.6 }, label: "SIP, DON'T WAIT", draw: () => (<><Island /><K x={1700} expr="happy" pose="think"><SipBottle /></K></>) },
+]);
+setShots("Fire was the hardest part.", [
+  { cam: { x: 1250, y: 680, z: 1.15 }, label: "HARDER THAN IT LOOKS", draw: () => (<><Island seaweedLine={false} /><K x={1150} y={995} scale={1.1} expr="tired" pose="drill" /><HandDrill x={1150 + 206} y={1000} smoke={false} /><Sweat x={1220} y={600} /></>) },
+  { cam: { x: 1290, y: 790, z: 1.5 }, draw: () => (<><Island seaweedLine={false} /><K x={1150} y={995} scale={1.1} expr="determined" pose="drill" /><HandDrill x={1150 + 206} y={1000} smoke={false} /><Sweat x={1220} y={600} /></>) },
+]);
+setShots("He learned that the secret isn't strength", [
+  { cam: full(1600, 1.2), label: "DRY TINDER", draw: () => (<><Island /><Coconut x={1400} y={960} s={0.8} /><K x={1750} expr="determined" pose="present" facing="left" /></>) },
+  { cam: { x: 1650, y: 880, z: 2.6 }, draw: () => (<><Island /><Tinder /></>) },
+  { cam: { x: 1760, y: 800, z: 1.35 }, draw: () => (<><Island /><Tinder /><K x={1860} y={995} scale={1.0} expr="determined" pose="sit" facing="left" /></>) },
+]);
+setShots("It took Kai three days", [
+  { cam: { x: 1420, y: 690, z: 1.15 }, draw: () => (<><Island seaweedLine={false} /><K x={1300} y={995} scale={1.1} expr="tired" pose="drill" /><HandDrill x={1300 + 206} y={1000} smoke={false} /><Sweat x={1370} y={600} /><DayCounter x={1900} y={300} day={3} /></>) },
+  { cam: { x: 1440, y: 790, z: 1.5 }, draw: () => (<><Island seaweedLine={false} /><K x={1300} y={995} scale={1.1} expr="shocked" pose="drill" /><HandDrill x={1300 + 206} y={1000} /></>) },
+]);
+setShots("So he never let it die again.", [
+  { cam: { x: 1560, y: 760, z: 1.3 }, label: "KEEP THE EMBERS", draw: ({ d }) => { const f = useCurrentFrame(); return (<><Island night /><Embers x={1650} cover={interpolate(f, [d * 0.15, d * 0.75], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} /><K x={1460} y={990} scale={1.0} expr="happy" pose="sit" /></>); } },
+]);
+setShots("Now, finally, food.", [
+  { cam: { x: 800, y: 700, z: 1.15 }, draw: () => (<><Island tide={0} /><FishTrap x={600} tide={0} fish={2} /><K x={1050} expr="happy" pose="point" facing="left" /></>) },
+]);
+setShots("With fish, coconuts, and crabs", [
+  { cam: full(1540, 1.15), draw: () => <Roast /> },
+  { cam: full(2280, 1.0), label: "UNKNOWN PLANT? DON'T.", draw: () => (<><Island /><K x={2150} expr="determined" pose="shrug" /></>) },
+]);
+setShots("And he cooked every fish", [
+  { cam: { x: 1700, y: 840, z: 2.4 }, label: "COOK IT THROUGH", draw: () => <RoastClose /> },
+  { cam: full(1540, 1.15), draw: () => <Roast /> },
+]);
+setShots("By day thirty-five", [
+  { cam: full(1500, 1.1), draw: () => (<><Island night /><Campfire x={1650} y={980} s={0.7} /><K x={1400} expr="sad" pose="slump" /><DayCounter x={1000} y={330} day={35} /></>) },
+]);
+setShots("He talked to himself", [
+  { cam: full(1960, 1.2), draw: () => (<><Island /><Tally x={2010} y={560} n={35} /><K x={1860} expr="tired" pose="type" /></>) },
+]);
+setShots("Survival experts say mindset matters", [
+  { cam: full(1960, 1.2), draw: () => (<><Island /><Tally x={2018} y={600} n={10} /><K x={1860} expr="determined" pose="type" /></>) },
+  { cam: { x: 1200, y: 600, z: 1 }, draw: () => <TrapTopDown tide={0} enter={1} basket /> },
+  { cam: full(1250, 1.0), label: "MINDSET MATTERS", draw: () => (<><Island sunset tide={0.2} /><K x={1250} expr="happy" pose="cheer" /></>) },
+]);
+setShots("Then, one morning, he saw a ship", [
+  { cam: { x: 600, y: 520, z: 1.6 }, draw: () => (<><Island /><Ship x={500} s={0.5} /></>) },
+  { cam: { x: 1200, y: 600, z: 1.5 }, draw: () => (<><Island /><K x={1200} expr="shocked" /></>) },
+]);
+setShots("So Kai stopped waiting", [
+  { cam: full(1320, 1.2), label: "SIGNAL", draw: () => (<><Island /><K x={1300} expr="determined" pose="point" /></>) },
+]);
+setShots("And he kept a pile of green leaves", [
+  { cam: { x: 1620, y: 470, z: 0.75 }, label: "GREEN LEAVES = SMOKE", draw: () => (<><Island /><Campfire x={1550} y={980} smoke s={1.3} /><LeafPile x={1800} /><K x={2000} expr="determined" pose="present" facing="left" /></>) },
+]);
+setShots("He was going home.", [
+  { cam: full(1200, 1.2), draw: () => (<><Island /><Confetti /><K x={1200} expr="happy" pose="cheer" /></>) },
+]);
+
+export const EP04: ShortDef = { id: "ep04", lines: LINES, voice: voice as VoiceData, bg: "#48cae4", landscape: true };
 export const Ep04Video: React.FC = () => (
   <AbsoluteFill>
     <ShortVideo def={EP04} />

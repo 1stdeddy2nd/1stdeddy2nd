@@ -381,3 +381,118 @@ export const DataBg: React.FC = () => {
     </g>
   );
 };
+
+/* =================== extra props for the longer cuts =================== */
+/** Stars circling a head (relative to an actor's feet). */
+export const DizzyStars: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <g transform="translate(0 -590)">
+      {[0, 1, 2, 3].map((i) => {
+        const a = f / 10 + (i * Math.PI) / 2;
+        return (
+          <text key={i} x={Math.cos(a) * 110} y={Math.sin(a) * 30} textAnchor="middle" fontSize={56} fill={GOLD} stroke={INK} strokeWidth={4} paintOrder="stroke" fontFamily="Inter" fontWeight={900}>
+            ★
+          </text>
+        );
+      })}
+    </g>
+  );
+};
+
+/** Grey clouds and falling rain over the ocean. */
+export const Rain: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <g>
+      <rect x={-4000} y={-3000} width={10400} height={3540} fill="#5c677d" opacity={0.65} />
+      {[700, 1050, 1400, 1750].map((x, i) => (
+        <g key={x} transform={`translate(${x + Math.sin(f / 40 + i) * 20} ${90 + (i % 2) * 40})`}>
+          <ellipse cx={0} cy={0} rx={190} ry={70} fill="#8d99ae" stroke={INK} strokeWidth={5} />
+          <ellipse cx={-90} cy={20} rx={110} ry={55} fill="#8d99ae" />
+          <ellipse cx={100} cy={25} rx={120} ry={50} fill="#8d99ae" />
+        </g>
+      ))}
+      {Array.from({ length: 70 }).map((_, i) => {
+        const x = 500 + ((i * 131) % 1500);
+        const y = ((i * 97 + f * 22) % 900) + 120;
+        return <line key={i} x1={x} y1={y} x2={x - 10} y2={y + 40} stroke="#caf0f8" strokeWidth={5} strokeLinecap="round" />;
+      })}
+    </g>
+  );
+};
+
+/** Bucket that fills over the shot. */
+export const Bucket: React.FC<{ x: number; y: number; dur: number }> = ({ x, y, dur }) => {
+  const f = useCurrentFrame();
+  const p = interpolate(f, [5, dur - 5], [0.05, 0.9], clamp);
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path d={`M -80 ${-130 + 120 * (1 - p)} L 80 ${-130 + 120 * (1 - p)} L 68 -8 L -68 -8 Z`} fill="#4cc9f0" />
+      <path d="M -90 -140 L 90 -140 L 72 0 L -72 0 Z" fill="none" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+      <path d="M -90 -140 Q 0 -230 90 -140" fill="none" stroke={INK} strokeWidth={6} />
+    </g>
+  );
+};
+
+/** Solar still: sun heats seawater, fresh water condenses on a cover and drips into a cup. */
+export const SolarStill: React.FC<{ x: number; y: number }> = ({ x, y }) => {
+  const f = useCurrentFrame();
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      {Array.from({ length: 8 }).map((_, i) => (
+        <line key={i} x1={0} y1={-560} x2={0} y2={-610} stroke={GOLD} strokeWidth={8} strokeLinecap="round" transform={`rotate(${i * 45} 0 -500)`} />
+      ))}
+      <circle cx={0} cy={-500} r={50} fill="#fff3b0" stroke={INK} strokeWidth={5} />
+      <path d="M -260 0 Q 0 120 260 0 Z" fill="#219ebc" stroke={INK} strokeWidth={6} />
+      <text {...txt(28, "#fff")} y={42}>SEAWATER</text>
+      <path d="M -270 0 L 0 -200 L 270 0" fill="#ffffff55" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      {Array.from({ length: 6 }).map((_, i) => {
+        const p = ((f * 0.9 + i * 30) % 120) / 120;
+        const side = i % 2 ? 1 : -1;
+        return <circle key={i} cx={side * 250 * (1 - p)} cy={-185 * p - 8 * (1 - p)} r={9} fill="#90e0ef" stroke={INK} strokeWidth={2} />;
+      })}
+      <path d="M -45 -40 L 45 -40 L 36 30 L -36 30 Z" fill="#caf0f8" stroke={INK} strokeWidth={5} />
+      {[0, 1].map((i) => {
+        const p = ((f * 1.4 + i * 40) % 80) / 80;
+        return <circle key={i} cx={0} cy={-190 + p * 160} r={8} fill="#90e0ef" />;
+      })}
+    </g>
+  );
+};
+
+export const LunchBox: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <rect x={-150} y={-120} width={300} height={120} rx={16} fill="#f8f9fa" stroke={INK} strokeWidth={6} />
+    <rect x={-135} y={-105} width={130} height={90} rx={10} fill="#ffb703" />
+    <rect x={5} y={-105} width={130} height={40} rx={10} fill="#80b918" />
+    <rect x={5} y={-58} width={130} height={43} rx={10} fill="#e63946" />
+  </g>
+);
+
+/** Checkout counter with a glowing candy rack. */
+export const Checkout: React.FC<{ x: number; glow?: boolean }> = ({ x, glow }) => {
+  const f = useCurrentFrame();
+  return (
+    <g transform={`translate(${x} 0)`}>
+      {glow && <ellipse cx={-260} cy={760} rx={170 + Math.sin(f / 8) * 12} ry={230} fill="#fff3b0" opacity={0.55} />}
+      <rect x={-360} y={560} width={200} height={420} rx={10} fill="#ffd6e0" stroke={INK} strokeWidth={6} />
+      <text {...txt(34, "#e63946")} x={-260} y={610}>CANDY</text>
+      {[0, 1, 2, 3].map((r) =>
+        [0, 1, 2].map((k) => <rect key={`${r}${k}`} x={-345 + k * 62} y={640 + r * 80} width={52} height={60} rx={8} fill={PRODUCTS[(r + k) % PRODUCTS.length]} stroke={INK} strokeWidth={3} />)
+      )}
+      <rect x={-140} y={760} width={420} height={220} fill="#adb5bd" stroke={INK} strokeWidth={6} />
+      <rect x={-140} y={740} width={420} height={30} fill="#343a40" />
+      <rect x={180} y={640} width={90} height={110} rx={8} fill="#495057" stroke={INK} strokeWidth={5} />
+    </g>
+  );
+};
+
+/** A handwritten shopping list held up (relative to an actor's feet). */
+export const ShoppingList: React.FC = () => (
+  <g transform="translate(150 -330) rotate(8)">
+    <rect x={-80} y={-110} width={160} height={210} fill="#fffaf0" stroke={INK} strokeWidth={5} />
+    <text x={0} y={-60} textAnchor="middle" fontFamily="Caveat" fontWeight={700} fontSize={46} fill={INK}>List</text>
+    <text x={0} y={0} textAnchor="middle" fontFamily="Caveat" fontWeight={700} fontSize={44} fill={INK}>☐ milk</text>
+  </g>
+);

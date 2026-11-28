@@ -4,441 +4,741 @@
   {
    "word": "Why",
    "start": 0,
-   "end": 0.244,
+   "end": 0.255,
    "line": 0
   },
   {
    "word": "is",
-   "start": 0.302,
-   "end": 0.395,
+   "start": 0.313,
+   "end": 0.406,
    "line": 0
   },
   {
    "word": "the",
-   "start": 0.453,
-   "end": 0.522,
+   "start": 0.464,
+   "end": 0.534,
    "line": 0
   },
   {
    "word": "milk",
-   "start": 0.58,
-   "end": 0.766,
+   "start": 0.592,
+   "end": 0.801,
    "line": 0
   },
   {
    "word": "always",
-   "start": 0.836,
-   "end": 1.103,
+   "start": 0.871,
+   "end": 1.196,
    "line": 0
   },
   {
    "word": "at",
-   "start": 1.138,
-   "end": 1.207,
+   "start": 1.231,
+   "end": 1.289,
    "line": 0
   },
   {
    "word": "the",
-   "start": 1.242,
-   "end": 1.312,
+   "start": 1.324,
+   "end": 1.393,
    "line": 0
   },
   {
    "word": "very",
-   "start": 1.358,
-   "end": 1.544,
+   "start": 1.451,
+   "end": 1.637,
    "line": 0
   },
   {
    "word": "back",
-   "start": 1.66,
-   "end": 2.02,
+   "start": 1.707,
+   "end": 1.916,
    "line": 0
   },
   {
    "word": "of",
-   "start": 2.078,
-   "end": 2.136,
+   "start": 1.974,
+   "end": 2.02,
    "line": 0
   },
   {
    "word": "the",
-   "start": 2.194,
-   "end": 2.264,
+   "start": 2.055,
+   "end": 2.125,
    "line": 0
   },
   {
    "word": "supermarket?",
-   "start": 2.299,
-   "end": 3.111,
+   "start": 2.159,
+   "end": 2.961,
    "line": 0
   },
   {
    "word": "There",
-   "start": 3.924,
-   "end": 4.122,
+   "start": 3.564,
+   "end": 3.75,
    "line": 1
   },
   {
    "word": "are",
-   "start": 4.145,
-   "end": 4.272,
+   "start": 3.773,
+   "end": 3.889,
    "line": 1
   },
   {
    "word": "two",
-   "start": 4.307,
-   "end": 4.481,
+   "start": 3.936,
+   "end": 4.098,
    "line": 1
   },
   {
    "word": "reasons,",
-   "start": 4.563,
-   "end": 5.004,
+   "start": 4.18,
+   "end": 4.737,
    "line": 1
   },
   {
    "word": "and",
-   "start": 5.027,
-   "end": 5.143,
+   "start": 4.795,
+   "end": 4.946,
    "line": 1
   },
   {
    "word": "one",
-   "start": 5.224,
-   "end": 5.364,
+   "start": 5.039,
+   "end": 5.213,
    "line": 1
   },
   {
    "word": "is",
-   "start": 5.399,
-   "end": 5.48,
+   "start": 5.259,
+   "end": 5.399,
    "line": 1
   },
   {
    "word": "sneaky.",
-   "start": 5.538,
-   "end": 6.211,
+   "start": 5.677,
+   "end": 6.397,
    "line": 1
   },
   {
    "word": "The",
-   "start": 6.908,
-   "end": 7.036,
+   "start": 6.78,
+   "end": 6.896,
    "line": 2
   },
   {
    "word": "practical",
-   "start": 7.094,
-   "end": 7.57,
+   "start": 6.943,
+   "end": 7.349,
    "line": 2
   },
   {
    "word": "one:",
-   "start": 7.639,
-   "end": 7.941,
+   "start": 7.419,
+   "end": 7.732,
    "line": 2
   },
   {
    "word": "milk",
-   "start": 8.638,
-   "end": 8.928,
+   "start": 8.336,
+   "end": 8.649,
    "line": 2
   },
   {
    "word": "arrives",
-   "start": 8.986,
-   "end": 9.369,
+   "start": 8.707,
+   "end": 9.056,
    "line": 2
   },
   {
    "word": "by",
-   "start": 9.427,
-   "end": 9.601,
+   "start": 9.114,
+   "end": 9.218,
    "line": 2
   },
   {
    "word": "truck",
-   "start": 9.683,
-   "end": 9.938,
+   "start": 9.276,
+   "end": 9.509,
    "line": 2
   },
   {
    "word": "at",
-   "start": 9.985,
-   "end": 10.043,
+   "start": 9.555,
+   "end": 9.625,
    "line": 2
   },
   {
    "word": "the",
-   "start": 10.089,
-   "end": 10.159,
+   "start": 9.659,
+   "end": 9.729,
    "line": 2
   },
   {
    "word": "back,",
-   "start": 10.228,
-   "end": 10.832,
+   "start": 9.799,
+   "end": 10.321,
    "line": 2
   },
   {
    "word": "and",
-   "start": 11.111,
-   "end": 11.262,
+   "start": 10.646,
+   "end": 10.797,
    "line": 2
   },
   {
    "word": "goes",
-   "start": 11.331,
-   "end": 11.517,
+   "start": 10.855,
+   "end": 11.018,
    "line": 2
   },
   {
    "word": "straight",
-   "start": 11.575,
-   "end": 11.947,
+   "start": 11.064,
+   "end": 11.389,
    "line": 2
   },
   {
    "word": "into",
-   "start": 11.981,
-   "end": 12.144,
+   "start": 11.436,
+   "end": 11.598,
    "line": 2
   },
   {
    "word": "the",
-   "start": 12.214,
-   "end": 12.283,
+   "start": 11.656,
+   "end": 11.726,
    "line": 2
   },
   {
    "word": "big",
-   "start": 12.365,
-   "end": 12.539,
+   "start": 11.773,
+   "end": 11.923,
    "line": 2
   },
   {
    "word": "fridges",
-   "start": 12.608,
-   "end": 12.992,
+   "start": 11.993,
+   "end": 12.341,
    "line": 2
   },
   {
    "word": "there.",
-   "start": 13.05,
-   "end": 13.468,
+   "start": 12.399,
+   "end": 12.794,
    "line": 2
   },
   {
    "word": "The",
-   "start": 14.28,
-   "end": 14.431,
+   "start": 13.398,
+   "end": 13.537,
    "line": 3
   },
   {
    "word": "sneaky",
-   "start": 14.489,
-   "end": 14.826,
+   "start": 13.595,
+   "end": 13.932,
    "line": 3
   },
   {
    "word": "one:",
-   "start": 14.907,
-   "end": 15.116,
+   "start": 14.013,
+   "end": 14.257,
    "line": 3
   },
   {
    "word": "almost",
-   "start": 15.139,
-   "end": 15.522,
+   "start": 14.698,
+   "end": 15.047,
    "line": 3
   },
   {
    "word": "everyone",
-   "start": 15.673,
-   "end": 16.219,
+   "start": 15.221,
+   "end": 15.79,
    "line": 3
   },
   {
    "word": "needs",
-   "start": 16.265,
-   "end": 16.532,
+   "start": 15.825,
+   "end": 16.057,
    "line": 3
   },
   {
    "word": "milk.",
-   "start": 16.613,
-   "end": 17.066,
+   "start": 16.127,
+   "end": 16.58,
    "line": 3
   },
   {
    "word": "So",
-   "start": 18.018,
-   "end": 18.285,
+   "start": 17.694,
+   "end": 17.845,
    "line": 4
   },
   {
    "word": "to",
-   "start": 18.366,
-   "end": 18.459,
+   "start": 17.915,
+   "end": 17.961,
    "line": 4
   },
   {
    "word": "get",
-   "start": 18.541,
-   "end": 18.715,
+   "start": 18.019,
+   "end": 18.17,
    "line": 4
   },
   {
    "word": "it,",
-   "start": 18.761,
-   "end": 18.97,
+   "start": 18.217,
+   "end": 18.449,
    "line": 4
   },
   {
    "word": "you",
-   "start": 19.121,
-   "end": 19.226,
+   "start": 18.704,
+   "end": 18.785,
    "line": 4
   },
   {
    "word": "walk",
-   "start": 19.319,
-   "end": 19.551,
+   "start": 18.867,
+   "end": 19.029,
    "line": 4
   },
   {
    "word": "past",
-   "start": 19.632,
-   "end": 20.038,
+   "start": 19.099,
+   "end": 19.389,
    "line": 4
   },
   {
    "word": "everything",
-   "start": 20.282,
-   "end": 20.735,
+   "start": 19.494,
+   "end": 19.935,
    "line": 4
   },
   {
    "word": "else.",
-   "start": 20.793,
-   "end": 21.199,
+   "start": 19.993,
+   "end": 20.399,
    "line": 4
   },
   {
    "word": "Snacks.",
-   "start": 21.896,
-   "end": 22.651,
+   "start": 21.038,
+   "end": 21.781,
    "line": 5
   },
   {
    "word": "Offers.",
-   "start": 22.86,
-   "end": 23.614,
+   "start": 22.338,
+   "end": 23.058,
    "line": 5
   },
   {
    "word": "Things",
-   "start": 24.125,
-   "end": 24.415,
+   "start": 23.696,
+   "end": 23.952,
    "line": 5
   },
   {
    "word": "you",
-   "start": 24.439,
-   "end": 24.508,
+   "start": 23.987,
+   "end": 24.045,
    "line": 5
   },
   {
    "word": "didn't",
-   "start": 24.555,
-   "end": 24.752,
+   "start": 24.091,
+   "end": 24.289,
    "line": 5
   },
   {
    "word": "plan",
-   "start": 24.787,
-   "end": 24.996,
+   "start": 24.312,
+   "end": 24.486,
    "line": 5
   },
   {
    "word": "to",
-   "start": 25.054,
-   "end": 25.1,
+   "start": 24.544,
+   "end": 24.59,
    "line": 5
   },
   {
    "word": "buy.",
-   "start": 25.17,
-   "end": 25.669,
+   "start": 24.637,
+   "end": 25.101,
    "line": 5
   },
   {
    "word": "You",
-   "start": 26.482,
-   "end": 26.61,
+   "start": 25.984,
+   "end": 26.111,
    "line": 6
   },
   {
    "word": "came",
-   "start": 26.668,
-   "end": 26.842,
+   "start": 26.181,
+   "end": 26.355,
    "line": 6
   },
   {
    "word": "in",
-   "start": 26.865,
-   "end": 26.935,
+   "start": 26.378,
+   "end": 26.436,
    "line": 6
   },
   {
    "word": "for",
-   "start": 26.993,
-   "end": 27.109,
+   "start": 26.494,
+   "end": 26.587,
    "line": 6
   },
   {
    "word": "one",
-   "start": 27.19,
-   "end": 27.353,
+   "start": 26.657,
+   "end": 26.773,
    "line": 6
   },
   {
    "word": "thing,",
-   "start": 27.387,
-   "end": 27.62,
+   "start": 26.808,
+   "end": 26.982,
    "line": 6
   },
   {
    "word": "and",
-   "start": 27.643,
-   "end": 27.736,
+   "start": 27.005,
+   "end": 27.087,
    "line": 6
   },
   {
    "word": "you",
-   "start": 27.852,
-   "end": 27.968,
+   "start": 27.145,
+   "end": 27.237,
    "line": 6
   },
   {
    "word": "leave",
-   "start": 28.061,
-   "end": 28.27,
+   "start": 27.296,
+   "end": 27.481,
    "line": 6
   },
   {
    "word": "with",
-   "start": 28.293,
-   "end": 28.444,
+   "start": 27.516,
+   "end": 27.644,
    "line": 6
   },
   {
    "word": "ten.",
-   "start": 28.502,
-   "end": 29.21,
+   "start": 27.702,
+   "end": 28.248,
    "line": 6
+  },
+  {
+   "word": "And",
+   "start": 28.898,
+   "end": 29.014,
+   "line": 7
+  },
+  {
+   "word": "it's",
+   "start": 29.049,
+   "end": 29.176,
+   "line": 7
+  },
+  {
+   "word": "not",
+   "start": 29.211,
+   "end": 29.327,
+   "line": 7
+  },
+  {
+   "word": "just",
+   "start": 29.385,
+   "end": 29.559,
+   "line": 7
+  },
+  {
+   "word": "milk.",
+   "start": 29.618,
+   "end": 30.059,
+   "line": 7
+  },
+  {
+   "word": "Bread",
+   "start": 31.092,
+   "end": 31.324,
+   "line": 7
+  },
+  {
+   "word": "and",
+   "start": 31.359,
+   "end": 31.417,
+   "line": 7
+  },
+  {
+   "word": "eggs",
+   "start": 31.475,
+   "end": 31.672,
+   "line": 7
+  },
+  {
+   "word": "are",
+   "start": 31.696,
+   "end": 31.823,
+   "line": 7
+  },
+  {
+   "word": "often",
+   "start": 31.87,
+   "end": 32.137,
+   "line": 7
+  },
+  {
+   "word": "near",
+   "start": 32.183,
+   "end": 32.311,
+   "line": 7
+  },
+  {
+   "word": "the",
+   "start": 32.357,
+   "end": 32.416,
+   "line": 7
+  },
+  {
+   "word": "back",
+   "start": 32.485,
+   "end": 32.764,
+   "line": 7
+  },
+  {
+   "word": "too.",
+   "start": 32.834,
+   "end": 33.286,
+   "line": 7
+  },
+  {
+   "word": "And",
+   "start": 33.925,
+   "end": 34.076,
+   "line": 8
+  },
+  {
+   "word": "the",
+   "start": 34.122,
+   "end": 34.192,
+   "line": 8
+  },
+  {
+   "word": "candy?",
+   "start": 34.227,
+   "end": 34.819,
+   "line": 8
+  },
+  {
+   "word": "Right",
+   "start": 35.701,
+   "end": 35.887,
+   "line": 8
+  },
+  {
+   "word": "next",
+   "start": 35.934,
+   "end": 36.119,
+   "line": 8
+  },
+  {
+   "word": "to",
+   "start": 36.154,
+   "end": 36.212,
+   "line": 8
+  },
+  {
+   "word": "the",
+   "start": 36.282,
+   "end": 36.352,
+   "line": 8
+  },
+  {
+   "word": "checkout,",
+   "start": 36.398,
+   "end": 36.967,
+   "line": 8
+  },
+  {
+   "word": "where",
+   "start": 37.35,
+   "end": 37.536,
+   "line": 8
+  },
+  {
+   "word": "you",
+   "start": 37.571,
+   "end": 37.652,
+   "line": 8
+  },
+  {
+   "word": "wait",
+   "start": 37.722,
+   "end": 37.872,
+   "line": 8
+  },
+  {
+   "word": "with",
+   "start": 37.907,
+   "end": 38.023,
+   "line": 8
+  },
+  {
+   "word": "nothing",
+   "start": 38.139,
+   "end": 38.499,
+   "line": 8
+  },
+  {
+   "word": "to",
+   "start": 38.546,
+   "end": 38.604,
+   "line": 8
+  },
+  {
+   "word": "do.",
+   "start": 38.662,
+   "end": 39.01,
+   "line": 8
+  },
+  {
+   "word": "Next",
+   "start": 39.707,
+   "end": 39.927,
+   "line": 9
+  },
+  {
+   "word": "time,",
+   "start": 39.951,
+   "end": 40.311,
+   "line": 9
+  },
+  {
+   "word": "make",
+   "start": 40.554,
+   "end": 40.787,
+   "line": 9
+  },
+  {
+   "word": "a",
+   "start": 40.821,
+   "end": 40.856,
+   "line": 9
+  },
+  {
+   "word": "list,",
+   "start": 40.914,
+   "end": 41.39,
+   "line": 9
+  },
+  {
+   "word": "and",
+   "start": 41.541,
+   "end": 41.704,
+   "line": 9
+  },
+  {
+   "word": "walk",
+   "start": 41.785,
+   "end": 41.994,
+   "line": 9
+  },
+  {
+   "word": "straight",
+   "start": 42.11,
+   "end": 42.493,
+   "line": 9
+  },
+  {
+   "word": "to",
+   "start": 42.54,
+   "end": 42.644,
+   "line": 9
+  },
+  {
+   "word": "it.",
+   "start": 42.76,
+   "end": 42.969,
+   "line": 9
+  },
+  {
+   "word": "Now",
+   "start": 43.666,
+   "end": 43.817,
+   "line": 10
+  },
+  {
+   "word": "you",
+   "start": 43.875,
+   "end": 43.944,
+   "line": 10
+  },
+  {
+   "word": "know",
+   "start": 43.991,
+   "end": 44.095,
+   "line": 10
+  },
+  {
+   "word": "why",
+   "start": 44.13,
+   "end": 44.223,
+   "line": 10
+  },
+  {
+   "word": "the",
+   "start": 44.27,
+   "end": 44.339,
+   "line": 10
+  },
+  {
+   "word": "milk",
+   "start": 44.42,
+   "end": 44.641,
+   "line": 10
+  },
+  {
+   "word": "is",
+   "start": 44.699,
+   "end": 44.792,
+   "line": 10
+  },
+  {
+   "word": "always",
+   "start": 44.85,
+   "end": 45.14,
+   "line": 10
+  },
+  {
+   "word": "at",
+   "start": 45.175,
+   "end": 45.233,
+   "line": 10
+  },
+  {
+   "word": "the",
+   "start": 45.268,
+   "end": 45.338,
+   "line": 10
+  },
+  {
+   "word": "back.",
+   "start": 45.384,
+   "end": 46.069,
+   "line": 10
   }
  ],
- "duration": 29.21
+ "duration": 46.069
 }

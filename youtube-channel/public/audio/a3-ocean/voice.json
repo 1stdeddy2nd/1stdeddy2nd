@@ -4,467 +4,839 @@
   {
    "word": "Surrounded",
    "start": 0.0,
-   "end": 0.464,
+   "end": 0.441,
    "line": 0
   },
   {
    "word": "by",
-   "start": 0.488,
+   "start": 0.476,
    "end": 0.569,
    "line": 0
   },
   {
    "word": "water,",
-   "start": 0.65,
-   "end": 1.05,
+   "start": 0.662,
+   "end": 1.126,
    "line": 0
   },
   {
    "word": "dying",
-   "start": 1.082,
-   "end": 1.407,
+   "start": 1.3,
+   "end": 1.672,
    "line": 0
   },
   {
    "word": "of",
-   "start": 1.453,
-   "end": 1.511,
+   "start": 1.73,
+   "end": 1.788,
    "line": 0
   },
   {
    "word": "thirst.",
-   "start": 1.569,
-   "end": 2.023,
+   "start": 1.869,
+   "end": 2.374,
    "line": 0
   },
   {
    "word": "Why",
-   "start": 2.042,
-   "end": 2.193,
+   "start": 2.374,
+   "end": 2.541,
    "line": 1
   },
   {
    "word": "can't",
-   "start": 2.239,
-   "end": 2.378,
+   "start": 2.599,
+   "end": 2.773,
    "line": 1
   },
   {
    "word": "you",
-   "start": 2.413,
-   "end": 2.483,
+   "start": 2.808,
+   "end": 2.878,
    "line": 1
   },
   {
    "word": "just",
-   "start": 2.541,
-   "end": 2.692,
+   "start": 2.947,
+   "end": 3.121,
    "line": 1
   },
   {
    "word": "drink",
-   "start": 2.738,
-   "end": 2.959,
+   "start": 3.168,
+   "end": 3.4,
    "line": 1
   },
   {
    "word": "the",
-   "start": 3.017,
-   "end": 3.098,
+   "start": 3.458,
+   "end": 3.539,
    "line": 1
   },
   {
    "word": "ocean?",
-   "start": 3.168,
-   "end": 3.538,
+   "start": 3.621,
+   "end": 3.994,
    "line": 1
   },
   {
    "word": "Seawater",
-   "start": 3.604,
-   "end": 4.045,
+   "start": 4.082,
+   "end": 4.732,
    "line": 2
   },
   {
    "word": "is",
-   "start": 4.068,
-   "end": 4.115,
+   "start": 4.767,
+   "end": 4.813,
    "line": 2
   },
   {
    "word": "about",
-   "start": 4.15,
-   "end": 4.347,
+   "start": 4.86,
+   "end": 5.092,
    "line": 2
   },
   {
    "word": "three",
-   "start": 4.393,
-   "end": 4.544,
+   "start": 5.162,
+   "end": 5.359,
    "line": 2
   },
   {
    "word": "and",
-   "start": 4.567,
-   "end": 4.637,
+   "start": 5.382,
+   "end": 5.452,
    "line": 2
   },
   {
    "word": "a",
-   "start": 4.66,
-   "end": 4.684,
+   "start": 5.475,
+   "end": 5.51,
    "line": 2
   },
   {
    "word": "half",
-   "start": 4.73,
-   "end": 4.858,
+   "start": 5.556,
+   "end": 5.696,
    "line": 2
   },
   {
    "word": "percent",
-   "start": 4.904,
-   "end": 5.183,
+   "start": 5.742,
+   "end": 6.056,
    "line": 2
   },
   {
    "word": "salt.",
-   "start": 5.241,
-   "end": 5.617,
+   "start": 6.125,
+   "end": 6.533,
    "line": 2
   },
   {
    "word": "Your",
-   "start": 5.617,
-   "end": 5.768,
+   "start": 6.549,
+   "end": 6.7,
    "line": 3
   },
   {
    "word": "kidneys",
-   "start": 5.803,
-   "end": 6.07,
+   "start": 6.747,
+   "end": 7.06,
    "line": 3
   },
   {
    "word": "have",
-   "start": 6.104,
-   "end": 6.209,
+   "start": 7.106,
+   "end": 7.223,
    "line": 3
   },
   {
    "word": "to",
-   "start": 6.232,
-   "end": 6.279,
+   "start": 7.246,
+   "end": 7.292,
    "line": 3
   },
   {
    "word": "flush",
-   "start": 6.348,
-   "end": 6.592,
+   "start": 7.385,
+   "end": 7.675,
    "line": 3
   },
   {
    "word": "that",
-   "start": 6.638,
-   "end": 6.766,
+   "start": 7.722,
+   "end": 7.861,
    "line": 3
   },
   {
    "word": "salt",
-   "start": 6.824,
-   "end": 7.068,
+   "start": 7.931,
+   "end": 8.198,
    "line": 3
   },
   {
    "word": "out,",
-   "start": 7.126,
-   "end": 7.3,
+   "start": 8.244,
+   "end": 8.428,
    "line": 3
   },
   {
    "word": "but",
-   "start": 7.3,
-   "end": 7.448,
+   "start": 8.428,
+   "end": 8.567,
    "line": 4
   },
   {
    "word": "they",
-   "start": 7.471,
-   "end": 7.576,
+   "start": 8.59,
+   "end": 8.683,
    "line": 4
   },
   {
    "word": "can",
-   "start": 7.611,
-   "end": 7.715,
+   "start": 8.717,
+   "end": 8.81,
    "line": 4
   },
   {
    "word": "only",
-   "start": 7.773,
-   "end": 7.959,
+   "start": 8.857,
+   "end": 9.008,
    "line": 4
   },
   {
    "word": "make",
-   "start": 8.017,
-   "end": 8.168,
+   "start": 9.066,
+   "end": 9.228,
    "line": 4
   },
   {
    "word": "urine",
-   "start": 8.249,
-   "end": 8.539,
+   "start": 9.31,
+   "end": 9.6,
    "line": 4
   },
   {
    "word": "that's",
-   "start": 8.563,
-   "end": 8.783,
+   "start": 9.623,
+   "end": 9.844,
    "line": 4
   },
   {
    "word": "less",
-   "start": 8.899,
-   "end": 9.12,
+   "start": 9.96,
+   "end": 10.18,
    "line": 4
   },
   {
    "word": "salty",
-   "start": 9.155,
-   "end": 9.503,
+   "start": 10.227,
+   "end": 10.598,
    "line": 4
   },
   {
    "word": "than",
-   "start": 9.538,
-   "end": 9.654,
+   "start": 10.656,
+   "end": 10.784,
    "line": 4
   },
   {
    "word": "seawater.",
-   "start": 9.724,
-   "end": 10.234,
+   "start": 10.854,
+   "end": 11.399,
    "line": 4
   },
   {
    "word": "So",
-   "start": 10.265,
-   "end": 10.393,
+   "start": 11.487,
+   "end": 11.742,
    "line": 5
   },
   {
    "word": "to",
-   "start": 10.44,
-   "end": 10.486,
+   "start": 11.831,
+   "end": 11.935,
    "line": 5
   },
   {
    "word": "get",
-   "start": 10.532,
-   "end": 10.614,
+   "start": 11.993,
+   "end": 12.098,
    "line": 5
   },
   {
    "word": "rid",
-   "start": 10.649,
-   "end": 10.73,
+   "start": 12.144,
+   "end": 12.26,
    "line": 5
   },
   {
    "word": "of",
-   "start": 10.753,
-   "end": 10.799,
+   "start": 12.284,
+   "end": 12.342,
    "line": 5
   },
   {
    "word": "the",
-   "start": 10.834,
-   "end": 10.904,
+   "start": 12.388,
+   "end": 12.458,
    "line": 5
   },
   {
    "word": "salt",
-   "start": 10.939,
-   "end": 11.206,
+   "start": 12.504,
+   "end": 12.806,
    "line": 5
   },
   {
    "word": "from",
-   "start": 11.252,
-   "end": 11.392,
+   "start": 12.853,
+   "end": 13.004,
    "line": 5
   },
   {
    "word": "one",
-   "start": 11.461,
-   "end": 11.601,
+   "start": 13.096,
+   "end": 13.247,
    "line": 5
   },
   {
    "word": "cup,",
-   "start": 11.647,
-   "end": 11.838,
+   "start": 13.294,
+   "end": 13.507,
    "line": 5
   },
   {
    "word": "your",
-   "start": 11.877,
-   "end": 11.993,
+   "start": 13.555,
+   "end": 13.682,
    "line": 5
   },
   {
    "word": "body",
-   "start": 12.051,
-   "end": 12.248,
+   "start": 13.729,
+   "end": 13.938,
    "line": 5
   },
   {
    "word": "has",
-   "start": 12.283,
-   "end": 12.376,
+   "start": 13.984,
+   "end": 14.077,
    "line": 5
   },
   {
    "word": "to",
-   "start": 12.423,
-   "end": 12.469,
+   "start": 14.124,
+   "end": 14.17,
    "line": 5
   },
   {
    "word": "spend",
-   "start": 12.515,
-   "end": 12.724,
+   "start": 14.228,
+   "end": 14.437,
    "line": 5
   },
   {
    "word": "more",
-   "start": 12.806,
-   "end": 13.003,
+   "start": 14.518,
+   "end": 14.739,
    "line": 5
   },
   {
    "word": "water",
-   "start": 13.049,
-   "end": 13.316,
+   "start": 14.785,
+   "end": 15.134,
    "line": 5
   },
   {
    "word": "than",
-   "start": 13.351,
-   "end": 13.467,
+   "start": 15.18,
+   "end": 15.296,
    "line": 5
   },
   {
    "word": "the",
-   "start": 13.514,
-   "end": 13.583,
+   "start": 15.343,
+   "end": 15.412,
    "line": 5
   },
   {
    "word": "cup",
-   "start": 13.618,
-   "end": 13.769,
+   "start": 15.447,
+   "end": 15.621,
    "line": 5
   },
   {
    "word": "gave",
-   "start": 13.827,
-   "end": 14.013,
+   "start": 15.679,
+   "end": 15.865,
    "line": 5
   },
   {
    "word": "you.",
-   "start": 14.06,
-   "end": 14.231,
+   "start": 15.9,
+   "end": 16.054,
    "line": 5
   },
   {
    "word": "Every",
-   "start": 14.281,
-   "end": 14.536,
+   "start": 16.086,
+   "end": 16.434,
    "line": 6
   },
   {
    "word": "sip",
-   "start": 14.594,
-   "end": 14.78,
+   "start": 16.527,
+   "end": 16.771,
    "line": 6
   },
   {
    "word": "makes",
-   "start": 14.826,
-   "end": 14.989,
+   "start": 16.829,
+   "end": 17.014,
    "line": 6
   },
   {
    "word": "you",
-   "start": 15.024,
-   "end": 15.105,
+   "start": 17.061,
+   "end": 17.142,
    "line": 6
   },
   {
    "word": "more",
-   "start": 15.175,
-   "end": 15.337,
+   "start": 17.2,
+   "end": 17.374,
    "line": 6
   },
   {
    "word": "dehydrated.",
-   "start": 15.395,
-   "end": 16.049,
+   "start": 17.432,
+   "end": 18.168,
    "line": 6
   },
   {
+   "word": "And",
+   "start": 18.168,
+   "end": 18.293,
+   "line": 7
+  },
+  {
+   "word": "it",
+   "start": 18.34,
+   "end": 18.386,
+   "line": 7
+  },
+  {
+   "word": "gets",
+   "start": 18.421,
+   "end": 18.583,
+   "line": 7
+  },
+  {
+   "word": "worse.",
+   "start": 18.641,
+   "end": 19.099,
+   "line": 7
+  },
+  {
+   "word": "Too",
+   "start": 19.106,
+   "end": 19.291,
+   "line": 7
+  },
+  {
+   "word": "much",
+   "start": 19.338,
+   "end": 19.512,
+   "line": 7
+  },
+  {
+   "word": "salt",
+   "start": 19.57,
+   "end": 19.872,
+   "line": 7
+  },
+  {
+   "word": "in",
+   "start": 19.93,
+   "end": 20.0,
+   "line": 7
+  },
+  {
+   "word": "your",
+   "start": 20.046,
+   "end": 20.162,
+   "line": 7
+  },
+  {
+   "word": "blood",
+   "start": 20.22,
+   "end": 20.522,
+   "line": 7
+  },
+  {
+   "word": "can",
+   "start": 20.58,
+   "end": 20.708,
+   "line": 7
+  },
+  {
+   "word": "cause",
+   "start": 20.766,
+   "end": 21.021,
+   "line": 7
+  },
+  {
+   "word": "confusion,",
+   "start": 21.068,
+   "end": 21.811,
+   "line": 7
+  },
+  {
+   "word": "seizures,",
+   "start": 21.904,
+   "end": 22.61,
+   "line": 7
+  },
+  {
+   "word": "and",
+   "start": 22.61,
+   "end": 22.738,
+   "line": 7
+  },
+  {
+   "word": "even",
+   "start": 22.796,
+   "end": 22.97,
+   "line": 7
+  },
+  {
+   "word": "kidney",
+   "start": 23.04,
+   "end": 23.388,
+   "line": 7
+  },
+  {
+   "word": "failure.",
+   "start": 23.446,
+   "end": 23.826,
+   "line": 7
+  },
+  {
+   "word": "So",
+   "start": 23.885,
+   "end": 24.141,
+   "line": 8
+  },
+  {
+   "word": "what",
+   "start": 24.222,
+   "end": 24.396,
+   "line": 8
+  },
+  {
+   "word": "do",
+   "start": 24.442,
+   "end": 24.547,
+   "line": 8
+  },
+  {
+   "word": "castaways",
+   "start": 24.617,
+   "end": 25.22,
+   "line": 8
+  },
+  {
+   "word": "actually",
+   "start": 25.267,
+   "end": 25.627,
+   "line": 8
+  },
+  {
+   "word": "drink?",
+   "start": 25.685,
+   "end": 26.114,
+   "line": 8
+  },
+  {
+   "word": "Rain.",
+   "start": 26.2,
+   "end": 26.576,
+   "line": 9
+  },
+  {
+   "word": "Catch",
+   "start": 26.587,
+   "end": 26.843,
+   "line": 9
+  },
+  {
+   "word": "every",
+   "start": 26.901,
+   "end": 27.098,
+   "line": 9
+  },
+  {
+   "word": "drop",
+   "start": 27.156,
+   "end": 27.458,
+   "line": 9
+  },
+  {
+   "word": "with",
+   "start": 27.528,
+   "end": 27.655,
+   "line": 9
+  },
+  {
+   "word": "a",
+   "start": 27.69,
+   "end": 27.725,
+   "line": 9
+  },
+  {
+   "word": "tarp,",
+   "start": 27.771,
+   "end": 28.195,
+   "line": 9
+  },
+  {
+   "word": "a",
+   "start": 28.224,
+   "end": 28.293,
+   "line": 9
+  },
+  {
+   "word": "shirt,",
+   "start": 28.375,
+   "end": 28.744,
+   "line": 9
+  },
+  {
+   "word": "anything.",
+   "start": 28.787,
+   "end": 29.3,
+   "line": 9
+  },
+  {
+   "word": "No",
+   "start": 29.355,
+   "end": 29.529,
+   "line": 10
+  },
+  {
+   "word": "rain?",
+   "start": 29.622,
+   "end": 30.014,
+   "line": 10
+  },
+  {
+   "word": "Life",
+   "start": 30.054,
+   "end": 30.31,
+   "line": 10
+  },
+  {
+   "word": "raft",
+   "start": 30.356,
+   "end": 30.6,
+   "line": 10
+  },
+  {
+   "word": "kits",
+   "start": 30.635,
+   "end": 30.878,
+   "line": 10
+  },
+  {
+   "word": "can",
+   "start": 30.925,
+   "end": 31.053,
+   "line": 10
+  },
+  {
+   "word": "carry",
+   "start": 31.111,
+   "end": 31.389,
+   "line": 10
+  },
+  {
+   "word": "a",
+   "start": 31.447,
+   "end": 31.471,
+   "line": 10
+  },
+  {
+   "word": "solar",
+   "start": 31.529,
+   "end": 31.865,
+   "line": 10
+  },
+  {
+   "word": "still.",
+   "start": 31.923,
+   "end": 32.249,
+   "line": 10
+  },
+  {
    "word": "The",
-   "start": 16.053,
-   "end": 16.169,
-   "line": 7
+   "start": 32.254,
+   "end": 32.394,
+   "line": 10
   },
   {
-   "word": "more",
-   "start": 16.216,
-   "end": 16.343,
-   "line": 7
+   "word": "sun",
+   "start": 32.452,
+   "end": 32.753,
+   "line": 10
   },
   {
-   "word": "you",
-   "start": 16.39,
-   "end": 16.471,
-   "line": 7
+   "word": "evaporates",
+   "start": 32.823,
+   "end": 33.462,
+   "line": 10
   },
   {
-   "word": "drink,",
-   "start": 16.552,
-   "end": 16.889,
-   "line": 7
+   "word": "seawater,",
+   "start": 33.497,
+   "end": 34.083,
+   "line": 10
+  },
+  {
+   "word": "and",
+   "start": 34.083,
+   "end": 34.2,
+   "line": 10
+  },
+  {
+   "word": "fresh",
+   "start": 34.281,
+   "end": 34.536,
+   "line": 10
+  },
+  {
+   "word": "water",
+   "start": 34.594,
+   "end": 34.838,
+   "line": 10
+  },
+  {
+   "word": "drips",
+   "start": 34.908,
+   "end": 35.198,
+   "line": 10
+  },
+  {
+   "word": "off",
+   "start": 35.245,
+   "end": 35.407,
+   "line": 10
   },
   {
    "word": "the",
-   "start": 16.935,
-   "end": 17.052,
-   "line": 7
+   "start": 35.454,
+   "end": 35.523,
+   "line": 10
   },
   {
-   "word": "thirstier",
-   "start": 17.11,
-   "end": 17.539,
-   "line": 7
+   "word": "cover.",
+   "start": 35.558,
+   "end": 35.896,
+   "line": 10
+  },
+  {
+   "word": "The",
+   "start": 35.896,
+   "end": 36.032,
+   "line": 10
+  },
+  {
+   "word": "salt",
+   "start": 36.09,
+   "end": 36.438,
+   "line": 10
+  },
+  {
+   "word": "stays",
+   "start": 36.589,
+   "end": 36.903,
+   "line": 10
+  },
+  {
+   "word": "behind.",
+   "start": 36.972,
+   "end": 37.517,
+   "line": 10
+  },
+  {
+   "word": "Because",
+   "start": 37.523,
+   "end": 37.79,
+   "line": 11
+  },
+  {
+   "word": "with",
+   "start": 37.813,
+   "end": 37.941,
+   "line": 11
+  },
+  {
+   "word": "seawater,",
+   "start": 37.999,
+   "end": 38.586,
+   "line": 11
+  },
+  {
+   "word": "the",
+   "start": 38.608,
+   "end": 38.712,
+   "line": 11
+  },
+  {
+   "word": "more",
+   "start": 38.759,
+   "end": 38.898,
+   "line": 11
   },
   {
    "word": "you",
-   "start": 17.597,
-   "end": 17.667,
-   "line": 7
+   "start": 38.933,
+   "end": 39.003,
+   "line": 11
+  },
+  {
+   "word": "drink,",
+   "start": 39.061,
+   "end": 39.349,
+   "line": 11
+  },
+  {
+   "word": "the",
+   "start": 39.378,
+   "end": 39.494,
+   "line": 11
+  },
+  {
+   "word": "thirstier",
+   "start": 39.552,
+   "end": 39.982,
+   "line": 11
+  },
+  {
+   "word": "you",
+   "start": 40.028,
+   "end": 40.098,
+   "line": 11
   },
   {
    "word": "get.",
-   "start": 17.725,
-   "end": 18.068,
-   "line": 7
+   "start": 40.156,
+   "end": 40.713,
+   "line": 11
   }
  ],
- "duration": 18.118,
+ "duration": 40.763,
  "tightened": {
   "max_gap": 0.18,
   "keep_gap": 0.12

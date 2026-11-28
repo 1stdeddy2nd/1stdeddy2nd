@@ -10,7 +10,7 @@ import { useCurrentFrame } from "remotion";
 import oceanVoice from "../../public/audio/a3-ocean/voice.json";
 import coffeeVoice from "../../public/audio/b1-coffee/voice.json";
 import milkVoice from "../../public/audio/c2-milk/voice.json";
-import { Actor, Sweat, WBubble } from "./kit";
+import { Actor, Sweat, WBubble, SpeedLines } from "./kit";
 import { ShortVideo, type Line, type ShortDef, type VoiceData } from "./engine";
 import {
   Basket,
@@ -34,6 +34,13 @@ import {
   Store,
   Truck,
   WaterMeter,
+  Bucket,
+  Checkout,
+  DizzyStars,
+  LunchBox,
+  Rain,
+  ShoppingList,
+  SolarStill,
 } from "./worlds";
 
 /* ============ A3: Why can't you drink the ocean? ============ */
@@ -169,7 +176,69 @@ const oceanLines: Line[] = [
     ],
   },
   {
-    text: "The more you drink, the thirstier you get.",
+    text: "And it gets worse. Too much salt in your blood can cause confusion, seizures, and even kidney failure.",
+    shots: [
+      {
+        cam: { x: R, y: 520, z: 1.15 },
+        label: "DANGER",
+        shake: 8,
+        draw: () => (
+          <OnRaft expr="shocked" pose="slump">
+            <DizzyStars />
+          </OnRaft>
+        ),
+      },
+      {
+        cam: { x: R, y: 640, z: 1.4 },
+        label: "KIDNEYS FAIL",
+        draw: () => (
+          <OnRaft expr="tired" sweat={false}>
+            <Kidneys flow={false} />
+          </OnRaft>
+        ),
+      },
+    ],
+  },
+  {
+    text: "So what do castaways actually drink?",
+    shots: [{ cam: { x: R, y: 560, z: 0.8 }, to: { x: R, y: 520, z: 1.0 }, label: "SO WHAT THEN?", draw: () => <OnRaft expr="worried" pose="think" /> }],
+  },
+  {
+    text: "Rain. Catch every drop with a tarp, a shirt, anything.",
+    shots: [
+      {
+        cam: { x: R + 60, y: 560, z: 0.95 },
+        draw: ({ d }) => (
+          <>
+            <Ocean heat={false} />
+            <Rain />
+            <Raft />
+            <Actor who="leo" x={R - 60} y={G} expr="happy" pose="cheer" />
+            <Bucket x={R + 150} y={G + 5} dur={d} />
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    text: "No rain? Life raft kits can carry a solar still. The sun evaporates seawater, and fresh water drips off the cover. The salt stays behind.",
+    shots: [
+      { cam: { x: R, y: 560, z: 0.95 }, label: "NO RAIN?", draw: () => <OnRaft expr="worried" pose="shrug" /> },
+      {
+        w: 2.2,
+        cam: { x: R, y: 520, z: 1.05 },
+        label: "SOLAR STILL",
+        draw: () => (
+          <>
+            <Ocean />
+            <SolarStill x={R} y={540} />
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    text: "Because with seawater, the more you drink, the thirstier you get.",
     // ends on the same close-up the video opens with, so the loop is seamless
     shots: [{ cam: { x: R, y: 560, z: 0.38 }, to: { x: R, y: G - 430, z: 2.3 }, draw: () => <OnRaft /> }],
   },
@@ -276,6 +345,65 @@ const coffeeLines: Line[] = [
   {
     text: "But compound growth turns it into over a hundred and seventy thousand.",
     shots: [{ cam: { x: 1200, y: 560, z: 0.88 }, draw: ({ d }) => (<><DataBg /><GrowthPanel x={1200} y={580} dur={d} /></>) }],
+  },
+  {
+    text: "And that's just coffee. A fifteen dollar lunch every day, with the same math, becomes over half a million.",
+    shots: [
+      {
+        cam: { x: C, y: 560, z: 1.1 },
+        label: "+ LUNCH",
+        draw: () => (
+          <CafeScene sam={false}>
+            <LunchBox x={C} y={770} s={1.3} />
+            <PriceTag x={C} y={420} text="$15" at={3} />
+          </CafeScene>
+        ),
+      },
+      {
+        w: 1.3,
+        cam: { x: 1200, y: 540, z: 1.0 },
+        bg: "#0d1124",
+        draw: ({ d }) => (
+          <>
+            <DataBg />
+            <CountUp x={1200} y={560} to={517173} prefix="$" size={112} dur={Math.round(d * 0.75)} caption="30 YEARS, 7%/YR" />
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    text: "This isn't about never buying coffee.",
+    shots: [
+      {
+        cam: { x: 1100, y: 600, z: 0.95 },
+        draw: () => (
+          <CafeScene leo={{ expr: "happy", pose: "think" }}>
+            <g transform={`translate(${CAFE.leo + 86} ${1050 - 318})`}>
+              <Cup x={0} y={0} s={0.32} />
+            </g>
+          </CafeScene>
+        ),
+      },
+    ],
+  },
+  {
+    text: "It's about knowing the real price, so you can choose what's actually worth it.",
+    shots: [
+      {
+        cam: { x: 1210, y: 560, z: 0.85 },
+        bg: "#0d1124",
+        label: "YOUR CHOICE",
+        draw: ({ d }) => (
+          <>
+            <DataBg />
+            <Cup x={990} y={860} s={0.9} />
+            <Actor who="leo" x={1170} expr="determined" pose="shrug" />
+            <Jar x={1395} y={880} dur={d} label="FUTURE" />
+          </>
+        ),
+      },
+    ],
   },
   {
     text: "So the real price of a daily coffee isn't five dollars.",
@@ -447,6 +575,58 @@ const milkLines: Line[] = [
         ),
       },
     ],
+  },
+  {
+    text: "And it's not just milk. Bread and eggs are often near the back too.",
+    shots: [
+      {
+        cam: { x: 2600, y: 560, z: 0.8 },
+        to: { x: 3100, y: 560, z: 0.8 },
+        label: "ALSO AT THE BACK",
+        draw: () => <Store glowMilk />,
+      },
+    ],
+  },
+  {
+    text: "And the candy? Right next to the checkout, where you wait with nothing to do.",
+    shots: [
+      {
+        cam: { x: 960, y: 600, z: 0.9 },
+        label: "IMPULSE ZONE",
+        draw: () => (
+          <>
+            <Store />
+            <Actor who="leo" x={690} expr="happy" pose="think">
+              <Basket items={6} every={1} />
+            </Actor>
+            <Checkout x={1250} glow />
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    text: "Next time, make a list, and walk straight to it.",
+    shots: [
+      {
+        cam: { x: 1400, y: 600, z: 0.95 },
+        to: { x: 2600, y: 600, z: 0.95 },
+        label: "THE FIX",
+        draw: ({ d }) => (
+          <>
+            <Store />
+            <Actor who="leo" x={1400} to={2600} start={0} end={d} pose="run" expr="determined">
+              <ShoppingList />
+              <SpeedLines x={0} y={0} />
+            </Actor>
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    text: "Now you know why the milk is always at the back.",
+    shots: [{ cam: { x: 420, y: 560, z: 1.0 }, to: { x: M, y: 520, z: 1.0 }, draw: () => (<><Store glowMilk /><Actor who="leo" x={330} expr="happy" pose="wave" /></>) }],
   },
 ];
 

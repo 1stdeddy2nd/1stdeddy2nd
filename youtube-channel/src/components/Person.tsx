@@ -212,6 +212,20 @@ function Face({ expr, blink }: { expr: Expression; blink: boolean }) {
 
 function Hair({ who: w, color }: { who: Who; color: string }) {
   const who = HAIR_SHAPE[w];
+  // Leo's signature look: gold beanie with a pom-pom (the channel's brand color).
+  if (w === "leo")
+    return (
+      <g>
+        <path d="M -64 -378 Q -76 -340 -64 -322 L -50 -378 Z" fill={color} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+        <path d="M 64 -378 Q 76 -340 64 -322 L 50 -378 Z" fill={color} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+        <path d="M -66 -392 Q -70 -466 0 -468 Q 70 -466 66 -392 Z" fill="#ffcf5a" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+        {[-40, -20, 0, 20, 40].map((x) => (
+          <line key={x} x1={x} y1={-402} x2={x * 0.9} y2={-456} stroke="#e9b23f" strokeWidth={4} strokeLinecap="round" />
+        ))}
+        <rect x={-72} y={-404} width={144} height={30} rx={14} fill="#f4a72c" stroke={INK} strokeWidth={5} />
+        <circle cx={0} cy={-476} r={20} fill="#fff4d6" stroke={INK} strokeWidth={5} />
+      </g>
+    );
   if (who === "leo")
     return (
       <path

@@ -4,6 +4,7 @@ import { AbsoluteFill } from "remotion";
 import { INK, PersonFigure } from "./components/Person";
 import { Island, Shelter, Campfire, FloodFront, FishTrap, Ship, Tally } from "./long/island";
 import { Apartment } from "./long/story";
+import { TrapTopDown } from "./long/sea";
 
 const GOLD = "#ffcf5a";
 const NAVY = "#1d2550";
@@ -159,6 +160,27 @@ export const ThumbEp04C: React.FC = () => (
     <div style={{ position: "absolute", right: 40, top: 50, width: 560, textAlign: "right" }}>
       <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 92, color: "#fff", WebkitTextStroke: `8px ${INK}`, paintOrder: "stroke fill", lineHeight: 1, textShadow: `7px 7px 0 ${INK}` }}>DAY 1</div>
       <div style={{ display: "inline-block", marginTop: 14, fontFamily: "Inter", fontWeight: 900, fontSize: 104, color: "#fff", background: "#e63946", border: `8px solid ${INK}`, borderRadius: 20, padding: "0 24px", transform: "rotate(-3deg)", boxShadow: `8px 8px 0 ${INK}` }}>MISTAKE</div>
+    </div>
+  </AbsoluteFill>
+);
+
+/** Vertical thumbnail (1080x1920) for the fish-trap Short: the full trap, Kai cheering, a curiosity hook. */
+export const ThumbS04: React.FC = () => (
+  <AbsoluteFill style={{ background: "#48cae4" }}>
+    <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute" }}>
+      <g transform="translate(-900 200) scale(1.2)">
+        <TrapTopDown tide={0} enter={1} fish={8} basket />
+      </g>
+      {/* glow around the trapped fish */}
+      
+      <g transform="translate(250 1890) scale(1.25)">
+        <PersonFigure who="leo" expr="happy" pose="cheer" t={30} leoLook="headphones" />
+      </g>
+    </svg>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 110, textAlign: "center" }}>
+      <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 92, color: "#fff", WebkitTextStroke: `8px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `8px 8px 0 ${INK}` }}>THIS ROCK CIRCLE</div>
+      <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 128, color: GOLD, WebkitTextStroke: `10px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `10px 10px 0 ${INK}`, marginTop: 10 }}>CATCHES FISH</div>
+      <div style={{ display: "inline-block", marginTop: 28, fontFamily: "Inter", fontWeight: 900, fontSize: 80, color: "#fff", background: "#e63946", border: `8px solid ${INK}`, borderRadius: 22, padding: "4px 34px", transform: "rotate(-3deg)", boxShadow: `8px 8px 0 ${INK}` }}>WHILE YOU SLEEP</div>
     </div>
   </AbsoluteFill>
 );

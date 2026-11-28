@@ -72,5 +72,10 @@ def tighten(short_id: str) -> None:
 
 
 if __name__ == "__main__":
-    for sid in sys.argv[1:]:
+    # Long stories keep natural pauses: --long shortens only pauses over 0.7 s, down to 0.45 s.
+    args = sys.argv[1:]
+    if "--long" in args:
+        args.remove("--long")
+        MAX_GAP, KEEP_GAP = 0.7, 0.45
+    for sid in args:
         tighten(sid)

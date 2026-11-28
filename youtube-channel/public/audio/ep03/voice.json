@@ -1,1 +1,6832 @@
-{"words":[]}
+{
+ "voiceId": "iP95p4xoKVk53GoZ742B",
+ "words": [
+  {
+   "word": "Six",
+   "start": 0.0,
+   "end": 0.279,
+   "line": 0
+  },
+  {
+   "word": "months",
+   "start": 0.348,
+   "end": 0.557,
+   "line": 0
+  },
+  {
+   "word": "ago,",
+   "start": 0.58,
+   "end": 1.01,
+   "line": 0
+  },
+  {
+   "word": "Leo",
+   "start": 1.219,
+   "end": 1.474,
+   "line": 0
+  },
+  {
+   "word": "had",
+   "start": 1.533,
+   "end": 1.637,
+   "line": 0
+  },
+  {
+   "word": "ten",
+   "start": 1.695,
+   "end": 1.939,
+   "line": 0
+  },
+  {
+   "word": "thousand",
+   "start": 2.009,
+   "end": 2.334,
+   "line": 0
+  },
+  {
+   "word": "dollars",
+   "start": 2.368,
+   "end": 2.635,
+   "line": 0
+  },
+  {
+   "word": "in",
+   "start": 2.659,
+   "end": 2.705,
+   "line": 0
+  },
+  {
+   "word": "the",
+   "start": 2.74,
+   "end": 2.81,
+   "line": 0
+  },
+  {
+   "word": "bank.",
+   "start": 2.844,
+   "end": 3.297,
+   "line": 0
+  },
+  {
+   "word": "Today,",
+   "start": 3.529,
+   "end": 4.133,
+   "line": 1
+  },
+  {
+   "word": "he",
+   "start": 4.458,
+   "end": 4.516,
+   "line": 1
+  },
+  {
+   "word": "owes",
+   "start": 4.574,
+   "end": 4.69,
+   "line": 1
+  },
+  {
+   "word": "almost",
+   "start": 4.725,
+   "end": 4.98,
+   "line": 1
+  },
+  {
+   "word": "three",
+   "start": 5.05,
+   "end": 5.282,
+   "line": 1
+  },
+  {
+   "word": "thousand.",
+   "start": 5.328,
+   "end": 5.909,
+   "line": 1
+  },
+  {
+   "word": "He",
+   "start": 6.114,
+   "end": 6.218,
+   "line": 2
+  },
+  {
+   "word": "didn't",
+   "start": 6.265,
+   "end": 6.474,
+   "line": 2
+  },
+  {
+   "word": "gamble",
+   "start": 6.508,
+   "end": 6.845,
+   "line": 2
+  },
+  {
+   "word": "it.",
+   "start": 6.88,
+   "end": 7.089,
+   "line": 2
+  },
+  {
+   "word": "He",
+   "start": 7.414,
+   "end": 7.507,
+   "line": 2
+  },
+  {
+   "word": "didn't",
+   "start": 7.553,
+   "end": 7.727,
+   "line": 2
+  },
+  {
+   "word": "lose",
+   "start": 7.762,
+   "end": 7.936,
+   "line": 2
+  },
+  {
+   "word": "his",
+   "start": 7.96,
+   "end": 8.064,
+   "line": 2
+  },
+  {
+   "word": "job.",
+   "start": 8.134,
+   "end": 8.679,
+   "line": 2
+  },
+  {
+   "word": "He",
+   "start": 9.004,
+   "end": 9.097,
+   "line": 2
+  },
+  {
+   "word": "made",
+   "start": 9.144,
+   "end": 9.283,
+   "line": 2
+  },
+  {
+   "word": "the",
+   "start": 9.306,
+   "end": 9.376,
+   "line": 2
+  },
+  {
+   "word": "same",
+   "start": 9.411,
+   "end": 9.608,
+   "line": 2
+  },
+  {
+   "word": "mistakes",
+   "start": 9.631,
+   "end": 10.003,
+   "line": 2
+  },
+  {
+   "word": "almost",
+   "start": 10.049,
+   "end": 10.316,
+   "line": 2
+  },
+  {
+   "word": "everyone",
+   "start": 10.467,
+   "end": 10.92,
+   "line": 2
+  },
+  {
+   "word": "makes,",
+   "start": 10.955,
+   "end": 11.512,
+   "line": 2
+  },
+  {
+   "word": "and",
+   "start": 11.686,
+   "end": 11.849,
+   "line": 2
+  },
+  {
+   "word": "nobody",
+   "start": 11.919,
+   "end": 12.174,
+   "line": 2
+  },
+  {
+   "word": "warned",
+   "start": 12.232,
+   "end": 12.476,
+   "line": 2
+  },
+  {
+   "word": "him.",
+   "start": 12.511,
+   "end": 12.743,
+   "line": 2
+  },
+  {
+   "word": "So",
+   "start": 13.027,
+   "end": 13.26,
+   "line": 3
+  },
+  {
+   "word": "let's",
+   "start": 13.329,
+   "end": 13.515,
+   "line": 3
+  },
+  {
+   "word": "go",
+   "start": 13.55,
+   "end": 13.631,
+   "line": 3
+  },
+  {
+   "word": "back,",
+   "start": 13.689,
+   "end": 14.13,
+   "line": 3
+  },
+  {
+   "word": "and",
+   "start": 14.374,
+   "end": 14.513,
+   "line": 3
+  },
+  {
+   "word": "watch",
+   "start": 14.571,
+   "end": 14.746,
+   "line": 3
+  },
+  {
+   "word": "exactly",
+   "start": 14.792,
+   "end": 15.349,
+   "line": 3
+  },
+  {
+   "word": "where",
+   "start": 15.384,
+   "end": 15.523,
+   "line": 3
+  },
+  {
+   "word": "it",
+   "start": 15.558,
+   "end": 15.605,
+   "line": 3
+  },
+  {
+   "word": "went.",
+   "start": 15.64,
+   "end": 16.046,
+   "line": 3
+  },
+  {
+   "word": "It",
+   "start": 16.262,
+   "end": 16.389,
+   "line": 4
+  },
+  {
+   "word": "started",
+   "start": 16.447,
+   "end": 16.761,
+   "line": 4
+  },
+  {
+   "word": "on",
+   "start": 16.796,
+   "end": 16.865,
+   "line": 4
+  },
+  {
+   "word": "a",
+   "start": 16.912,
+   "end": 16.935,
+   "line": 4
+  },
+  {
+   "word": "Friday.",
+   "start": 16.981,
+   "end": 17.481,
+   "line": 4
+  },
+  {
+   "word": "Leo's",
+   "start": 17.694,
+   "end": 17.985,
+   "line": 4
+  },
+  {
+   "word": "manager",
+   "start": 18.019,
+   "end": 18.333,
+   "line": 4
+  },
+  {
+   "word": "called",
+   "start": 18.379,
+   "end": 18.577,
+   "line": 4
+  },
+  {
+   "word": "him",
+   "start": 18.6,
+   "end": 18.67,
+   "line": 4
+  },
+  {
+   "word": "into",
+   "start": 18.693,
+   "end": 18.809,
+   "line": 4
+  },
+  {
+   "word": "her",
+   "start": 18.867,
+   "end": 18.948,
+   "line": 4
+  },
+  {
+   "word": "office.",
+   "start": 19.006,
+   "end": 19.494,
+   "line": 4
+  },
+  {
+   "word": "Leo",
+   "start": 19.877,
+   "end": 20.086,
+   "line": 5
+  },
+  {
+   "word": "was",
+   "start": 20.121,
+   "end": 20.214,
+   "line": 5
+  },
+  {
+   "word": "twenty-four,",
+   "start": 20.249,
+   "end": 20.829,
+   "line": 5
+  },
+  {
+   "word": "two",
+   "start": 20.922,
+   "end": 21.084,
+   "line": 5
+  },
+  {
+   "word": "years",
+   "start": 21.142,
+   "end": 21.305,
+   "line": 5
+  },
+  {
+   "word": "into",
+   "start": 21.34,
+   "end": 21.468,
+   "line": 5
+  },
+  {
+   "word": "his",
+   "start": 21.526,
+   "end": 21.607,
+   "line": 5
+  },
+  {
+   "word": "first",
+   "start": 21.642,
+   "end": 21.851,
+   "line": 5
+  },
+  {
+   "word": "real",
+   "start": 21.897,
+   "end": 22.06,
+   "line": 5
+  },
+  {
+   "word": "job,",
+   "start": 22.118,
+   "end": 22.605,
+   "line": 5
+  },
+  {
+   "word": "and",
+   "start": 22.93,
+   "end": 23.058,
+   "line": 5
+  },
+  {
+   "word": "he'd",
+   "start": 23.105,
+   "end": 23.221,
+   "line": 5
+  },
+  {
+   "word": "never",
+   "start": 23.244,
+   "end": 23.406,
+   "line": 5
+  },
+  {
+   "word": "had",
+   "start": 23.441,
+   "end": 23.546,
+   "line": 5
+  },
+  {
+   "word": "more",
+   "start": 23.604,
+   "end": 23.72,
+   "line": 5
+  },
+  {
+   "word": "than",
+   "start": 23.743,
+   "end": 23.848,
+   "line": 5
+  },
+  {
+   "word": "a",
+   "start": 23.882,
+   "end": 23.906,
+   "line": 5
+  },
+  {
+   "word": "few",
+   "start": 23.964,
+   "end": 24.091,
+   "line": 5
+  },
+  {
+   "word": "hundred",
+   "start": 24.126,
+   "end": 24.324,
+   "line": 5
+  },
+  {
+   "word": "dollars",
+   "start": 24.358,
+   "end": 24.649,
+   "line": 5
+  },
+  {
+   "word": "saved.",
+   "start": 24.695,
+   "end": 25.241,
+   "line": 5
+  },
+  {
+   "word": "Great",
+   "start": 25.521,
+   "end": 25.812,
+   "line": 6
+  },
+  {
+   "word": "year,",
+   "start": 25.87,
+   "end": 26.125,
+   "line": 6
+  },
+  {
+   "word": "Leo.",
+   "start": 26.149,
+   "end": 26.625,
+   "line": 6
+  },
+  {
+   "word": "Here's",
+   "start": 26.835,
+   "end": 27.067,
+   "line": 6
+  },
+  {
+   "word": "your",
+   "start": 27.091,
+   "end": 27.183,
+   "line": 6
+  },
+  {
+   "word": "bonus.",
+   "start": 27.23,
+   "end": 27.764,
+   "line": 6
+  },
+  {
+   "word": "After",
+   "start": 28.06,
+   "end": 28.385,
+   "line": 7
+  },
+  {
+   "word": "taxes,",
+   "start": 28.443,
+   "end": 29.151,
+   "line": 7
+  },
+  {
+   "word": "ten",
+   "start": 29.592,
+   "end": 29.801,
+   "line": 7
+  },
+  {
+   "word": "thousand",
+   "start": 29.848,
+   "end": 30.138,
+   "line": 7
+  },
+  {
+   "word": "dollars",
+   "start": 30.185,
+   "end": 30.521,
+   "line": 7
+  },
+  {
+   "word": "landed",
+   "start": 30.603,
+   "end": 30.951,
+   "line": 7
+  },
+  {
+   "word": "in",
+   "start": 30.997,
+   "end": 31.079,
+   "line": 7
+  },
+  {
+   "word": "his",
+   "start": 31.148,
+   "end": 31.253,
+   "line": 7
+  },
+  {
+   "word": "account.",
+   "start": 31.288,
+   "end": 31.787,
+   "line": 7
+  },
+  {
+   "word": "More",
+   "start": 32.08,
+   "end": 32.301,
+   "line": 7
+  },
+  {
+   "word": "money",
+   "start": 32.347,
+   "end": 32.522,
+   "line": 7
+  },
+  {
+   "word": "than",
+   "start": 32.568,
+   "end": 32.696,
+   "line": 7
+  },
+  {
+   "word": "he'd",
+   "start": 32.742,
+   "end": 32.858,
+   "line": 7
+  },
+  {
+   "word": "ever",
+   "start": 32.893,
+   "end": 33.032,
+   "line": 7
+  },
+  {
+   "word": "had",
+   "start": 33.079,
+   "end": 33.183,
+   "line": 7
+  },
+  {
+   "word": "at",
+   "start": 33.218,
+   "end": 33.276,
+   "line": 7
+  },
+  {
+   "word": "once.",
+   "start": 33.346,
+   "end": 33.799,
+   "line": 7
+  },
+  {
+   "word": "And",
+   "start": 34.037,
+   "end": 34.165,
+   "line": 8
+  },
+  {
+   "word": "for",
+   "start": 34.211,
+   "end": 34.293,
+   "line": 8
+  },
+  {
+   "word": "the",
+   "start": 34.339,
+   "end": 34.409,
+   "line": 8
+  },
+  {
+   "word": "first",
+   "start": 34.444,
+   "end": 34.618,
+   "line": 8
+  },
+  {
+   "word": "time",
+   "start": 34.641,
+   "end": 34.78,
+   "line": 8
+  },
+  {
+   "word": "in",
+   "start": 34.804,
+   "end": 34.862,
+   "line": 8
+  },
+  {
+   "word": "his",
+   "start": 34.885,
+   "end": 34.978,
+   "line": 8
+  },
+  {
+   "word": "life,",
+   "start": 35.024,
+   "end": 35.431,
+   "line": 8
+  },
+  {
+   "word": "Leo",
+   "start": 35.709,
+   "end": 36.011,
+   "line": 8
+  },
+  {
+   "word": "felt",
+   "start": 36.104,
+   "end": 36.336,
+   "line": 8
+  },
+  {
+   "word": "rich.",
+   "start": 36.51,
+   "end": 37.091,
+   "line": 8
+  },
+  {
+   "word": "He",
+   "start": 37.335,
+   "end": 37.452,
+   "line": 9
+  },
+  {
+   "word": "told",
+   "start": 37.51,
+   "end": 37.695,
+   "line": 9
+  },
+  {
+   "word": "himself",
+   "start": 37.742,
+   "end": 38.044,
+   "line": 9
+  },
+  {
+   "word": "he'd",
+   "start": 38.102,
+   "end": 38.276,
+   "line": 9
+  },
+  {
+   "word": "save",
+   "start": 38.369,
+   "end": 38.717,
+   "line": 9
+  },
+  {
+   "word": "most",
+   "start": 38.775,
+   "end": 39.007,
+   "line": 9
+  },
+  {
+   "word": "of",
+   "start": 39.065,
+   "end": 39.135,
+   "line": 9
+  },
+  {
+   "word": "it.",
+   "start": 39.193,
+   "end": 39.402,
+   "line": 9
+  },
+  {
+   "word": "Probably.",
+   "start": 39.632,
+   "end": 40.271,
+   "line": 9
+  },
+  {
+   "word": "Eventually.",
+   "start": 40.654,
+   "end": 41.374,
+   "line": 9
+  },
+  {
+   "word": "Month",
+   "start": 41.647,
+   "end": 41.96,
+   "line": 10
+  },
+  {
+   "word": "one.",
+   "start": 42.076,
+   "end": 42.506,
+   "line": 10
+  },
+  {
+   "word": "His",
+   "start": 42.734,
+   "end": 42.908,
+   "line": 10
+  },
+  {
+   "word": "phone",
+   "start": 42.954,
+   "end": 43.152,
+   "line": 10
+  },
+  {
+   "word": "was",
+   "start": 43.175,
+   "end": 43.268,
+   "line": 10
+  },
+  {
+   "word": "a",
+   "start": 43.314,
+   "end": 43.338,
+   "line": 10
+  },
+  {
+   "word": "little",
+   "start": 43.372,
+   "end": 43.593,
+   "line": 10
+  },
+  {
+   "word": "slow,",
+   "start": 43.628,
+   "end": 43.953,
+   "line": 10
+  },
+  {
+   "word": "so",
+   "start": 43.988,
+   "end": 44.081,
+   "line": 10
+  },
+  {
+   "word": "he",
+   "start": 44.139,
+   "end": 44.185,
+   "line": 10
+  },
+  {
+   "word": "upgraded.",
+   "start": 44.243,
+   "end": 44.847,
+   "line": 10
+  },
+  {
+   "word": "Twelve",
+   "start": 45.021,
+   "end": 45.358,
+   "line": 10
+  },
+  {
+   "word": "hundred",
+   "start": 45.381,
+   "end": 45.636,
+   "line": 10
+  },
+  {
+   "word": "dollars.",
+   "start": 45.659,
+   "end": 46.263,
+   "line": 10
+  },
+  {
+   "word": "The",
+   "start": 46.704,
+   "end": 46.832,
+   "line": 11
+  },
+  {
+   "word": "old",
+   "start": 46.89,
+   "end": 47.041,
+   "line": 11
+  },
+  {
+   "word": "phone",
+   "start": 47.076,
+   "end": 47.331,
+   "line": 11
+  },
+  {
+   "word": "worked",
+   "start": 47.366,
+   "end": 47.575,
+   "line": 11
+  },
+  {
+   "word": "fine.",
+   "start": 47.622,
+   "end": 47.947,
+   "line": 11
+  },
+  {
+   "word": "But",
+   "start": 47.97,
+   "end": 48.086,
+   "line": 11
+  },
+  {
+   "word": "the",
+   "start": 48.121,
+   "end": 48.19,
+   "line": 11
+  },
+  {
+   "word": "new",
+   "start": 48.249,
+   "end": 48.365,
+   "line": 11
+  },
+  {
+   "word": "one",
+   "start": 48.411,
+   "end": 48.527,
+   "line": 11
+  },
+  {
+   "word": "had",
+   "start": 48.562,
+   "end": 48.655,
+   "line": 11
+  },
+  {
+   "word": "a",
+   "start": 48.69,
+   "end": 48.725,
+   "line": 11
+  },
+  {
+   "word": "better",
+   "start": 48.794,
+   "end": 49.015,
+   "line": 11
+  },
+  {
+   "word": "camera,",
+   "start": 49.073,
+   "end": 49.456,
+   "line": 11
+  },
+  {
+   "word": "and",
+   "start": 49.479,
+   "end": 49.584,
+   "line": 11
+  },
+  {
+   "word": "everyone",
+   "start": 49.677,
+   "end": 50.025,
+   "line": 11
+  },
+  {
+   "word": "at",
+   "start": 50.048,
+   "end": 50.118,
+   "line": 11
+  },
+  {
+   "word": "work",
+   "start": 50.164,
+   "end": 50.396,
+   "line": 11
+  },
+  {
+   "word": "seemed",
+   "start": 50.454,
+   "end": 50.687,
+   "line": 11
+  },
+  {
+   "word": "to",
+   "start": 50.71,
+   "end": 50.756,
+   "line": 11
+  },
+  {
+   "word": "have",
+   "start": 50.814,
+   "end": 51.0,
+   "line": 11
+  },
+  {
+   "word": "one.",
+   "start": 51.058,
+   "end": 51.337,
+   "line": 11
+  },
+  {
+   "word": "Month",
+   "start": 51.589,
+   "end": 51.879,
+   "line": 12
+  },
+  {
+   "word": "two.",
+   "start": 51.995,
+   "end": 52.471,
+   "line": 12
+  },
+  {
+   "word": "A",
+   "start": 52.912,
+   "end": 52.994,
+   "line": 12
+  },
+  {
+   "word": "nicer",
+   "start": 53.086,
+   "end": 53.388,
+   "line": 12
+  },
+  {
+   "word": "apartment,",
+   "start": 53.446,
+   "end": 54.027,
+   "line": 12
+  },
+  {
+   "word": "closer",
+   "start": 54.12,
+   "end": 54.491,
+   "line": 12
+  },
+  {
+   "word": "to",
+   "start": 54.538,
+   "end": 54.584,
+   "line": 12
+  },
+  {
+   "word": "work.",
+   "start": 54.631,
+   "end": 55.084,
+   "line": 12
+  },
+  {
+   "word": "Just",
+   "start": 55.314,
+   "end": 55.535,
+   "line": 12
+  },
+  {
+   "word": "four",
+   "start": 55.605,
+   "end": 55.814,
+   "line": 12
+  },
+  {
+   "word": "hundred",
+   "start": 55.86,
+   "end": 56.069,
+   "line": 12
+  },
+  {
+   "word": "more",
+   "start": 56.104,
+   "end": 56.243,
+   "line": 12
+  },
+  {
+   "word": "a",
+   "start": 56.278,
+   "end": 56.301,
+   "line": 12
+  },
+  {
+   "word": "month,",
+   "start": 56.348,
+   "end": 56.777,
+   "line": 12
+  },
+  {
+   "word": "plus",
+   "start": 56.951,
+   "end": 57.23,
+   "line": 12
+  },
+  {
+   "word": "a",
+   "start": 57.3,
+   "end": 57.323,
+   "line": 12
+  },
+  {
+   "word": "deposit",
+   "start": 57.404,
+   "end": 57.973,
+   "line": 12
+  },
+  {
+   "word": "and",
+   "start": 58.054,
+   "end": 58.159,
+   "line": 12
+  },
+  {
+   "word": "new",
+   "start": 58.228,
+   "end": 58.356,
+   "line": 12
+  },
+  {
+   "word": "furniture.",
+   "start": 58.414,
+   "end": 59.064,
+   "line": 12
+  },
+  {
+   "word": "His",
+   "start": 59.264,
+   "end": 59.427,
+   "line": 13
+  },
+  {
+   "word": "rent",
+   "start": 59.508,
+   "end": 59.67,
+   "line": 13
+  },
+  {
+   "word": "went",
+   "start": 59.705,
+   "end": 59.833,
+   "line": 13
+  },
+  {
+   "word": "from",
+   "start": 59.879,
+   "end": 60.007,
+   "line": 13
+  },
+  {
+   "word": "twelve",
+   "start": 60.065,
+   "end": 60.332,
+   "line": 13
+  },
+  {
+   "word": "hundred",
+   "start": 60.367,
+   "end": 60.611,
+   "line": 13
+  },
+  {
+   "word": "to",
+   "start": 60.646,
+   "end": 60.704,
+   "line": 13
+  },
+  {
+   "word": "sixteen",
+   "start": 60.797,
+   "end": 61.284,
+   "line": 13
+  },
+  {
+   "word": "hundred",
+   "start": 61.342,
+   "end": 61.586,
+   "line": 13
+  },
+  {
+   "word": "a",
+   "start": 61.609,
+   "end": 61.632,
+   "line": 13
+  },
+  {
+   "word": "month.",
+   "start": 61.691,
+   "end": 62.085,
+   "line": 13
+  },
+  {
+   "word": "That's",
+   "start": 62.335,
+   "end": 62.555,
+   "line": 13
+  },
+  {
+   "word": "almost",
+   "start": 62.59,
+   "end": 62.846,
+   "line": 13
+  },
+  {
+   "word": "five",
+   "start": 62.927,
+   "end": 63.287,
+   "line": 13
+  },
+  {
+   "word": "thousand",
+   "start": 63.322,
+   "end": 63.682,
+   "line": 13
+  },
+  {
+   "word": "dollars",
+   "start": 63.728,
+   "end": 64.053,
+   "line": 13
+  },
+  {
+   "word": "more",
+   "start": 64.134,
+   "end": 64.448,
+   "line": 13
+  },
+  {
+   "word": "every",
+   "start": 64.494,
+   "end": 64.692,
+   "line": 13
+  },
+  {
+   "word": "year,",
+   "start": 64.75,
+   "end": 65.214,
+   "line": 13
+  },
+  {
+   "word": "and",
+   "start": 65.404,
+   "end": 65.544,
+   "line": 13
+  },
+  {
+   "word": "it",
+   "start": 65.602,
+   "end": 65.671,
+   "line": 13
+  },
+  {
+   "word": "felt",
+   "start": 65.764,
+   "end": 66.124,
+   "line": 13
+  },
+  {
+   "word": "like",
+   "start": 66.298,
+   "end": 66.519,
+   "line": 13
+  },
+  {
+   "word": "nothing.",
+   "start": 66.647,
+   "end": 67.262,
+   "line": 13
+  },
+  {
+   "word": "And",
+   "start": 67.469,
+   "end": 67.597,
+   "line": 14
+  },
+  {
+   "word": "the",
+   "start": 67.632,
+   "end": 67.702,
+   "line": 14
+  },
+  {
+   "word": "furniture?",
+   "start": 67.783,
+   "end": 68.41,
+   "line": 14
+  },
+  {
+   "word": "He",
+   "start": 68.851,
+   "end": 68.967,
+   "line": 14
+  },
+  {
+   "word": "split",
+   "start": 69.037,
+   "end": 69.327,
+   "line": 14
+  },
+  {
+   "word": "it",
+   "start": 69.374,
+   "end": 69.432,
+   "line": 14
+  },
+  {
+   "word": "into",
+   "start": 69.478,
+   "end": 69.652,
+   "line": 14
+  },
+  {
+   "word": "four",
+   "start": 69.78,
+   "end": 70.151,
+   "line": 14
+  },
+  {
+   "word": "interest-free",
+   "start": 70.268,
+   "end": 70.999,
+   "line": 14
+  },
+  {
+   "word": "payments",
+   "start": 71.057,
+   "end": 71.521,
+   "line": 14
+  },
+  {
+   "word": "with",
+   "start": 72.125,
+   "end": 72.311,
+   "line": 14
+  },
+  {
+   "word": "buy",
+   "start": 72.381,
+   "end": 72.578,
+   "line": 14
+  },
+  {
+   "word": "now,",
+   "start": 72.659,
+   "end": 72.996,
+   "line": 14
+  },
+  {
+   "word": "pay",
+   "start": 73.147,
+   "end": 73.333,
+   "line": 14
+  },
+  {
+   "word": "later.",
+   "start": 73.391,
+   "end": 73.809,
+   "line": 14
+  },
+  {
+   "word": "It",
+   "start": 74.052,
+   "end": 74.192,
+   "line": 14
+  },
+  {
+   "word": "felt",
+   "start": 74.238,
+   "end": 74.412,
+   "line": 14
+  },
+  {
+   "word": "free.",
+   "start": 74.459,
+   "end": 74.772,
+   "line": 14
+  },
+  {
+   "word": "Until",
+   "start": 75.016,
+   "end": 75.295,
+   "line": 14
+  },
+  {
+   "word": "three",
+   "start": 75.364,
+   "end": 75.573,
+   "line": 14
+  },
+  {
+   "word": "different",
+   "start": 75.608,
+   "end": 75.898,
+   "line": 14
+  },
+  {
+   "word": "payment",
+   "start": 75.945,
+   "end": 76.258,
+   "line": 14
+  },
+  {
+   "word": "plans",
+   "start": 76.293,
+   "end": 76.572,
+   "line": 14
+  },
+  {
+   "word": "were",
+   "start": 76.606,
+   "end": 76.723,
+   "line": 14
+  },
+  {
+   "word": "due",
+   "start": 76.757,
+   "end": 77.013,
+   "line": 14
+  },
+  {
+   "word": "in",
+   "start": 77.129,
+   "end": 77.257,
+   "line": 14
+  },
+  {
+   "word": "the",
+   "start": 77.303,
+   "end": 77.373,
+   "line": 14
+  },
+  {
+   "word": "same",
+   "start": 77.431,
+   "end": 77.675,
+   "line": 14
+  },
+  {
+   "word": "week.",
+   "start": 77.721,
+   "end": 78.139,
+   "line": 14
+  },
+  {
+   "word": "Month",
+   "start": 78.445,
+   "end": 78.735,
+   "line": 15
+  },
+  {
+   "word": "three.",
+   "start": 78.804,
+   "end": 79.246,
+   "line": 15
+  },
+  {
+   "word": "A",
+   "start": 79.482,
+   "end": 79.564,
+   "line": 15
+  },
+  {
+   "word": "weekend",
+   "start": 79.645,
+   "end": 79.97,
+   "line": 15
+  },
+  {
+   "word": "trip",
+   "start": 80.017,
+   "end": 80.214,
+   "line": 15
+  },
+  {
+   "word": "with",
+   "start": 80.26,
+   "end": 80.376,
+   "line": 15
+  },
+  {
+   "word": "friends.",
+   "start": 80.423,
+   "end": 80.992,
+   "line": 15
+  },
+  {
+   "word": "Eighteen",
+   "start": 81.433,
+   "end": 81.955,
+   "line": 15
+  },
+  {
+   "word": "hundred",
+   "start": 82.025,
+   "end": 82.292,
+   "line": 15
+  },
+  {
+   "word": "dollars,",
+   "start": 82.327,
+   "end": 82.908,
+   "line": 15
+  },
+  {
+   "word": "but",
+   "start": 83.145,
+   "end": 83.296,
+   "line": 15
+  },
+  {
+   "word": "the",
+   "start": 83.331,
+   "end": 83.401,
+   "line": 15
+  },
+  {
+   "word": "photos",
+   "start": 83.47,
+   "end": 83.83,
+   "line": 15
+  },
+  {
+   "word": "looked",
+   "start": 83.865,
+   "end": 84.074,
+   "line": 15
+  },
+  {
+   "word": "amazing.",
+   "start": 84.109,
+   "end": 84.864,
+   "line": 15
+  },
+  {
+   "word": "He",
+   "start": 85.247,
+   "end": 85.363,
+   "line": 16
+  },
+  {
+   "word": "didn't",
+   "start": 85.409,
+   "end": 85.618,
+   "line": 16
+  },
+  {
+   "word": "regret",
+   "start": 85.653,
+   "end": 85.967,
+   "line": 16
+  },
+  {
+   "word": "it.",
+   "start": 86.001,
+   "end": 86.199,
+   "line": 16
+  },
+  {
+   "word": "Experiences",
+   "start": 86.431,
+   "end": 87.221,
+   "line": 16
+  },
+  {
+   "word": "matter.",
+   "start": 87.372,
+   "end": 87.929,
+   "line": 16
+  },
+  {
+   "word": "But",
+   "start": 88.312,
+   "end": 88.463,
+   "line": 16
+  },
+  {
+   "word": "he",
+   "start": 88.486,
+   "end": 88.533,
+   "line": 16
+  },
+  {
+   "word": "didn't",
+   "start": 88.568,
+   "end": 88.777,
+   "line": 16
+  },
+  {
+   "word": "plan",
+   "start": 88.8,
+   "end": 89.009,
+   "line": 16
+  },
+  {
+   "word": "for",
+   "start": 89.078,
+   "end": 89.195,
+   "line": 16
+  },
+  {
+   "word": "it",
+   "start": 89.264,
+   "end": 89.322,
+   "line": 16
+  },
+  {
+   "word": "either,",
+   "start": 89.357,
+   "end": 89.729,
+   "line": 16
+  },
+  {
+   "word": "and",
+   "start": 89.845,
+   "end": 89.996,
+   "line": 16
+  },
+  {
+   "word": "that's",
+   "start": 90.042,
+   "end": 90.251,
+   "line": 16
+  },
+  {
+   "word": "the",
+   "start": 90.286,
+   "end": 90.356,
+   "line": 16
+  },
+  {
+   "word": "difference.",
+   "start": 90.402,
+   "end": 90.983,
+   "line": 16
+  },
+  {
+   "word": "And",
+   "start": 91.366,
+   "end": 91.528,
+   "line": 17
+  },
+  {
+   "word": "almost",
+   "start": 91.575,
+   "end": 91.83,
+   "line": 17
+  },
+  {
+   "word": "every",
+   "start": 91.888,
+   "end": 92.085,
+   "line": 17
+  },
+  {
+   "word": "night,",
+   "start": 92.144,
+   "end": 92.434,
+   "line": 17
+  },
+  {
+   "word": "food",
+   "start": 92.712,
+   "end": 93.003,
+   "line": 17
+  },
+  {
+   "word": "delivery.",
+   "start": 93.049,
+   "end": 93.618,
+   "line": 17
+  },
+  {
+   "word": "Plus",
+   "start": 93.813,
+   "end": 94.08,
+   "line": 17
+  },
+  {
+   "word": "streaming,",
+   "start": 94.15,
+   "end": 94.695,
+   "line": 17
+  },
+  {
+   "word": "music,",
+   "start": 94.742,
+   "end": 95.16,
+   "line": 17
+  },
+  {
+   "word": "and",
+   "start": 95.183,
+   "end": 95.264,
+   "line": 17
+  },
+  {
+   "word": "a",
+   "start": 95.322,
+   "end": 95.357,
+   "line": 17
+  },
+  {
+   "word": "gym",
+   "start": 95.415,
+   "end": 95.694,
+   "line": 17
+  },
+  {
+   "word": "he",
+   "start": 95.775,
+   "end": 95.845,
+   "line": 17
+  },
+  {
+   "word": "never",
+   "start": 95.914,
+   "end": 96.1,
+   "line": 17
+  },
+  {
+   "word": "went",
+   "start": 96.146,
+   "end": 96.309,
+   "line": 17
+  },
+  {
+   "word": "to.",
+   "start": 96.344,
+   "end": 96.681,
+   "line": 17
+  },
+  {
+   "word": "About",
+   "start": 96.943,
+   "end": 97.21,
+   "line": 17
+  },
+  {
+   "word": "six",
+   "start": 97.279,
+   "end": 97.5,
+   "line": 17
+  },
+  {
+   "word": "hundred",
+   "start": 97.558,
+   "end": 97.802,
+   "line": 17
+  },
+  {
+   "word": "dollars",
+   "start": 97.848,
+   "end": 98.173,
+   "line": 17
+  },
+  {
+   "word": "a",
+   "start": 98.208,
+   "end": 98.231,
+   "line": 17
+  },
+  {
+   "word": "month,",
+   "start": 98.289,
+   "end": 98.684,
+   "line": 17
+  },
+  {
+   "word": "quietly.",
+   "start": 98.835,
+   "end": 99.543,
+   "line": 17
+  },
+  {
+   "word": "Twenty",
+   "start": 99.744,
+   "end": 100.069,
+   "line": 18
+  },
+  {
+   "word": "dollars",
+   "start": 100.115,
+   "end": 100.464,
+   "line": 18
+  },
+  {
+   "word": "here,",
+   "start": 100.522,
+   "end": 100.917,
+   "line": 18
+  },
+  {
+   "word": "fifteen",
+   "start": 101.156,
+   "end": 101.667,
+   "line": 18
+  },
+  {
+   "word": "dollars",
+   "start": 101.725,
+   "end": 102.097,
+   "line": 18
+  },
+  {
+   "word": "there.",
+   "start": 102.155,
+   "end": 102.608,
+   "line": 18
+  },
+  {
+   "word": "It",
+   "start": 102.832,
+   "end": 102.972,
+   "line": 18
+  },
+  {
+   "word": "never",
+   "start": 103.006,
+   "end": 103.204,
+   "line": 18
+  },
+  {
+   "word": "felt",
+   "start": 103.273,
+   "end": 103.448,
+   "line": 18
+  },
+  {
+   "word": "like",
+   "start": 103.482,
+   "end": 103.633,
+   "line": 18
+  },
+  {
+   "word": "real",
+   "start": 103.749,
+   "end": 104.028,
+   "line": 18
+  },
+  {
+   "word": "money,",
+   "start": 104.109,
+   "end": 104.411,
+   "line": 18
+  },
+  {
+   "word": "because",
+   "start": 104.446,
+   "end": 104.992,
+   "line": 18
+  },
+  {
+   "word": "it",
+   "start": 105.201,
+   "end": 105.363,
+   "line": 18
+  },
+  {
+   "word": "never",
+   "start": 105.41,
+   "end": 105.584,
+   "line": 18
+  },
+  {
+   "word": "left",
+   "start": 105.642,
+   "end": 105.816,
+   "line": 18
+  },
+  {
+   "word": "his",
+   "start": 105.851,
+   "end": 105.955,
+   "line": 18
+  },
+  {
+   "word": "account",
+   "start": 105.99,
+   "end": 106.408,
+   "line": 18
+  },
+  {
+   "word": "all",
+   "start": 106.455,
+   "end": 106.594,
+   "line": 18
+  },
+  {
+   "word": "at",
+   "start": 106.652,
+   "end": 106.71,
+   "line": 18
+  },
+  {
+   "word": "once.",
+   "start": 106.78,
+   "end": 107.267,
+   "line": 18
+  },
+  {
+   "word": "None",
+   "start": 107.576,
+   "end": 107.785,
+   "line": 19
+  },
+  {
+   "word": "of",
+   "start": 107.808,
+   "end": 107.855,
+   "line": 19
+  },
+  {
+   "word": "these",
+   "start": 107.901,
+   "end": 108.075,
+   "line": 19
+  },
+  {
+   "word": "felt",
+   "start": 108.122,
+   "end": 108.319,
+   "line": 19
+  },
+  {
+   "word": "big.",
+   "start": 108.4,
+   "end": 108.865,
+   "line": 19
+  },
+  {
+   "word": "That's",
+   "start": 109.071,
+   "end": 109.373,
+   "line": 19
+  },
+  {
+   "word": "the",
+   "start": 109.443,
+   "end": 109.524,
+   "line": 19
+  },
+  {
+   "word": "trap.",
+   "start": 109.571,
+   "end": 110.026,
+   "line": 19
+  },
+  {
+   "word": "Economists",
+   "start": 110.237,
+   "end": 110.922,
+   "line": 19
+  },
+  {
+   "word": "call",
+   "start": 110.992,
+   "end": 111.166,
+   "line": 19
+  },
+  {
+   "word": "it",
+   "start": 111.224,
+   "end": 111.341,
+   "line": 19
+  },
+  {
+   "word": "lifestyle",
+   "start": 111.782,
+   "end": 112.444,
+   "line": 19
+  },
+  {
+   "word": "creep.",
+   "start": 112.49,
+   "end": 113.059,
+   "line": 19
+  },
+  {
+   "word": "When",
+   "start": 113.478,
+   "end": 113.653,
+   "line": 19
+  },
+  {
+   "word": "your",
+   "start": 113.687,
+   "end": 113.804,
+   "line": 19
+  },
+  {
+   "word": "income",
+   "start": 113.85,
+   "end": 114.163,
+   "line": 19
+  },
+  {
+   "word": "goes",
+   "start": 114.21,
+   "end": 114.407,
+   "line": 19
+  },
+  {
+   "word": "up,",
+   "start": 114.477,
+   "end": 114.651,
+   "line": 19
+  },
+  {
+   "word": "your",
+   "start": 114.721,
+   "end": 114.872,
+   "line": 19
+  },
+  {
+   "word": "spending",
+   "start": 114.93,
+   "end": 115.29,
+   "line": 19
+  },
+  {
+   "word": "quietly",
+   "start": 115.348,
+   "end": 115.742,
+   "line": 19
+  },
+  {
+   "word": "rises",
+   "start": 115.824,
+   "end": 116.195,
+   "line": 19
+  },
+  {
+   "word": "to",
+   "start": 116.242,
+   "end": 116.311,
+   "line": 19
+  },
+  {
+   "word": "match",
+   "start": 116.404,
+   "end": 116.694,
+   "line": 19
+  },
+  {
+   "word": "it.",
+   "start": 116.752,
+   "end": 117.054,
+   "line": 19
+  },
+  {
+   "word": "And",
+   "start": 117.496,
+   "end": 117.623,
+   "line": 20
+  },
+  {
+   "word": "it's",
+   "start": 117.67,
+   "end": 117.797,
+   "line": 20
+  },
+  {
+   "word": "not",
+   "start": 117.855,
+   "end": 117.995,
+   "line": 20
+  },
+  {
+   "word": "just",
+   "start": 118.041,
+   "end": 118.192,
+   "line": 20
+  },
+  {
+   "word": "people",
+   "start": 118.239,
+   "end": 118.517,
+   "line": 20
+  },
+  {
+   "word": "like",
+   "start": 118.564,
+   "end": 118.726,
+   "line": 20
+  },
+  {
+   "word": "Leo.",
+   "start": 118.796,
+   "end": 119.272,
+   "line": 20
+  },
+  {
+   "word": "Plenty",
+   "start": 119.522,
+   "end": 119.8,
+   "line": 20
+  },
+  {
+   "word": "of",
+   "start": 119.847,
+   "end": 119.905,
+   "line": 20
+  },
+  {
+   "word": "people",
+   "start": 119.963,
+   "end": 120.218,
+   "line": 20
+  },
+  {
+   "word": "with",
+   "start": 120.253,
+   "end": 120.381,
+   "line": 20
+  },
+  {
+   "word": "big",
+   "start": 120.45,
+   "end": 120.613,
+   "line": 20
+  },
+  {
+   "word": "incomes,",
+   "start": 120.671,
+   "end": 121.124,
+   "line": 20
+  },
+  {
+   "word": "even",
+   "start": 121.159,
+   "end": 121.368,
+   "line": 20
+  },
+  {
+   "word": "doctors",
+   "start": 121.426,
+   "end": 121.855,
+   "line": 20
+  },
+  {
+   "word": "and",
+   "start": 121.902,
+   "end": 121.983,
+   "line": 20
+  },
+  {
+   "word": "lawyers,",
+   "start": 122.041,
+   "end": 122.633,
+   "line": 20
+  },
+  {
+   "word": "still",
+   "start": 123.016,
+   "end": 123.318,
+   "line": 20
+  },
+  {
+   "word": "live",
+   "start": 123.376,
+   "end": 123.55,
+   "line": 20
+  },
+  {
+   "word": "paycheck",
+   "start": 123.631,
+   "end": 124.096,
+   "line": 20
+  },
+  {
+   "word": "to",
+   "start": 124.154,
+   "end": 124.212,
+   "line": 20
+  },
+  {
+   "word": "paycheck.",
+   "start": 124.282,
+   "end": 124.92,
+   "line": 20
+  },
+  {
+   "word": "Each",
+   "start": 125.17,
+   "end": 125.39,
+   "line": 21
+  },
+  {
+   "word": "upgrade",
+   "start": 125.448,
+   "end": 125.89,
+   "line": 21
+  },
+  {
+   "word": "made",
+   "start": 125.948,
+   "end": 126.157,
+   "line": 21
+  },
+  {
+   "word": "the",
+   "start": 126.192,
+   "end": 126.262,
+   "line": 21
+  },
+  {
+   "word": "last",
+   "start": 126.343,
+   "end": 126.645,
+   "line": 21
+  },
+  {
+   "word": "one",
+   "start": 126.726,
+   "end": 126.889,
+   "line": 21
+  },
+  {
+   "word": "feel",
+   "start": 126.935,
+   "end": 127.144,
+   "line": 21
+  },
+  {
+   "word": "normal.",
+   "start": 127.214,
+   "end": 127.782,
+   "line": 21
+  },
+  {
+   "word": "The",
+   "start": 127.977,
+   "end": 128.105,
+   "line": 21
+  },
+  {
+   "word": "old",
+   "start": 128.163,
+   "end": 128.302,
+   "line": 21
+  },
+  {
+   "word": "apartment",
+   "start": 128.349,
+   "end": 128.744,
+   "line": 21
+  },
+  {
+   "word": "now",
+   "start": 128.813,
+   "end": 128.976,
+   "line": 21
+  },
+  {
+   "word": "felt",
+   "start": 129.069,
+   "end": 129.289,
+   "line": 21
+  },
+  {
+   "word": "small.",
+   "start": 129.371,
+   "end": 130.09,
+   "line": 21
+  },
+  {
+   "word": "The",
+   "start": 130.348,
+   "end": 130.487,
+   "line": 21
+  },
+  {
+   "word": "old",
+   "start": 130.545,
+   "end": 130.708,
+   "line": 21
+  },
+  {
+   "word": "phone",
+   "start": 130.778,
+   "end": 131.079,
+   "line": 21
+  },
+  {
+   "word": "felt",
+   "start": 131.126,
+   "end": 131.335,
+   "line": 21
+  },
+  {
+   "word": "ancient.",
+   "start": 131.428,
+   "end": 132.136,
+   "line": 21
+  },
+  {
+   "word": "By",
+   "start": 132.334,
+   "end": 132.496,
+   "line": 22
+  },
+  {
+   "word": "month",
+   "start": 132.566,
+   "end": 132.786,
+   "line": 22
+  },
+  {
+   "word": "four,",
+   "start": 132.868,
+   "end": 133.39,
+   "line": 22
+  },
+  {
+   "word": "money",
+   "start": 133.715,
+   "end": 133.982,
+   "line": 22
+  },
+  {
+   "word": "was",
+   "start": 134.029,
+   "end": 134.145,
+   "line": 22
+  },
+  {
+   "word": "running",
+   "start": 134.203,
+   "end": 134.435,
+   "line": 22
+  },
+  {
+   "word": "low.",
+   "start": 134.505,
+   "end": 134.981,
+   "line": 22
+  },
+  {
+   "word": "So",
+   "start": 135.271,
+   "end": 135.527,
+   "line": 22
+  },
+  {
+   "word": "when",
+   "start": 135.608,
+   "end": 135.782,
+   "line": 22
+  },
+  {
+   "word": "a",
+   "start": 135.817,
+   "end": 135.84,
+   "line": 22
+  },
+  {
+   "word": "store",
+   "start": 135.91,
+   "end": 136.27,
+   "line": 22
+  },
+  {
+   "word": "offered",
+   "start": 136.316,
+   "end": 136.595,
+   "line": 22
+  },
+  {
+   "word": "ten",
+   "start": 136.63,
+   "end": 136.816,
+   "line": 22
+  },
+  {
+   "word": "percent",
+   "start": 136.874,
+   "end": 137.175,
+   "line": 22
+  },
+  {
+   "word": "off",
+   "start": 137.233,
+   "end": 137.466,
+   "line": 22
+  },
+  {
+   "word": "for",
+   "start": 137.791,
+   "end": 137.953,
+   "line": 22
+  },
+  {
+   "word": "opening",
+   "start": 138.011,
+   "end": 138.325,
+   "line": 22
+  },
+  {
+   "word": "a",
+   "start": 138.371,
+   "end": 138.406,
+   "line": 22
+  },
+  {
+   "word": "credit",
+   "start": 138.464,
+   "end": 138.708,
+   "line": 22
+  },
+  {
+   "word": "card,",
+   "start": 138.743,
+   "end": 139.149,
+   "line": 22
+  },
+  {
+   "word": "Leo",
+   "start": 139.532,
+   "end": 139.834,
+   "line": 22
+  },
+  {
+   "word": "signed",
+   "start": 139.915,
+   "end": 140.171,
+   "line": 22
+  },
+  {
+   "word": "up.",
+   "start": 140.217,
+   "end": 140.5,
+   "line": 22
+  },
+  {
+   "word": "And",
+   "start": 140.652,
+   "end": 140.803,
+   "line": 23
+  },
+  {
+   "word": "something",
+   "start": 140.861,
+   "end": 141.163,
+   "line": 23
+  },
+  {
+   "word": "strange",
+   "start": 141.221,
+   "end": 141.616,
+   "line": 23
+  },
+  {
+   "word": "happened.",
+   "start": 141.651,
+   "end": 142.185,
+   "line": 23
+  },
+  {
+   "word": "Paying",
+   "start": 142.467,
+   "end": 142.896,
+   "line": 23
+  },
+  {
+   "word": "with",
+   "start": 142.954,
+   "end": 143.094,
+   "line": 23
+  },
+  {
+   "word": "a",
+   "start": 143.14,
+   "end": 143.175,
+   "line": 23
+  },
+  {
+   "word": "card",
+   "start": 143.233,
+   "end": 143.639,
+   "line": 23
+  },
+  {
+   "word": "didn't",
+   "start": 143.965,
+   "end": 144.255,
+   "line": 23
+  },
+  {
+   "word": "feel",
+   "start": 144.301,
+   "end": 144.499,
+   "line": 23
+  },
+  {
+   "word": "like",
+   "start": 144.545,
+   "end": 144.684,
+   "line": 23
+  },
+  {
+   "word": "spending.",
+   "start": 144.719,
+   "end": 145.317,
+   "line": 23
+  },
+  {
+   "word": "Studies",
+   "start": 145.6,
+   "end": 146.065,
+   "line": 23
+  },
+  {
+   "word": "have",
+   "start": 146.111,
+   "end": 146.216,
+   "line": 23
+  },
+  {
+   "word": "found",
+   "start": 146.262,
+   "end": 146.448,
+   "line": 23
+  },
+  {
+   "word": "people",
+   "start": 146.494,
+   "end": 146.936,
+   "line": 23
+  },
+  {
+   "word": "tend",
+   "start": 147.145,
+   "end": 147.365,
+   "line": 23
+  },
+  {
+   "word": "to",
+   "start": 147.412,
+   "end": 147.458,
+   "line": 23
+  },
+  {
+   "word": "spend",
+   "start": 147.516,
+   "end": 147.748,
+   "line": 23
+  },
+  {
+   "word": "more",
+   "start": 147.818,
+   "end": 148.015,
+   "line": 23
+  },
+  {
+   "word": "with",
+   "start": 148.027,
+   "end": 148.155,
+   "line": 23
+  },
+  {
+   "word": "cards",
+   "start": 148.213,
+   "end": 148.619,
+   "line": 23
+  },
+  {
+   "word": "than",
+   "start": 148.677,
+   "end": 148.805,
+   "line": 23
+  },
+  {
+   "word": "with",
+   "start": 148.84,
+   "end": 148.967,
+   "line": 23
+  },
+  {
+   "word": "cash.",
+   "start": 149.025,
+   "end": 149.571,
+   "line": 23
+  },
+  {
+   "word": "Then",
+   "start": 149.827,
+   "end": 150.164,
+   "line": 24
+  },
+  {
+   "word": "the",
+   "start": 150.489,
+   "end": 150.605,
+   "line": 24
+  },
+  {
+   "word": "first",
+   "start": 150.675,
+   "end": 150.93,
+   "line": 24
+  },
+  {
+   "word": "statement",
+   "start": 151.035,
+   "end": 151.395,
+   "line": 24
+  },
+  {
+   "word": "arrived.",
+   "start": 151.429,
+   "end": 151.897,
+   "line": 24
+  },
+  {
+   "word": "Minimum",
+   "start": 152.114,
+   "end": 152.462,
+   "line": 24
+  },
+  {
+   "word": "payment:",
+   "start": 152.509,
+   "end": 153.078,
+   "line": 24
+  },
+  {
+   "word": "forty",
+   "start": 153.332,
+   "end": 153.634,
+   "line": 24
+  },
+  {
+   "word": "dollars.",
+   "start": 153.692,
+   "end": 154.342,
+   "line": 24
+  },
+  {
+   "word": "Easy,",
+   "start": 154.608,
+   "end": 155.049,
+   "line": 24
+  },
+  {
+   "word": "he",
+   "start": 155.096,
+   "end": 155.165,
+   "line": 24
+  },
+  {
+   "word": "thought.",
+   "start": 155.223,
+   "end": 155.653,
+   "line": 24
+  },
+  {
+   "word": "So",
+   "start": 155.953,
+   "end": 156.186,
+   "line": 25
+  },
+  {
+   "word": "Leo",
+   "start": 156.325,
+   "end": 156.604,
+   "line": 25
+  },
+  {
+   "word": "paid",
+   "start": 156.674,
+   "end": 156.871,
+   "line": 25
+  },
+  {
+   "word": "the",
+   "start": 156.906,
+   "end": 156.964,
+   "line": 25
+  },
+  {
+   "word": "forty",
+   "start": 157.01,
+   "end": 157.254,
+   "line": 25
+  },
+  {
+   "word": "dollars,",
+   "start": 157.301,
+   "end": 157.858,
+   "line": 25
+  },
+  {
+   "word": "felt",
+   "start": 158.229,
+   "end": 158.438,
+   "line": 25
+  },
+  {
+   "word": "responsible,",
+   "start": 158.496,
+   "end": 159.251,
+   "line": 25
+  },
+  {
+   "word": "and",
+   "start": 159.634,
+   "end": 159.785,
+   "line": 25
+  },
+  {
+   "word": "kept",
+   "start": 159.843,
+   "end": 160.041,
+   "line": 25
+  },
+  {
+   "word": "swiping.",
+   "start": 160.075,
+   "end": 160.598,
+   "line": 25
+  },
+  {
+   "word": "Here's",
+   "start": 160.813,
+   "end": 161.08,
+   "line": 25
+  },
+  {
+   "word": "the",
+   "start": 161.114,
+   "end": 161.184,
+   "line": 25
+  },
+  {
+   "word": "catch:",
+   "start": 161.23,
+   "end": 161.799,
+   "line": 25
+  },
+  {
+   "word": "most",
+   "start": 162.155,
+   "end": 162.41,
+   "line": 25
+  },
+  {
+   "word": "of",
+   "start": 162.457,
+   "end": 162.515,
+   "line": 25
+  },
+  {
+   "word": "a",
+   "start": 162.561,
+   "end": 162.585,
+   "line": 25
+  },
+  {
+   "word": "minimum",
+   "start": 162.643,
+   "end": 162.933,
+   "line": 25
+  },
+  {
+   "word": "payment",
+   "start": 162.979,
+   "end": 163.281,
+   "line": 25
+  },
+  {
+   "word": "goes",
+   "start": 163.328,
+   "end": 163.502,
+   "line": 25
+  },
+  {
+   "word": "to",
+   "start": 163.537,
+   "end": 163.595,
+   "line": 25
+  },
+  {
+   "word": "interest,",
+   "start": 163.653,
+   "end": 164.105,
+   "line": 25
+  },
+  {
+   "word": "so",
+   "start": 164.14,
+   "end": 164.268,
+   "line": 25
+  },
+  {
+   "word": "the",
+   "start": 164.326,
+   "end": 164.396,
+   "line": 25
+  },
+  {
+   "word": "balance",
+   "start": 164.454,
+   "end": 164.837,
+   "line": 25
+  },
+  {
+   "word": "barely",
+   "start": 164.895,
+   "end": 165.255,
+   "line": 25
+  },
+  {
+   "word": "moves.",
+   "start": 165.324,
+   "end": 165.905,
+   "line": 25
+  },
+  {
+   "word": "But",
+   "start": 166.154,
+   "end": 166.328,
+   "line": 26
+  },
+  {
+   "word": "that",
+   "start": 166.363,
+   "end": 166.548,
+   "line": 26
+  },
+  {
+   "word": "card",
+   "start": 166.618,
+   "end": 166.85,
+   "line": 26
+  },
+  {
+   "word": "charged",
+   "start": 166.897,
+   "end": 167.28,
+   "line": 26
+  },
+  {
+   "word": "almost",
+   "start": 167.349,
+   "end": 167.686,
+   "line": 26
+  },
+  {
+   "word": "twenty-five",
+   "start": 167.733,
+   "end": 168.359,
+   "line": 26
+  },
+  {
+   "word": "percent",
+   "start": 168.394,
+   "end": 168.743,
+   "line": 26
+  },
+  {
+   "word": "interest.",
+   "start": 168.789,
+   "end": 169.358,
+   "line": 26
+  },
+  {
+   "word": "At",
+   "start": 169.632,
+   "end": 169.794,
+   "line": 26
+  },
+  {
+   "word": "that",
+   "start": 169.841,
+   "end": 170.015,
+   "line": 26
+  },
+  {
+   "word": "rate,",
+   "start": 170.073,
+   "end": 170.444,
+   "line": 26
+  },
+  {
+   "word": "paying",
+   "start": 170.688,
+   "end": 170.955,
+   "line": 26
+  },
+  {
+   "word": "only",
+   "start": 171.013,
+   "end": 171.187,
+   "line": 26
+  },
+  {
+   "word": "the",
+   "start": 171.245,
+   "end": 171.315,
+   "line": 26
+  },
+  {
+   "word": "minimum",
+   "start": 171.396,
+   "end": 171.756,
+   "line": 26
+  },
+  {
+   "word": "on",
+   "start": 171.814,
+   "end": 171.907,
+   "line": 26
+  },
+  {
+   "word": "two",
+   "start": 171.953,
+   "end": 172.104,
+   "line": 26
+  },
+  {
+   "word": "thousand",
+   "start": 172.162,
+   "end": 172.499,
+   "line": 26
+  },
+  {
+   "word": "dollars",
+   "start": 172.545,
+   "end": 172.952,
+   "line": 26
+  },
+  {
+   "word": "could",
+   "start": 173.196,
+   "end": 173.381,
+   "line": 26
+  },
+  {
+   "word": "take",
+   "start": 173.405,
+   "end": 173.579,
+   "line": 26
+  },
+  {
+   "word": "almost",
+   "start": 173.625,
+   "end": 173.939,
+   "line": 26
+  },
+  {
+   "word": "twelve",
+   "start": 173.997,
+   "end": 174.391,
+   "line": 26
+  },
+  {
+   "word": "years,",
+   "start": 174.449,
+   "end": 175.076,
+   "line": 26
+  },
+  {
+   "word": "and",
+   "start": 175.285,
+   "end": 175.436,
+   "line": 26
+  },
+  {
+   "word": "cost",
+   "start": 175.506,
+   "end": 175.773,
+   "line": 26
+  },
+  {
+   "word": "nearly",
+   "start": 175.808,
+   "end": 176.04,
+   "line": 26
+  },
+  {
+   "word": "three",
+   "start": 176.121,
+   "end": 176.365,
+   "line": 26
+  },
+  {
+   "word": "thousand",
+   "start": 176.412,
+   "end": 176.783,
+   "line": 26
+  },
+  {
+   "word": "dollars",
+   "start": 176.841,
+   "end": 177.178,
+   "line": 26
+  },
+  {
+   "word": "in",
+   "start": 177.236,
+   "end": 177.294,
+   "line": 26
+  },
+  {
+   "word": "interest.",
+   "start": 177.352,
+   "end": 177.956,
+   "line": 26
+  },
+  {
+   "word": "Month",
+   "start": 178.277,
+   "end": 178.567,
+   "line": 27
+  },
+  {
+   "word": "five.",
+   "start": 178.683,
+   "end": 179.272,
+   "line": 27
+  },
+  {
+   "word": "Leo",
+   "start": 179.477,
+   "end": 179.732,
+   "line": 27
+  },
+  {
+   "word": "got",
+   "start": 179.79,
+   "end": 179.918,
+   "line": 27
+  },
+  {
+   "word": "a",
+   "start": 179.953,
+   "end": 179.988,
+   "line": 27
+  },
+  {
+   "word": "text.",
+   "start": 180.046,
+   "end": 180.661,
+   "line": 27
+  },
+  {
+   "word": "Your",
+   "start": 180.909,
+   "end": 181.118,
+   "line": 28
+  },
+  {
+   "word": "bank",
+   "start": 181.199,
+   "end": 181.431,
+   "line": 28
+  },
+  {
+   "word": "account",
+   "start": 181.477,
+   "end": 181.814,
+   "line": 28
+  },
+  {
+   "word": "has",
+   "start": 181.872,
+   "end": 181.977,
+   "line": 28
+  },
+  {
+   "word": "been",
+   "start": 182.035,
+   "end": 182.197,
+   "line": 28
+  },
+  {
+   "word": "locked.",
+   "start": 182.255,
+   "end": 182.836,
+   "line": 28
+  },
+  {
+   "word": "Verify",
+   "start": 183.139,
+   "end": 183.812,
+   "line": 28
+  },
+  {
+   "word": "your",
+   "start": 183.893,
+   "end": 184.033,
+   "line": 28
+  },
+  {
+   "word": "details",
+   "start": 184.102,
+   "end": 184.625,
+   "line": 28
+  },
+  {
+   "word": "now.",
+   "start": 184.694,
+   "end": 185.194,
+   "line": 28
+  },
+  {
+   "word": "The",
+   "start": 185.372,
+   "end": 185.512,
+   "line": 29
+  },
+  {
+   "word": "message",
+   "start": 185.581,
+   "end": 185.976,
+   "line": 29
+  },
+  {
+   "word": "looked",
+   "start": 186.023,
+   "end": 186.29,
+   "line": 29
+  },
+  {
+   "word": "real.",
+   "start": 186.406,
+   "end": 186.991,
+   "line": 29
+  },
+  {
+   "word": "It",
+   "start": 187.182,
+   "end": 187.321,
+   "line": 29
+  },
+  {
+   "word": "used",
+   "start": 187.391,
+   "end": 187.646,
+   "line": 29
+  },
+  {
+   "word": "his",
+   "start": 187.704,
+   "end": 187.832,
+   "line": 29
+  },
+  {
+   "word": "bank's",
+   "start": 187.913,
+   "end": 188.25,
+   "line": 29
+  },
+  {
+   "word": "name,",
+   "start": 188.331,
+   "end": 188.9,
+   "line": 29
+  },
+  {
+   "word": "and",
+   "start": 189.179,
+   "end": 189.388,
+   "line": 29
+  },
+  {
+   "word": "it",
+   "start": 189.457,
+   "end": 189.539,
+   "line": 29
+  },
+  {
+   "word": "had",
+   "start": 189.597,
+   "end": 189.736,
+   "line": 29
+  },
+  {
+   "word": "a",
+   "start": 189.782,
+   "end": 189.806,
+   "line": 29
+  },
+  {
+   "word": "deadline.",
+   "start": 189.898,
+   "end": 190.52,
+   "line": 29
+  },
+  {
+   "word": "Scammers",
+   "start": 190.742,
+   "end": 191.195,
+   "line": 29
+  },
+  {
+   "word": "count",
+   "start": 191.253,
+   "end": 191.543,
+   "line": 29
+  },
+  {
+   "word": "on",
+   "start": 191.601,
+   "end": 191.682,
+   "line": 29
+  },
+  {
+   "word": "panic,",
+   "start": 191.775,
+   "end": 192.321,
+   "line": 29
+  },
+  {
+   "word": "because",
+   "start": 192.704,
+   "end": 192.994,
+   "line": 29
+  },
+  {
+   "word": "people",
+   "start": 193.041,
+   "end": 193.377,
+   "line": 29
+  },
+  {
+   "word": "in",
+   "start": 193.412,
+   "end": 193.482,
+   "line": 29
+  },
+  {
+   "word": "a",
+   "start": 193.54,
+   "end": 193.563,
+   "line": 29
+  },
+  {
+   "word": "panic",
+   "start": 193.621,
+   "end": 193.946,
+   "line": 29
+  },
+  {
+   "word": "don't",
+   "start": 193.993,
+   "end": 194.19,
+   "line": 29
+  },
+  {
+   "word": "stop",
+   "start": 194.225,
+   "end": 194.457,
+   "line": 29
+  },
+  {
+   "word": "to",
+   "start": 194.515,
+   "end": 194.573,
+   "line": 29
+  },
+  {
+   "word": "think.",
+   "start": 194.631,
+   "end": 195.131,
+   "line": 29
+  },
+  {
+   "word": "He",
+   "start": 195.329,
+   "end": 195.457,
+   "line": 30
+  },
+  {
+   "word": "panicked,",
+   "start": 195.538,
+   "end": 196.212,
+   "line": 30
+  },
+  {
+   "word": "clicked,",
+   "start": 196.421,
+   "end": 197.048,
+   "line": 30
+  },
+  {
+   "word": "and",
+   "start": 197.257,
+   "end": 197.419,
+   "line": 30
+  },
+  {
+   "word": "typed",
+   "start": 197.477,
+   "end": 197.791,
+   "line": 30
+  },
+  {
+   "word": "in",
+   "start": 197.849,
+   "end": 197.942,
+   "line": 30
+  },
+  {
+   "word": "his",
+   "start": 198.023,
+   "end": 198.139,
+   "line": 30
+  },
+  {
+   "word": "login.",
+   "start": 198.209,
+   "end": 198.779,
+   "line": 30
+  },
+  {
+   "word": "Within",
+   "start": 198.957,
+   "end": 199.305,
+   "line": 30
+  },
+  {
+   "word": "an",
+   "start": 199.375,
+   "end": 199.433,
+   "line": 30
+  },
+  {
+   "word": "hour,",
+   "start": 199.479,
+   "end": 199.804,
+   "line": 30
+  },
+  {
+   "word": "two",
+   "start": 199.839,
+   "end": 200.06,
+   "line": 30
+  },
+  {
+   "word": "thousand",
+   "start": 200.141,
+   "end": 200.536,
+   "line": 30
+  },
+  {
+   "word": "dollars",
+   "start": 200.582,
+   "end": 201.0,
+   "line": 30
+  },
+  {
+   "word": "was",
+   "start": 201.058,
+   "end": 201.198,
+   "line": 30
+  },
+  {
+   "word": "gone.",
+   "start": 201.256,
+   "end": 201.744,
+   "line": 30
+  },
+  {
+   "word": "He",
+   "start": 201.951,
+   "end": 202.067,
+   "line": 31
+  },
+  {
+   "word": "called",
+   "start": 202.126,
+   "end": 202.369,
+   "line": 31
+  },
+  {
+   "word": "his",
+   "start": 202.404,
+   "end": 202.497,
+   "line": 31
+  },
+  {
+   "word": "bank",
+   "start": 202.578,
+   "end": 202.869,
+   "line": 31
+  },
+  {
+   "word": "right",
+   "start": 202.961,
+   "end": 203.159,
+   "line": 31
+  },
+  {
+   "word": "away.",
+   "start": 203.182,
+   "end": 203.699,
+   "line": 31
+  },
+  {
+   "word": "They",
+   "start": 203.852,
+   "end": 204.026,
+   "line": 31
+  },
+  {
+   "word": "opened",
+   "start": 204.072,
+   "end": 204.351,
+   "line": 31
+  },
+  {
+   "word": "a",
+   "start": 204.386,
+   "end": 204.409,
+   "line": 31
+  },
+  {
+   "word": "case",
+   "start": 204.456,
+   "end": 204.734,
+   "line": 31
+  },
+  {
+   "word": "and",
+   "start": 204.769,
+   "end": 204.862,
+   "line": 31
+  },
+  {
+   "word": "froze",
+   "start": 204.978,
+   "end": 205.338,
+   "line": 31
+  },
+  {
+   "word": "the",
+   "start": 205.373,
+   "end": 205.454,
+   "line": 31
+  },
+  {
+   "word": "account,",
+   "start": 205.5,
+   "end": 206.011,
+   "line": 31
+  },
+  {
+   "word": "but",
+   "start": 206.22,
+   "end": 206.394,
+   "line": 31
+  },
+  {
+   "word": "there",
+   "start": 206.429,
+   "end": 206.58,
+   "line": 31
+  },
+  {
+   "word": "was",
+   "start": 206.603,
+   "end": 206.696,
+   "line": 31
+  },
+  {
+   "word": "no",
+   "start": 206.743,
+   "end": 206.836,
+   "line": 31
+  },
+  {
+   "word": "guarantee",
+   "start": 206.917,
+   "end": 207.358,
+   "line": 31
+  },
+  {
+   "word": "he'd",
+   "start": 207.404,
+   "end": 207.555,
+   "line": 31
+  },
+  {
+   "word": "get",
+   "start": 207.602,
+   "end": 207.73,
+   "line": 31
+  },
+  {
+   "word": "that",
+   "start": 207.764,
+   "end": 207.88,
+   "line": 31
+  },
+  {
+   "word": "money",
+   "start": 207.939,
+   "end": 208.113,
+   "line": 31
+  },
+  {
+   "word": "back.",
+   "start": 208.171,
+   "end": 208.577,
+   "line": 31
+  },
+  {
+   "word": "Here's",
+   "start": 208.8,
+   "end": 209.078,
+   "line": 32
+  },
+  {
+   "word": "what",
+   "start": 209.125,
+   "end": 209.241,
+   "line": 32
+  },
+  {
+   "word": "nobody",
+   "start": 209.299,
+   "end": 209.578,
+   "line": 32
+  },
+  {
+   "word": "told",
+   "start": 209.636,
+   "end": 209.845,
+   "line": 32
+  },
+  {
+   "word": "him.",
+   "start": 209.891,
+   "end": 210.146,
+   "line": 32
+  },
+  {
+   "word": "Real",
+   "start": 210.401,
+   "end": 210.61,
+   "line": 32
+  },
+  {
+   "word": "banks",
+   "start": 210.68,
+   "end": 210.982,
+   "line": 32
+  },
+  {
+   "word": "don't",
+   "start": 211.028,
+   "end": 211.225,
+   "line": 32
+  },
+  {
+   "word": "ask",
+   "start": 211.272,
+   "end": 211.423,
+   "line": 32
+  },
+  {
+   "word": "for",
+   "start": 211.469,
+   "end": 211.562,
+   "line": 32
+  },
+  {
+   "word": "your",
+   "start": 211.608,
+   "end": 211.713,
+   "line": 32
+  },
+  {
+   "word": "password",
+   "start": 211.759,
+   "end": 212.247,
+   "line": 32
+  },
+  {
+   "word": "by",
+   "start": 212.305,
+   "end": 212.433,
+   "line": 32
+  },
+  {
+   "word": "text.",
+   "start": 212.502,
+   "end": 213.106,
+   "line": 32
+  },
+  {
+   "word": "If",
+   "start": 213.341,
+   "end": 213.48,
+   "line": 32
+  },
+  {
+   "word": "you",
+   "start": 213.527,
+   "end": 213.608,
+   "line": 32
+  },
+  {
+   "word": "get",
+   "start": 213.689,
+   "end": 213.794,
+   "line": 32
+  },
+  {
+   "word": "a",
+   "start": 213.829,
+   "end": 213.852,
+   "line": 32
+  },
+  {
+   "word": "message",
+   "start": 213.91,
+   "end": 214.235,
+   "line": 32
+  },
+  {
+   "word": "like",
+   "start": 214.27,
+   "end": 214.421,
+   "line": 32
+  },
+  {
+   "word": "that,",
+   "start": 214.456,
+   "end": 214.653,
+   "line": 32
+  },
+  {
+   "word": "don't",
+   "start": 214.688,
+   "end": 214.897,
+   "line": 32
+  },
+  {
+   "word": "click.",
+   "start": 214.932,
+   "end": 215.385,
+   "line": 32
+  },
+  {
+   "word": "Call",
+   "start": 215.631,
+   "end": 215.84,
+   "line": 32
+  },
+  {
+   "word": "the",
+   "start": 215.887,
+   "end": 215.956,
+   "line": 32
+  },
+  {
+   "word": "number",
+   "start": 215.991,
+   "end": 216.188,
+   "line": 32
+  },
+  {
+   "word": "on",
+   "start": 216.223,
+   "end": 216.281,
+   "line": 32
+  },
+  {
+   "word": "the",
+   "start": 216.316,
+   "end": 216.386,
+   "line": 32
+  },
+  {
+   "word": "back",
+   "start": 216.444,
+   "end": 216.653,
+   "line": 32
+  },
+  {
+   "word": "of",
+   "start": 216.699,
+   "end": 216.746,
+   "line": 32
+  },
+  {
+   "word": "your",
+   "start": 216.792,
+   "end": 216.897,
+   "line": 32
+  },
+  {
+   "word": "card",
+   "start": 216.955,
+   "end": 217.245,
+   "line": 32
+  },
+  {
+   "word": "instead.",
+   "start": 217.291,
+   "end": 217.895,
+   "line": 32
+  },
+  {
+   "word": "And",
+   "start": 218.145,
+   "end": 218.296,
+   "line": 33
+  },
+  {
+   "word": "turn",
+   "start": 218.342,
+   "end": 218.516,
+   "line": 33
+  },
+  {
+   "word": "on",
+   "start": 218.563,
+   "end": 218.656,
+   "line": 33
+  },
+  {
+   "word": "two-factor",
+   "start": 218.714,
+   "end": 219.364,
+   "line": 33
+  },
+  {
+   "word": "authentication,",
+   "start": 219.422,
+   "end": 220.293,
+   "line": 33
+  },
+  {
+   "word": "so",
+   "start": 220.467,
+   "end": 220.595,
+   "line": 33
+  },
+  {
+   "word": "a",
+   "start": 220.664,
+   "end": 220.687,
+   "line": 33
+  },
+  {
+   "word": "stolen",
+   "start": 220.78,
+   "end": 221.221,
+   "line": 33
+  },
+  {
+   "word": "password",
+   "start": 221.28,
+   "end": 221.721,
+   "line": 33
+  },
+  {
+   "word": "alone",
+   "start": 221.756,
+   "end": 222.243,
+   "line": 33
+  },
+  {
+   "word": "isn't",
+   "start": 222.522,
+   "end": 222.847,
+   "line": 33
+  },
+  {
+   "word": "enough",
+   "start": 222.905,
+   "end": 223.172,
+   "line": 33
+  },
+  {
+   "word": "to",
+   "start": 223.207,
+   "end": 223.253,
+   "line": 33
+  },
+  {
+   "word": "get",
+   "start": 223.311,
+   "end": 223.427,
+   "line": 33
+  },
+  {
+   "word": "into",
+   "start": 223.474,
+   "end": 223.602,
+   "line": 33
+  },
+  {
+   "word": "your",
+   "start": 223.66,
+   "end": 223.764,
+   "line": 33
+  },
+  {
+   "word": "account.",
+   "start": 223.787,
+   "end": 224.333,
+   "line": 33
+  },
+  {
+   "word": "Month",
+   "start": 224.605,
+   "end": 224.884,
+   "line": 34
+  },
+  {
+   "word": "six.",
+   "start": 225.0,
+   "end": 225.627,
+   "line": 34
+  },
+  {
+   "word": "On",
+   "start": 225.862,
+   "end": 225.989,
+   "line": 34
+  },
+  {
+   "word": "the",
+   "start": 226.013,
+   "end": 226.082,
+   "line": 34
+  },
+  {
+   "word": "way",
+   "start": 226.117,
+   "end": 226.198,
+   "line": 34
+  },
+  {
+   "word": "to",
+   "start": 226.245,
+   "end": 226.291,
+   "line": 34
+  },
+  {
+   "word": "work,",
+   "start": 226.338,
+   "end": 226.744,
+   "line": 34
+  },
+  {
+   "word": "his",
+   "start": 226.953,
+   "end": 227.081,
+   "line": 34
+  },
+  {
+   "word": "car",
+   "start": 227.139,
+   "end": 227.324,
+   "line": 34
+  },
+  {
+   "word": "broke",
+   "start": 227.382,
+   "end": 227.591,
+   "line": 34
+  },
+  {
+   "word": "down.",
+   "start": 227.626,
+   "end": 227.986,
+   "line": 34
+  },
+  {
+   "word": "The",
+   "start": 228.19,
+   "end": 228.33,
+   "line": 35
+  },
+  {
+   "word": "repair",
+   "start": 228.399,
+   "end": 228.736,
+   "line": 35
+  },
+  {
+   "word": "cost",
+   "start": 228.806,
+   "end": 229.2,
+   "line": 35
+  },
+  {
+   "word": "eight",
+   "start": 229.584,
+   "end": 229.816,
+   "line": 35
+  },
+  {
+   "word": "hundred",
+   "start": 229.851,
+   "end": 230.118,
+   "line": 35
+  },
+  {
+   "word": "dollars.",
+   "start": 230.153,
+   "end": 230.849,
+   "line": 35
+  },
+  {
+   "word": "He",
+   "start": 231.09,
+   "end": 231.183,
+   "line": 35
+  },
+  {
+   "word": "had",
+   "start": 231.229,
+   "end": 231.334,
+   "line": 35
+  },
+  {
+   "word": "no",
+   "start": 231.38,
+   "end": 231.461,
+   "line": 35
+  },
+  {
+   "word": "savings",
+   "start": 231.554,
+   "end": 231.972,
+   "line": 35
+  },
+  {
+   "word": "left,",
+   "start": 232.03,
+   "end": 232.448,
+   "line": 35
+  },
+  {
+   "word": "so",
+   "start": 232.518,
+   "end": 232.704,
+   "line": 35
+  },
+  {
+   "word": "it",
+   "start": 232.727,
+   "end": 232.773,
+   "line": 35
+  },
+  {
+   "word": "went",
+   "start": 232.796,
+   "end": 232.924,
+   "line": 35
+  },
+  {
+   "word": "on",
+   "start": 232.959,
+   "end": 233.017,
+   "line": 35
+  },
+  {
+   "word": "the",
+   "start": 233.052,
+   "end": 233.122,
+   "line": 35
+  },
+  {
+   "word": "credit",
+   "start": 233.168,
+   "end": 233.423,
+   "line": 35
+  },
+  {
+   "word": "card",
+   "start": 233.458,
+   "end": 233.656,
+   "line": 35
+  },
+  {
+   "word": "too.",
+   "start": 233.69,
+   "end": 234.12,
+   "line": 35
+  },
+  {
+   "word": "That's",
+   "start": 234.313,
+   "end": 234.603,
+   "line": 36
+  },
+  {
+   "word": "the",
+   "start": 234.673,
+   "end": 234.754,
+   "line": 36
+  },
+  {
+   "word": "real",
+   "start": 234.835,
+   "end": 235.032,
+   "line": 36
+  },
+  {
+   "word": "danger",
+   "start": 235.102,
+   "end": 235.45,
+   "line": 36
+  },
+  {
+   "word": "of",
+   "start": 235.508,
+   "end": 235.566,
+   "line": 36
+  },
+  {
+   "word": "having",
+   "start": 235.625,
+   "end": 235.845,
+   "line": 36
+  },
+  {
+   "word": "no",
+   "start": 235.903,
+   "end": 236.008,
+   "line": 36
+  },
+  {
+   "word": "savings.",
+   "start": 236.089,
+   "end": 236.855,
+   "line": 36
+  },
+  {
+   "word": "Every",
+   "start": 237.137,
+   "end": 237.427,
+   "line": 36
+  },
+  {
+   "word": "surprise",
+   "start": 237.485,
+   "end": 237.938,
+   "line": 36
+  },
+  {
+   "word": "becomes",
+   "start": 237.984,
+   "end": 238.321,
+   "line": 36
+  },
+  {
+   "word": "debt,",
+   "start": 238.437,
+   "end": 239.041,
+   "line": 36
+  },
+  {
+   "word": "and",
+   "start": 239.257,
+   "end": 239.408,
+   "line": 36
+  },
+  {
+   "word": "every",
+   "start": 239.466,
+   "end": 239.651,
+   "line": 36
+  },
+  {
+   "word": "debt",
+   "start": 239.721,
+   "end": 239.953,
+   "line": 36
+  },
+  {
+   "word": "comes",
+   "start": 240.011,
+   "end": 240.209,
+   "line": 36
+  },
+  {
+   "word": "with",
+   "start": 240.232,
+   "end": 240.36,
+   "line": 36
+  },
+  {
+   "word": "interest.",
+   "start": 240.418,
+   "end": 240.998,
+   "line": 36
+  },
+  {
+   "word": "Add",
+   "start": 241.268,
+   "end": 241.454,
+   "line": 37
+  },
+  {
+   "word": "the",
+   "start": 241.488,
+   "end": 241.558,
+   "line": 37
+  },
+  {
+   "word": "last",
+   "start": 241.605,
+   "end": 241.814,
+   "line": 37
+  },
+  {
+   "word": "month",
+   "start": 241.872,
+   "end": 242.069,
+   "line": 37
+  },
+  {
+   "word": "of",
+   "start": 242.104,
+   "end": 242.15,
+   "line": 37
+  },
+  {
+   "word": "delivery",
+   "start": 242.232,
+   "end": 242.638,
+   "line": 37
+  },
+  {
+   "word": "and",
+   "start": 242.673,
+   "end": 242.742,
+   "line": 37
+  },
+  {
+   "word": "subscriptions,",
+   "start": 242.789,
+   "end": 243.741,
+   "line": 37
+  },
+  {
+   "word": "and",
+   "start": 243.928,
+   "end": 244.055,
+   "line": 37
+  },
+  {
+   "word": "that's",
+   "start": 244.09,
+   "end": 244.241,
+   "line": 37
+  },
+  {
+   "word": "how",
+   "start": 244.276,
+   "end": 244.357,
+   "line": 37
+  },
+  {
+   "word": "Leo",
+   "start": 244.427,
+   "end": 244.659,
+   "line": 37
+  },
+  {
+   "word": "went",
+   "start": 244.706,
+   "end": 244.845,
+   "line": 37
+  },
+  {
+   "word": "from",
+   "start": 244.88,
+   "end": 245.031,
+   "line": 37
+  },
+  {
+   "word": "ten",
+   "start": 245.112,
+   "end": 245.309,
+   "line": 37
+  },
+  {
+   "word": "thousand",
+   "start": 245.367,
+   "end": 245.704,
+   "line": 37
+  },
+  {
+   "word": "dollars",
+   "start": 245.751,
+   "end": 246.145,
+   "line": 37
+  },
+  {
+   "word": "to",
+   "start": 246.586,
+   "end": 246.703,
+   "line": 37
+  },
+  {
+   "word": "owing",
+   "start": 246.772,
+   "end": 247.004,
+   "line": 37
+  },
+  {
+   "word": "almost",
+   "start": 247.051,
+   "end": 247.399,
+   "line": 37
+  },
+  {
+   "word": "three",
+   "start": 247.515,
+   "end": 247.794,
+   "line": 37
+  },
+  {
+   "word": "thousand,",
+   "start": 247.829,
+   "end": 248.456,
+   "line": 37
+  },
+  {
+   "word": "in",
+   "start": 248.781,
+   "end": 248.908,
+   "line": 37
+  },
+  {
+   "word": "six",
+   "start": 249.025,
+   "end": 249.315,
+   "line": 37
+  },
+  {
+   "word": "months.",
+   "start": 249.396,
+   "end": 249.953,
+   "line": 37
+  },
+  {
+   "word": "He",
+   "start": 250.239,
+   "end": 250.355,
+   "line": 38
+  },
+  {
+   "word": "sat",
+   "start": 250.413,
+   "end": 250.587,
+   "line": 38
+  },
+  {
+   "word": "in",
+   "start": 250.645,
+   "end": 250.703,
+   "line": 38
+  },
+  {
+   "word": "his",
+   "start": 250.738,
+   "end": 250.843,
+   "line": 38
+  },
+  {
+   "word": "nice",
+   "start": 250.912,
+   "end": 251.133,
+   "line": 38
+  },
+  {
+   "word": "apartment,",
+   "start": 251.168,
+   "end": 251.783,
+   "line": 38
+  },
+  {
+   "word": "holding",
+   "start": 252.062,
+   "end": 252.375,
+   "line": 38
+  },
+  {
+   "word": "his",
+   "start": 252.422,
+   "end": 252.515,
+   "line": 38
+  },
+  {
+   "word": "new",
+   "start": 252.573,
+   "end": 252.7,
+   "line": 38
+  },
+  {
+   "word": "phone,",
+   "start": 252.747,
+   "end": 253.234,
+   "line": 38
+  },
+  {
+   "word": "and",
+   "start": 253.618,
+   "end": 253.768,
+   "line": 38
+  },
+  {
+   "word": "realized",
+   "start": 253.826,
+   "end": 254.221,
+   "line": 38
+  },
+  {
+   "word": "he",
+   "start": 254.268,
+   "end": 254.326,
+   "line": 38
+  },
+  {
+   "word": "couldn't",
+   "start": 254.384,
+   "end": 254.628,
+   "line": 38
+  },
+  {
+   "word": "afford",
+   "start": 254.651,
+   "end": 255.011,
+   "line": 38
+  },
+  {
+   "word": "any",
+   "start": 255.069,
+   "end": 255.243,
+   "line": 38
+  },
+  {
+   "word": "of",
+   "start": 255.313,
+   "end": 255.371,
+   "line": 38
+  },
+  {
+   "word": "it.",
+   "start": 255.429,
+   "end": 255.638,
+   "line": 38
+  },
+  {
+   "word": "That",
+   "start": 255.848,
+   "end": 256.033,
+   "line": 39
+  },
+  {
+   "word": "weekend,",
+   "start": 256.091,
+   "end": 256.602,
+   "line": 39
+  },
+  {
+   "word": "he",
+   "start": 256.846,
+   "end": 256.916,
+   "line": 39
+  },
+  {
+   "word": "met",
+   "start": 256.974,
+   "end": 257.09,
+   "line": 39
+  },
+  {
+   "word": "his",
+   "start": 257.125,
+   "end": 257.194,
+   "line": 39
+  },
+  {
+   "word": "friend",
+   "start": 257.241,
+   "end": 257.426,
+   "line": 39
+  },
+  {
+   "word": "Sam",
+   "start": 257.508,
+   "end": 257.752,
+   "line": 39
+  },
+  {
+   "word": "for",
+   "start": 257.81,
+   "end": 257.902,
+   "line": 39
+  },
+  {
+   "word": "coffee.",
+   "start": 257.961,
+   "end": 258.483,
+   "line": 39
+  },
+  {
+   "word": "Sam",
+   "start": 258.765,
+   "end": 259.02,
+   "line": 39
+  },
+  {
+   "word": "was",
+   "start": 259.066,
+   "end": 259.171,
+   "line": 39
+  },
+  {
+   "word": "the",
+   "start": 259.206,
+   "end": 259.275,
+   "line": 39
+  },
+  {
+   "word": "only",
+   "start": 259.345,
+   "end": 259.542,
+   "line": 39
+  },
+  {
+   "word": "person",
+   "start": 259.6,
+   "end": 259.879,
+   "line": 39
+  },
+  {
+   "word": "Leo",
+   "start": 259.937,
+   "end": 260.216,
+   "line": 39
+  },
+  {
+   "word": "knew",
+   "start": 260.262,
+   "end": 260.448,
+   "line": 39
+  },
+  {
+   "word": "who",
+   "start": 260.773,
+   "end": 261.005,
+   "line": 39
+  },
+  {
+   "word": "never",
+   "start": 261.098,
+   "end": 261.307,
+   "line": 39
+  },
+  {
+   "word": "seemed",
+   "start": 261.354,
+   "end": 261.586,
+   "line": 39
+  },
+  {
+   "word": "stressed",
+   "start": 261.621,
+   "end": 261.969,
+   "line": 39
+  },
+  {
+   "word": "about",
+   "start": 261.992,
+   "end": 262.178,
+   "line": 39
+  },
+  {
+   "word": "money.",
+   "start": 262.224,
+   "end": 262.631,
+   "line": 39
+  },
+  {
+   "word": "I",
+   "start": 262.878,
+   "end": 262.925,
+   "line": 40
+  },
+  {
+   "word": "don't",
+   "start": 263.006,
+   "end": 263.157,
+   "line": 40
+  },
+  {
+   "word": "get",
+   "start": 263.192,
+   "end": 263.32,
+   "line": 40
+  },
+  {
+   "word": "it,",
+   "start": 263.366,
+   "end": 263.459,
+   "line": 40
+  },
+  {
+   "word": "Leo",
+   "start": 263.482,
+   "end": 263.714,
+   "line": 40
+  },
+  {
+   "word": "said.",
+   "start": 263.784,
+   "end": 264.19,
+   "line": 40
+  },
+  {
+   "word": "I",
+   "start": 264.701,
+   "end": 264.759,
+   "line": 40
+  },
+  {
+   "word": "make",
+   "start": 264.875,
+   "end": 265.026,
+   "line": 40
+  },
+  {
+   "word": "more",
+   "start": 265.073,
+   "end": 265.224,
+   "line": 40
+  },
+  {
+   "word": "money",
+   "start": 265.258,
+   "end": 265.444,
+   "line": 40
+  },
+  {
+   "word": "than",
+   "start": 265.479,
+   "end": 265.595,
+   "line": 40
+  },
+  {
+   "word": "ever.",
+   "start": 265.642,
+   "end": 266.025,
+   "line": 40
+  },
+  {
+   "word": "That's",
+   "start": 266.212,
+   "end": 266.525,
+   "line": 40
+  },
+  {
+   "word": "exactly",
+   "start": 266.583,
+   "end": 267.175,
+   "line": 40
+  },
+  {
+   "word": "why,",
+   "start": 267.222,
+   "end": 267.524,
+   "line": 40
+  },
+  {
+   "word": "Sam",
+   "start": 267.558,
+   "end": 267.814,
+   "line": 40
+  },
+  {
+   "word": "said.",
+   "start": 267.884,
+   "end": 268.278,
+   "line": 40
+  },
+  {
+   "word": "Money",
+   "start": 268.627,
+   "end": 268.894,
+   "line": 41
+  },
+  {
+   "word": "isn't",
+   "start": 268.941,
+   "end": 269.162,
+   "line": 41
+  },
+  {
+   "word": "about",
+   "start": 269.185,
+   "end": 269.382,
+   "line": 41
+  },
+  {
+   "word": "how",
+   "start": 269.429,
+   "end": 269.522,
+   "line": 41
+  },
+  {
+   "word": "much",
+   "start": 269.568,
+   "end": 269.719,
+   "line": 41
+  },
+  {
+   "word": "you",
+   "start": 269.754,
+   "end": 269.847,
+   "line": 41
+  },
+  {
+   "word": "earn,",
+   "start": 269.916,
+   "end": 270.288,
+   "line": 41
+  },
+  {
+   "word": "Sam",
+   "start": 270.358,
+   "end": 270.625,
+   "line": 41
+  },
+  {
+   "word": "said.",
+   "start": 270.694,
+   "end": 271.101,
+   "line": 41
+  },
+  {
+   "word": "It's",
+   "start": 271.254,
+   "end": 271.428,
+   "line": 41
+  },
+  {
+   "word": "about",
+   "start": 271.451,
+   "end": 271.614,
+   "line": 41
+  },
+  {
+   "word": "how",
+   "start": 271.66,
+   "end": 271.753,
+   "line": 41
+  },
+  {
+   "word": "much",
+   "start": 271.8,
+   "end": 271.962,
+   "line": 41
+  },
+  {
+   "word": "you",
+   "start": 272.009,
+   "end": 272.101,
+   "line": 41
+  },
+  {
+   "word": "keep.",
+   "start": 272.218,
+   "end": 272.717,
+   "line": 41
+  },
+  {
+   "word": "Here",
+   "start": 272.959,
+   "end": 273.168,
+   "line": 41
+  },
+  {
+   "word": "are",
+   "start": 273.203,
+   "end": 273.308,
+   "line": 41
+  },
+  {
+   "word": "four",
+   "start": 273.377,
+   "end": 273.644,
+   "line": 41
+  },
+  {
+   "word": "rules.",
+   "start": 273.714,
+   "end": 274.271,
+   "line": 41
+  },
+  {
+   "word": "Rule",
+   "start": 274.585,
+   "end": 274.829,
+   "line": 42
+  },
+  {
+   "word": "one:",
+   "start": 274.887,
+   "end": 275.247,
+   "line": 42
+  },
+  {
+   "word": "track",
+   "start": 275.688,
+   "end": 276.048,
+   "line": 42
+  },
+  {
+   "word": "every",
+   "start": 276.118,
+   "end": 276.327,
+   "line": 42
+  },
+  {
+   "word": "dollar",
+   "start": 276.373,
+   "end": 276.663,
+   "line": 42
+  },
+  {
+   "word": "for",
+   "start": 276.733,
+   "end": 276.861,
+   "line": 42
+  },
+  {
+   "word": "thirty",
+   "start": 276.93,
+   "end": 277.232,
+   "line": 42
+  },
+  {
+   "word": "days.",
+   "start": 277.29,
+   "end": 277.836,
+   "line": 42
+  },
+  {
+   "word": "When",
+   "start": 278.08,
+   "end": 278.254,
+   "line": 42
+  },
+  {
+   "word": "Leo",
+   "start": 278.3,
+   "end": 278.509,
+   "line": 42
+  },
+  {
+   "word": "did,",
+   "start": 278.567,
+   "end": 278.916,
+   "line": 42
+  },
+  {
+   "word": "he",
+   "start": 279.124,
+   "end": 279.206,
+   "line": 42
+  },
+  {
+   "word": "found",
+   "start": 279.287,
+   "end": 279.484,
+   "line": 42
+  },
+  {
+   "word": "over",
+   "start": 279.542,
+   "end": 279.751,
+   "line": 42
+  },
+  {
+   "word": "four",
+   "start": 279.833,
+   "end": 280.018,
+   "line": 42
+  },
+  {
+   "word": "hundred",
+   "start": 280.053,
+   "end": 280.262,
+   "line": 42
+  },
+  {
+   "word": "dollars",
+   "start": 280.297,
+   "end": 280.599,
+   "line": 42
+  },
+  {
+   "word": "a",
+   "start": 280.645,
+   "end": 280.669,
+   "line": 42
+  },
+  {
+   "word": "month",
+   "start": 280.727,
+   "end": 280.97,
+   "line": 42
+  },
+  {
+   "word": "going",
+   "start": 281.296,
+   "end": 281.539,
+   "line": 42
+  },
+  {
+   "word": "to",
+   "start": 281.574,
+   "end": 281.632,
+   "line": 42
+  },
+  {
+   "word": "delivery",
+   "start": 281.748,
+   "end": 282.143,
+   "line": 42
+  },
+  {
+   "word": "and",
+   "start": 282.166,
+   "end": 282.236,
+   "line": 42
+  },
+  {
+   "word": "subscriptions",
+   "start": 282.282,
+   "end": 282.933,
+   "line": 42
+  },
+  {
+   "word": "he",
+   "start": 283.002,
+   "end": 283.095,
+   "line": 42
+  },
+  {
+   "word": "barely",
+   "start": 283.188,
+   "end": 283.525,
+   "line": 42
+  },
+  {
+   "word": "noticed.",
+   "start": 283.595,
+   "end": 284.175,
+   "line": 42
+  },
+  {
+   "word": "No",
+   "start": 284.425,
+   "end": 284.622,
+   "line": 43
+  },
+  {
+   "word": "fancy",
+   "start": 284.715,
+   "end": 285.052,
+   "line": 43
+  },
+  {
+   "word": "budget",
+   "start": 285.121,
+   "end": 285.423,
+   "line": 43
+  },
+  {
+   "word": "app.",
+   "start": 285.47,
+   "end": 285.806,
+   "line": 43
+  },
+  {
+   "word": "Just",
+   "start": 286.114,
+   "end": 286.323,
+   "line": 43
+  },
+  {
+   "word": "writing",
+   "start": 286.358,
+   "end": 286.602,
+   "line": 43
+  },
+  {
+   "word": "down",
+   "start": 286.648,
+   "end": 286.846,
+   "line": 43
+  },
+  {
+   "word": "every",
+   "start": 286.997,
+   "end": 287.333,
+   "line": 43
+  },
+  {
+   "word": "single",
+   "start": 287.391,
+   "end": 287.67,
+   "line": 43
+  },
+  {
+   "word": "purchase",
+   "start": 287.716,
+   "end": 288.088,
+   "line": 43
+  },
+  {
+   "word": "for",
+   "start": 288.123,
+   "end": 288.239,
+   "line": 43
+  },
+  {
+   "word": "a",
+   "start": 288.297,
+   "end": 288.32,
+   "line": 43
+  },
+  {
+   "word": "month.",
+   "start": 288.367,
+   "end": 288.784,
+   "line": 43
+  },
+  {
+   "word": "The",
+   "start": 288.996,
+   "end": 289.112,
+   "line": 43
+  },
+  {
+   "word": "hardest",
+   "start": 289.159,
+   "end": 289.426,
+   "line": 43
+  },
+  {
+   "word": "part",
+   "start": 289.461,
+   "end": 289.658,
+   "line": 43
+  },
+  {
+   "word": "wasn't",
+   "start": 289.728,
+   "end": 290.041,
+   "line": 43
+  },
+  {
+   "word": "the",
+   "start": 290.076,
+   "end": 290.146,
+   "line": 43
+  },
+  {
+   "word": "math.",
+   "start": 290.204,
+   "end": 290.714,
+   "line": 43
+  },
+  {
+   "word": "It",
+   "start": 291.098,
+   "end": 291.19,
+   "line": 43
+  },
+  {
+   "word": "was",
+   "start": 291.225,
+   "end": 291.33,
+   "line": 43
+  },
+  {
+   "word": "admitting",
+   "start": 291.388,
+   "end": 291.806,
+   "line": 43
+  },
+  {
+   "word": "where",
+   "start": 291.957,
+   "end": 292.166,
+   "line": 43
+  },
+  {
+   "word": "the",
+   "start": 292.201,
+   "end": 292.27,
+   "line": 43
+  },
+  {
+   "word": "money",
+   "start": 292.34,
+   "end": 292.572,
+   "line": 43
+  },
+  {
+   "word": "really",
+   "start": 292.63,
+   "end": 292.851,
+   "line": 43
+  },
+  {
+   "word": "went.",
+   "start": 292.897,
+   "end": 293.338,
+   "line": 43
+  },
+  {
+   "word": "Rule",
+   "start": 293.592,
+   "end": 293.859,
+   "line": 44
+  },
+  {
+   "word": "two:",
+   "start": 293.893,
+   "end": 294.439,
+   "line": 44
+  },
+  {
+   "word": "kill",
+   "start": 294.676,
+   "end": 295.024,
+   "line": 44
+  },
+  {
+   "word": "high-interest",
+   "start": 295.14,
+   "end": 295.721,
+   "line": 44
+  },
+  {
+   "word": "debt",
+   "start": 295.791,
+   "end": 296.0,
+   "line": 44
+  },
+  {
+   "word": "first.",
+   "start": 296.092,
+   "end": 296.754,
+   "line": 44
+  },
+  {
+   "word": "Every",
+   "start": 296.998,
+   "end": 297.288,
+   "line": 44
+  },
+  {
+   "word": "dollar",
+   "start": 297.346,
+   "end": 297.648,
+   "line": 44
+  },
+  {
+   "word": "you",
+   "start": 297.694,
+   "end": 297.776,
+   "line": 44
+  },
+  {
+   "word": "pay",
+   "start": 297.869,
+   "end": 298.136,
+   "line": 44
+  },
+  {
+   "word": "toward",
+   "start": 298.205,
+   "end": 298.438,
+   "line": 44
+  },
+  {
+   "word": "a",
+   "start": 298.472,
+   "end": 298.496,
+   "line": 44
+  },
+  {
+   "word": "card",
+   "start": 298.554,
+   "end": 298.972,
+   "line": 44
+  },
+  {
+   "word": "charging",
+   "start": 299.297,
+   "end": 299.691,
+   "line": 44
+  },
+  {
+   "word": "twenty-five",
+   "start": 299.75,
+   "end": 300.295,
+   "line": 44
+  },
+  {
+   "word": "percent",
+   "start": 300.33,
+   "end": 300.736,
+   "line": 44
+  },
+  {
+   "word": "saves",
+   "start": 301.34,
+   "end": 301.7,
+   "line": 44
+  },
+  {
+   "word": "you",
+   "start": 301.735,
+   "end": 301.828,
+   "line": 44
+  },
+  {
+   "word": "twenty-five",
+   "start": 301.909,
+   "end": 302.606,
+   "line": 44
+  },
+  {
+   "word": "percent.",
+   "start": 302.652,
+   "end": 303.244,
+   "line": 44
+  },
+  {
+   "word": "That's",
+   "start": 303.438,
+   "end": 303.705,
+   "line": 44
+  },
+  {
+   "word": "a",
+   "start": 303.74,
+   "end": 303.763,
+   "line": 44
+  },
+  {
+   "word": "better",
+   "start": 303.809,
+   "end": 303.995,
+   "line": 44
+  },
+  {
+   "word": "return",
+   "start": 304.041,
+   "end": 304.413,
+   "line": 44
+  },
+  {
+   "word": "than",
+   "start": 304.587,
+   "end": 304.761,
+   "line": 44
+  },
+  {
+   "word": "almost",
+   "start": 304.796,
+   "end": 305.052,
+   "line": 44
+  },
+  {
+   "word": "any",
+   "start": 305.168,
+   "end": 305.446,
+   "line": 44
+  },
+  {
+   "word": "investment.",
+   "start": 305.493,
+   "end": 306.143,
+   "line": 44
+  },
+  {
+   "word": "He",
+   "start": 306.411,
+   "end": 306.516,
+   "line": 45
+  },
+  {
+   "word": "paid",
+   "start": 306.586,
+   "end": 306.771,
+   "line": 45
+  },
+  {
+   "word": "every",
+   "start": 306.841,
+   "end": 307.108,
+   "line": 45
+  },
+  {
+   "word": "minimum",
+   "start": 307.178,
+   "end": 307.538,
+   "line": 45
+  },
+  {
+   "word": "on",
+   "start": 307.607,
+   "end": 307.689,
+   "line": 45
+  },
+  {
+   "word": "time,",
+   "start": 307.747,
+   "end": 308.257,
+   "line": 45
+  },
+  {
+   "word": "and",
+   "start": 308.536,
+   "end": 308.664,
+   "line": 45
+  },
+  {
+   "word": "put",
+   "start": 308.71,
+   "end": 308.85,
+   "line": 45
+  },
+  {
+   "word": "everything",
+   "start": 308.908,
+   "end": 309.291,
+   "line": 45
+  },
+  {
+   "word": "extra",
+   "start": 309.384,
+   "end": 309.755,
+   "line": 45
+  },
+  {
+   "word": "toward",
+   "start": 309.813,
+   "end": 310.057,
+   "line": 45
+  },
+  {
+   "word": "the",
+   "start": 310.08,
+   "end": 310.15,
+   "line": 45
+  },
+  {
+   "word": "card",
+   "start": 310.208,
+   "end": 310.591,
+   "line": 45
+  },
+  {
+   "word": "with",
+   "start": 310.8,
+   "end": 310.974,
+   "line": 45
+  },
+  {
+   "word": "the",
+   "start": 311.021,
+   "end": 311.09,
+   "line": 45
+  },
+  {
+   "word": "highest",
+   "start": 311.183,
+   "end": 311.578,
+   "line": 45
+  },
+  {
+   "word": "interest.",
+   "start": 311.624,
+   "end": 312.24,
+   "line": 45
+  },
+  {
+   "word": "It's",
+   "start": 312.5,
+   "end": 312.697,
+   "line": 45
+  },
+  {
+   "word": "called",
+   "start": 312.732,
+   "end": 312.976,
+   "line": 45
+  },
+  {
+   "word": "the",
+   "start": 312.999,
+   "end": 313.08,
+   "line": 45
+  },
+  {
+   "word": "avalanche",
+   "start": 313.173,
+   "end": 313.835,
+   "line": 45
+  },
+  {
+   "word": "method.",
+   "start": 313.881,
+   "end": 314.381,
+   "line": 45
+  },
+  {
+   "word": "Rule",
+   "start": 314.635,
+   "end": 314.914,
+   "line": 46
+  },
+  {
+   "word": "three:",
+   "start": 314.961,
+   "end": 315.437,
+   "line": 46
+  },
+  {
+   "word": "build",
+   "start": 315.843,
+   "end": 316.156,
+   "line": 46
+  },
+  {
+   "word": "an",
+   "start": 316.203,
+   "end": 316.272,
+   "line": 46
+  },
+  {
+   "word": "emergency",
+   "start": 316.342,
+   "end": 316.888,
+   "line": 46
+  },
+  {
+   "word": "fund.",
+   "start": 316.946,
+   "end": 317.41,
+   "line": 46
+  },
+  {
+   "word": "Aim",
+   "start": 317.638,
+   "end": 317.894,
+   "line": 46
+  },
+  {
+   "word": "for",
+   "start": 317.987,
+   "end": 318.103,
+   "line": 46
+  },
+  {
+   "word": "three",
+   "start": 318.184,
+   "end": 318.428,
+   "line": 46
+  },
+  {
+   "word": "to",
+   "start": 318.451,
+   "end": 318.509,
+   "line": 46
+  },
+  {
+   "word": "six",
+   "start": 318.59,
+   "end": 318.776,
+   "line": 46
+  },
+  {
+   "word": "months",
+   "start": 318.846,
+   "end": 319.066,
+   "line": 46
+  },
+  {
+   "word": "of",
+   "start": 319.113,
+   "end": 319.159,
+   "line": 46
+  },
+  {
+   "word": "basic",
+   "start": 319.275,
+   "end": 319.693,
+   "line": 46
+  },
+  {
+   "word": "expenses,",
+   "start": 319.74,
+   "end": 320.541,
+   "line": 46
+  },
+  {
+   "word": "so",
+   "start": 320.836,
+   "end": 320.952,
+   "line": 46
+  },
+  {
+   "word": "the",
+   "start": 321.022,
+   "end": 321.091,
+   "line": 46
+  },
+  {
+   "word": "next",
+   "start": 321.126,
+   "end": 321.3,
+   "line": 46
+  },
+  {
+   "word": "broken",
+   "start": 321.324,
+   "end": 321.614,
+   "line": 46
+  },
+  {
+   "word": "car",
+   "start": 321.672,
+   "end": 322.009,
+   "line": 46
+  },
+  {
+   "word": "doesn't",
+   "start": 322.31,
+   "end": 322.624,
+   "line": 46
+  },
+  {
+   "word": "turn",
+   "start": 322.659,
+   "end": 322.845,
+   "line": 46
+  },
+  {
+   "word": "into",
+   "start": 322.879,
+   "end": 323.054,
+   "line": 46
+  },
+  {
+   "word": "new",
+   "start": 323.158,
+   "end": 323.297,
+   "line": 46
+  },
+  {
+   "word": "debt.",
+   "start": 323.367,
+   "end": 323.82,
+   "line": 46
+  },
+  {
+   "word": "He",
+   "start": 324.04,
+   "end": 324.156,
+   "line": 47
+  },
+  {
+   "word": "started",
+   "start": 324.203,
+   "end": 324.504,
+   "line": 47
+  },
+  {
+   "word": "small.",
+   "start": 324.551,
+   "end": 325.039,
+   "line": 47
+  },
+  {
+   "word": "Fifty",
+   "start": 325.254,
+   "end": 325.579,
+   "line": 47
+  },
+  {
+   "word": "dollars",
+   "start": 325.625,
+   "end": 325.939,
+   "line": 47
+  },
+  {
+   "word": "a",
+   "start": 325.973,
+   "end": 325.997,
+   "line": 47
+  },
+  {
+   "word": "week.",
+   "start": 326.043,
+   "end": 326.449,
+   "line": 47
+  },
+  {
+   "word": "That's",
+   "start": 326.63,
+   "end": 326.92,
+   "line": 47
+  },
+  {
+   "word": "twenty-six",
+   "start": 326.978,
+   "end": 327.454,
+   "line": 47
+  },
+  {
+   "word": "hundred",
+   "start": 327.5,
+   "end": 327.744,
+   "line": 47
+  },
+  {
+   "word": "dollars",
+   "start": 327.768,
+   "end": 328.104,
+   "line": 47
+  },
+  {
+   "word": "a",
+   "start": 328.127,
+   "end": 328.162,
+   "line": 47
+  },
+  {
+   "word": "year,",
+   "start": 328.22,
+   "end": 328.615,
+   "line": 47
+  },
+  {
+   "word": "without",
+   "start": 328.917,
+   "end": 329.265,
+   "line": 47
+  },
+  {
+   "word": "noticing",
+   "start": 329.323,
+   "end": 329.683,
+   "line": 47
+  },
+  {
+   "word": "much.",
+   "start": 329.73,
+   "end": 330.148,
+   "line": 47
+  },
+  {
+   "word": "Rule",
+   "start": 330.658,
+   "end": 330.96,
+   "line": 48
+  },
+  {
+   "word": "four:",
+   "start": 331.03,
+   "end": 331.564,
+   "line": 48
+  },
+  {
+   "word": "pay",
+   "start": 331.889,
+   "end": 332.214,
+   "line": 48
+  },
+  {
+   "word": "yourself",
+   "start": 332.295,
+   "end": 332.69,
+   "line": 48
+  },
+  {
+   "word": "first.",
+   "start": 332.76,
+   "end": 333.259,
+   "line": 48
+  },
+  {
+   "word": "On",
+   "start": 333.566,
+   "end": 333.728,
+   "line": 48
+  },
+  {
+   "word": "payday,",
+   "start": 333.798,
+   "end": 334.146,
+   "line": 48
+  },
+  {
+   "word": "move",
+   "start": 334.204,
+   "end": 334.39,
+   "line": 48
+  },
+  {
+   "word": "money",
+   "start": 334.46,
+   "end": 334.669,
+   "line": 48
+  },
+  {
+   "word": "into",
+   "start": 334.715,
+   "end": 334.854,
+   "line": 48
+  },
+  {
+   "word": "savings",
+   "start": 334.913,
+   "end": 335.284,
+   "line": 48
+  },
+  {
+   "word": "automatically,",
+   "start": 335.33,
+   "end": 336.143,
+   "line": 48
+  },
+  {
+   "word": "before",
+   "start": 336.352,
+   "end": 336.666,
+   "line": 48
+  },
+  {
+   "word": "you",
+   "start": 336.689,
+   "end": 336.758,
+   "line": 48
+  },
+  {
+   "word": "have",
+   "start": 336.793,
+   "end": 336.898,
+   "line": 48
+  },
+  {
+   "word": "the",
+   "start": 336.921,
+   "end": 336.991,
+   "line": 48
+  },
+  {
+   "word": "chance",
+   "start": 337.049,
+   "end": 337.351,
+   "line": 48
+  },
+  {
+   "word": "to",
+   "start": 337.385,
+   "end": 337.455,
+   "line": 48
+  },
+  {
+   "word": "spend",
+   "start": 337.513,
+   "end": 337.769,
+   "line": 48
+  },
+  {
+   "word": "it.",
+   "start": 337.827,
+   "end": 338.036,
+   "line": 48
+  },
+  {
+   "word": "That's",
+   "start": 338.234,
+   "end": 338.571,
+   "line": 49
+  },
+  {
+   "word": "it,",
+   "start": 338.652,
+   "end": 338.815,
+   "line": 49
+  },
+  {
+   "word": "Leo",
+   "start": 338.873,
+   "end": 339.128,
+   "line": 49
+  },
+  {
+   "word": "asked?",
+   "start": 339.21,
+   "end": 339.662,
+   "line": 49
+  },
+  {
+   "word": "That's",
+   "start": 339.905,
+   "end": 340.207,
+   "line": 49
+  },
+  {
+   "word": "it,",
+   "start": 340.277,
+   "end": 340.427,
+   "line": 49
+  },
+  {
+   "word": "Sam",
+   "start": 340.462,
+   "end": 340.718,
+   "line": 49
+  },
+  {
+   "word": "said.",
+   "start": 340.787,
+   "end": 341.136,
+   "line": 49
+  },
+  {
+   "word": "Simple",
+   "start": 341.577,
+   "end": 341.937,
+   "line": 49
+  },
+  {
+   "word": "isn't",
+   "start": 341.972,
+   "end": 342.215,
+   "line": 49
+  },
+  {
+   "word": "the",
+   "start": 342.25,
+   "end": 342.32,
+   "line": 49
+  },
+  {
+   "word": "same",
+   "start": 342.366,
+   "end": 342.587,
+   "line": 49
+  },
+  {
+   "word": "as",
+   "start": 342.622,
+   "end": 342.703,
+   "line": 49
+  },
+  {
+   "word": "easy.",
+   "start": 342.761,
+   "end": 343.241,
+   "line": 49
+  },
+  {
+   "word": "So",
+   "start": 343.451,
+   "end": 343.602,
+   "line": 50
+  },
+  {
+   "word": "Leo",
+   "start": 343.66,
+   "end": 343.857,
+   "line": 50
+  },
+  {
+   "word": "canceled",
+   "start": 343.927,
+   "end": 344.345,
+   "line": 50
+  },
+  {
+   "word": "what",
+   "start": 344.368,
+   "end": 344.461,
+   "line": 50
+  },
+  {
+   "word": "he",
+   "start": 344.496,
+   "end": 344.542,
+   "line": 50
+  },
+  {
+   "word": "didn't",
+   "start": 344.577,
+   "end": 344.821,
+   "line": 50
+  },
+  {
+   "word": "use,",
+   "start": 344.879,
+   "end": 345.436,
+   "line": 50
+  },
+  {
+   "word": "cooked",
+   "start": 345.645,
+   "end": 345.9,
+   "line": 50
+  },
+  {
+   "word": "at",
+   "start": 345.935,
+   "end": 345.993,
+   "line": 50
+  },
+  {
+   "word": "home,",
+   "start": 346.04,
+   "end": 346.295,
+   "line": 50
+  },
+  {
+   "word": "and",
+   "start": 346.318,
+   "end": 346.434,
+   "line": 50
+  },
+  {
+   "word": "sold",
+   "start": 346.516,
+   "end": 346.771,
+   "line": 50
+  },
+  {
+   "word": "the",
+   "start": 346.794,
+   "end": 346.864,
+   "line": 50
+  },
+  {
+   "word": "big",
+   "start": 346.899,
+   "end": 347.038,
+   "line": 50
+  },
+  {
+   "word": "TV.",
+   "start": 347.085,
+   "end": 347.595,
+   "line": 50
+  },
+  {
+   "word": "Eight",
+   "start": 347.846,
+   "end": 348.032,
+   "line": 50
+  },
+  {
+   "word": "months",
+   "start": 348.067,
+   "end": 348.253,
+   "line": 50
+  },
+  {
+   "word": "later,",
+   "start": 348.288,
+   "end": 348.647,
+   "line": 50
+  },
+  {
+   "word": "the",
+   "start": 348.764,
+   "end": 348.88,
+   "line": 50
+  },
+  {
+   "word": "card",
+   "start": 348.938,
+   "end": 349.205,
+   "line": 50
+  },
+  {
+   "word": "was",
+   "start": 349.251,
+   "end": 349.356,
+   "line": 50
+  },
+  {
+   "word": "paid",
+   "start": 349.414,
+   "end": 349.611,
+   "line": 50
+  },
+  {
+   "word": "off.",
+   "start": 349.669,
+   "end": 350.032,
+   "line": 50
+  },
+  {
+   "word": "A",
+   "start": 350.215,
+   "end": 350.296,
+   "line": 51
+  },
+  {
+   "word": "year",
+   "start": 350.389,
+   "end": 350.551,
+   "line": 51
+  },
+  {
+   "word": "after",
+   "start": 350.586,
+   "end": 350.807,
+   "line": 51
+  },
+  {
+   "word": "that,",
+   "start": 350.853,
+   "end": 351.294,
+   "line": 51
+  },
+  {
+   "word": "he",
+   "start": 351.678,
+   "end": 351.736,
+   "line": 51
+  },
+  {
+   "word": "had",
+   "start": 351.782,
+   "end": 351.863,
+   "line": 51
+  },
+  {
+   "word": "a",
+   "start": 351.898,
+   "end": 351.921,
+   "line": 51
+  },
+  {
+   "word": "full",
+   "start": 351.991,
+   "end": 352.223,
+   "line": 51
+  },
+  {
+   "word": "emergency",
+   "start": 352.281,
+   "end": 352.757,
+   "line": 51
+  },
+  {
+   "word": "fund,",
+   "start": 352.827,
+   "end": 353.291,
+   "line": 51
+  },
+  {
+   "word": "and",
+   "start": 353.616,
+   "end": 353.767,
+   "line": 51
+  },
+  {
+   "word": "money",
+   "start": 353.883,
+   "end": 354.139,
+   "line": 51
+  },
+  {
+   "word": "invested",
+   "start": 354.185,
+   "end": 354.65,
+   "line": 51
+  },
+  {
+   "word": "for",
+   "start": 354.696,
+   "end": 354.801,
+   "line": 51
+  },
+  {
+   "word": "the",
+   "start": 354.836,
+   "end": 354.905,
+   "line": 51
+  },
+  {
+   "word": "long",
+   "start": 354.975,
+   "end": 355.23,
+   "line": 51
+  },
+  {
+   "word": "run.",
+   "start": 355.3,
+   "end": 355.648,
+   "line": 51
+  },
+  {
+   "word": "So",
+   "start": 355.885,
+   "end": 356.013,
+   "line": 52
+  },
+  {
+   "word": "what",
+   "start": 356.047,
+   "end": 356.14,
+   "line": 52
+  },
+  {
+   "word": "should",
+   "start": 356.175,
+   "end": 356.338,
+   "line": 52
+  },
+  {
+   "word": "Leo",
+   "start": 356.396,
+   "end": 356.639,
+   "line": 52
+  },
+  {
+   "word": "have",
+   "start": 356.709,
+   "end": 356.837,
+   "line": 52
+  },
+  {
+   "word": "done",
+   "start": 356.883,
+   "end": 357.069,
+   "line": 52
+  },
+  {
+   "word": "with",
+   "start": 357.092,
+   "end": 357.197,
+   "line": 52
+  },
+  {
+   "word": "that",
+   "start": 357.232,
+   "end": 357.359,
+   "line": 52
+  },
+  {
+   "word": "ten",
+   "start": 357.417,
+   "end": 357.626,
+   "line": 52
+  },
+  {
+   "word": "thousand",
+   "start": 357.696,
+   "end": 358.079,
+   "line": 52
+  },
+  {
+   "word": "dollars",
+   "start": 358.126,
+   "end": 358.497,
+   "line": 52
+  },
+  {
+   "word": "on",
+   "start": 358.567,
+   "end": 358.66,
+   "line": 52
+  },
+  {
+   "word": "day",
+   "start": 358.718,
+   "end": 358.869,
+   "line": 52
+  },
+  {
+   "word": "one?",
+   "start": 358.961,
+   "end": 359.356,
+   "line": 52
+  },
+  {
+   "word": "Here's",
+   "start": 359.616,
+   "end": 359.894,
+   "line": 52
+  },
+  {
+   "word": "the",
+   "start": 359.941,
+   "end": 360.011,
+   "line": 52
+  },
+  {
+   "word": "do-over",
+   "start": 360.103,
+   "end": 360.487,
+   "line": 52
+  },
+  {
+   "word": "plan.",
+   "start": 360.533,
+   "end": 360.986,
+   "line": 52
+  },
+  {
+   "word": "First,",
+   "start": 361.211,
+   "end": 361.803,
+   "line": 53
+  },
+  {
+   "word": "if",
+   "start": 362.128,
+   "end": 362.232,
+   "line": 53
+  },
+  {
+   "word": "you",
+   "start": 362.267,
+   "end": 362.348,
+   "line": 53
+  },
+  {
+   "word": "have",
+   "start": 362.406,
+   "end": 362.523,
+   "line": 53
+  },
+  {
+   "word": "any",
+   "start": 362.546,
+   "end": 362.685,
+   "line": 53
+  },
+  {
+   "word": "high-interest",
+   "start": 362.801,
+   "end": 363.44,
+   "line": 53
+  },
+  {
+   "word": "debt,",
+   "start": 363.475,
+   "end": 363.834,
+   "line": 53
+  },
+  {
+   "word": "pay",
+   "start": 364.043,
+   "end": 364.264,
+   "line": 53
+  },
+  {
+   "word": "it",
+   "start": 364.322,
+   "end": 364.38,
+   "line": 53
+  },
+  {
+   "word": "off.",
+   "start": 364.438,
+   "end": 364.82,
+   "line": 53
+  },
+  {
+   "word": "Then",
+   "start": 365.048,
+   "end": 365.35,
+   "line": 53
+  },
+  {
+   "word": "put",
+   "start": 365.466,
+   "end": 365.652,
+   "line": 53
+  },
+  {
+   "word": "enough",
+   "start": 365.698,
+   "end": 365.907,
+   "line": 53
+  },
+  {
+   "word": "aside",
+   "start": 365.954,
+   "end": 366.522,
+   "line": 53
+  },
+  {
+   "word": "to",
+   "start": 366.697,
+   "end": 366.813,
+   "line": 53
+  },
+  {
+   "word": "cover",
+   "start": 366.882,
+   "end": 367.126,
+   "line": 53
+  },
+  {
+   "word": "three",
+   "start": 367.207,
+   "end": 367.474,
+   "line": 53
+  },
+  {
+   "word": "to",
+   "start": 367.509,
+   "end": 367.567,
+   "line": 53
+  },
+  {
+   "word": "six",
+   "start": 367.66,
+   "end": 367.904,
+   "line": 53
+  },
+  {
+   "word": "months",
+   "start": 367.985,
+   "end": 368.252,
+   "line": 53
+  },
+  {
+   "word": "of",
+   "start": 368.299,
+   "end": 368.368,
+   "line": 53
+  },
+  {
+   "word": "basic",
+   "start": 368.485,
+   "end": 368.879,
+   "line": 53
+  },
+  {
+   "word": "expenses.",
+   "start": 368.949,
+   "end": 369.785,
+   "line": 53
+  },
+  {
+   "word": "Next,",
+   "start": 370.094,
+   "end": 370.71,
+   "line": 54
+  },
+  {
+   "word": "spend",
+   "start": 371.035,
+   "end": 371.29,
+   "line": 54
+  },
+  {
+   "word": "a",
+   "start": 371.337,
+   "end": 371.36,
+   "line": 54
+  },
+  {
+   "word": "small",
+   "start": 371.418,
+   "end": 371.708,
+   "line": 54
+  },
+  {
+   "word": "part",
+   "start": 371.766,
+   "end": 372.01,
+   "line": 54
+  },
+  {
+   "word": "on",
+   "start": 372.068,
+   "end": 372.161,
+   "line": 54
+  },
+  {
+   "word": "something",
+   "start": 372.219,
+   "end": 372.544,
+   "line": 54
+  },
+  {
+   "word": "you",
+   "start": 372.718,
+   "end": 372.846,
+   "line": 54
+  },
+  {
+   "word": "actually",
+   "start": 372.962,
+   "end": 373.415,
+   "line": 54
+  },
+  {
+   "word": "enjoy,",
+   "start": 373.473,
+   "end": 374.112,
+   "line": 54
+  },
+  {
+   "word": "guilt-free.",
+   "start": 374.483,
+   "end": 375.273,
+   "line": 54
+  },
+  {
+   "word": "Plans",
+   "start": 375.469,
+   "end": 375.84,
+   "line": 54
+  },
+  {
+   "word": "that",
+   "start": 375.875,
+   "end": 376.003,
+   "line": 54
+  },
+  {
+   "word": "ban",
+   "start": 376.061,
+   "end": 376.339,
+   "line": 54
+  },
+  {
+   "word": "all",
+   "start": 376.409,
+   "end": 376.571,
+   "line": 54
+  },
+  {
+   "word": "fun",
+   "start": 376.653,
+   "end": 377.013,
+   "line": 54
+  },
+  {
+   "word": "usually",
+   "start": 377.187,
+   "end": 377.628,
+   "line": 54
+  },
+  {
+   "word": "fail.",
+   "start": 377.698,
+   "end": 378.174,
+   "line": 54
+  },
+  {
+   "word": "And",
+   "start": 378.404,
+   "end": 378.543,
+   "line": 55
+  },
+  {
+   "word": "invest",
+   "start": 378.601,
+   "end": 378.915,
+   "line": 55
+  },
+  {
+   "word": "the",
+   "start": 378.95,
+   "end": 379.019,
+   "line": 55
+  },
+  {
+   "word": "rest",
+   "start": 379.089,
+   "end": 379.309,
+   "line": 55
+  },
+  {
+   "word": "for",
+   "start": 379.368,
+   "end": 379.472,
+   "line": 55
+  },
+  {
+   "word": "the",
+   "start": 379.518,
+   "end": 379.588,
+   "line": 55
+  },
+  {
+   "word": "long",
+   "start": 379.658,
+   "end": 379.902,
+   "line": 55
+  },
+  {
+   "word": "run,",
+   "start": 379.96,
+   "end": 380.343,
+   "line": 55
+  },
+  {
+   "word": "in",
+   "start": 380.529,
+   "end": 380.645,
+   "line": 55
+  },
+  {
+   "word": "something",
+   "start": 380.715,
+   "end": 381.017,
+   "line": 55
+  },
+  {
+   "word": "simple",
+   "start": 381.087,
+   "end": 381.493,
+   "line": 55
+  },
+  {
+   "word": "and",
+   "start": 381.574,
+   "end": 381.737,
+   "line": 55
+  },
+  {
+   "word": "diversified,",
+   "start": 381.795,
+   "end": 382.666,
+   "line": 55
+  },
+  {
+   "word": "and",
+   "start": 383.037,
+   "end": 383.188,
+   "line": 55
+  },
+  {
+   "word": "leave",
+   "start": 383.258,
+   "end": 383.443,
+   "line": 55
+  },
+  {
+   "word": "it",
+   "start": 383.478,
+   "end": 383.536,
+   "line": 55
+  },
+  {
+   "word": "alone.",
+   "start": 383.56,
+   "end": 384.059,
+   "line": 55
+  },
+  {
+   "word": "Time",
+   "start": 384.287,
+   "end": 384.693,
+   "line": 55
+  },
+  {
+   "word": "does",
+   "start": 384.74,
+   "end": 384.96,
+   "line": 55
+  },
+  {
+   "word": "most",
+   "start": 385.053,
+   "end": 385.32,
+   "line": 55
+  },
+  {
+   "word": "of",
+   "start": 385.378,
+   "end": 385.425,
+   "line": 55
+  },
+  {
+   "word": "the",
+   "start": 385.471,
+   "end": 385.541,
+   "line": 55
+  },
+  {
+   "word": "work.",
+   "start": 385.587,
+   "end": 386.005,
+   "line": 55
+  },
+  {
+   "word": "Leo",
+   "start": 386.31,
+   "end": 386.589,
+   "line": 56
+  },
+  {
+   "word": "didn't",
+   "start": 386.647,
+   "end": 386.856,
+   "line": 56
+  },
+  {
+   "word": "need",
+   "start": 386.902,
+   "end": 387.111,
+   "line": 56
+  },
+  {
+   "word": "more",
+   "start": 387.169,
+   "end": 387.344,
+   "line": 56
+  },
+  {
+   "word": "money.",
+   "start": 387.378,
+   "end": 387.785,
+   "line": 56
+  },
+  {
+   "word": "He",
+   "start": 388.051,
+   "end": 388.19,
+   "line": 56
+  },
+  {
+   "word": "needed",
+   "start": 388.26,
+   "end": 388.562,
+   "line": 56
+  },
+  {
+   "word": "a",
+   "start": 388.608,
+   "end": 388.643,
+   "line": 56
+  },
+  {
+   "word": "plan",
+   "start": 388.701,
+   "end": 389.096,
+   "line": 56
+  },
+  {
+   "word": "for",
+   "start": 389.177,
+   "end": 389.293,
+   "line": 56
+  },
+  {
+   "word": "the",
+   "start": 389.328,
+   "end": 389.398,
+   "line": 56
+  },
+  {
+   "word": "money",
+   "start": 389.432,
+   "end": 389.63,
+   "line": 56
+  },
+  {
+   "word": "he",
+   "start": 389.688,
+   "end": 389.769,
+   "line": 56
+  },
+  {
+   "word": "already",
+   "start": 389.85,
+   "end": 390.175,
+   "line": 56
+  },
+  {
+   "word": "had.",
+   "start": 390.245,
+   "end": 390.744,
+   "line": 56
+  },
+  {
+   "word": "And",
+   "start": 390.933,
+   "end": 391.084,
+   "line": 57
+  },
+  {
+   "word": "if",
+   "start": 391.142,
+   "end": 391.223,
+   "line": 57
+  },
+  {
+   "word": "another",
+   "start": 391.293,
+   "end": 391.618,
+   "line": 57
+  },
+  {
+   "word": "ten",
+   "start": 391.676,
+   "end": 391.862,
+   "line": 57
+  },
+  {
+   "word": "thousand",
+   "start": 391.92,
+   "end": 392.257,
+   "line": 57
+  },
+  {
+   "word": "dollars",
+   "start": 392.303,
+   "end": 392.709,
+   "line": 57
+  },
+  {
+   "word": "ever",
+   "start": 393.034,
+   "end": 393.301,
+   "line": 57
+  },
+  {
+   "word": "lands",
+   "start": 393.371,
+   "end": 393.696,
+   "line": 57
+  },
+  {
+   "word": "in",
+   "start": 393.754,
+   "end": 393.824,
+   "line": 57
+  },
+  {
+   "word": "his",
+   "start": 393.882,
+   "end": 393.998,
+   "line": 57
+  },
+  {
+   "word": "account?",
+   "start": 394.044,
+   "end": 394.555,
+   "line": 57
+  },
+  {
+   "word": "This",
+   "start": 394.79,
+   "end": 394.999,
+   "line": 57
+  },
+  {
+   "word": "time,",
+   "start": 395.057,
+   "end": 395.475,
+   "line": 57
+  },
+  {
+   "word": "he",
+   "start": 395.858,
+   "end": 395.939,
+   "line": 57
+  },
+  {
+   "word": "knows",
+   "start": 395.997,
+   "end": 396.206,
+   "line": 57
+  },
+  {
+   "word": "exactly",
+   "start": 396.264,
+   "end": 396.891,
+   "line": 57
+  },
+  {
+   "word": "what",
+   "start": 396.949,
+   "end": 397.112,
+   "line": 57
+  },
+  {
+   "word": "to",
+   "start": 397.158,
+   "end": 397.228,
+   "line": 57
+  },
+  {
+   "word": "do.",
+   "start": 397.298,
+   "end": 397.646,
+   "line": 57
+  },
+  {
+   "word": "Which",
+   "start": 397.98,
+   "end": 398.259,
+   "line": 58
+  },
+  {
+   "word": "of",
+   "start": 398.305,
+   "end": 398.375,
+   "line": 58
+  },
+  {
+   "word": "these",
+   "start": 398.421,
+   "end": 398.595,
+   "line": 58
+  },
+  {
+   "word": "mistakes",
+   "start": 398.63,
+   "end": 399.025,
+   "line": 58
+  },
+  {
+   "word": "have",
+   "start": 399.06,
+   "end": 399.176,
+   "line": 58
+  },
+  {
+   "word": "you",
+   "start": 399.211,
+   "end": 399.292,
+   "line": 58
+  },
+  {
+   "word": "made?",
+   "start": 399.35,
+   "end": 399.756,
+   "line": 58
+  },
+  {
+   "word": "Be",
+   "start": 400.033,
+   "end": 400.242,
+   "line": 58
+  },
+  {
+   "word": "honest",
+   "start": 400.3,
+   "end": 400.625,
+   "line": 58
+  },
+  {
+   "word": "in",
+   "start": 400.672,
+   "end": 400.741,
+   "line": 58
+  },
+  {
+   "word": "the",
+   "start": 400.799,
+   "end": 400.869,
+   "line": 58
+  },
+  {
+   "word": "comments.",
+   "start": 400.904,
+   "end": 401.554,
+   "line": 58
+  },
+  {
+   "word": "And",
+   "start": 401.589,
+   "end": 401.775,
+   "line": 58
+  },
+  {
+   "word": "subscribe,",
+   "start": 401.844,
+   "end": 402.61,
+   "line": 58
+  },
+  {
+   "word": "because",
+   "start": 402.936,
+   "end": 403.249,
+   "line": 58
+  },
+  {
+   "word": "next",
+   "start": 403.295,
+   "end": 403.47,
+   "line": 58
+  },
+  {
+   "word": "time,",
+   "start": 403.493,
+   "end": 403.841,
+   "line": 58
+  },
+  {
+   "word": "Leo",
+   "start": 404.12,
+   "end": 404.398,
+   "line": 58
+  },
+  {
+   "word": "gets",
+   "start": 404.456,
+   "end": 404.619,
+   "line": 58
+  },
+  {
+   "word": "offered",
+   "start": 404.7,
+   "end": 405.014,
+   "line": 58
+  },
+  {
+   "word": "his",
+   "start": 405.049,
+   "end": 405.165,
+   "line": 58
+  },
+  {
+   "word": "dream",
+   "start": 405.223,
+   "end": 405.467,
+   "line": 58
+  },
+  {
+   "word": "job,",
+   "start": 405.536,
+   "end": 405.896,
+   "line": 58
+  },
+  {
+   "word": "with",
+   "start": 405.977,
+   "end": 406.14,
+   "line": 58
+  },
+  {
+   "word": "a",
+   "start": 406.186,
+   "end": 406.21,
+   "line": 58
+  },
+  {
+   "word": "catch.",
+   "start": 406.268,
+   "end": 406.999,
+   "line": 58
+  }
+ ],
+ "duration": 407.049,
+ "tightened": {
+  "max_gap": 0.7,
+  "keep_gap": 0.45
+ }
+}

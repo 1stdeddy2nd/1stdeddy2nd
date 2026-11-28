@@ -5,6 +5,7 @@ import { INK, PersonFigure } from "./components/Person";
 import { Island, Shelter, Campfire, FloodFront, FishTrap, Ship, Tally } from "./long/island";
 import { Apartment } from "./long/story";
 import { TrapTopDown } from "./long/sea";
+import { Ocean, Raft } from "./shorts/worlds";
 
 const GOLD = "#ffcf5a";
 const NAVY = "#1d2550";
@@ -181,6 +182,38 @@ export const ThumbS04: React.FC = () => (
       <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 92, color: "#fff", WebkitTextStroke: `8px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `8px 8px 0 ${INK}` }}>THIS ROCK CIRCLE</div>
       <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 128, color: GOLD, WebkitTextStroke: `10px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `10px 10px 0 ${INK}`, marginTop: 10 }}>CATCHES FISH</div>
       <div style={{ display: "inline-block", marginTop: 28, fontFamily: "Inter", fontWeight: 900, fontSize: 80, color: "#fff", background: "#e63946", border: `8px solid ${INK}`, borderRadius: 22, padding: "4px 34px", transform: "rotate(-3deg)", boxShadow: `8px 8px 0 ${INK}` }}>WHILE YOU SLEEP</div>
+    </div>
+  </AbsoluteFill>
+);
+
+/** Vertical thumbnail (1080x1920) for the saltwater Short: thirsty Leo on a raft, holding a glass of seawater. */
+export const ThumbA3: React.FC = () => (
+  <AbsoluteFill style={{ background: "#ffe8b0" }}>
+    <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute" }}>
+      <g transform="translate(-1140 300) scale(1.4)">
+        <Ocean />
+        <Raft />
+      </g>
+      <g transform="translate(500 1567) scale(1.95)">
+        <PersonFigure who="leo" expr="worried" pose="think" t={30} />
+        {/* the glass of salty seawater at his lips */}
+        <g transform="translate(64 -262)">
+          <path d="M -26 -44 L 26 -44 L 20 30 L -20 30 Z" fill="#ffffff88" stroke={INK} strokeWidth={4} />
+          <path d="M -24 -20 L 24 -20 L 20 28 L -20 28 Z" fill="#219ebc" />
+          {[0, 1, 2, 3].map((k) => <rect key={k} x={-14 + k * 8} y={-8 + (k % 2) * 14} width={5} height={5} fill="#fff" />)}
+        </g>
+        <path d="M 52 -360 q -6 14 0 20 q 6 -6 0 -20 Z" fill="#90e0ef" stroke={INK} strokeWidth={2} />
+      </g>
+      {/* big red "don't" mark on the glass */}
+      <g transform="translate(880 960)">
+        <circle r={95} fill="none" stroke="#e63946" strokeWidth={22} />
+        <line x1={-66} y1={66} x2={66} y2={-66} stroke="#e63946" strokeWidth={22} strokeLinecap="round" />
+      </g>
+    </svg>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 120, textAlign: "center" }}>
+      <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 84, color: "#fff", WebkitTextStroke: `8px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `8px 8px 0 ${INK}` }}>WATER EVERYWHERE</div>
+      <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 116, color: GOLD, WebkitTextStroke: `10px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `10px 10px 0 ${INK}`, marginTop: 10 }}>CAN'T DRINK IT?</div>
+      <div style={{ display: "inline-block", marginTop: 28, fontFamily: "Inter", fontWeight: 900, fontSize: 76, color: "#fff", background: "#e63946", border: `8px solid ${INK}`, borderRadius: 22, padding: "4px 34px", transform: "rotate(-3deg)", boxShadow: `8px 8px 0 ${INK}` }}>HERE'S WHY</div>
     </div>
   </AbsoluteFill>
 );

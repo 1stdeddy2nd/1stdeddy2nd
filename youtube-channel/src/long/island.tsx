@@ -2,6 +2,7 @@
 import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { INK } from "../components/Person";
+import { Fish } from "./sea";
 
 const GOLD = "#ffcf5a";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -10,91 +11,233 @@ const T = (size: number, color = INK, weight = 900): React.SVGProps<SVGTextEleme
 /** Beach x positions: sea on the left, sand in the middle, jungle on the right. */
 export const ISLE = { shore: 900, highTide: 1350, camp: 1650, jungle: 2300, ground: 1000 };
 
-export const PalmTree: React.FC<{ x: number; y?: number; s?: number; coconuts?: number }> = ({ x, y = 760, s = 1, coconuts = 3 }) => {
+const rnd = (n: number) => {
+  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+
+export const PalmTree: React.FC<{ x: number; y?: number; s?: number; coconuts?: number; night?: boolean }> = ({ x, y = 760, s = 1, coconuts = 3, night }) => {
   const f = useCurrentFrame();
   const sway = Math.sin(f / 40 + x) * 3;
+  const leaf = night ? "#2d6a4f" : "#57cc99";
+  const leafDark = night ? "#1b4332" : "#38a3a5";
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <path d="M -18 0 Q -40 -220 30 -440 L 52 -436 Q -6 -220 18 0 Z" fill="#a0673f" stroke={INK} strokeWidth={6} />
-      {[0, 1, 2, 3, 4, 5].map((i) => (
-        <line key={i} x1={-14 + i * 6} y1={-60 - i * 70} x2={16 + i * 7} y2={-66 - i * 70} stroke="#7f5539" strokeWidth={5} />
-      ))}
-      <g transform={`translate(40 -440) rotate(${sway})`}>
-        {[-150, -100, -40, 20, 80, 140].map((a) => (
-          <path key={a} d="M 0 0 Q 90 -60 190 20 Q 100 -20 0 0" fill="#55a630" stroke={INK} strokeWidth={5} transform={`rotate(${a})`} />
+      {/* trunk made of stacked segments */}
+      {Array.from({ length: 9 }).map((_, i) => {
+        const t0 = i / 9;
+        const t1 = (i + 1) / 9;
+        const px = (t: number) => -10 + Math.sin(t * 1.6) * 50 * t;
+        const w0 = 24 - t0 * 8;
+        const w1 = 24 - t1 * 8;
+        return (
+          <path
+            key={i}
+            d={`M ${px(t0) - w0} ${-t0 * 440} L ${px(t1) - w1 - 4} ${-t1 * 440} L ${px(t1) + w1 + 4} ${-t1 * 440} L ${px(t0) + w0} ${-t0 * 440} Z`}
+            fill={i % 2 ? "#a47148" : "#b5835a"}
+            stroke={INK}
+            strokeWidth={5}
+            strokeLinejoin="round"
+          />
+        );
+      })}
+      <g transform={`translate(${-10 + Math.sin(1.6) * 50} -440) rotate(${sway})`}>
+        {[-165, -125, -80, -30, 15, 60, 105, 150].map((a, i) => (
+          <g key={a} transform={`rotate(${a})`}>
+            <path d="M 0 0 Q 100 -70 220 10 Q 190 20 170 14 Q 120 -20 0 0 Z" fill={i % 2 ? leaf : leafDark} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+            <path d="M 0 0 Q 100 -55 200 8" fill="none" stroke={INK} strokeWidth={3} opacity={0.5} />
+            {[50, 90, 130, 170].map((d) => (
+              <line key={d} x1={d} y1={-(d < 110 ? d * 0.45 : 50 - (d - 110) * 0.6)} x2={d + 14} y2={-(d < 110 ? d * 0.45 : 50 - (d - 110) * 0.6) + 26} stroke={INK} strokeWidth={2.5} opacity={0.35} />
+            ))}
+          </g>
         ))}
         {Array.from({ length: coconuts }).map((_, i) => (
-          <circle key={i} cx={-20 + i * 22} cy={18 + (i % 2) * 10} r={20} fill="#6f4518" stroke={INK} strokeWidth={4} />
+          <g key={i}>
+            <circle cx={-22 + i * 24} cy={20 + (i % 2) * 12} r={21} fill="#7f5539" stroke={INK} strokeWidth={4} />
+            <circle cx={-28 + i * 24} cy={13 + (i % 2) * 12} r={6} fill="#ffffff44" />
+          </g>
         ))}
       </g>
     </g>
   );
 };
 
+const Cloud: React.FC<{ x: number; y: number; s?: number; o?: number }> = ({ x, y, s = 1, o = 0.95 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    <ellipse cx={0} cy={0} rx={120} ry={44} fill="#fff" />
+    <circle cx={-50} cy={-20} r={48} fill="#fff" />
+    <circle cx={20} cy={-38} r={62} fill="#fff" />
+    <circle cx={80} cy={-12} r={42} fill="#fff" />
+  </g>
+);
+
+const Gull: React.FC<{ x: number; y: number; t: number; s?: number }> = ({ x, y, t, s = 1 }) => {
+  const flap = Math.sin(t / 4) * 16;
+  return (
+    <path
+      transform={`translate(${x} ${y}) scale(${s})`}
+      d={`M -40 ${flap} Q -20 ${-14 + flap * 0.3} 0 4 Q 20 ${-14 + flap * 0.3} 40 ${flap}`}
+      fill="none"
+      stroke={INK}
+      strokeWidth={6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  );
+};
+
 /** Side-view island. `tide` 0..1 moves the sea up the beach. */
 export const Island: React.FC<{ night?: boolean; tide?: number; stormy?: boolean; seaweedLine?: boolean }> = ({ night, tide = 0.2, stormy, seaweedLine = true }) => {
   const f = useCurrentFrame();
-  const waterEdge = ISLE.shore + tide * 600;
+  const swash = Math.sin(f / 30) * 26;
+  const waterEdge = ISLE.shore + tide * 600 + swash;
+  const skyTop = night ? "#0b132b" : stormy ? "#4a5568" : "#3fb4e5";
+  const skyBot = night ? "#1c2541" : stormy ? "#8d99ae" : "#d8f3ff";
+  const seaFar = night ? "#14315a" : stormy ? "#3d5a80" : "#0096c7";
+  const seaNear = night ? "#1d3557" : stormy ? "#4f6d8f" : "#00b4d8";
+  const sand = night ? "#b5a27a" : "#f4d58d";
+  const wet = night ? "#9c8a62" : "#dcbc74";
+  // the shoreline edge, wavy and moving
+  let edge = `M -4000 735 L ${waterEdge - 160} 735`;
+  for (let yy = 735; yy <= 1500; yy += 30) edge += ` L ${waterEdge + Math.sin(yy / 40 + f / 12) * 14 + (yy - 735) * 0.06} ${yy}`;
+  edge += ` L -4000 1500 Z`;
+  let foam = "";
+  for (let yy = 745; yy <= 1500; yy += 20) foam += `${foam ? " L" : "M"} ${waterEdge + Math.sin(yy / 40 + f / 12) * 14 + (yy - 735) * 0.06 + 4} ${yy}`;
   return (
     <g>
       <defs>
         <linearGradient id="isleSky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={night ? "#0b132b" : stormy ? "#5c677d" : "#48cae4"} />
-          <stop offset="1" stopColor={night ? "#1c2541" : stormy ? "#8d99ae" : "#caf0f8"} />
+          <stop offset="0" stopColor={skyTop} />
+          <stop offset="1" stopColor={skyBot} />
+        </linearGradient>
+        <linearGradient id="isleShallow" x1="0" y1="735" x2="0" y2="960" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor={seaNear} stopOpacity={0} />
+          <stop offset="1" stopColor={seaNear} stopOpacity={0.95} />
+        </linearGradient>
+        <linearGradient id="isleSea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={seaFar} />
+          <stop offset="1" stopColor={seaNear} />
         </linearGradient>
       </defs>
       <rect x={-4000} y={-3000} width={10000} height={3600} fill="url(#isleSky)" />
-      {night
-        ? Array.from({ length: 50 }).map((_, i) => <circle key={i} cx={(i * 211) % 3000 - 300} cy={(i * 97) % 450} r={2 + (i % 3)} fill="#fff" opacity={0.5 + 0.5 * Math.sin(f / 20 + i)} />)
-        : !stormy && <circle cx={500} cy={160} r={80} fill="#fff3b0" />}
-      {night && <circle cx={500} cy={150} r={60} fill="#fff6d5" />}
-      {/* sea at the horizon */}
-      <rect x={-4000} y={560} width={10000} height={2500} fill={night ? "#1d3557" : "#0096c7"} />
-      {/* sand */}
-      <path d={`M ${ISLE.shore - 200} 760 Q ${ISLE.shore + 300} 700 ${ISLE.jungle} 690 L 6000 690 L 6000 3000 L ${ISLE.shore - 200} 3000 Z`} fill={night ? "#b5a27a" : "#f4d58d"} />
+      {night ? (
+        <>
+          {Array.from({ length: 70 }).map((_, i) => (
+            <circle key={i} cx={rnd(i) * 3400 - 500} cy={rnd(i + 99) * 520 - 40} r={1.5 + rnd(i + 7) * 2.5} fill="#fff" opacity={0.4 + 0.6 * Math.abs(Math.sin(f / 25 + i))} />
+          ))}
+          <circle cx={500} cy={150} r={90} fill="#fff6d5" opacity={0.15} />
+          <circle cx={500} cy={150} r={58} fill="#fff6d5" />
+          <circle cx={520} cy={140} r={12} fill="#e9e3c6" />
+        </>
+      ) : !stormy ? (
+        <>
+          <circle cx={500} cy={170} r={150} fill="#fff3b0" opacity={0.25} />
+          <circle cx={500} cy={170} r={82} fill="#fff3b0" />
+        </>
+      ) : null}
+      {/* drifting clouds */}
+      {!night &&
+        [0, 1, 2, 3].map((i) => (
+          <Cloud key={i} x={((i * 760 + f * (0.4 + i * 0.12)) % 3600) - 700} y={90 + (i % 2) * 110} s={0.8 + (i % 3) * 0.25} o={stormy ? 0.55 : 0.92} />
+        ))}
+      {/* seagulls */}
+      {!night && !stormy && [0, 1, 2].map((i) => <Gull key={i} x={((f * 2.2 + i * 160) % 3000) - 600} y={230 + i * 40 + Math.sin(f / 30 + i) * 20} t={f + i * 7} s={0.8 - i * 0.12} />)}
+      {/* sea + distant islands */}
+      <rect x={-4000} y={560} width={10000} height={2500} fill="url(#isleSea)" />
+      <path d="M -300 562 Q -150 500 40 562 Z M 2600 562 Q 2800 480 3050 562 Z" fill={night ? "#16324f" : "#5aa9c5"} opacity={0.8} />
+      {/* shimmer + sun/moon reflection */}
+      {Array.from({ length: 26 }).map((_, i) => {
+        const x = ((rnd(i) * 3600 + f * (0.5 + rnd(i + 3))) % 3600) - 800;
+        const y = 590 + rnd(i + 5) * 300;
+        return <line key={i} x1={x} y1={y} x2={x + 40 + rnd(i + 9) * 50} y2={y} stroke="#fff" strokeWidth={4} strokeLinecap="round" opacity={0.25 + 0.25 * Math.sin(f / 12 + i)} />;
+      })}
+      {!stormy &&
+        [0, 1, 2, 3, 4, 5].map((i) => (
+          <ellipse key={i} cx={500 + Math.sin(f / 10 + i) * 10} cy={600 + i * 26} rx={70 - i * 8} ry={5} fill={night ? "#fff6d5" : "#fff3b0"} opacity={0.6 - i * 0.07} />
+        ))}
+      {/* sand, texture, wet band */}
+      <path d={`M ${waterEdge - 60} 752 Q ${ISLE.shore + 500} 700 ${ISLE.jungle} 690 L 6000 690 L 6000 3000 L ${waterEdge - 60} 3000 Z`} fill={sand} />
+      {Array.from({ length: 120 }).map((_, i) => (
+        <circle key={i} cx={ISLE.shore - 300 + rnd(i + 200) * 2600} cy={720 + rnd(i + 300) * 420} r={2 + rnd(i + 400) * 3} fill={night ? "#8f7d55" : "#d9b77a"} opacity={0.7} />
+      ))}
+      <path d={`M ${waterEdge - 60} 754 Q ${waterEdge + 40} 746 ${waterEdge + 100} 760 L ${waterEdge + 150} 1500 L ${waterEdge - 60} 1500 Z`} fill={wet} opacity={0.75} />
       {/* seaweed/debris line = where the last high tide reached */}
       {seaweedLine &&
-        Array.from({ length: 16 }).map((_, i) => (
-          <path key={i} d={`M ${ISLE.highTide - 40 + ((i * 37) % 80)} ${720 + i * 22} q 14 -10 28 0`} stroke="#606c38" strokeWidth={7} fill="none" strokeLinecap="round" />
+        Array.from({ length: 18 }).map((_, i) => (
+          <g key={i}>
+            <path d={`M ${ISLE.highTide - 40 + rnd(i + 500) * 80} ${725 + i * 22} q 14 -12 28 0 q 10 8 20 0`} stroke="#606c38" strokeWidth={7} fill="none" strokeLinecap="round" />
+            {i % 4 === 0 && <rect x={ISLE.highTide - 20 + rnd(i + 600) * 60} y={730 + i * 22} width={22} height={8} rx={3} fill="#8d6e63" transform={`rotate(${rnd(i) * 60 - 30} ${ISLE.highTide} ${730 + i * 22})`} />}
+          </g>
         ))}
-      {/* the sea creeping up the sand */}
-      <path
-        d={`M -4000 740 L ${waterEdge} 740 Q ${waterEdge + 60 + Math.sin(f / 15) * 20} 900 ${waterEdge - 40} 3000 L -4000 3000 Z`}
-        fill={night ? "#1d3557" : "#00b4d8"}
-        opacity={0.92}
-      />
-      {Array.from({ length: 12 }).map((_, i) => {
-        const x = ((i * 233 + f * 2) % 2200) - 1600 + waterEdge - 300;
-        return x < waterEdge - 40 && <path key={i} d={`M ${x} ${800 + (i % 4) * 60} q 30 -12 60 0 q 30 12 60 0`} stroke="#caf0f8" strokeWidth={5} fill="none" opacity={0.7} />;
+      {/* the sea washing up the sand, with foam */}
+      <path d={edge} fill="url(#isleShallow)" />
+      <path d={foam} fill="none" stroke="#fff" strokeWidth={12} strokeLinecap="round" opacity={0.9} />
+      <path d={foam} fill="none" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.5} transform="translate(-40 0)" />
+      {Array.from({ length: 14 }).map((_, i) => {
+        const x = waterEdge - 200 - ((i * 233 + f * 2.5) % 2600);
+        return <path key={i} d={`M ${x} ${790 + (i % 5) * 70} q 30 -12 60 0 q 30 12 60 0`} stroke="#caf0f8" strokeWidth={5} fill="none" opacity={0.6} />;
       })}
-      {/* jungle edge */}
-      {[2200, 2380, 2560, 2740].map((x, i) => (
-        <ellipse key={x} cx={x} cy={600 - (i % 2) * 40} rx={200} ry={170} fill={night ? "#1b4332" : "#2d6a4f"} stroke={INK} strokeWidth={6} />
+      {/* jungle: back layer, then front layer */}
+      {[2150, 2400, 2650, 2900].map((x, i) => (
+        <ellipse key={`b${x}`} cx={x + 60} cy={520 - (i % 2) * 50} rx={230} ry={200} fill={night ? "#10301f" : "#1b7a50"} stroke={INK} strokeWidth={6} />
       ))}
-      <PalmTree x={2050} coconuts={3} />
-      <PalmTree x={2480} y={700} s={0.9} coconuts={2} />
+      {[2200, 2380, 2560, 2740, 2920].map((x, i) => (
+        <g key={x}>
+          <ellipse cx={x} cy={630 - (i % 2) * 30} rx={180} ry={130} fill={night ? "#1b4332" : "#2d9d6a"} stroke={INK} strokeWidth={6} />
+          {[0, 1, 2].map((k) => (
+            <path key={k} d={`M ${x - 90 + k * 70} ${600 - (i % 2) * 30} q 20 -30 40 0`} fill="none" stroke={night ? "#2d6a4f" : "#52b788"} strokeWidth={6} strokeLinecap="round" />
+          ))}
+        </g>
+      ))}
+      <PalmTree x={2050} coconuts={3} night={night} />
+      <PalmTree x={2480} y={700} s={0.9} coconuts={2} night={night} />
       {/* rocks */}
       <ellipse cx={1900} cy={760} rx={70} ry={30} fill="#adb5bd" stroke={INK} strokeWidth={5} />
+      <ellipse cx={1885} cy={750} rx={30} ry={10} fill="#ffffff55" />
       {stormy &&
-        Array.from({ length: 70 }).map((_, i) => {
+        Array.from({ length: 80 }).map((_, i) => {
           const x = ((i * 131) % 3200) - 200;
-          const y = ((i * 97 + f * 22) % 1100) - 50;
+          const y = ((i * 97 + f * 24) % 1100) - 50;
           return <line key={i} x1={x} y1={y} x2={x - 14} y2={y + 40} stroke="#caf0f8" strokeWidth={4} opacity={0.7} />;
         })}
     </g>
   );
 };
 
-/** Lean-to shelter of sticks and palm leaves. `flooded` shows water around it. */
-export const Shelter: React.FC<{ x: number; y?: number; build?: number; s?: number }> = ({ x, y = 760, build = 1, s = 1.8 }) => {
+/** Lean-to shelter seen from the side: a front post, a roof sloping down to the ground, overlapping fronds, a dark inside and a leaf bed. */
+export const Shelter: React.FC<{ x: number; y?: number; build?: number; s?: number; flip?: boolean }> = ({ x, y = 760, build = 1, s = 1.6, flip = true }) => {
   const b = Math.max(0, Math.min(1, build));
+  const show = (t: number) => (b >= t ? 1 : 0);
+  const top = { x: -130, y: -210 };
+  const foot = { x: 190, y: 0 };
+  const ang = (Math.atan2(foot.y - top.y, foot.x - top.x) * 180) / Math.PI;
   return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <line x1={-170} y1={0} x2={70} y2={-230} stroke="#7f5539" strokeWidth={14} strokeLinecap="round" opacity={b > 0 ? 1 : 0} />
-      <line x1={170} y1={0} x2={70} y2={-230} stroke="#7f5539" strokeWidth={14} strokeLinecap="round" opacity={b > 0.2 ? 1 : 0} />
-      {[0, 1, 2, 3, 4].map((i) => (
-        <path key={i} d={`M ${-150 + i * 46} ${-10 - i * 44} q 60 -40 140 -10`} fill="#55a630" stroke={INK} strokeWidth={4} opacity={b > 0.3 + i * 0.14 ? 1 : 0} />
-      ))}
+    <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
+      <ellipse cx={30} cy={4} rx={210} ry={18} fill="#00000026" />
+      {/* dark inside */}
+      <path d={`M ${top.x} ${top.y} L ${foot.x} ${foot.y} L ${top.x} 0 Z`} fill="#3d2a1e" opacity={0.85 * show(0.5)} />
+      {/* leaf bed */}
+      <path d="M -150 -2 Q 0 -30 150 -2 Z" fill="#b5835a" stroke={INK} strokeWidth={3} opacity={show(0.95)} />
+      {/* front post + ridge stick */}
+      <line x1={top.x} y1={0} x2={top.x} y2={top.y - 10} stroke="#7f5539" strokeWidth={14} strokeLinecap="round" opacity={show(0.01)} />
+      <line x1={top.x - 20} y1={top.y} x2={foot.x + 10} y2={foot.y + 4} stroke="#6f4518" strokeWidth={12} strokeLinecap="round" opacity={show(0.15)} />
+      {/* fronds layered along the roof in two rows, from the bottom up */}
+      {[1, 0].map((row) =>
+        Array.from({ length: 9 }).map((_, k) => {
+          const t = 1 - (k + row * 0.5) / 9;
+          const px = top.x + (foot.x - top.x) * t;
+          const py = top.y + (foot.y - top.y) * t - row * 16;
+          return (
+            <g key={`${row}-${k}`} transform={`translate(${px} ${py}) rotate(${ang - 8})`} opacity={show(0.3 + k * 0.06)}>
+              <path d="M -20 4 q 50 -58 150 -24 q -56 22 -150 24 Z" fill={(k + row) % 2 ? "#52b788" : "#40916c"} stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
+              <path d="M -14 2 q 54 -42 136 -22" fill="none" stroke={INK} strokeWidth={2} opacity={0.4} />
+              {[20, 50, 80, 105].map((d) => (
+                <line key={d} x1={d} y1={-14 - d * 0.1} x2={d + 12} y2={4} stroke={INK} strokeWidth={1.8} opacity={0.3} />
+              ))}
+            </g>
+          );
+        })
+      )}
     </g>
   );
 };
@@ -108,7 +251,8 @@ export const Campfire: React.FC<{ x: number; y?: number; smoke?: boolean; s?: nu
           const p = ((f * 0.6 + i * 12) % 120) / 120;
           return <circle key={i} cx={Math.sin(f / 18 + i) * 30 + p * 60} cy={-80 - p * 700} r={30 + p * 90} fill="#ced4da" opacity={0.75 * (1 - p)} />;
         })}
-      <ellipse cx={0} cy={-80} rx={140} ry={110} fill="#ffb703" opacity={0.15 + 0.05 * Math.sin(f / 5)} />
+      <ellipse cx={0} cy={0} rx={320} ry={60} fill="#ffb703" opacity={0.18 + 0.05 * Math.sin(f / 5)} />
+      <ellipse cx={0} cy={-80} rx={200} ry={170} fill="#ffb703" opacity={0.12 + 0.05 * Math.sin(f / 5)} />
       <line x1={-70} y1={-6} x2={70} y2={-24} stroke="#6f4518" strokeWidth={18} strokeLinecap="round" />
       <line x1={-70} y1={-24} x2={70} y2={-6} stroke="#7f5539" strokeWidth={18} strokeLinecap="round" />
       <path d={`M -50 -20 Q -60 ${-90 - Math.sin(f / 4) * 14} 0 ${-150 - Math.sin(f / 3) * 16} Q 60 ${-90 - Math.cos(f / 4) * 14} 50 -20 Z`} fill="#fb8500" stroke={INK} strokeWidth={5} />
@@ -126,26 +270,41 @@ export const Coconut: React.FC<{ x: number; y: number; s?: number; open?: boolea
   </g>
 );
 
-/** Ancient tidal fish trap: a ring of stones in the shallows. Fish swim in at high tide and stay at low tide. */
+/** Side view of the tidal fish trap (used when Kai stands next to it). */
 export const FishTrap: React.FC<{ x: number; y?: number; tide: number; fish?: number; stones?: number }> = ({ x, y = 900, tide, fish = 4, stones = 14 }) => {
   const f = useCurrentFrame();
-  const water = 80 + tide * 160;
+  const water = 70 + tide * 170;
+  const n = Math.max(0, Math.min(14, Math.round(stones)));
+  let surface = `M -520 ${-water}`;
+  for (let xx = -520; xx <= 520; xx += 26) surface += ` L ${xx} ${-water + Math.sin(xx / 30 + f / 9) * 6}`;
   return (
     <g transform={`translate(${x} ${y})`}>
-      <rect x={-460} y={-water} width={920} height={water + 120} rx={60} fill="#48cae4" opacity={0.3} />
-      {Array.from({ length: Math.max(0, Math.min(14, Math.round(stones))) }).map((_, i) => {
-        const a = Math.PI + (i / 13) * Math.PI;
-        return <ellipse key={i} cx={Math.cos(a) * 300} cy={-Math.sin(a) * 90 + 40} rx={46} ry={34} fill="#adb5bd" stroke={INK} strokeWidth={5} />;
-      })}
       {Array.from({ length: fish }).map((_, i) => {
-        const fx = Math.sin(f / (20 + i * 3) + i * 2) * 180;
-        const fy = 30 + (i % 2) * 40;
+        const phase = f / (26 + i * 4) + i * 2;
+        const fx = Math.sin(phase) * 200;
+        const fy = 40 + (i % 3) * 30 + Math.sin(f / 15 + i) * 6;
         return (
-          <g key={i} transform={`translate(${fx} ${fy}) scale(${Math.cos(f / (20 + i * 3) + i * 2) > 0 ? 1 : -1} 1)`}>
-            <ellipse rx={36} ry={18} fill={["#ffb703", "#fb8500", "#e76f51", "#ffd166"][i % 4]} stroke={INK} strokeWidth={4} />
-            <path d="M -32 0 L -56 -16 L -56 16 Z" fill={["#ffb703", "#fb8500", "#e76f51", "#ffd166"][i % 4]} stroke={INK} strokeWidth={4} />
+          <g key={i} transform={`translate(${fx} ${fy}) scale(${Math.cos(phase) > 0 ? 1 : -1} 1)`}>
+            <Fish i={i} t={f} s={0.95} />
           </g>
         );
+      })}
+      {Array.from({ length: n }).map((_, i) => {
+        const a = Math.PI + (i / 13) * Math.PI;
+        const cx = Math.cos(a) * 300;
+        const cy = -Math.sin(a) * 90 + 40;
+        const r = 40 + rnd(i) * 12;
+        return (
+          <g key={i}>
+            <ellipse cx={cx} cy={cy} rx={r} ry={r * 0.75} fill="#adb5bd" stroke={INK} strokeWidth={5} />
+            <ellipse cx={cx - r * 0.3} cy={cy - r * 0.3} rx={r * 0.35} ry={r * 0.2} fill="#ffffff66" />
+          </g>
+        );
+      })}
+      <path d={surface} fill="none" stroke="#fff" strokeWidth={5} opacity={0.8} />
+      {Array.from({ length: 5 }).map((_, i) => {
+        const p = ((f * 0.8 + i * 30) % 120) / 120;
+        return <circle key={i} cx={-200 + i * 100 + Math.sin(f / 10 + i) * 8} cy={100 - p * (100 + water)} r={5 + i % 3} fill="none" stroke="#fff" strokeWidth={2.5} opacity={1 - p} />;
       })}
     </g>
   );

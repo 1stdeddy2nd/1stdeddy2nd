@@ -24,6 +24,7 @@ import { NobodyToldMe } from "../shorts/CatchphrasePreview";
 import { ThreeCards } from "./props";
 import { Confetti } from "./story";
 import { Campfire, Coconut, DayCounter, FishTrap, ISLE, Island, PalmTree, Shelter, Ship, SOS, Tally, ThreeFires } from "./island";
+import { Fish, TrapTopDown } from "./sea";
 
 const DARK = "#0d1124";
 const K = (p: Omit<React.ComponentProps<typeof Actor>, "who">) => <Actor who="leo" look="headphones" {...p} />;
@@ -34,6 +35,51 @@ const Dark: React.FC<{ children: React.ReactNode }> = ({ children }) => (
     {children}
   </>
 );
+/** Kai roasting a fish on a stick over the fire (night). Fire at x=1650. */
+const Roast: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <>
+      <Island night />
+      <Campfire x={1650} y={980} />
+      <K x={1420} expr="happy" pose="present" />
+      <line x1={1630} y1={745} x2={1700} y2={850} stroke="#7f5539" strokeWidth={9} strokeLinecap="round" />
+      <g transform="translate(1690 832) rotate(60)">
+        <Fish i={0} t={0} s={0.9} />
+      </g>
+      {[0, 1, 2].map((k) => {
+        const p = ((f * 0.9 + k * 25) % 75) / 75;
+        return <path key={k} d={`M ${1680 + k * 14} ${790 - p * 120} q 10 -14 0 -28`} fill="none" stroke="#fff" strokeWidth={4} opacity={0.7 * (1 - p)} strokeLinecap="round" />;
+      })}
+    </>
+  );
+};
+
+/** Top-down trap scenes (cx 1200, shore y 830). */
+const TOP = { x: 1200, y: 600, z: 1 };
+const TopBuild: React.FC<{ d: number }> = ({ d }) => {
+  const f = useCurrentFrame();
+  return <TrapTopDown tide={0.15} fish={0} stones={interpolate(f, [0, d * 0.85], [0, 30], { extrapolateRight: "clamp" })} />;
+};
+const TopFlood: React.FC<{ d: number }> = ({ d }) => {
+  const f = useCurrentFrame();
+  const tide = interpolate(f, [0, d * 0.35], [0.3, 1], { extrapolateRight: "clamp" });
+  const enter = interpolate(f, [d * 0.25, d * 0.95], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return <TrapTopDown tide={tide} enter={enter} />;
+};
+const TopDrain: React.FC<{ d: number }> = ({ d }) => {
+  const f = useCurrentFrame();
+  return <TrapTopDown tide={interpolate(f, [0, d * 0.8], [1, 0], { extrapolateRight: "clamp" })} enter={1} />;
+};
+const TopCycle: React.FC<{ d: number; cycles?: number }> = ({ d, cycles = 2 }) => {
+  const f = useCurrentFrame();
+  const ph = (f / d) * cycles;
+  const tide = 0.5 - 0.5 * Math.cos(ph * Math.PI * 2);
+  // fish arrive with each rising tide, and stay
+  const enter = Math.min(1, Math.max(0, (ph % 1) * 2.2 - 0.2));
+  return <TrapTopDown tide={tide} enter={Math.max(enter, Math.floor(ph) > 0 ? 1 : 0)} />;
+};
+
 const TideCycle: React.FC<{ d: number; cycles?: number; x?: number }> = ({ d, cycles = 1, x = 600 }) => {
   const f = useCurrentFrame();
   const tide = 0.5 - 0.5 * Math.cos((f / d) * Math.PI * 2 * cycles);
@@ -82,17 +128,17 @@ const LINES: Line[] = [
   {
     text: "He found long sticks and palm leaves, and built a lean-to right by the water, where the sand was flat and soft.",
     shots: [
-      { cam: { x: 1150, y: 560, z: 1.0 }, draw: ({ d }) => (<><Island tide={0.1} /><K x={2000} to={1300} start={0} end={Math.round(d * 0.6)} expr="determined" pose="present" /></>) },
+      { cam: { x: 1300, y: 560, z: 1.0 }, draw: ({ d }) => (<><Island tide={0.1} /><K x={2000} to={1400} start={0} end={Math.round(d * 0.6)} expr="determined" pose="present" /></>) },
       {
-        cam: { x: 1150, y: 560, z: 1.0 },
+        cam: { x: 1300, y: 560, z: 1.0 },
         draw: ({ d }) => {
           const f = useCurrentFrame();
-          return (<><Island tide={0.1} /><Shelter x={1080} y={980} build={interpolate(f, [0, d * 0.8], [0, 1])} /><K x={1330} expr="happy" pose="type" /></>);
+          return (<><Island tide={0.1} /><Shelter x={1080} y={980} build={interpolate(f, [0, d * 0.8], [0, 1])} /><K x={1400} expr="happy" pose="type" /></>);
         },
       },
     ],
   },
-  { text: "It looked perfect. He watched the sunset from it, feeling proud.", shots: [{ cam: { x: 1150, y: 540, z: 0.9 }, draw: () => (<><Island tide={0.15} /><Shelter x={1080} y={980} /><K x={1330} expr="happy" pose="cheer" /></>) }] },
+  { text: "It looked perfect. He watched the sunset from it, feeling proud.", shots: [{ cam: { x: 1280, y: 540, z: 0.9 }, draw: () => (<><Island tide={0.15} /><Shelter x={1080} y={980} /><K x={1400} expr="happy" pose="cheer" /></>) }] },
   {
     text: "At two in the morning, Kai woke up soaking wet.",
     shots: [{ cam: { x: 1150, y: 520, z: 1.2 }, shake: 10, label: "2:00 AM", draw: () => (<><Island night tide={0.85} /><Shelter x={1080} y={980} /><K x={1200} expr="shocked" /></>) }],
@@ -112,7 +158,7 @@ const LINES: Line[] = [
     text: "Here's what nobody told him. Look for the line of dried seaweed and debris on the beach. That's roughly where the last high tide reached. Build well above it.",
     shots: [
       { cam: { x: ISLE.highTide, y: 700, z: 1.4 }, label: "THE SEAWEED LINE", draw: () => (<><Island tide={0.1} /><ellipse cx={ISLE.highTide} cy={900} rx={130} ry={240} fill="#ffcf5a" opacity={0.35} /><K x={ISLE.highTide + 230} expr="determined" pose="point" facing="left" /></>) },
-      { cam: wideIsle, label: "BUILD ABOVE IT", draw: () => (<><Island tide={0.1} /><Shelter x={ISLE.camp} y={980} /><K x={ISLE.camp + 250} expr="happy" pose="thumbsup" /></>) },
+      { cam: wideIsle, label: "BUILD ABOVE IT", draw: () => (<><Island tide={0.1} /><Shelter x={ISLE.camp} y={980} /><K x={ISLE.camp + 330} expr="happy" pose="thumbsup" /></>) },
     ],
   },
   {
@@ -121,7 +167,7 @@ const LINES: Line[] = [
   },
   {
     text: "So the next morning, he rebuilt far up the beach, close to the trees and out of the wind.",
-    shots: [{ cam: { x: ISLE.camp, y: 560, z: 1.0 }, draw: ({ d }) => { const f = useCurrentFrame(); return (<><Island tide={0.2} /><Shelter x={ISLE.camp} y={980} build={interpolate(f, [0, d * 0.8], [0, 1])} /><K x={ISLE.camp + 250} expr="determined" pose="type" /></>); } }],
+    shots: [{ cam: { x: ISLE.camp + 120, y: 560, z: 1.0 }, draw: ({ d }) => { const f = useCurrentFrame(); return (<><Island tide={0.2} /><Shelter x={ISLE.camp} y={980} build={interpolate(f, [0, d * 0.8], [0, 1])} /><K x={ISLE.camp + 330} expr="determined" pose="type" /></>); } }],
   },
 
   /* ================= ACT 3: WATER ================= */
@@ -140,7 +186,7 @@ const LINES: Line[] = [
   },
   {
     text: "When the first rain came, he caught every drop with big leaves and an old bottle that had washed ashore.",
-    shots: [{ cam: { x: 1650, y: 540, z: 1.0 }, label: "CATCH THE RAIN", draw: ({ d }) => (<><Island stormy /><Shelter x={ISLE.camp - 300} y={980} /><K x={1650} expr="happy" pose="cheer" /><Bucket x={1880} y={1000} dur={d} /></>) }],
+    shots: [{ cam: { x: 1650, y: 540, z: 1.0 }, label: "CATCH THE RAIN", draw: ({ d }) => (<><Island stormy /><Shelter x={ISLE.camp - 430} y={980} /><K x={1650} expr="happy" pose="cheer" /><Bucket x={1880} y={1000} dur={d} /></>) }],
   },
   { text: "Rainwater became his safest drink. And once he had fire, he could boil any water that looked questionable.", shots: [{ cam: { x: 1650, y: 520, z: 1.2 }, draw: () => (<><Island night /><Campfire x={1650} y={980} /><K x={1400} expr="determined" /></>) }] },
 
@@ -160,23 +206,29 @@ const LINES: Line[] = [
 
   /* ================= ACT 5: THE FOOD LOOP ================= */
   { text: "Now, finally, food. At low tide, Kai noticed small fish trapped in pools between the rocks.", shots: [{ cam: { x: 760, y: 760, z: 1.15 }, draw: () => (<><Island tide={0} /><FishTrap x={600} tide={0} fish={2} /><K x={1050} expr="happy" pose="point" facing="left" /></>) }] },
-  { text: "That gave him an idea people have used for thousands of years: a tidal fish trap.", shots: [{ cam: { x: 620, y: 780, z: 1.25 }, label: "TIDAL FISH TRAP", draw: () => (<><Island tide={0.1} /><FishTrap x={600} tide={0.1} fish={3} /></>) }] },
+  { text: "That gave him an idea people have used for thousands of years: a tidal fish trap.", shots: [{ cam: { x: 1050, y: 620, z: 1.2 }, label: "TIDAL FISH TRAP", draw: () => (<><Island tide={0.1} /><FishTrap x={600} tide={0.1} fish={3} /><K x={1050} expr="happy" pose="point" facing="left" /></>) }, { cam: TOP, to: { x: 1200, y: 640, z: 1.15 }, draw: () => <TrapTopDown tide={0.2} enter={1} fish={4} /> }] },
   {
     text: "He piled stones into a half circle in the shallow water. At high tide, the sea covers the wall, and fish swim in to feed.",
-    shots: [{ cam: { x: 620, y: 780, z: 1.25 }, label: "HIGH TIDE", draw: () => (<><Island tide={1} /><FishTrap x={600} tide={1} fish={5} /></>) }],
+    shots: [
+      { cam: TOP, label: "BUILD THE WALL", draw: ({ d }) => <TopBuild d={d} /> },
+      { w: 1.4, cam: { x: 1200, y: 520, z: 0.95 }, label: "HIGH TIDE", draw: ({ d }) => <TopFlood d={d} /> },
+    ],
   },
   {
     text: "When the tide goes out, the water drains through the gaps between the stones, and the fish stay behind.",
-    shots: [{ cam: { x: 700, y: 760, z: 1.1 }, label: "LOW TIDE", draw: ({ d }) => { const f = useCurrentFrame(); const tide = interpolate(f, [0, d * 0.8], [1, 0], { extrapolateRight: "clamp" }); return (<><Island tide={tide} /><FishTrap x={600} tide={tide} fish={5} /><K x={1050} expr="happy" pose="cheer" facing="left" /></>); } }],
+    shots: [
+      { w: 1.3, cam: TOP, label: "LOW TIDE", draw: ({ d }) => <TopDrain d={d} /> },
+      { cam: { x: 820, y: 760, z: 1.1 }, draw: () => (<><Island tide={0} /><FishTrap x={600} tide={0} fish={5} /><K x={1050} expr="happy" pose="cheer" facing="left" /></>) },
+    ],
   },
   {
     text: "Two tides a day meant two chances at a meal, without fishing at all. A food loop the ocean refilled for him.",
-    shots: [{ cam: { x: 620, y: 780, z: 1.2 }, label: "A FOOD LOOP", draw: ({ d }) => <TideCycle d={d} cycles={2} /> }],
+    shots: [{ cam: { x: 1200, y: 560, z: 0.95 }, label: "A FOOD LOOP", draw: ({ d }) => <TopCycle d={d} cycles={2} /> }],
   },
   {
     text: "With fish, coconuts, and crabs from the rocks, Kai finally had enough to eat. He kept one strict rule: if he didn't know a plant, he didn't eat it.",
     shots: [
-      { cam: { x: 1550, y: 540, z: 1.1 }, draw: () => (<><Island night /><Campfire x={1650} y={980} /><K x={1400} expr="happy" pose="thumbsup" /></>) },
+      { cam: { x: 1560, y: 600, z: 1.2 }, draw: () => <Roast /> },
       { cam: { x: 2300, y: 560, z: 1.0 }, label: "UNKNOWN PLANT? DON'T.", draw: () => (<><Island /><K x={2150} expr="determined" pose="shrug" /></>) },
     ],
   },
@@ -254,7 +306,7 @@ insertAfter("In bad weather, you can die in about three hours", {
 });
 insertAfter("So the next morning, he rebuilt far up the beach", {
   text: "He also made a bed of dry leaves, so he wasn't lying on bare sand. The ground pulls heat out of your body all night long.",
-  shots: [{ cam: { x: ISLE.camp, y: 560, z: 1.3 }, label: "INSULATE FROM THE GROUND", draw: () => (<><Island night tide={0.2} /><Shelter x={ISLE.camp} y={980} /><K x={ISLE.camp + 250} expr="happy" pose="thumbsup" /></>) }],
+  shots: [{ cam: { x: ISLE.camp + 130, y: 560, z: 1.15 }, label: "INSULATE FROM THE GROUND", draw: () => (<><Island night tide={0.2} /><Shelter x={ISLE.camp} y={980} /><K x={ISLE.camp + 330} expr="happy" pose="thumbsup" /></>) }],
 });
 insertAfter("Rainwater became his safest drink.", {
   text: "And he sipped water throughout the day instead of waiting to feel thirsty. In the heat, thirst can lag behind what your body actually needs.",
@@ -311,7 +363,7 @@ import trapVoice from "../../public/audio/s04-trap/voice.json";
 const TRAP_LINES: Line[] = [
   {
     text: "This circle of rocks catches fish while you sleep.",
-    shots: [{ cam: { x: 600, y: 900, z: 1.7 }, to: { x: 640, y: 960, z: 0.85 }, draw: () => (<><Island tide={0} /><FishTrap x={600} tide={0} fish={5} /></>) }],
+    shots: [{ cam: { x: 1200, y: 680, z: 1.6 }, to: { x: 1200, y: 700, z: 0.66 }, draw: () => <TrapTopDown tide={0} enter={1} basket /> }],
   },
   {
     text: "It's called a tidal fish trap, and people have used them for thousands of years.",
@@ -321,11 +373,8 @@ const TRAP_LINES: Line[] = [
     text: "Pile stones into a half circle in shallow water.",
     shots: [
       {
-        cam: { x: 700, y: 860, z: 0.95 },
-        draw: ({ d }) => {
-          const f = useCurrentFrame();
-          return (<><Island tide={0.05} /><FishTrap x={600} tide={0.05} fish={0} stones={interpolate(f, [0, d * 0.9], [2, 14])} /><K x={930} expr="determined" pose="type" facing="left" /></>);
-        },
+        cam: { x: 1200, y: 700, z: 0.66 },
+        draw: ({ d }) => <TopBuild d={d} />,
       },
     ],
   },
@@ -333,13 +382,9 @@ const TRAP_LINES: Line[] = [
     text: "At high tide, the sea covers the wall, and fish swim in to feed.",
     shots: [
       {
-        cam: { x: 600, y: 900, z: 0.8 },
+        cam: { x: 1200, y: 600, z: 0.66 },
         label: "HIGH TIDE",
-        draw: ({ d }) => {
-          const f = useCurrentFrame();
-          const tide = interpolate(f, [0, d * 0.7], [0.2, 1], { extrapolateRight: "clamp" });
-          return (<><Island tide={tide} /><FishTrap x={600} tide={tide} fish={Math.round(1 + tide * 4)} /></>);
-        },
+        draw: ({ d }) => <TopFlood d={d} />,
       },
     ],
   },
@@ -347,26 +392,22 @@ const TRAP_LINES: Line[] = [
     text: "When the tide goes out, the water drains through the gaps, and the fish stay behind.",
     shots: [
       {
-        cam: { x: 600, y: 900, z: 0.8 },
+        cam: { x: 1200, y: 700, z: 0.66 },
         label: "LOW TIDE",
-        draw: ({ d }) => {
-          const f = useCurrentFrame();
-          const tide = interpolate(f, [0, d * 0.7], [1, 0], { extrapolateRight: "clamp" });
-          return (<><Island tide={tide} /><FishTrap x={600} tide={tide} fish={5} /></>);
-        },
+        draw: ({ d }) => <TopDrain d={d} />,
       },
       { cam: { x: 820, y: 860, z: 1.0 }, draw: () => (<><Island tide={0} /><FishTrap x={600} tide={0} fish={4} /><K x={980} expr="happy" pose="cheer" facing="left" /></>) },
     ],
   },
   {
     text: "Many beaches get two high tides a day. That's two catches a day, without a fishing rod.",
-    shots: [{ cam: { x: 900, y: 760, z: 0.55 }, label: "2 CATCHES A DAY", draw: ({ d }) => <TideCycle d={d} cycles={2} /> }],
+    shots: [{ cam: { x: 1200, y: 700, z: 0.66 }, label: "2 CATCHES A DAY", draw: ({ d }) => <TopCycle d={d} cycles={2} /> }],
   },
   {
     text: "A food loop the ocean refills for you.",
     shots: [
-      { cam: { x: 1550, y: 560, z: 1.2 }, draw: () => (<><Island night /><Campfire x={1650} y={980} /><K x={1420} expr="happy" pose="thumbsup" /></>) },
-      { cam: { x: 640, y: 960, z: 0.85 }, to: { x: 600, y: 900, z: 1.7 }, draw: () => (<><Island tide={0} /><FishTrap x={600} tide={0} fish={5} /></>) },
+      { cam: { x: 1560, y: 600, z: 1.25 }, draw: () => <Roast /> },
+      { cam: { x: 1200, y: 700, z: 0.66 }, to: { x: 1200, y: 640, z: 1.6 }, draw: () => <TrapTopDown tide={0} enter={1} /> },
     ],
   },
 ];

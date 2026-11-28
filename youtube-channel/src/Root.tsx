@@ -14,6 +14,7 @@ import { EP04, Ep04Video, S04_TRAP, TrapShort } from "./long/ep04";
 import { CatchphrasePreview } from "./shorts/CatchphrasePreview";
 import { LeoOptions } from "./LeoOptions";
 import { Banner, ProfilePic, ThumbEp03, ThumbEp04 } from "./Branding";
+import { SeaLab } from "./long/SeaLab";
 
 const episodes = [ep01];
 
@@ -44,6 +45,7 @@ export const Root: React.FC = () => (
     <Composition id="Short-s04-trap" component={TrapShort} durationInFrames={timeShort(S04_TRAP).total} fps={FPS} width={1080} height={1920} />
     <Composition id="Ep03" component={Ep03Video} durationInFrames={timeShort(EP03).total} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="Ep02" component={Ep02Video} durationInFrames={timeShort(EP02).total} fps={FPS} width={WIDTH} height={HEIGHT} />
+    <Composition id="SeaLab" component={SeaLab} durationInFrames={300} fps={FPS} width={WIDTH} height={HEIGHT} defaultProps={{ tide: 1, enter: 0.5 }} />
     <Still id="ProfilePic" component={ProfilePic} width={800} height={800} />
     <Still id="Banner" component={Banner} width={2560} height={1440} />
     <Still id="ThumbEp03" component={ThumbEp03} width={1280} height={720} />

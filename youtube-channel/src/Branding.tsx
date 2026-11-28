@@ -7,7 +7,7 @@ import { Apartment, PhoneScreen } from "./long/story";
 import { TrapTopDown } from "./long/sea";
 import { Basket, Cup, Ocean, Raft, Store } from "./shorts/worlds";
 import { Actor } from "./shorts/kit";
-import { Bill } from "./shorts/pack2";
+import { BigTag, Bill, SplitScreen } from "./shorts/pack2";
 import { FIRST, fireSet } from "./long/ep04";
 import { SOS } from "./long/island";
 
@@ -389,5 +389,33 @@ export const ThumbE2: React.FC = () => (
       </g>
     </svg>
     <VText l1="HOW TO GET" l2="RESCUED" tag="RULE OF THREE" tagColor="#2a9d8f" />
+  </AbsoluteFill>
+);
+
+export const ThumbF1: React.FC = () => (
+  <AbsoluteFill style={{ background: "#d8dde3" }}>
+    <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute" }}>
+      <g transform="translate(-900 450) scale(1.2)">
+        <Store />
+      </g>
+      <g transform="translate(560 1020) scale(1.6)">
+        <BigTag x={0} y={0} text="$9.99" />
+      </g>
+      <g transform="translate(300 1960) scale(1.3)">
+        <PersonFigure who="leo" expr="shocked" pose="think" t={30} />
+      </g>
+    </svg>
+    <VText l1="WHY EVERYTHING" l2="COSTS $9.99" tag="BRAIN TRICK" />
+  </AbsoluteFill>
+);
+
+export const ThumbF2: React.FC = () => (
+  <AbsoluteFill style={{ background: "#0d1124" }}>
+    <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute" }}>
+      <g transform="translate(-1140 520) scale(1.4)">
+        <SplitScreen d={60} />
+      </g>
+    </svg>
+    <VText l1="BUY NOW" l2="PAY LATER?" tag="THE CATCH" />
   </AbsoluteFill>
 );

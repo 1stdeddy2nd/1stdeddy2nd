@@ -180,7 +180,7 @@ const signalLines: Line[] = [
 
 
 /* ================= f1: why everything costs $9.99 (left-digit effect) ================= */
-const BigTag: React.FC<{ x: number; y: number; text: string; s?: number; color?: string; rot?: number }> = ({ x, y, text, s = 1, color = "#ffcf5a", rot = -6 }) => (
+export const BigTag: React.FC<{ x: number; y: number; text: string; s?: number; color?: string; rot?: number }> = ({ x, y, text, s = 1, color = "#ffcf5a", rot = -6 }) => (
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
     <path d="M -230 -90 L 190 -90 L 260 0 L 190 90 L -230 90 Z" fill={color} stroke="#1b1b1b" strokeWidth={9} strokeLinejoin="round" />
     <circle cx={190} cy={0} r={16} fill="#fff" stroke="#1b1b1b" strokeWidth={6} />
@@ -231,7 +231,7 @@ const priceLines: Line[] = [
 
 /* ================= f2: buy now, pay later ================= */
 /** Phone checkout screen splitting $300 into 4 payments. */
-const SplitScreen: React.FC<{ d: number }> = ({ d }) => {
+export const SplitScreen: React.FC<{ d: number }> = ({ d }) => {
   const f = useCurrentFrame();
   const p = interpolate(f, [10, d * 0.6], [0, 1], ease);
   return (

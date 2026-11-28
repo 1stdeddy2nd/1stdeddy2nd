@@ -3,7 +3,7 @@
  * timed from the ElevenLabs voice (or estimated when there is no voice yet).
  */
 import React from "react";
-import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
+import { AbsoluteFill, Audio, interpolate, Sequence, staticFile } from "remotion";
 import { estimateWords } from "../timing";
 import { BigCaption, Cam, CameraView, TopLabel, Word } from "./kit";
 
@@ -76,13 +76,37 @@ const ShotView: React.FC<{ shot: Shot; d: number; bg: string }> = ({ shot, d, bg
   );
 };
 
+/** Mix levels: our own synthesized music sits well under the voice. */
+const MUSIC_VOL = 0.13;
+const WHOOSH_VOL = 0.3;
+const POP_VOL = 0.35;
+
 export const ShortVideo: React.FC<{ def: ShortDef }> = ({ def }) => {
-  const { lines } = timeShort(def);
+  const { lines, total } = timeShort(def);
   const ranges = shotRanges(def);
   const bg = def.bg ?? "#f3e6d3";
   return (
     <AbsoluteFill style={{ background: bg }}>
       {def.voice.words.length > 0 && <Audio src={staticFile(`audio/${def.id}/voice.mp3`)} />}
+      <Audio
+        src={staticFile("audio/music/bed-upbeat.wav")}
+        loop
+        volume={(f) => MUSIC_VOL * interpolate(f, [0, 6, total - 30, total], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
+      />
+      {ranges.map((r, i) => (
+        <React.Fragment key={`sfx${i}`}>
+          {i > 0 && (
+            <Sequence from={Math.max(0, r.from - 8)} durationInFrames={30} name="whoosh">
+              <Audio src={staticFile("audio/sfx/whoosh.wav")} volume={WHOOSH_VOL} />
+            </Sequence>
+          )}
+          {lines[r.line].shots[r.shot].label && (
+            <Sequence from={r.from + 2} durationInFrames={12} name="pop">
+              <Audio src={staticFile("audio/sfx/pop.wav")} volume={POP_VOL} />
+            </Sequence>
+          )}
+        </React.Fragment>
+      ))}
       {ranges.map((r) => (
         <Sequence key={`${r.line}-${r.shot}`} from={r.from} durationInFrames={r.d} name={`L${r.line + 1}.${r.shot + 1}`}>
           <ShotView shot={lines[r.line].shots[r.shot]} d={r.d} bg={bg} />

@@ -557,11 +557,14 @@ export const BackDock: React.FC<{ d: number }> = ({ d }) => {
       <rect x={2860} y={720} width={600} height={60} fill="#6c757d" stroke={INK} strokeWidth={6} />
       {/* the milk truck reversing up to the dock */}
       <g transform={`translate(${back} 0)`}>
-        <Truck x={3850} y={1060} />
+        {/* a real delivery truck is roughly twice a person's height; its rear is backed up to the dock */}
+        <g transform="translate(4448 1060) scale(2.4) translate(-4448 -1060)">
+          <Truck x={4448} y={1060} />
+        </g>
       </g>
       {/* a worker wheeling a crate in */}
       {walk > 0 && (
-        <g transform={`translate(${3700 - walk * 420} 0)`}>
+        <g transform={`translate(${3420 - walk * 330} 0)`}>
           <Actor who="coworker" x={0} y={1000} expr="happy" facing="left" pose="present">
             <g transform="translate(-220 -300)">
               <rect x={-60} y={-40} width={120} height={100} rx={6} fill="#1d4e89" stroke={INK} strokeWidth={4} />

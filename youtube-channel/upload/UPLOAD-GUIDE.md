@@ -131,28 +131,28 @@ This video is for education and entertainment, not financial advice.
 
 ---
 
-## 5. Weekly rhythm (suggested)
-- **Shorts:** 1–2 per day.
-- **Long stories:** start with 2 per week, not daily. Each one is about 6,000–7,000 ElevenLabs characters, and your Creator plan has roughly 100,000 per month. Daily long videos would need the Pro plan. Quality per video matters more than quantity, and YouTube can demonetize channels that look mass-produced.
+## 5. Rhythm
+- **Long stories:** 1 per day.
+- **Shorts:** 2 per day, cut from that day's long story.
+- Needs the ElevenLabs **Pro** plan (about 225,000 characters per month). Every story must be genuinely new, so the channel never looks mass-produced.
 
 ---
 
-## 6. Week 1 schedule (batch-upload once, then everything posts by itself)
+## 6. Daily schedule: 1 long story + 2 Shorts per day
 
-Times are in **WIB** (your phone's time). 06:00 WIB = 6 PM in New York the evening before, when US viewers are on YouTube most.
+Times are in **WIB**. 06:00 WIB = 6 PM New York (the evening before); 20:00 WIB = 8 AM New York.
 
-| Day (WIB) | Time | Video | File | Notes |
-|---|---|---|---|---|
-| Mon | 06:00 | Short: Why Can't You Drink the Ocean? | `out/final/a3-ocean.mp4` | |
-| Tue | 06:00 | Short: Why Is the Milk Always at the Back? | `out/final/c2-milk.mp4` | |
-| Wed | 06:00 | **Long: Kai, 60 days on an island** | after voice is added | Thumbnail `ThumbEp04.png` |
-| Wed | 12:00 | Short: This Rock Circle Catches Fish While You Sleep | `out/final/s04-trap.mp4` | Related video → Kai's long video |
-| Thu | 06:00 | Short: This Coffee Costs $172,000 | `out/final/b1-coffee.mp4` | |
-| Sat | 06:00 | **Long: Leo's $10,000** | after voice is added | Thumbnail `ThumbEp03.png` |
+| Time (WIB) | What | Related video |
+|---|---|---|
+| 06:00 | **Long story of the day** | n/a |
+| 06:00 | Short A from that story | the day's long story |
+| 20:00 | Short B from that story | the day's long story |
 
-**How to schedule in the YouTube Studio app:** upload → on the last screen choose **Schedule** instead of Public → set date and time → Schedule. Do the whole week in one sitting.
+Full 14-day plan: `strategy/content-calendar.md`.
 
-**After week 1:** check Analytics → Content → Shorts → **"Viewed vs. swiped away"** for each Short. The topics with the highest numbers decide what we make next.
+**How to schedule in the YouTube Studio app:** upload → on the last screen choose **Schedule** instead of Public → set date and time → Schedule. Batch several days in one sitting.
+
+**After each week:** check Analytics → Content → Shorts → **"Viewed vs. swiped away"**, and Analytics → Content → long videos → **average view duration**. The winners decide which kinds of stories we make more of.
 
 ---
 

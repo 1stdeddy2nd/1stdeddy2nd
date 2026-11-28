@@ -1,0 +1,39 @@
+## 3. Ready to upload now (Shorts with voice)
+
+### Short: the fish trap (pairs with Kai's island story)
+File: `out/final/s04-trap.mp4`
+**Title:** This Rock Circle Catches Fish While You Sleep
+**Description:**
+```
+A tidal fish trap: one of the oldest food tricks on Earth. The tide brings the fish in, and the tide leaves them behind. Watch Kai survive 60 days on an island in the full story.
+#survival #shorts #animation
+```
+
+### Short: seawater
+File: `out/final/a3-ocean.mp4`
+**Title:** Why Can't You Drink the Ocean?
+**Description:**
+```
+Surrounded by water and dying of thirst. Here's what seawater actually does to your body, and what castaways drink instead.
+#survival #science #shorts
+```
+
+### Short: coffee
+File: `out/final/b1-coffee.mp4`
+**Title:** This Coffee Costs $172,000
+**Description:**
+```
+$5 a day, invested for 30 years at a 7% average return. The real price of a habit. (Illustration only, returns are not guaranteed.)
+#money #personalfinance #shorts
+```
+
+### Short: milk
+File: `out/final/c2-milk.mp4`
+**Title:** Why Is the Milk Always at the Back?
+**Description:**
+```
+Two reasons, and one of them is sneaky. Next time, bring a list.
+#supermarket #lifehacks #shorts
+```
+
+---

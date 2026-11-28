@@ -14,7 +14,7 @@ export const NobodyToldMe: React.FC<{ at?: number }> = ({ at = 0 }) => {
   const p = spring({ frame: f - at, fps, config: { damping: 9, stiffness: 160 } });
   const wobble = Math.sin((f - at) / 6) * 2;
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: height > width ? 1250 : 620, display: "flex", justifyContent: "center" }}>
+    <div style={{ position: "absolute", left: 0, right: 0, top: height > width ? 1250 : 150, display: "flex", justifyContent: "center" }}>
       <div
         style={{
           transform: `scale(${p}) rotate(${-4 + wobble}deg)`,

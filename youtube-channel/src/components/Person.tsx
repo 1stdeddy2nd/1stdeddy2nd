@@ -224,11 +224,6 @@ function Hair({ who: w, color }: { who: Who; color: string }) {
         ))}
         <rect x={-72} y={-404} width={144} height={30} rx={14} fill="#f4a72c" stroke={INK} strokeWidth={5} />
         <circle cx={0} cy={-476} r={20} fill="#fff4d6" stroke={INK} strokeWidth={5} />
-        {/* "?" patch: the channel's mark */}
-        <circle cx={0} cy={-389} r={19} fill="#fff" stroke={INK} strokeWidth={4} />
-        <text x={0} y={-379} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={28} fill={INK}>
-          ?
-        </text>
       </g>
     );
   if (who === "leo")

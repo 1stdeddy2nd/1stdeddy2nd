@@ -19,6 +19,7 @@ import voice from "../../public/audio/ep03/voice.json";
 import { Actor, Calendar, SpeedLines, Sweat, WBubble } from "../shorts/kit";
 import { ShortVideo, type Line, type ShortDef, type Shot, type VoiceData } from "../shorts/engine";
 import { Cafe, CountUp, Counter, Cup, DataBg, Jar, PriceTag, Ocean, Store } from "../shorts/worlds";
+import { NobodyToldMe } from "../shorts/CatchphrasePreview";
 import { Apartment, BalanceHUD, BrokenCar, Confetti, CreepChart, DebtBar, Envelope, OfficeRoom, PhoneScreen, PhoneStore } from "./story";
 
 const DARK = "#0d1124";
@@ -215,7 +216,17 @@ const LINES: Line[] = [
   },
   {
     text: "He sat in his nice apartment, holding his new phone, and realized he couldn't afford any of it.",
-    shots: [{ cam: { x: 1800, y: 520, z: 1.3 }, to: { x: 1500, y: 540, z: 0.8 }, ...hud(-2900), draw: () => (<><Apartment night rain upgraded boxes={14} /><Actor who="leo" x={1800} expr="sad" pose="phone" /></>) }],
+    // The story's peak: Leo finally realizes what happened. This is the only "Nobody told me!" moment.
+    shots: [
+      { cam: { x: 1800, y: 520, z: 1.3 }, to: { x: 1650, y: 540, z: 1.0 }, ...hud(-2900), draw: () => (<><Apartment night rain upgraded boxes={14} /><Actor who="leo" x={1800} expr="sad" pose="phone" /></>) },
+      {
+        w: 1.2,
+        cam: { x: 1800, y: 500, z: 1.6 },
+        shake: 10,
+        overlay: ({ d }) => (<><BalanceHUD from={-2900} to={-2900} dur={d} /><NobodyToldMe at={6} /></>),
+        draw: () => (<><Apartment night rain upgraded boxes={14} /><Actor who="leo" x={1800} expr="shocked" pose="cheer" /></>),
+      },
+    ],
   },
 
   /* ================= ACT 6: THE TURNAROUND ================= */

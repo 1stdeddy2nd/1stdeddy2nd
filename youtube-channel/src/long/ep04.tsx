@@ -757,7 +757,7 @@ setShots("It took Kai three days", [
   { cam: { x: 1440, y: 790, z: 1.5 }, draw: () => (<><Island seaweedLine={false} /><K x={1300} y={995} scale={1.1} expr="shocked" pose="drill" /><HandDrill x={1300 + 206} y={1000} /></>) },
 ]);
 setShots("So he never let it die again.", [
-  { cam: { x: 1560, y: 760, z: 1.3 }, label: "KEEP THE EMBERS", draw: ({ d }) => { const f = useCurrentFrame(); return (<><Island night /><Embers x={1650} cover={interpolate(f, [d * 0.15, d * 0.75], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} /><K x={1460} y={990} scale={1.0} expr="happy" pose="sit" /></>); } },
+  { cam: { x: 1560, y: 760, z: 1.3 }, label: "KEEP THE EMBERS", draw: ({ d }) => { const f = useCurrentFrame(); return (<><Island night /><Embers x={1650} cover={interpolate(f, [d * 0.15, d * 0.75], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} /><K x={1475} y={990} scale={1.0} expr="happy" pose="drill" /></>); } },
 ]);
 setShots("Now, finally, food.", [
   { cam: { x: 800, y: 700, z: 1.15 }, draw: () => (<><Island tide={0} /><FishTrap x={600} tide={0} fish={2} /><K x={1050} expr="happy" pose="point" facing="left" /></>) },

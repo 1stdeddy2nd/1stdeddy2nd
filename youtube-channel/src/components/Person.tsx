@@ -369,14 +369,14 @@ export const PersonFigure: React.FC<{
     );
   };
 
-  // sitting on the ground with knees up: hip → knee → foot
+  // sitting cross-legged, facing the camera like the body: thighs out to the knees, shins crossing in front
   const sitLeg = (side: 1 | -1) => {
-    const pts = `${18 * side},-10 ${92 + side * 10},-118 ${150 + side * 10},0`;
+    const pts = `${24 * side},-28 ${108 * side},-10 ${-30 * side},-2`;
     return (
       <g key={`s${side}`}>
-        <polyline points={pts} fill="none" stroke={INK} strokeWidth={17} strokeLinecap="round" strokeLinejoin="round" />
-        <polyline points={pts} fill="none" stroke={look.pants} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
-        <ellipse cx={165 + side * 10} cy={0} rx={22} ry={10} fill={INK} />
+        <polyline points={pts} fill="none" stroke={INK} strokeWidth={19} strokeLinecap="round" strokeLinejoin="round" />
+        <polyline points={pts} fill="none" stroke={look.pants} strokeWidth={11} strokeLinecap="round" strokeLinejoin="round" />
+        <ellipse cx={-44 * side} cy={-2} rx={20} ry={11} fill={INK} />
       </g>
     );
   };
@@ -385,13 +385,8 @@ export const PersonFigure: React.FC<{
   return (
     <g>
     <g transform={`translate(0 ${sit || sleep ? 0 : bob})${sleep ? ` translate(0 ${-60 - breathe}) rotate(-90)` : ""}`}>
-      {!sleep && <ellipse cx={sit ? 60 : 0} cy={(sit ? 0 : -bob) + 4} rx={sit ? 150 : 80} ry={14} fill="#000" opacity={0.12} />}
-      {sit ? (
-        <>
-          {sitLeg(-1)}
-          {sitLeg(1)}
-        </>
-      ) : (
+      {!sleep && <ellipse cx={0} cy={(sit ? 0 : -bob) + 4} rx={sit ? 140 : 80} ry={14} fill="#000" opacity={0.12} />}
+      {!sit && (
         <>
           {leg(-1, -legSwing)}
           {leg(1, legSwing)}
@@ -442,6 +437,12 @@ export const PersonFigure: React.FC<{
           )}
         </g>
       </g>
+      {sit && (
+        <>
+          {sitLeg(1)}
+          {sitLeg(-1)}
+        </>
+      )}
     </g>
     {sleep &&
       [0, 1, 2].map((k) => {

@@ -54,6 +54,7 @@ export const Captions: React.FC<{ words: TimedWord[] }> = ({ words }) => {
           fontFamily: "Inter",
           fontWeight: 900,
           fontSize: 58,
+          wordSpacing: 6,
           lineHeight: 1.2,
           padding: "10px 28px",
           borderRadius: 18,
@@ -62,18 +63,17 @@ export const Captions: React.FC<{ words: TimedWord[] }> = ({ words }) => {
       >
         {active.map((w, i) => {
           const on = t >= w.start - 0.03;
-          const current = on && t < w.end;
+          const next = active[i + 1];
+          const current = on && (next ? t < next.start - 0.03 : t < w.end + 0.3);
           return (
             <span
               key={i}
               style={{
                 color: current ? "#ffcf5a" : on ? "#ffffff" : "rgba(255,255,255,0.45)",
-                display: "inline-block",
-                transform: current ? "scale(1.08)" : "none",
-                margin: "0 8px",
               }}
             >
               {clean(w.word)}
+              {i < active.length - 1 ? " " : ""}
             </span>
           );
         })}

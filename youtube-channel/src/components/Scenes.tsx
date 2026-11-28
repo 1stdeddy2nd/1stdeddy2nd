@@ -111,7 +111,7 @@ const Checklist: React.FC<{ title: string; items: string[] }> = ({ title, items 
         <SideLeo />
       </Stage>
       <div style={{ position: "absolute", left: 140, top: 110, width: 1180 }}>
-        <div style={{ ...font, fontSize: 84, color: "#fff", marginBottom: 34 }}>
+        <div style={{ ...font, fontSize: 76, color: "#fff", marginBottom: 34, whiteSpace: "nowrap" }}>
           <span style={{ background: YELLOW, color: INK, padding: "0 20px", borderRadius: 12 }}>{title}</span>
         </div>
         {items.map((it, i) => (
@@ -148,7 +148,7 @@ const Compare: React.FC<{ left: { title: string; items: string[] }; right: { tit
     <div
       style={{
         width: 720,
-        minHeight: 560,
+        minHeight: 420,
         background: good ? "#fffaf0" : "#e8e8ee",
         border: `7px solid ${INK}`,
         borderRadius: 34,
@@ -202,7 +202,7 @@ const Stat: React.FC<{ value: number; prefix?: string; suffix?: string; label: s
   const p = interpolate(frame, [6, 80], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
   const pop = spring({ frame: frame - 4, fps, config: { damping: 12 } });
   const decimals = Number.isInteger(value) ? 0 : 1;
-  const percent = suffix === "%" && value <= 100;
+  const percent = suffix === "%" && value <= 100 && !!source;
   return (
     <AbsoluteFill>
       <Stage>
@@ -265,10 +265,12 @@ const Growth: React.FC<{ title: string; monthly: number; rate: number; endAge: n
             <g key={s}>
               <polyline points={pts.join(" ")} fill="none" stroke={colors[si]} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" />
               <circle cx={ax(endA)} cy={ay(v)} r={14} fill={colors[si]} stroke="#fff" strokeWidth={4} />
-              <text x={ax(endA) + 26} y={ay(v) + 14} fill={colors[si]} fontSize={46} fontFamily="Inter" fontWeight={900}>
-                {money(v)}
-              </text>
-              <text x={ax(s)} y={Y0 - 24} fill={colors[si]} fontSize={28} fontFamily="Inter" fontWeight={800} textAnchor="middle">
+              {v >= 5000 && (
+                <text x={ax(endA) + 26} y={ay(v) + 14} fill={colors[si]} fontSize={46} fontFamily="Inter" fontWeight={900}>
+                  {money(v)}
+                </text>
+              )}
+              <text x={ax(s)} y={Y0 - 40 - si * 0} fill={colors[si]} fontSize={30} fontFamily="Inter" fontWeight={800} textAnchor="middle">
                 start {s}
               </text>
             </g>

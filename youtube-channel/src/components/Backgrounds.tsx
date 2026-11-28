@@ -99,13 +99,13 @@ const Bathroom = () => (
     <rect x={1580} y={120} width={40} height={700} fill="#6c8f86" stroke={INK} strokeWidth={6} />
     <rect x={300} y={100} width={1320} height={30} fill="#5a7c73" stroke={INK} strokeWidth={6} />
     {/* toilet */}
-    <rect x={880} y={520} width={160} height={190} rx={18} fill="#fff" stroke={INK} strokeWidth={6} />
-    <ellipse cx={960} cy={730} rx={130} ry={40} fill="#fff" stroke={INK} strokeWidth={6} />
-    <path d="M 870 740 Q 960 860 1050 740" fill="#fff" stroke={INK} strokeWidth={6} />
+    <rect x={1290} y={520} width={160} height={190} rx={18} fill="#fff" stroke={INK} strokeWidth={6} />
+    <ellipse cx={1370} cy={730} rx={130} ry={40} fill="#fff" stroke={INK} strokeWidth={6} />
+    <path d="M 1280 740 Q 1370 860 1460 740" fill="#fff" stroke={INK} strokeWidth={6} />
     {/* toilet paper */}
-    <rect x={1500} y={480} width={60} height={14} fill="#888" />
-    <circle cx={1530} cy={520} r={34} fill="#fff" stroke={INK} strokeWidth={5} />
-    <circle cx={1530} cy={520} r={10} fill="#ccc" />
+    <rect x={1500} y={430} width={60} height={14} fill="#888" />
+    <circle cx={1530} cy={470} r={34} fill="#fff" stroke={INK} strokeWidth={5} />
+    <circle cx={1530} cy={470} r={10} fill="#ccc" />
   </g>
 );
 
@@ -230,7 +230,7 @@ export const Props: React.FC<{ props: PropName[] }> = ({ props }) => {
         ].map(([label, amount], i) => {
           const p = spring({ frame: frame - 8 - i * 18, fps, config: { damping: 11 } });
           return (
-            <g key={i} transform={`translate(${1050 + (i % 2) * 330} ${180 + i * 120}) rotate(${(i % 2 ? 1 : -1) * 4}) scale(${p})`}>
+            <g key={i} transform={`translate(${1200 + (i % 2) * 330} ${280 + i * 105}) rotate(${(i % 2 ? 1 : -1) * 4}) scale(${p})`}>
               <rect x={-150} y={-46} width={300} height={92} rx={12} fill="#fff" stroke={INK} strokeWidth={5} />
               <text x={-128} y={-6} fontSize={26} fontWeight={700} fill="#555" fontFamily="Inter">{label}</text>
               <text x={-128} y={32} fontSize={36} fontWeight={900} fill="#d62828" fontFamily="Inter">{amount}</text>

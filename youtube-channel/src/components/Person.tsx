@@ -34,6 +34,13 @@ function armAngles(pose: Pose, t: number): [number, number, number, number] {
   switch (pose) {
     case "cheer":
       return [150 + s * 8, 15, 150 - s * 8, 15];
+    case "text":
+    case "seattext":
+    case "write":
+      // both hands together in front of the chest, holding a phone or a notebook
+      return [30, -90, 30, -90];
+    case "seat":
+      return [14, -6, 14, -6];
     case "carry":
       // right hand up at the shoulder gripping a bundle of sticks, left hand down holding a palm frond
       return [20, 160, 12, 0];
@@ -361,6 +368,7 @@ export const PersonFigure: React.FC<{
   const [ru, rb, lu, lb] = armAngles(pose, t);
   const slump = pose === "slump";
   const sit = pose === "sit" || pose === "drill";
+  const seat = pose === "seat" || pose === "seattext";
   const sleep = pose === "sleep";
   const legSwing = pose === "walk" || walking ? Math.sin(t / 7) * 20 : pose === "run" ? Math.sin(t / 4) * 38 : 0;
   const bob = pose === "run" ? -Math.abs(Math.sin(t / 4)) * 16 : pose === "cheer" ? -Math.abs(Math.sin(t / 9)) * 18 : pose === "walk" ? -Math.abs(Math.sin(t / 7)) * 8 : Math.sin(t / 20) * 3;
@@ -394,15 +402,15 @@ export const PersonFigure: React.FC<{
 
   return (
     <g>
-    <g transform={`translate(0 ${sit || sleep ? 0 : bob})${sleep ? ` translate(0 ${-60 - breathe}) rotate(-90)` : ""}`}>
+    <g transform={`translate(0 ${sit || sleep || seat ? 0 : bob})${sleep ? ` translate(0 ${-60 - breathe}) rotate(-90)` : ""}`}>
       {!sleep && <ellipse cx={0} cy={(sit ? 0 : -bob) + 4} rx={sit ? 140 : 80} ry={14} fill="#000" opacity={0.12} />}
-      {!sit && (
+      {!sit && !seat && (
         <>
           {leg(-1, -legSwing)}
           {leg(1, legSwing)}
         </>
       )}
-      <g transform={`translate(0 ${sit ? 140 : 0}) rotate(${slump ? 6 : 0} 0 -150)`}>
+      <g transform={`translate(0 ${sit ? 140 : seat ? 50 : 0}) rotate(${slump ? 6 : 0} 0 -150)`}>
         {/* headphone band runs behind the neck, so it is drawn before the torso and head */}
         {who === "leo" && leoLook === "headphones" && (
           <path d="M -66 -276 Q -70 -318 0 -322 Q 70 -318 66 -276" fill="none" stroke={INK} strokeWidth={13} strokeLinecap="round" />
@@ -427,6 +435,26 @@ export const PersonFigure: React.FC<{
         <g transform={`translate(0 ${shrugLift})`}>
           <Arm side={-1} upper={lu} bend={lb} color={look.shirt} />
           <Arm side={1} upper={ru} bend={rb} color={look.shirt} />
+          {(pose === "text" || pose === "seattext") && (
+            <>
+              {/* phone held in both hands, screen toward his face */}
+              <rect x={-30} y={-236} width={60} height={96} rx={10} fill="#30343f" stroke={INK} strokeWidth={4} />
+              <rect x={-23} y={-228} width={46} height={78} rx={5} fill="#a8dadc" />
+              <circle cx={-25} cy={-165} r={11} fill={SKIN} stroke={INK} strokeWidth={4} />
+              <circle cx={25} cy={-165} r={11} fill={SKIN} stroke={INK} strokeWidth={4} />
+            </>
+          )}
+          {pose === "write" && (
+            <>
+              {/* small notebook in one hand, pen in the other */}
+              <rect x={-58} y={-250} width={84} height={104} rx={6} fill="#fdfcdc" stroke={INK} strokeWidth={4} />
+              {[0, 1, 2, 3, 4].map((k) => <line key={k} x1={-48} y1={-226 + k * 17} x2={14} y2={-226 + k * 17} stroke="#9aa5b1" strokeWidth={3} />)}
+              <line x1={-48} y1={-250} x2={-48} y2={-146} stroke="#e63946" strokeWidth={3} />
+              <circle cx={-25} cy={-165} r={11} fill={SKIN} stroke={INK} strokeWidth={4} />
+              <line x1={22} y1={-170} x2={-4} y2={-212 + Math.sin(t / 3) * 4} stroke="#1d3557" strokeWidth={7} strokeLinecap="round" />
+              <circle cx={25} cy={-165} r={11} fill={SKIN} stroke={INK} strokeWidth={4} />
+            </>
+          )}
           {pose === "carry" && (
             <>
               {/* palm frond: stem gripped in the left hand, leaves dragging on the sand behind */}
@@ -472,6 +500,18 @@ export const PersonFigure: React.FC<{
           {sitLeg(-1)}
         </>
       )}
+      {seat &&
+        [-1, 1].map((side) => {
+          // sitting on a couch or chair, facing the camera: short foreshortened thighs, shins straight down
+          const pts = `${22 * side},-100 ${44 * side},-80 ${46 * side},0`;
+          return (
+            <g key={`seat${side}`}>
+              <polyline points={pts} fill="none" stroke={INK} strokeWidth={17} strokeLinecap="round" strokeLinejoin="round" />
+              <polyline points={pts} fill="none" stroke={look.pants} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
+              <ellipse cx={56 * side} cy={0} rx={22} ry={10} fill={INK} />
+            </g>
+          );
+        })}
     </g>
     {sleep && expr === "asleep" &&
       [0, 1, 2].map((k) => {

@@ -26,7 +26,11 @@ export type Pose =
   | "sleep"
   | "drill"
   | "swim"
-  | "carry";
+  | "carry"
+  | "text"
+  | "seat"
+  | "seattext"
+  | "write";
 
 export type Who = "leo" | "boss" | "coworker" | "extraA" | "extraB" | "extraC";
 

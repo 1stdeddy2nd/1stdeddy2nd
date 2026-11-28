@@ -14,7 +14,7 @@
  *   - Paying off a 20%+ card is like a guaranteed 20%+ return (you stop paying that interest).
  */
 import React from "react";
-import { AbsoluteFill } from "remotion";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
 import voice from "../../public/audio/ep03/voice.json";
 import { Actor, Calendar, SpeedLines, Sweat, WBubble } from "../shorts/kit";
 import { ShortVideo, type Line, type ShortDef, type Shot, type VoiceData } from "../shorts/engine";
@@ -34,6 +34,49 @@ const Dark: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   </>
 );
 
+/* ---------- detail pass helpers ---------- */
+/** Dollar signs floating up around him: the feeling of being rich (no confetti in an office). */
+const DollarFloat: React.FC<{ x: number }> = ({ x }) => {
+  const f = useCurrentFrame();
+  return (
+    <>
+      {Array.from({ length: 7 }).map((_, i) => {
+        const p = ((f * 0.7 + i * 26) % 180) / 180;
+        return (
+          <text key={i} x={x - 300 + ((i * 97) % 600)} y={820 - p * 600} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={54 + (i % 3) * 14} fill="#2a9d8f" stroke="#1b1b1b" strokeWidth={4} paintOrder="stroke" opacity={Math.sin(p * Math.PI)}>
+            $
+          </text>
+        );
+      })}
+    </>
+  );
+};
+/** The new store credit card, held out by the clerk (actor-relative, present pose, facing left). */
+const NewCard: React.FC = () => (
+  <g transform="translate(-232 -268) rotate(-12)">
+    <rect x={-48} y={-30} width={96} height={60} rx={8} fill="#3a0ca3" stroke="#1b1b1b" strokeWidth={4} />
+    <rect x={-36} y={-12} width={22} height={16} rx={3} fill="#ffd166" />
+    <line x1={-36} y1={16} x2={30} y2={16} stroke="#ffffffaa" strokeWidth={4} />
+  </g>
+);
+/** His bank card in his free hand while he calls the number on the back (actor-relative, phone pose). */
+const HeldCard: React.FC = () => (
+  <g transform="translate(-100 -160) rotate(8)">
+    <rect x={-44} y={-28} width={88} height={56} rx={8} fill="#1d4e89" stroke="#1b1b1b" strokeWidth={4} />
+    <rect x={-44} y={-16} width={88} height={12} fill="#1b1b1b" />
+    <line x1={-30} y1={14} x2={20} y2={14} stroke="#ffffffaa" strokeWidth={4} />
+  </g>
+);
+/** Leo sitting on his couch, looking at the phone in his hands. */
+const COUCH_CAM = { x: 1820, y: 560, z: 1.4 };
+const OnCouch: React.FC<{ expr: React.ComponentProps<typeof Actor>["expr"]; sweat?: boolean }> = ({ expr, sweat }) => (
+  <>
+    <Actor who="leo" x={1820} y={765} scale={0.95} expr={expr} pose="seattext" />
+    {sweat && <Sweat x={1880} y={430} />}
+  </>
+);
+
+
 const LINES: Line[] = [
   /* ================= COLD OPEN ================= */
   {
@@ -44,7 +87,7 @@ const LINES: Line[] = [
     text: "Today, he owes almost three thousand.",
     shots: [
       { cam: wide, bg: DARK, shake: 12, draw: ({ d }) => (<Dark><PhoneScreen kind="bank" from={10000} to={-2900} dur={d * 0.8} /></Dark>) },
-      { cam: { x: 1800, y: 470, z: 2.2 }, draw: () => (<><Apartment night rain upgraded /><Actor who="leo" x={1800} y={1000} expr="shocked" /></>) },
+      { cam: { x: 1800, y: 600, z: 1.5 }, draw: () => (<><Apartment night rain upgraded /><Actor who="leo" x={1800} y={1000} expr="shocked" /></>) },
     ],
   },
   {
@@ -59,14 +102,14 @@ const LINES: Line[] = [
   /* ================= ACT 1: THE BONUS ================= */
   {
     text: "It started on a Friday. Leo's manager called him into her office.",
-    shots: [{ cam: { x: 1400, y: 560, z: 0.95 }, to: { x: 1500, y: 560, z: 1.05 }, ...hud(0), draw: ({ d }) => (<><OfficeRoom /><Actor who="leo" x={800} to={1250} start={0} end={Math.round(d * 0.8)} expr="worried" /><Actor who="boss" x={1780} expr="happy" facing="left" pose="wave" /></>) }],
+    shots: [{ cam: { x: 1400, y: 560, z: 0.95 }, to: { x: 1500, y: 560, z: 1.05 }, ...hud(312), draw: ({ d }) => (<><OfficeRoom /><Actor who="leo" x={800} to={1250} start={0} end={Math.round(d * 0.8)} expr="worried" /><Actor who="boss" x={1780} expr="happy" facing="left" pose="wave" /></>) }],
   },
   {
     text: "Great year, Leo. Here's your bonus.",
     shots: [
       {
         cam: { x: 1500, y: 520, z: 1.25 },
-        ...hud(0),
+        ...hud(312),
         draw: () => (
           <>
             <OfficeRoom />
@@ -83,16 +126,16 @@ const LINES: Line[] = [
   {
     text: "After taxes, ten thousand dollars landed in his account. More money than he'd ever had at once.",
     shots: [
-      { cam: wide, bg: DARK, ...hud(0, 10000), draw: ({ d }) => (<Dark><PhoneScreen kind="bank" from={0} to={10000} dur={d} /></Dark>) },
+      { cam: wide, bg: DARK, ...hud(312, 10000), draw: ({ d }) => (<Dark><PhoneScreen kind="bank" from={312} to={10000} dur={d} /></Dark>) },
     ],
   },
   {
     text: "And for the first time in his life, Leo felt rich.",
-    shots: [{ cam: { x: 1300, y: 540, z: 1.05 }, ...hud(10000), draw: () => (<><OfficeRoom /><Confetti /><Actor who="leo" x={1300} expr="happy" pose="cheer" /></>) }],
+    shots: [{ cam: { x: 1300, y: 540, z: 1.05 }, ...hud(10000), draw: () => (<><OfficeRoom /><DollarFloat x={1300} /><Actor who="leo" x={1300} expr="happy" pose="cheer" /></>) }],
   },
   {
     text: "He told himself he'd save most of it. Probably. Eventually.",
-    shots: [{ cam: { x: 1300, y: 470, z: 1.9 }, ...hud(10000), draw: () => (<><OfficeRoom /><Actor who="leo" x={1300} expr="happy" pose="think" /><WBubble x={1520} y={250} lines={["I'll save... later."]} thought size={46} at={6} /></>) }],
+    shots: [{ cam: { x: 1360, y: 680, z: 1.2 }, ...hud(10000), draw: () => (<><OfficeRoom /><Actor who="leo" x={1300} expr="happy" pose="think" /><WBubble x={1500} y={380} lines={["I'll save... later."]} thought size={46} at={6} /></>) }],
   },
 
   /* ================= ACT 2: LIFESTYLE CREEP ================= */
@@ -152,8 +195,8 @@ const LINES: Line[] = [
   {
     text: "By month four, money was running low. So when a store offered ten percent off for opening a credit card, Leo signed up.",
     shots: [
-      { cam: { x: 1100, y: 540, z: 1.0 }, label: "MONTH 4", ...hud(1700), draw: () => (<><Store /><Actor who="extraA" x={1400} expr="happy" facing="left" pose="present" /><Actor who="leo" x={1000} expr="neutral" /><WBubble x={1480} y={170} lines={["10% off today!"]} size={48} tail="right" at={6} /></>) },
-      { cam: { x: 1100, y: 470, z: 1.6 }, ...hud(1700), draw: () => (<><Store /><Actor who="leo" x={1000} expr="happy" pose="thumbsup" /><Actor who="extraA" x={1400} expr="happy" facing="left" /></>) },
+      { cam: { x: 1100, y: 540, z: 1.0 }, label: "MONTH 4", ...hud(1700), draw: () => (<><Store /><Actor who="extraA" x={1400} expr="happy" facing="left" pose="present" /><Actor who="leo" x={1000} expr="neutral" /><WBubble x={1480} y={330} lines={["10% off today!"]} size={48} tail="right" at={6} /></>) },
+      { cam: { x: 1200, y: 670, z: 1.15 }, ...hud(1700), draw: () => (<><Store /><Actor who="leo" x={1000} expr="happy" pose="thumbsup" /><Actor who="extraA" x={1400} expr="happy" facing="left" pose="present"><NewCard /></Actor></>) },
     ],
   },
   {
@@ -178,7 +221,7 @@ const LINES: Line[] = [
   /* ================= ACT 4: THE SCAM ================= */
   {
     text: "Month five. Leo got a text.",
-    shots: [{ cam: { x: 1700, y: 480, z: 1.8 }, label: "MONTH 5", ...hud(1100), draw: () => (<><Apartment night upgraded boxes={10} /><Actor who="leo" x={1700} expr="neutral" pose="phone" /></>) }],
+    shots: [{ cam: COUCH_CAM, label: "MONTH 5", ...hud(1100), draw: () => (<><Apartment night upgraded boxes={10} /><OnCouch expr="neutral" /></>) }],
   },
   {
     text: "Your bank account has been locked. Verify your details now.",
@@ -187,7 +230,7 @@ const LINES: Line[] = [
   {
     text: "He panicked, clicked, and typed in his login. Within an hour, two thousand dollars was gone.",
     shots: [
-      { cam: { x: 1700, y: 470, z: 2.0 }, ...hud(1100), draw: () => (<><Apartment night upgraded boxes={10} /><Actor who="leo" x={1700} expr="worried" pose="phone" /><Sweat x={1780} y={420} /></>) },
+      { cam: COUCH_CAM, ...hud(1100), draw: () => (<><Apartment night upgraded boxes={10} /><OnCouch expr="worried" sweat /></>) },
       { cam: wide, bg: DARK, shake: 14, ...hud(1100, -900), draw: ({ d }) => (<Dark><PhoneScreen kind="bank" from={1100} to={-900} dur={d} /></Dark>) },
     ],
   },
@@ -195,7 +238,7 @@ const LINES: Line[] = [
     text: "Here's what nobody told him. Real banks don't ask for your password by text. If you get a message like that, don't click. Call the number on the back of your card instead.",
     shots: [
       { cam: wide, bg: DARK, label: "NEVER CLICK", ...hud(-900), draw: () => (<Dark><PhoneScreen kind="text" scam /></Dark>) },
-      { cam: { x: 1200, y: 500, z: 1.3 }, bg: DARK, label: "CALL YOUR BANK", draw: () => (<Dark><Actor who="leo" x={1200} y={1000} expr="determined" pose="phone" /></Dark>) },
+      { cam: { x: 1200, y: 640, z: 1.25 }, bg: DARK, label: "CALL YOUR BANK", draw: () => (<Dark><Actor who="leo" x={1200} y={1000} expr="determined" pose="phone"><HeldCard /></Actor></Dark>) },
     ],
   },
 
@@ -218,7 +261,7 @@ const LINES: Line[] = [
     text: "He sat in his nice apartment, holding his new phone, and realized he couldn't afford any of it.",
     // The story's peak: Leo finally realizes what happened. This is the only "Nobody told me!" moment.
     shots: [
-      { cam: { x: 1800, y: 520, z: 1.3 }, to: { x: 1650, y: 540, z: 1.0 }, ...hud(-2900), draw: () => (<><Apartment night rain upgraded boxes={14} /><Actor who="leo" x={1800} expr="sad" pose="phone" /></>) },
+      { cam: COUCH_CAM, to: { x: 1650, y: 540, z: 1.0 }, ...hud(-2900), draw: () => (<><Apartment night rain upgraded boxes={14} /><OnCouch expr="sad" /></>) },
       {
         w: 1.2,
         cam: { x: 1800, y: 500, z: 1.6 },
@@ -302,7 +345,7 @@ function insertAfter(after: string, line: Line) {
 }
 const leoWalkOffice: Line = {
   text: "Leo was twenty-four, two years into his first real job, and he'd never had more than a few hundred dollars saved.",
-  shots: [{ cam: { x: 1000, y: 520, z: 1.3 }, to: { x: 1100, y: 520, z: 1.15 }, ...hud(0), draw: () => (<><OfficeRoom /><Actor who="leo" x={1000} expr="neutral" pose="idle" /><WBubble x={1200} y={170} lines={["$312"]} thought size={56} at={8} /></>) }],
+  shots: [{ cam: { x: 1000, y: 520, z: 1.3 }, to: { x: 1100, y: 520, z: 1.15 }, ...hud(312), draw: () => (<><OfficeRoom /><Actor who="leo" x={1000} expr="neutral" pose="idle" /><WBubble x={1200} y={170} lines={["$312"]} thought size={56} at={8} /></>) }],
 };
 insertAfter("It started on a Friday", leoWalkOffice);
 insertAfter("Month one. His phone", {
@@ -315,7 +358,7 @@ insertAfter("Month two. A nicer apartment", {
 });
 insertAfter("Month three. A weekend trip", {
   text: "He didn't regret it. Experiences matter. But he didn't plan for it either, and that's the difference.",
-  shots: [{ cam: { x: 1200, y: 470, z: 1.8 }, ...hud(3500), draw: () => (<><Ocean heat={false} /><rect x={-3000} y={760} width={9000} height={400} fill="#f4d58d" /><Actor who="leo" x={1200} y={1000} expr="happy" pose="think" /></>) }],
+  shots: [{ cam: { x: 1200, y: 640, z: 1.35 }, ...hud(3500), draw: () => (<><Ocean heat={false} /><rect x={-3000} y={760} width={9000} height={400} fill="#f4d58d" /><Actor who="leo" x={1200} y={1000} expr="happy" pose="think" /></>) }],
 });
 insertAfter("And almost every night, food delivery", {
   text: "Twenty dollars here, fifteen dollars there. It never felt like real money, because it never left his account all at once.",
@@ -331,7 +374,7 @@ insertAfter("Then the first statement arrived", {
 });
 insertAfter("Your bank account has been locked", {
   text: "The message looked real. It used his bank's name, and it had a deadline. Scammers count on panic, because people in a panic don't stop to think.",
-  shots: [{ cam: { x: 1700, y: 470, z: 2.1 }, ...hud(1100), draw: () => (<><Apartment night upgraded boxes={10} /><Actor who="leo" x={1700} expr="shocked" pose="phone" /><Sweat x={1790} y={420} /></>) }],
+  shots: [{ cam: { ...COUCH_CAM, z: 1.6, y: 520 }, ...hud(1100), draw: () => (<><Apartment night upgraded boxes={10} /><OnCouch expr="shocked" sweat /></>) }],
 });
 insertAfter("He panicked, clicked", {
   text: "He called his bank right away. They opened a case and froze the account, but there was no guarantee he'd get that money back.",
@@ -354,7 +397,7 @@ insertAfter("That weekend, he met his friend Sam", {
 });
 insertAfter("Rule one: track every dollar", {
   text: "No fancy budget app. Just writing down every single purchase for a month. The hardest part wasn't the math. It was admitting where the money really went.",
-  shots: [{ cam: { x: 1500, y: 480, z: 1.5 }, ...hud(-2900), draw: () => (<><Apartment upgraded boxes={14} /><Actor who="leo" x={1500} expr="worried" pose="think" /></>) }],
+  shots: [{ cam: { x: 1500, y: 680, z: 1.2 }, ...hud(-2900), draw: () => (<><Apartment upgraded boxes={14} /><Actor who="leo" x={1500} expr="worried" pose="write" /></>) }],
 });
 insertAfter("Rule two: kill high-interest debt", {
   text: "He paid every minimum on time, and put everything extra toward the card with the highest interest. It's called the avalanche method.",
@@ -392,6 +435,7 @@ insertAfter("Next, spend a small part on something", {
   text: "And invest the rest for the long run, in something simple and diversified, and leave it alone. Time does most of the work.",
   shots: [{ cam: wide, bg: DARK, label: "4. INVEST FOR THE LONG RUN", draw: ({ d }) => (<Dark><Actor who="leo" x={800} y={1000} expr="determined" pose="present" /><Jar x={1350} y={880} dur={d} label="INVEST" showYear={false} /><text x={1350} y={1040} textAnchor="middle" fontFamily="Inter" fontWeight={600} fontSize={30} fill="#8d99ae">Not financial advice</text></Dark>) }],
 });
+
 
 export const EP03: ShortDef = { id: "ep03", lines: LINES, voice: voice as VoiceData, bg: DARK, landscape: true };
 

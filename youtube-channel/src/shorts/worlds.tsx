@@ -220,7 +220,7 @@ export const Jar: React.FC<{ x: number; y: number; label?: string; dur: number; 
       <path d="M -160 -400 L 160 -400 L 160 0 Q 160 20 140 20 L -140 20 Q -160 20 -160 0 Z" fill="#ffffff22" stroke={INK} strokeWidth={8} />
       <rect x={-120} y={-440} width={240} height={46} rx={10} fill="#9aa5b1" stroke={INK} strokeWidth={6} />
       <rect x={-110} y={-260} width={220} height={70} rx={12} fill="#fff" stroke={INK} strokeWidth={5} />
-      <text {...txt(46)} y={-210}>{label}</text>
+      <text {...txt(label.length > 7 ? 34 : 46)} y={label.length > 7 ? -214 : -210}>{label}</text>
       {showYear && <text {...txt(64, "#fff")} y={120} stroke={INK} strokeWidth={6} paintOrder="stroke">YEAR {year}</text>}
     </g>
   );

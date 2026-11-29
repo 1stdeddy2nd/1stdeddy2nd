@@ -8,6 +8,7 @@ import { TrapTopDown } from "./long/sea";
 import { Basket, Cup, Ocean, Raft, Store } from "./shorts/worlds";
 import { Actor } from "./shorts/kit";
 import { BigTag, Bill, SplitScreen } from "./shorts/pack2";
+import { Ant, Arena, Elephant } from "./shorts/absurd";
 import { FIRST, fireSet } from "./long/ep04";
 import { SOS } from "./long/island";
 
@@ -417,5 +418,20 @@ export const ThumbF2: React.FC = () => (
       </g>
     </svg>
     <VText l1="BUY NOW" l2="PAY LATER?" tag="THE CATCH" />
+  </AbsoluteFill>
+);
+
+export const ThumbG1: React.FC = () => (
+  <AbsoluteFill style={{ background: "#0d1124" }}>
+    <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute" }}>
+      <g transform="translate(-1000 300) scale(1.25)">
+        <Arena />
+        <Elephant x={1010} s={0.45} lift={1} />
+        <Actor who="coworker" x={1260} expr="determined" pose="cheer" />
+        <Ant x={1500} s={0.65} />
+      </g>
+      <text x={540} y={1690} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={150} fill="#ffcf5a" stroke={INK} strokeWidth={10} paintOrder="stroke">?</text>
+    </svg>
+    <VText l1="ANT vs ELEPHANT" l2="vs GYM BRO" tag="WHO'S STRONGEST?" />
   </AbsoluteFill>
 );

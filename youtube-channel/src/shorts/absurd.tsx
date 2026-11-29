@@ -22,7 +22,7 @@ const DARK = "#0d1124";
 const ease = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 /** Arena: dark backdrop, stage floor and two spotlights. */
-const Arena: React.FC = () => {
+export const Arena: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <>
@@ -51,7 +51,7 @@ const Score: React.FC<{ x: number; y: number; text: string; color?: string; at?:
 };
 
 /** Cartoon elephant, side view, facing right; trunk can curl up holding a log. */
-const Elephant: React.FC<{ x: number; y?: number; s?: number; lift?: number }> = ({ x, y = 1000, s = 1, lift = 0 }) => {
+export const Elephant: React.FC<{ x: number; y?: number; s?: number; lift?: number }> = ({ x, y = 1000, s = 1, lift = 0 }) => {
   const f = useCurrentFrame();
   const t = lift;
   return (
@@ -75,7 +75,7 @@ const Elephant: React.FC<{ x: number; y?: number; s?: number; lift?: number }> =
 };
 
 /** Cartoon ant, side view, holding a load above its head. */
-const Ant: React.FC<{ x: number; y?: number; s?: number; load?: React.ReactNode }> = ({ x, y = 1000, s = 1, load }) => {
+export const Ant: React.FC<{ x: number; y?: number; s?: number; load?: React.ReactNode }> = ({ x, y = 1000, s = 1, load }) => {
   const f = useCurrentFrame();
   const step = Math.sin(f / 4) * 6;
   return (

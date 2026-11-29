@@ -475,7 +475,7 @@ export const STRENGTH_FLAT: Line[] = [
   {
     text: "But the real winner isn't any of them. A dung beetle can pull over a thousand times its own weight.",
     shots: [
-      { w: 0.85, cam: flat(1), to: flat(1.08), shake: 7, sfx: { file: "alarm.wav", vol: 0.18 }, draw: ({ d }) => (<Scene><BossWarning d={d} /></Scene>) },
+      { w: 0.55, cam: flat(1), to: flat(1.08), shake: 7, sfx: { file: "alarm.wav", vol: 0.18 }, draw: ({ d }) => (<Scene><BossWarning d={d} /></Scene>) },
       {
         cam: flat(1.15),
         to: flat(1.0),

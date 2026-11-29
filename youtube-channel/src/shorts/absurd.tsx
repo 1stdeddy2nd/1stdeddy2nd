@@ -17,6 +17,7 @@ import { ShortVideo, type Line, type ShortDef, type VoiceData } from "./engine";
 import { DataBg } from "./worlds";
 import { INK } from "../components/Person";
 import strengthVoice from "../../public/audio/g1-strength/voice.json";
+import { STRENGTH_FLAT } from "./strength2";
 
 const DARK = "#0d1124";
 const ease = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -253,7 +254,8 @@ const strengthLines: Line[] = [
   { text: "Which one surprised you? Tell me in the comments.", shots: [{ cam: { x: 1200, y: 560, z: 0.6 }, bg: DARK, draw: ({ d }) => (<><DataBg /><Bars d={d} show={4} /></>) }] },
 ];
 
-export const ABSURD: ShortDef[] = [{ id: "g1-strength", lines: strengthLines, voice: strengthVoice as VoiceData, bg: DARK }];
+export const ABSURD: ShortDef[] = [{ id: "g1-strength", lines: STRENGTH_FLAT, voice: strengthVoice as VoiceData, bg: "#3d2c5c" }];
+void strengthLines;
 
 export const AbsurdShort: React.FC<{ id: string }> = ({ id }) => {
   const def = ABSURD.find((d) => d.id === id)!;

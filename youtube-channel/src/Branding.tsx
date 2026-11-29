@@ -9,6 +9,7 @@ import { Basket, Cup, Ocean, Raft, Store } from "./shorts/worlds";
 import { Actor } from "./shorts/kit";
 import { BigTag, Bill, SplitScreen } from "./shorts/pack2";
 import { Ant, Arena, Elephant } from "./shorts/absurd";
+import { FlatBro, FlatDefs, FlatElephant, FlatLens, FlatSavanna } from "./shorts/flatstyle";
 import { FIRST, fireSet } from "./long/ep04";
 import { SOS } from "./long/island";
 
@@ -422,15 +423,15 @@ export const ThumbF2: React.FC = () => (
 );
 
 export const ThumbG1: React.FC = () => (
-  <AbsoluteFill style={{ background: "#0d1124" }}>
+  <AbsoluteFill style={{ background: "#3d2c5c" }}>
     <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute" }}>
-      <g transform="translate(-1000 300) scale(1.25)">
-        <Arena />
-        <Elephant x={1010} s={0.45} lift={1} />
-        <Actor who="coworker" x={1260} expr="determined" pose="cheer" />
-        <Ant x={1500} s={0.65} />
+      <FlatDefs />
+      <g transform="translate(0 170)">
+        <FlatSavanna />
+        <FlatElephant x={420} />
+        <FlatBro x={880} />
+        <g transform="translate(250 1330) scale(0.7) translate(-250 -1330)"><FlatLens cx={250} cy={1330} targetX={700} /></g>
       </g>
-      <text x={540} y={1690} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={150} fill="#ffcf5a" stroke={INK} strokeWidth={10} paintOrder="stroke">?</text>
     </svg>
     <VText l1="ANT vs ELEPHANT" l2="vs GYM BRO" tag="WHO'S STRONGEST?" />
   </AbsoluteFill>

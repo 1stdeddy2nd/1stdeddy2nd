@@ -10,7 +10,7 @@ export const SCALE = 255;
 export const GROUND = 1560;
 
 /** A filled, tapering tube along a cubic bezier (for trunks, tails, legs). */
-const tube = (p0: number[], p1: number[], p2: number[], p3: number[], w0: number, w1: number, n = 24) => {
+export const tube = (p0: number[], p1: number[], p2: number[], p3: number[], w0: number, w1: number, n = 24) => {
   const pt = (t: number) => [0, 1].map((k) => (1 - t) ** 3 * p0[k] + 3 * (1 - t) ** 2 * t * p1[k] + 3 * (1 - t) * t * t * p2[k] + t ** 3 * p3[k]);
   const left: number[][] = [];
   const right: number[][] = [];
@@ -68,7 +68,7 @@ export const FlatSavanna: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <g>
-      <rect x={-400} y={-400} width={1900} height={GROUND + 420} fill="url(#fsSky)" />
+      <rect x={-900} y={-1400} width={2900} height={GROUND + 1420} fill="url(#fsSky)" />
       {/* stars fading out at the top */}
       {Array.from({ length: 24 }).map((_, i) => <circle key={i} cx={(i * 197) % 1080} cy={40 + ((i * 113) % 420)} r={2 + (i % 3)} fill="#fff" opacity={0.25 + 0.2 * Math.sin(f / 20 + i)} />)}
       <circle cx={760} cy={1180} r={330} fill="url(#fsGlow)" />
@@ -87,7 +87,7 @@ export const FlatSavanna: React.FC = () => {
           <path d="M -120 -110 Q 0 -170 120 -110 Q 0 -95 -120 -110 Z" />
         </g>
       ))}
-      <rect x={-400} y={GROUND - 60} width={1900} height={800} fill="url(#fsGround)" />
+      <rect x={-900} y={GROUND - 60} width={2900} height={1800} fill="url(#fsGround)" />
       <path d={`M -400 ${GROUND - 60} L 1500 ${GROUND - 60} L 1500 ${GROUND - 40} L -400 ${GROUND - 40} Z`} fill="#e7b07a" />
       {/* tidy grass blades */}
       {Array.from({ length: 30 }).map((_, i) => {
@@ -106,7 +106,7 @@ export const FlatSavanna: React.FC = () => {
   );
 };
 
-const Shade: React.FC<{ x: number; w: number }> = ({ x, w }) => <ellipse cx={x} cy={GROUND + 4} rx={w} ry={w * 0.09} fill="#7a4526" opacity={0.45} filter="url(#fsBlur)" />;
+export const Shade: React.FC<{ x: number; w: number }> = ({ x, w }) => <ellipse cx={x} cy={GROUND + 4} rx={w} ry={w * 0.09} fill="#7a4526" opacity={0.45} filter="url(#fsBlur)" />;
 
 /** Elephant from clean geometric forms, facing right. x = front of the chest. */
 export const FlatElephant: React.FC<{ x: number; trunkUp?: number }> = ({ x, trunkUp = 0 }) => {
@@ -171,7 +171,7 @@ export const FlatElephant: React.FC<{ x: number; trunkUp?: number }> = ({ x, tru
 };
 
 /** Bodybuilder from clean shapes: front view, arms crossed in an X, stringer tank, sunglasses. One skin tone. */
-export const FlatBro: React.FC<{ x: number }> = ({ x }) => {
+export const FlatBro: React.FC<{ x: number; pose?: "cross" | "lift" | "overhead"; children?: React.ReactNode }> = ({ x, pose = "cross", children }) => {
   const f = useCurrentFrame();
   const m = SCALE;
   const X = (d: number) => x + d * m;
@@ -218,6 +218,8 @@ export const FlatBro: React.FC<{ x: number }> = ({ x }) => {
       <path d={`M ${X(-0.185)} ${Y(0.99)} C ${X(-0.23)} ${Y(1.12)} ${X(-0.27)} ${Y(1.24)} ${X(-0.255)} ${Y(1.3)} C ${X(-0.2)} ${Y(1.33)} ${X(-0.12)} ${Y(1.42)} ${X(-0.09)} ${Y(1.57)} L ${X(-0.062)} ${Y(1.57)} C ${X(-0.06)} ${Y(1.48)} ${X(-0.03)} ${Y(1.43)} ${X(0)} ${Y(1.43)} C ${X(0.03)} ${Y(1.43)} ${X(0.06)} ${Y(1.48)} ${X(0.062)} ${Y(1.57)} L ${X(0.09)} ${Y(1.57)} C ${X(0.12)} ${Y(1.42)} ${X(0.2)} ${Y(1.33)} ${X(0.255)} ${Y(1.3)} C ${X(0.27)} ${Y(1.24)} ${X(0.23)} ${Y(1.12)} ${X(0.185)} ${Y(0.99)} Z`} fill={tank} />
       <path d={`M ${X(-0.13)} ${Y(1.36)} Q ${X(0)} ${Y(1.3)} ${X(0.13)} ${Y(1.36)}`} fill="none" stroke={tankL} strokeWidth={4} />
       <rect x={X(-0.185)} y={Y(1.01)} width={0.37 * m} height={0.025 * m} fill={tankL} />
+      {pose === "cross" && (
+        <>
       {/* soft shadow the arms cast on the tank */}
       <ellipse cx={x} cy={Y(1.12)} rx={0.2 * m} ry={0.05 * m} fill="#000" opacity={0.25} filter="url(#fsBlur)" />
       {/* bottom forearm (his left): from the elbow on the right, rising to tuck under the far bicep */}
@@ -244,6 +246,31 @@ export const FlatBro: React.FC<{ x: number }> = ({ x }) => {
       <ellipse cx={X(0.33)} cy={Y(1.29)} rx={0.06 * m} ry={0.05 * m} fill={skin} />
       {[0, 1, 2, 3].map((k) => <rect key={`fg${k}`} x={X(0.37)} y={Y(1.34 - k * 0.026)} width={0.05 * m} height={0.022 * m} rx={0.011 * m} fill={skin} stroke={shadow} strokeWidth={1.5} />)}
       <ellipse cx={X(0.3)} cy={Y(1.31)} rx={0.025 * m} ry={0.014 * m} fill={light} opacity={0.7} />
+        </>
+      )}
+      {pose !== "cross" && (
+        <>
+          {/* arms for lifting: shoulder, elbow, wrist per side; one skin tone */}
+          {[-1, 1].map((sd) => {
+            const up = pose === "overhead";
+            const sh = P(sd * 0.32, 1.42);
+            const el = up ? P(sd * 0.48, 1.66) : P(sd * 0.37, 1.12);
+            const wr = up ? P(sd * 0.44, 2.0) : P(sd * 0.33, 0.86);
+            return (
+              <g key={`arm${sd}`}>
+                <path d={tube(sh, [(sh[0] + el[0]) / 2 + sd * 6, (sh[1] + el[1]) / 2], [(sh[0] + el[0]) / 2 + sd * 6, (sh[1] + el[1]) / 2], el, 0.17 * m, 0.12 * m)} fill={skin} />
+                <path d={tube(el, [(el[0] + wr[0]) / 2, (el[1] + wr[1]) / 2], [(el[0] + wr[0]) / 2, (el[1] + wr[1]) / 2], wr, 0.12 * m, 0.08 * m)} fill={skin} />
+                <circle cx={el[0]} cy={el[1]} r={0.06 * m} fill={skin} />
+                <circle cx={X(sd * 0.335)} cy={Y(1.42)} r={0.1 * m} fill={skin} />
+                <ellipse cx={X(sd * 0.33)} cy={Y(1.45)} rx={0.07 * m} ry={0.05 * m} fill={light} opacity={0.6} />
+                <ellipse cx={(sh[0] + el[0]) / 2} cy={(sh[1] + el[1]) / 2} rx={0.045 * m} ry={0.07 * m} fill={light} opacity={0.4} transform={up ? `rotate(${sd * -40} ${(sh[0] + el[0]) / 2} ${(sh[1] + el[1]) / 2})` : undefined} />
+                <circle cx={wr[0]} cy={wr[1] + (up ? -6 : 6)} r={0.05 * m} fill={skin} />
+              </g>
+            );
+          })}
+          {children}
+        </>
+      )}
       {/* gold chain */}
       <path d={`M ${X(-0.065)} ${Y(1.61)} Q ${X(0)} ${Y(1.47)} ${X(0.065)} ${Y(1.61)}`} fill="none" stroke="#f2c14e" strokeWidth={5} />
       {/* head: square jaw, stubble, ears, fade haircut, wraparound shades */}

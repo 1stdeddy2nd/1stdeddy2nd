@@ -1,0 +1,367 @@
+/**
+ * "Ant vs Elephant vs Gym Bro" in the premium flat style, at true scale.
+ * Scenes are drawn in 1080x1920 screen space (ground at GROUND); the engine camera maps them 1:1.
+ * Facts: see absurd.tsx header.
+ */
+import React from "react";
+import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import type { Line } from "./engine";
+import { FlatAnt, FlatBro, FlatDefs, FlatElephant, FlatLens, FlatMark, FlatSavanna, GROUND, SCALE, Shade } from "./flatstyle";
+
+const ease = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+const Z = 1080 / 1920; // engine zoom that maps 1 screen px to 1 world px in a vertical Short
+/** Camera that puts the ground just above the captions (screen y ~1170). */
+const cam = (zoom = 1, x = 540) => ({ x, y: GROUND - (1170 - 960) / zoom, z: Z * zoom });
+const DUSK = "#3d2c5c";
+const flat = (zoom = 1) => ({ x: 540, y: 960, z: Z * zoom });
+/** Screen-space layer for score pills (always placed above the captions). */
+const Over: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>{children}</svg>
+);
+
+/** Pop-in score pill. */
+const Pill: React.FC<{ x: number; y: number; text: string; at?: number; color?: string; ink?: string; size?: number }> = ({ x, y, text, at = 0, color = "#ffd36e", ink = DUSK, size = 96 }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (f < at) return null;
+  const p = spring({ frame: f - at, fps, config: { damping: 12 } });
+  const w = text.length * size * 0.62 + size * 0.9;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${p})`}>
+      <rect x={-w / 2 + 8} y={-size * 0.78 + 10} width={w} height={size * 1.56} rx={size * 0.78} fill="#000" opacity={0.18} />
+      <rect x={-w / 2} y={-size * 0.78} width={w} height={size * 1.56} rx={size * 0.78} fill={color} />
+      <text x={0} y={size * 0.35} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={size} fill={ink}>{text}</text>
+    </g>
+  );
+};
+
+/** Wooden log, ~2 m long, held at its middle. */
+const Log: React.FC<{ cx: number; cy: number }> = ({ cx, cy }) => {
+  const L = 2.0 * SCALE;
+  const d = 0.34 * SCALE;
+  return (
+    <g transform={`translate(${cx} ${cy}) rotate(-6)`}>
+      <rect x={-L / 2} y={-d / 2} width={L} height={d} rx={d / 2} fill="#8a5a3c" />
+      <rect x={-L / 2} y={-d / 2} width={L} height={d * 0.35} rx={d * 0.17} fill="#a36d49" />
+      <ellipse cx={L / 2 - d * 0.15} cy={0} rx={d * 0.32} ry={d / 2} fill="#e2b98a" />
+      <ellipse cx={L / 2 - d * 0.15} cy={0} rx={d * 0.16} ry={d * 0.26} fill="none" stroke="#b98a5c" strokeWidth={4} />
+    </g>
+  );
+};
+
+/** Olympic barbell held at the hips: plates 45 cm across. */
+const Barbell: React.FC<{ x: number; y: number }> = ({ x, y }) => {
+  const r = 0.225 * SCALE;
+  return (
+    <g>
+      <rect x={x - 1.0 * SCALE} y={y - 5} width={2.0 * SCALE} height={10} rx={5} fill="#c9ccd1" />
+      {[-1, 1].map((s) => (
+        <g key={s}>
+          <rect x={x + s * 0.62 * SCALE - 14} y={y - r} width={28} height={2 * r} rx={10} fill="#2a2d36" />
+          <rect x={x + s * 0.7 * SCALE - 12} y={y - r * 0.85} width={24} height={1.7 * r} rx={9} fill="#e85d5d" />
+          <rect x={x + s * 0.77 * SCALE - 10} y={y - r * 0.7} width={20} height={1.4 * r} rx={8} fill="#3a86ff" />
+        </g>
+      ))}
+    </g>
+  );
+};
+
+/** A real car (4.5 m long, 1.45 m tall) seen from the side; origin = bottom centre. */
+const FlatCar: React.FC<{ color: string; shade: string }> = ({ color, shade }) => {
+  const m = SCALE;
+  return (
+    <g>
+      <path d={`M ${-2.25 * m} ${-0.25 * m} L ${-2.25 * m} ${-0.7 * m} Q ${-2.2 * m} ${-0.85 * m} ${-1.6 * m} ${-0.88 * m} L ${-0.9 * m} ${-1.4 * m} L ${0.8 * m} ${-1.4 * m} L ${1.5 * m} ${-0.9 * m} L ${2.15 * m} ${-0.82 * m} Q ${2.25 * m} ${-0.75 * m} ${2.25 * m} ${-0.25 * m} Z`} fill={color} />
+      <path d={`M ${-2.25 * m} ${-0.45 * m} L ${2.25 * m} ${-0.45 * m} L ${2.25 * m} ${-0.25 * m} L ${-2.25 * m} ${-0.25 * m} Z`} fill={shade} />
+      <path d={`M ${-0.78 * m} ${-1.3 * m} L ${-0.05 * m} ${-1.3 * m} L ${-0.05 * m} ${-0.92 * m} L ${-1.3 * m} ${-0.92 * m} Z M ${0.05 * m} ${-1.3 * m} L ${0.72 * m} ${-1.3 * m} L ${1.28 * m} ${-0.92 * m} L ${0.05 * m} ${-0.92 * m} Z`} fill="#bde0fe" />
+      {[-1.35, 1.35].map((wx) => (
+        <g key={wx}>
+          <circle cx={wx * m} cy={-0.33 * m} r={0.33 * m} fill="#23252b" />
+          <circle cx={wx * m} cy={-0.33 * m} r={0.15 * m} fill="#adb5bd" />
+        </g>
+      ))}
+      <rect x={1.95 * m} y={-0.72 * m} width={0.25 * m} height={0.08 * m} rx={6} fill="#ffe8a3" />
+    </g>
+  );
+};
+
+/** Macro world: blurred greenery and a leaf surface; subject sits above the captions. */
+const MacroBg: React.FC<{ soil?: boolean }> = ({ soil }) => {
+  const f = useCurrentFrame();
+  return (
+    <g>
+      <rect x={-600} y={-600} width={2300} height={3600} fill={soil ? "#6b4a35" : "#3f7a45"} />
+      {Array.from({ length: 9 }).map((_, i) => (
+        <circle key={i} cx={(i * 263) % 1080 + Math.sin(f / 60 + i) * 10} cy={150 + ((i * 337) % 900)} r={60 + (i % 3) * 40} fill={soil ? "#c99a6b" : "#d8f0b0"} opacity={0.16} />
+      ))}
+      {soil ? (
+        <>
+          <path d="M -200 1080 Q 300 1040 700 1075 Q 1000 1100 1300 1070 L 1300 3000 L -200 3000 Z" fill="#8a6447" />
+          {Array.from({ length: 28 }).map((_, i) => <ellipse key={i} cx={(i * 137) % 1100} cy={1110 + ((i * 53) % 140)} rx={6 + (i % 4) * 3} ry={4 + (i % 3) * 2} fill="#5c3d28" />)}
+        </>
+      ) : (
+        <>
+          <path d="M -200 1090 Q 400 1030 1300 1080 L 1300 3000 L -200 3000 Z" fill="#5fa04e" />
+          <path d="M -200 1090 Q 400 1030 1300 1080" fill="none" stroke="#8cc47a" strokeWidth={10} />
+          {Array.from({ length: 8 }).map((_, i) => <path key={i} d={`M ${i * 150 - 40} 1100 Q ${i * 150 + 40} 1200 ${i * 150 + 30} 1400`} fill="none" stroke="#4e8a3e" strokeWidth={6} />)}
+        </>
+      )}
+    </g>
+  );
+};
+
+/** Dung beetle (flat, glossy) pushing a dung ball backwards with its hind legs. */
+const FlatBeetle: React.FC<{ roll: number }> = ({ roll }) => {
+  const f = useCurrentFrame();
+  const st = Math.sin(f / 4) * 6;
+  return (
+    <g>
+      <g transform={`translate(-200 -170) rotate(${roll * 260})`}>
+        <circle r={170} fill="#7a5235" />
+        <circle r={170} fill="#5c3d28" clipPath="url(#fsBallShade)" />
+        {Array.from({ length: 10 }).map((_, i) => <circle key={i} cx={Math.cos(i * 0.9) * (60 + (i % 3) * 30)} cy={Math.sin(i * 0.9) * (60 + (i % 3) * 30)} r={8 + (i % 3) * 4} fill="#5c3d28" />)}
+        <ellipse cx={-55} cy={-70} rx={50} ry={26} fill="#a3714c" opacity={0.6} />
+      </g>
+      {/* legs: hind legs up on the ball, front legs on the ground */}
+      <g stroke="#14161c" strokeWidth={11} strokeLinecap="round" strokeLinejoin="round" fill="none">
+        <path d={`M -30 -110 L -80 -190 L -120 ${-230 + st}`} />
+        <path d={`M -10 -90 L -60 -140 L -100 ${-150 - st}`} />
+        <path d={`M 40 -70 L 30 -30 L ${10 + st} 0`} />
+        <path d={`M 90 -80 L 120 -40 L ${150 - st} 0`} />
+      </g>
+      <ellipse cx={40} cy={-120} rx={105} ry={70} fill="#1d2a2a" transform="rotate(-30 40 -120)" />
+      <ellipse cx={20} cy={-150} rx={55} ry={18} fill="#4fb3a3" opacity={0.55} transform="rotate(-30 20 -150)" />
+      <path d="M -30 -60 L 110 -180" stroke="#2f4544" strokeWidth={5} />
+      <ellipse cx={120} cy={-50} rx={48} ry={36} fill="#16201f" />
+      <path d="M 150 -40 l 30 -10 l -6 16 l 22 -6" fill="none" stroke="#16201f" strokeWidth={7} strokeLinecap="round" />
+    </g>
+  );
+};
+
+/** Final ranking on the dusk sky. */
+const Ranking: React.FC<{ d: number }> = ({ d }) => {
+  const f = useCurrentFrame();
+  const rows: [string, string, number, string][] = [
+    ["DUNG BEETLE", "1,141x", 1, "#ffd36e"],
+    ["ANT", "50x", 0.55, "#f08a5d"],
+    ["GYM BRO", "2.5x", 0.18, "#4fb3a3"],
+    ["ELEPHANT", "0.05x", 0.04, "#a7a9b5"],
+  ];
+  return (
+    <g>
+      <rect x={-200} y={-200} width={1500} height={2400} fill="url(#fsSky)" />
+      <text x={540} y={540} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={58} fill="#fff">STRENGTH FOR ITS SIZE</text>
+      {rows.map(([name, val, w, c], i) => {
+        const p = interpolate(f, [i * 10, i * 10 + d * 0.35], [0, 1], ease);
+        const y = 620 + i * 140;
+        return (
+          <g key={name}>
+            <text x={90} y={y + 40} fontFamily="Inter" fontWeight={900} fontSize={40} fill="#fff">{`${i + 1}. ${name}`}</text>
+            <rect x={90} y={y + 60} width={Math.max(18, 680 * w * p)} height={52} rx={26} fill={c} />
+            <text x={90 + Math.max(18, 680 * w * p) + 20} y={y + 100} fontFamily="Inter" fontWeight={900} fontSize={42} fill="#fff" opacity={p}>{val}</text>
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+const Scene: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <>
+    <FlatDefs />
+    <defs>
+      <clipPath id="fsBallShade">
+        <rect x={-200} y={0} width={400} height={200} />
+      </clipPath>
+    </defs>
+    {children}
+  </>
+);
+
+const EX = 420; // elephant chest x
+const BX = 880; // gym bro x
+
+export const STRENGTH_FLAT: Line[] = [
+  {
+    text: "Ant versus elephant versus gym bro. Who's the strongest for its size?",
+    shots: [
+      {
+        cam: cam(1),
+        to: cam(1.04),
+        label: "WHO'S STRONGEST?",
+        draw: () => (
+          <Scene>
+            <FlatSavanna />
+            <FlatElephant x={EX} />
+            <FlatBro x={BX} />
+            <FlatMark x={60} h={3.3} label="3.3 m" />
+            <FlatMark x={1040} h={1.8} label="1.8 m" side={-1} />
+            <g transform="translate(260 1290) scale(0.62) translate(-260 -1290)"><FlatLens cx={260} cy={1290} targetX={700} /></g>
+          </Scene>
+        ),
+      },
+    ],
+  },
+  {
+    text: "An elephant's trunk can lift about three hundred kilograms. Huge. But the elephant weighs around six thousand.",
+    shots: [
+      {
+        cam: cam(1),
+        to: cam(1.08, 500),
+        draw: ({ d }) => {
+          const f = useCurrentFrame();
+          const tu = interpolate(f, [10, d * 0.45], [0, 1], ease);
+          const tx = EX + (1.05 + tu * 0.55) * SCALE;
+          const ty = GROUND - (0.3 + tu * 2.3) * SCALE;
+          return (
+            <Scene>
+              <FlatSavanna />
+              <Log cx={tx + 0.15 * SCALE} cy={ty + 0.12 * SCALE} />
+              <FlatElephant x={EX} trunkUp={tu} />
+            </Scene>
+          );
+        },
+        overlay: ({ d }) => (<Over><Pill x={540} y={520} text="LIFTS 300 KG" at={Math.round(d * 0.3)} size={64} /><Pill x={540} y={660} text="WEIGHS 6,000 KG" at={Math.round(d * 0.7)} color="#ffffff" size={64} /></Over>),
+      },
+    ],
+  },
+  {
+    text: "So it lifts only five percent of its own weight.",
+    shots: [
+      {
+        cam: cam(1),
+        draw: ({ d }) => {
+          const tx = EX + 1.6 * SCALE;
+          const ty = GROUND - 2.6 * SCALE;
+          return (
+            <Scene>
+              <FlatSavanna />
+              <Log cx={tx + 0.15 * SCALE} cy={ty + 0.12 * SCALE} />
+              <FlatElephant x={EX} trunkUp={1} />
+            </Scene>
+          );
+        },
+        overlay: ({ d }) => { const f = useCurrentFrame(); const p = interpolate(f, [6, d * 0.6], [0, 1], ease); return (<Over><Pill x={540} y={520} text="0.05x" at={8} /><rect x={140} y={650} width={800} height={50} rx={25} fill="#ffffff55" /><rect x={140} y={650} width={800 * 0.05 * p + 26} height={50} rx={25} fill="#ffd36e" /><text x={540} y={760} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={40} fill="#fff">ONLY 5% OF ITS WEIGHT</text></Over>); },
+      },
+    ],
+  },
+  {
+    text: "The gym bro deadlifts twice his body weight. Even the world record is only about two and a half times.",
+    shots: [
+      {
+        cam: cam(1.25, 540),
+        draw: ({ d }) => {
+          const f = useCurrentFrame();
+          const lift = interpolate(f, [8, d * 0.35], [0, 1], { ...ease });
+          const shake = lift < 1 ? Math.sin(f * 2.2) * 2 : 0;
+          const barY = GROUND - (0.225 + lift * (0.86 - 0.225)) * SCALE;
+          return (
+            <Scene>
+              <FlatSavanna />
+              <Shade x={540} w={0.9 * SCALE} />
+              <g transform={`translate(${shake} 0)`}>
+                <FlatBro x={540} pose="lift">
+                  <Barbell x={540} y={barY} />
+                </FlatBro>
+              </g>
+            </Scene>
+          );
+        },
+        overlay: ({ d }) => (<Over><Pill x={360} y={330} text="2x" at={Math.round(d * 0.3)} color="#4fb3a3" ink="#fff" /><Pill x={700} y={330} text="RECORD: 2.5x" at={Math.round(d * 0.65)} size={60} /></Over>),
+      },
+    ],
+  },
+  {
+    text: "Now the ant. It can lift up to fifty times its own weight.",
+    shots: [
+      {
+        cam: flat(1),
+        to: flat(1.06),
+        draw: () => (
+          <Scene>
+            <MacroBg />
+            <g transform="translate(560 1020) scale(1.5)">
+              <FlatAnt />
+            </g>
+          </Scene>
+        ),
+        overlay: () => (<Over><Pill x={540} y={520} text="50x" at={8} color="#f08a5d" ink="#fff" /></Over>),
+      },
+    ],
+  },
+  {
+    text: "If you had ant strength, you could lift two cars over your head.",
+    shots: [
+      {
+        cam: cam(0.62),
+        shake: 4,
+        draw: ({ d }) => {
+          const f = useCurrentFrame();
+          const lift = interpolate(f, [4, d * 0.3], [0.85, 1], ease);
+          const hy = GROUND - 2.02 * SCALE * lift;
+          return (
+            <Scene>
+              <FlatSavanna />
+              <g transform={`translate(540 ${hy})`}>
+                <FlatCar color="#e85d5d" shade="#c94848" />
+                <g transform={`translate(0 ${-1.42 * SCALE})`}>
+                  <FlatCar color="#3a86ff" shade="#2f6fd6" />
+                </g>
+              </g>
+              <FlatBro x={540} pose="overhead" />
+            </Scene>
+          );
+        },
+        overlay: () => (<Over><Pill x={540} y={250} text="4,000 KG" at={8} /></Over>),
+      },
+    ],
+  },
+  {
+    text: "Why? Small bodies have more muscle strength compared to their weight. Make an ant your size, and that advantage disappears.",
+    shots: [
+      {
+        cam: flat(1),
+        draw: ({ d }) => {
+          const f = useCurrentFrame();
+          const g = interpolate(f, [10, d * 0.75], [1, 3], ease);
+          const sag = interpolate(g, [2.2, 3], [0, 1], ease);
+          return (
+            <Scene>
+              <MacroBg />
+              <g transform={`translate(560 ${1030 + sag * 30}) scale(${0.6 * g} ${0.6 * g * (1 - sag * 0.15)})`}>
+                <FlatAnt />
+              </g>
+            </Scene>
+          );
+        },
+        overlay: ({ d }) => { const f = useCurrentFrame(); const g = interpolate(f, [10, d * 0.75], [1, 3], ease); return (<Over><Pill x={540} y={490} text={`SIZE x${g.toFixed(1)}`} size={60} color="#ffffff" /><Pill x={300} y={630} text={`STRENGTH x${(g * g).toFixed(0)}`} size={44} color="#4fb3a3" ink="#fff" /><Pill x={790} y={630} text={`WEIGHT x${(g * g * g).toFixed(0)}`} size={44} color="#e85d5d" ink="#fff" /></Over>); },
+      },
+    ],
+  },
+  {
+    text: "But the real winner isn't any of them. A dung beetle can pull over a thousand times its own weight.",
+    shots: [
+      {
+        cam: flat(1),
+        to: flat(1.05),
+        label: "THE REAL WINNER",
+        draw: ({ d }) => {
+          const f = useCurrentFrame();
+          return (
+            <Scene>
+              <MacroBg soil />
+              <g transform={`translate(${660 - interpolate(f, [0, d], [0, 60])} 1090) scale(1.8)`}>
+                <FlatBeetle roll={interpolate(f, [0, d], [0, -0.4])} />
+              </g>
+            </Scene>
+          );
+        },
+        overlay: ({ d }) => (<Over><Pill x={540} y={560} text="1,141x" at={Math.round(d * 0.4)} /></Over>),
+      },
+    ],
+  },
+  {
+    text: "Which one surprised you? Tell me in the comments.",
+    shots: [{ cam: flat(1), draw: ({ d }) => (<Scene><Ranking d={d} /></Scene>) }],
+  },
+];

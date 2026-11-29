@@ -482,3 +482,47 @@ export const ThumbEp03D: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
+
+/** Leo thumbnail E for "The $10,000 Mistake Almost Everyone Makes": happy Leo with cash, the purchase circled in red. */
+export const ThumbEp03E: React.FC = () => (
+  <AbsoluteFill style={{ background: "radial-gradient(circle at 28% 60%, #b8f2e6 0%, #5ec2b7 50%, #2a7f86 100%)" }}>
+    <svg viewBox="0 0 1280 720" width={1280} height={720} style={{ position: "absolute" }}>
+      <g transform="translate(330 420)">
+        {Array.from({ length: 16 }).map((_, i) => <path key={i} d="M 0 0 L -60 -900 L 60 -900 Z" fill="#ffffff" opacity={0.12} transform={`rotate(${i * 22.5})`} />)}
+      </g>
+      {/* happy Leo, big */}
+      <g transform="translate(300 1330) scale(2.5)">
+        <PersonFigure who="leo" expr="happy" pose="present" t={30} />
+      </g>
+      {/* fan of cash in his hand */}
+      <g transform="translate(590 560) scale(1.35)">
+        {[-30, -15, 0, 15, 30].map((r, i) => (
+          <g key={i} transform={`rotate(${r}) translate(0 -70)`}>
+            <rect x={-48} y={-90} width={96} height={170} rx={8} fill="#80b918" stroke={INK} strokeWidth={5} />
+            <circle cx={0} cy={-5} r={26} fill="#a7c957" stroke={INK} strokeWidth={4} />
+            <text x={0} y={9} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={36} fill={INK}>$</text>
+          </g>
+        ))}
+        <rect x={-70} y={-118} width={140} height={34} rx={6} fill="#f2c14e" stroke={INK} strokeWidth={4} />
+        <text x={0} y={-92} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={26} fill={INK}>$10,000</text>
+      </g>
+      {/* what he's about to buy: a shiny new phone and shopping bags */}
+      <g transform="translate(990 470) rotate(6)">
+        <rect x={-70} y={-130} width={140} height={260} rx={22} fill="#1b1b1b" />
+        <rect x={-60} y={-118} width={120} height={236} rx={14} fill="#7b2cbf" />
+        <path d="M -40 -90 L 20 -110 L 40 60 Z" fill="#ffffff" opacity={0.25} />
+        <path d="M 95 -150 l 10 22 l 22 10 l -22 10 l -10 22 l -10 -22 l -22 -10 l 22 -10 Z" fill="#fff" />
+      </g>
+      <g transform="translate(1130 560) rotate(-6)">
+        <path d="M -60 -70 L 60 -70 L 70 90 L -70 90 Z" fill="#e63946" stroke={INK} strokeWidth={6} />
+        <path d="M -28 -70 Q -28 -120 0 -120 Q 28 -120 28 -70" fill="none" stroke={INK} strokeWidth={8} />
+        <text x={0} y={30} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={40} fill="#fff">SALE</text>
+      </g>
+      {/* red circle and arrow: the mistake */}
+      <ellipse cx={1055} cy={500} rx={190} ry={215} fill="none" stroke="#ff2d2d" strokeWidth={14} transform="rotate(-8 1055 500)" />
+      <path d="M 820 190 Q 900 230 900 330" fill="none" stroke="#ff2d2d" strokeWidth={16} strokeLinecap="round" />
+      <path d="M 870 300 L 900 345 L 935 305" fill="none" stroke="#ff2d2d" strokeWidth={16} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+    <div style={{ position: "absolute", right: 36, top: 36, fontFamily: "Inter", fontWeight: 900, fontSize: 84, color: "#fff", background: "#e63946", border: `8px solid ${INK}`, borderRadius: 20, padding: "0 28px", transform: "rotate(-3deg)", boxShadow: `8px 8px 0 ${INK}`, whiteSpace: "nowrap" }}>DON'T DO THIS</div>
+  </AbsoluteFill>
+);

@@ -170,92 +170,94 @@ export const FlatElephant: React.FC<{ x: number; trunkUp?: number }> = ({ x, tru
   );
 };
 
-/** Bodybuilder from clean shapes: front view, arms crossed (one hand gripping the opposite bicep), stringer tank, sunglasses. */
+/** Bodybuilder from clean shapes: front view, arms crossed in an X, stringer tank, sunglasses. One skin tone. */
 export const FlatBro: React.FC<{ x: number }> = ({ x }) => {
   const f = useCurrentFrame();
   const m = SCALE;
   const X = (d: number) => x + d * m;
   const Y = (h: number) => GROUND - h * m;
   const P = (d: number, h: number) => [X(d), Y(h)];
+  const pts = (arr: number[][]) => arr.map(([d, h]) => `${X(d).toFixed(1)} ${Y(h).toFixed(1)}`);
   const br = Math.sin(f / 40) * 1.2;
   const skin = "#c98a62";
-  const skinD = "#a86e4c";
-  const skinL = "#dba27a";
+  const shadow = "#a96f4b"; // the same skin in shadow, used symmetrically
+  const light = "#dca27a";
   const tank = "#2a2d36";
   const tankL = "#3a3e4a";
+  /** Upper arm for side s: delt on top, bicep bulging toward the front/inside, ending at the elbow. */
+  const upperArm = (s: number) => {
+    const [a1, a2, a3, a4, a5, a6, a7, a8] = pts([
+      [s * 0.3, 1.5], [s * 0.42, 1.47], [s * 0.43, 1.3], [s * 0.41, 1.1],
+      [s * 0.3, 1.08], [s * 0.27, 1.2], [s * 0.26, 1.34], [s * 0.25, 1.42],
+    ]);
+    return `M ${a1} C ${a2} ${a2} ${a3} C ${pts([[s * 0.435, 1.2]])[0]} ${a4} ${a4} L ${a5} C ${a6} ${a7} ${a8} Z`;
+  };
   return (
     <g>
       <Shade x={x} w={0.42 * m} />
-      {/* legs: thick quads, knee, calf */}
-      {[-1, 1].map((s) => {
-        const c = s < 0 ? skin : skinD;
-        return (
-          <g key={s}>
-            <path d={tube(P(s * 0.1, 0.92), P(s * 0.13, 0.78), P(s * 0.115, 0.6), P(s * 0.1, 0.48), 0.2 * m, 0.11 * m)} fill={c} />
-            <path d={tube(P(s * 0.1, 0.5), P(s * 0.115, 0.35), P(s * 0.1, 0.2), P(s * 0.095, 0.08), 0.12 * m, 0.075 * m)} fill={c} />
-            <ellipse cx={X(s * 0.125)} cy={Y(0.34)} rx={0.045 * m} ry={0.1 * m} fill={c} />
-            {/* sneakers */}
-            <path d={`M ${X(s * 0.095 - 0.06)} ${Y(0.09)} Q ${X(s * 0.095)} ${Y(0.12)} ${X(s * 0.095 + 0.06)} ${Y(0.09)} L ${X(s * 0.095 + 0.075)} ${Y(0.02)} L ${X(s * 0.095 - 0.075)} ${Y(0.02)} Z`} fill="#f4f4f4" />
-            <rect x={X(s * 0.095 - 0.08)} y={Y(0.025)} width={0.16 * m} height={0.025 * m} rx={3} fill="#c9ccd1" />
-          </g>
-        );
-      })}
+      {/* legs: thick quads, knee, calf, one skin tone */}
+      {[-1, 1].map((s) => (
+        <g key={s}>
+          <path d={tube(P(s * 0.1, 0.92), P(s * 0.13, 0.78), P(s * 0.115, 0.6), P(s * 0.1, 0.48), 0.2 * m, 0.11 * m)} fill={skin} />
+          <path d={tube(P(s * 0.1, 0.5), P(s * 0.115, 0.35), P(s * 0.1, 0.2), P(s * 0.095, 0.08), 0.12 * m, 0.075 * m)} fill={skin} />
+          <ellipse cx={X(s * 0.125)} cy={Y(0.34)} rx={0.045 * m} ry={0.1 * m} fill={skin} />
+          <path d={`M ${X(s * 0.095 - 0.06)} ${Y(0.09)} Q ${X(s * 0.095)} ${Y(0.12)} ${X(s * 0.095 + 0.06)} ${Y(0.09)} L ${X(s * 0.095 + 0.075)} ${Y(0.02)} L ${X(s * 0.095 - 0.075)} ${Y(0.02)} Z`} fill="#f4f4f4" />
+          <rect x={X(s * 0.095 - 0.08)} y={Y(0.025)} width={0.16 * m} height={0.025 * m} rx={3} fill="#c9ccd1" />
+        </g>
+      ))}
       {/* gym shorts: waistband, side slits */}
       <path d={`M ${X(-0.19)} ${Y(1.0)} L ${X(0.19)} ${Y(1.0)} L ${X(0.235)} ${Y(0.7)} L ${X(0.025)} ${Y(0.68)} L ${X(0)} ${Y(0.8)} L ${X(-0.025)} ${Y(0.68)} L ${X(-0.235)} ${Y(0.7)} Z`} fill="#3d4a63" />
       <rect x={X(-0.19)} y={Y(1.0)} width={0.38 * m} height={0.035 * m} fill="#2c364b" />
       {[-1, 1].map((s) => <path key={`sl${s}`} d={`M ${X(s * 0.225)} ${Y(0.7)} L ${X(s * 0.205)} ${Y(0.78)} L ${X(s * 0.215)} ${Y(0.7)} Z`} fill="#2c364b" />)}
-      {/* torso skin: wide lats tapering to a small waist */}
-      <path d={`M ${X(-0.28)} ${Y(1.44) + br} C ${X(-0.3)} ${Y(1.3)} ${X(-0.22)} ${Y(1.12)} ${X(-0.18)} ${Y(0.99)} L ${X(0.18)} ${Y(0.99)} C ${X(0.22)} ${Y(1.12)} ${X(0.3)} ${Y(1.3)} ${X(0.28)} ${Y(1.44) + br} Z`} fill={skin} />
-      {/* traps and a thick neck */}
-      <path d={`M ${X(-0.3)} ${Y(1.43)} Q ${X(-0.14)} ${Y(1.53)} ${X(-0.075)} ${Y(1.62)} L ${X(0.075)} ${Y(1.62)} Q ${X(0.14)} ${Y(1.53)} ${X(0.3)} ${Y(1.43)} Z`} fill={skin} />
-      <rect x={X(-0.07)} y={Y(1.66)} width={0.14 * m} height={0.08 * m} fill={skinD} />
-      {/* stringer tank: thin straps, deep armholes, scoop neck */}
-      <path d={`M ${X(-0.17)} ${Y(0.99)} C ${X(-0.19)} ${Y(1.1)} ${X(-0.2)} ${Y(1.22)} ${X(-0.16)} ${Y(1.3)} C ${X(-0.12)} ${Y(1.38)} ${X(-0.1)} ${Y(1.48)} ${X(-0.085)} ${Y(1.56)} L ${X(-0.06)} ${Y(1.56)} C ${X(-0.06)} ${Y(1.47)} ${X(-0.03)} ${Y(1.42)} ${X(0)} ${Y(1.42)} C ${X(0.03)} ${Y(1.42)} ${X(0.06)} ${Y(1.47)} ${X(0.06)} ${Y(1.56)} L ${X(0.085)} ${Y(1.56)} C ${X(0.1)} ${Y(1.48)} ${X(0.12)} ${Y(1.38)} ${X(0.16)} ${Y(1.3)} C ${X(0.2)} ${Y(1.22)} ${X(0.19)} ${Y(1.1)} ${X(0.17)} ${Y(0.99)} Z`} fill={tank} />
-      <path d={`M ${X(-0.15)} ${Y(1.32)} Q ${X(0)} ${Y(1.25)} ${X(0.15)} ${Y(1.32)}`} fill="none" stroke={tankL} strokeWidth={4} />
-      <path d={`M ${X(-0.05)} ${Y(1.1)} L ${X(0.05)} ${Y(1.1)}`} stroke={tankL} strokeWidth={3} />
-      {/* back forearm (his left): elbow on the right, rising across to tuck under the far bicep */}
-      <path d={tube(P(0.32, 1.12), P(0.18, 1.15), P(-0.05, 1.22), P(-0.33, 1.3), 0.13 * m, 0.1 * m)} fill={skinD} />
-      {/* shoulders and upper arms hanging at the sides, biceps facing forward */}
+      {/* torso skin (only shows at the traps, upper chest and armpits) */}
+      <path d={`M ${X(-0.29)} ${Y(1.46) + br} C ${X(-0.31)} ${Y(1.3)} ${X(-0.23)} ${Y(1.12)} ${X(-0.18)} ${Y(0.99)} L ${X(0.18)} ${Y(0.99)} C ${X(0.23)} ${Y(1.12)} ${X(0.31)} ${Y(1.3)} ${X(0.29)} ${Y(1.46) + br} Z`} fill={skin} />
+      <path d={`M ${X(-0.31)} ${Y(1.45)} Q ${X(-0.14)} ${Y(1.54)} ${X(-0.075)} ${Y(1.62)} L ${X(0.075)} ${Y(1.62)} Q ${X(0.14)} ${Y(1.54)} ${X(0.31)} ${Y(1.45)} Z`} fill={skin} />
+      <rect x={X(-0.07)} y={Y(1.67)} width={0.14 * m} height={0.08 * m} fill={skin} />
+      <path d={`M ${X(-0.07)} ${Y(1.62)} Q ${X(0)} ${Y(1.585)} ${X(0.07)} ${Y(1.62)} Z`} fill={shadow} opacity={0.7} />
+      {/* stringer tank: covers the whole stomach side to side, deep armholes above the waist */}
+      <path d={`M ${X(-0.185)} ${Y(0.99)} C ${X(-0.23)} ${Y(1.12)} ${X(-0.27)} ${Y(1.24)} ${X(-0.255)} ${Y(1.3)} C ${X(-0.2)} ${Y(1.33)} ${X(-0.12)} ${Y(1.42)} ${X(-0.09)} ${Y(1.57)} L ${X(-0.062)} ${Y(1.57)} C ${X(-0.06)} ${Y(1.48)} ${X(-0.03)} ${Y(1.43)} ${X(0)} ${Y(1.43)} C ${X(0.03)} ${Y(1.43)} ${X(0.06)} ${Y(1.48)} ${X(0.062)} ${Y(1.57)} L ${X(0.09)} ${Y(1.57)} C ${X(0.12)} ${Y(1.42)} ${X(0.2)} ${Y(1.33)} ${X(0.255)} ${Y(1.3)} C ${X(0.27)} ${Y(1.24)} ${X(0.23)} ${Y(1.12)} ${X(0.185)} ${Y(0.99)} Z`} fill={tank} />
+      <path d={`M ${X(-0.13)} ${Y(1.36)} Q ${X(0)} ${Y(1.3)} ${X(0.13)} ${Y(1.36)}`} fill="none" stroke={tankL} strokeWidth={4} />
+      <rect x={X(-0.185)} y={Y(1.01)} width={0.37 * m} height={0.025 * m} fill={tankL} />
+      {/* soft shadow the arms cast on the tank */}
+      <ellipse cx={x} cy={Y(1.12)} rx={0.2 * m} ry={0.05 * m} fill="#000" opacity={0.25} filter="url(#fsBlur)" />
+      {/* bottom forearm (his left): from the elbow on the right, rising to tuck under the far bicep */}
+      <path d={tube(P(0.36, 1.1), P(0.2, 1.13), P(-0.05, 1.21), P(-0.3, 1.29), 0.135 * m, 0.095 * m)} fill={skin} />
+      {/* upper arms: delts, biceps, elbows; mirrored, same tone */}
       {[-1, 1].map((s) => (
         <g key={`ua${s}`}>
-          <path d={tube(P(s * 0.3, 1.45), P(s * 0.36, 1.36), P(s * 0.37, 1.22), P(s * 0.33, 1.11), 0.17 * m, 0.13 * m)} fill={s < 0 ? skin : skinD} />
-          <circle cx={X(s * 0.3)} cy={Y(1.44)} r={0.1 * m} fill={s < 0 ? skin : skinD} />
-          <ellipse cx={X(s * 0.3 - 0.025)} cy={Y(1.48)} rx={0.05 * m} ry={0.03 * m} fill={skinL} opacity={s < 0 ? 0.8 : 0.4} />
-          <ellipse cx={X(s * 0.335)} cy={Y(1.27)} rx={0.05 * m} ry={0.075 * m} fill={s < 0 ? skinL : skin} opacity={0.8} />
+          <path d={upperArm(s)} fill={skin} />
+          <circle cx={X(s * 0.335)} cy={Y(1.42)} r={0.1 * m} fill={skin} />
+          <ellipse cx={X(s * 0.33)} cy={Y(1.43)} rx={0.075 * m} ry={0.06 * m} fill={light} opacity={0.6} />
+          <ellipse cx={X(s * 0.325)} cy={Y(1.26)} rx={0.045 * m} ry={0.08 * m} fill={light} opacity={0.45} />
+          <path d={`M ${X(s * 0.265)} ${Y(1.36)} C ${X(s * 0.27)} ${Y(1.26)} ${X(s * 0.28)} ${Y(1.17)} ${X(s * 0.3)} ${Y(1.1)}`} fill="none" stroke={shadow} strokeWidth={5} opacity={0.7} />
+          {/* elbow point */}
+          <path d={`M ${X(s * 0.41)} ${Y(1.13)} C ${X(s * 0.43)} ${Y(1.07)} ${X(s * 0.4)} ${Y(1.03)} ${X(s * 0.36)} ${Y(1.03)} C ${X(s * 0.32)} ${Y(1.03)} ${X(s * 0.3)} ${Y(1.06)} ${X(s * 0.3)} ${Y(1.1)} Z`} fill={skin} />
+          <ellipse cx={X(s * 0.39)} cy={Y(1.06)} rx={0.018 * m} ry={0.013 * m} fill={shadow} opacity={0.8} />
         </g>
       ))}
-      {/* elbows: the bend sticks out a little, outward and down, with a crease on the inside */}
-      {[-1, 1].map((sd) => {
-        const c = sd < 0 ? skin : skinD;
-        return (
-          <g key={`elb${sd}`}>
-            <path d={`M ${X(sd * 0.4)} ${Y(1.17)} C ${X(sd * 0.42)} ${Y(1.11)} ${X(sd * 0.4)} ${Y(1.05)} ${X(sd * 0.36)} ${Y(1.04)} C ${X(sd * 0.31)} ${Y(1.03)} ${X(sd * 0.27)} ${Y(1.06)} ${X(sd * 0.26)} ${Y(1.1)} L ${X(sd * 0.27)} ${Y(1.16)} Z`} fill={c} />
-            <ellipse cx={X(sd * 0.375)} cy={Y(1.065)} rx={0.022 * m} ry={0.016 * m} fill={skinD} opacity={sd < 0 ? 0.5 : 0.8} />
-            <path d={`M ${X(sd * 0.3)} ${Y(1.15)} q ${sd * 0.03 * m} ${0.02 * m} ${sd * 0.06 * m} ${0.005 * m}`} fill="none" stroke={skinD} strokeWidth={3} opacity={0.8} />
-          </g>
-        );
-      })}
-      {/* front forearm (his right): elbow on the left, rising across the chest */}
-      <path d={tube(P(-0.33, 1.1), P(-0.15, 1.12), P(0.08, 1.2), P(0.27, 1.27), 0.14 * m, 0.105 * m)} fill={skin} />
-      <path d={tube(P(-0.3, 1.13), P(-0.12, 1.155), P(0.08, 1.23), P(0.22, 1.29), 0.035 * m, 0.02 * m)} fill={skinL} opacity={0.7} />
-      {/* his right hand gripping the left bicep: palm plus four finger tips */}
-      <ellipse cx={X(0.3)} cy={Y(1.28)} rx={0.055 * m} ry={0.05 * m} fill={skin} />
-      {[0, 1, 2, 3].map((k) => <ellipse key={`fg${k}`} cx={X(0.335 + k * 0.004)} cy={Y(1.325 - k * 0.028)} rx={0.026 * m} ry={0.015 * m} fill={skinL} />)}
-      {[0, 1, 2].map((k) => <path key={`kn${k}`} d={`M ${X(0.318)} ${Y(1.31 - k * 0.028)} l ${0.035 * m} 0`} stroke={skinD} strokeWidth={2} />)}
+      {/* fingertips of the tucked hand peeking out from under the left bicep */}
+      {[0, 1, 2].map((k) => <ellipse key={`tk${k}`} cx={X(-0.425)} cy={Y(1.33 - k * 0.03)} rx={0.016 * m} ry={0.013 * m} fill={skin} />)}
+      <path d={tube(P(-0.34, 1.06), P(-0.16, 1.09), P(0.08, 1.18), P(0.28, 1.25), 0.12 * m, 0.08 * m)} fill="#000" opacity={0.18} filter="url(#fsBlur)" />
+      {/* top forearm (his right): from the elbow on the left, crossing over to grip the right bicep */}
+      <path d={tube(P(-0.36, 1.08), P(-0.18, 1.11), P(0.08, 1.2), P(0.3, 1.28), 0.14 * m, 0.1 * m)} fill={skin} />
+      {/* the gripping hand: back of the hand plus fingers wrapping over the bicep */}
+      <ellipse cx={X(0.33)} cy={Y(1.29)} rx={0.06 * m} ry={0.05 * m} fill={skin} />
+      {[0, 1, 2, 3].map((k) => <rect key={`fg${k}`} x={X(0.37)} y={Y(1.34 - k * 0.026)} width={0.05 * m} height={0.022 * m} rx={0.011 * m} fill={skin} stroke={shadow} strokeWidth={1.5} />)}
+      <ellipse cx={X(0.3)} cy={Y(1.31)} rx={0.025 * m} ry={0.014 * m} fill={light} opacity={0.7} />
       {/* gold chain */}
-      <path d={`M ${X(-0.065)} ${Y(1.6)} Q ${X(0)} ${Y(1.46)} ${X(0.065)} ${Y(1.6)}`} fill="none" stroke="#f2c14e" strokeWidth={5} />
+      <path d={`M ${X(-0.065)} ${Y(1.61)} Q ${X(0)} ${Y(1.47)} ${X(0.065)} ${Y(1.61)}`} fill="none" stroke="#f2c14e" strokeWidth={5} />
       {/* head: square jaw, stubble, ears, fade haircut, wraparound shades */}
-      {[-1, 1].map((s) => <ellipse key={`ear${s}`} cx={X(s * 0.1)} cy={Y(1.79)} rx={0.022 * m} ry={0.035 * m} fill={skinD} />)}
-      <path d={`M ${X(-0.095)} ${Y(1.92)} L ${X(0.095)} ${Y(1.92)} L ${X(0.1)} ${Y(1.75)} Q ${X(0.09)} ${Y(1.67)} ${X(0.04)} ${Y(1.65)} L ${X(-0.04)} ${Y(1.65)} Q ${X(-0.09)} ${Y(1.67)} ${X(-0.1)} ${Y(1.75)} Z`} fill={skin} />
-      <path d={`M ${X(-0.1)} ${Y(1.74)} Q ${X(-0.09)} ${Y(1.67)} ${X(-0.04)} ${Y(1.65)} L ${X(0.04)} ${Y(1.65)} Q ${X(0.09)} ${Y(1.67)} ${X(0.1)} ${Y(1.74)} Q ${X(0)} ${Y(1.7)} ${X(-0.1)} ${Y(1.74)} Z`} fill="#6b4a3a" opacity={0.35} />
-      <path d={`M ${X(-0.1)} ${Y(1.86)} Q ${X(-0.1)} ${Y(1.97)} ${X(0)} ${Y(1.975)} Q ${X(0.1)} ${Y(1.97)} ${X(0.1)} ${Y(1.86)} Q ${X(0.06)} ${Y(1.91)} ${X(0)} ${Y(1.9)} Q ${X(-0.06)} ${Y(1.91)} ${X(-0.1)} ${Y(1.86)} Z`} fill="#2b1d16" />
-      <path d={`M ${X(-0.1)} ${Y(1.86)} L ${X(-0.1)} ${Y(1.8)} M ${X(0.1)} ${Y(1.86)} L ${X(0.1)} ${Y(1.8)}`} stroke="#5a4033" strokeWidth={5} opacity={0.6} />
-      <path d={`M ${X(-0.105)} ${Y(1.835)} L ${X(0.105)} ${Y(1.835)} L ${X(0.1)} ${Y(1.79)} Q ${X(0.05)} ${Y(1.775)} ${X(0.012)} ${Y(1.8)} L ${X(-0.012)} ${Y(1.8)} Q ${X(-0.05)} ${Y(1.775)} ${X(-0.1)} ${Y(1.79)} Z`} fill="#111318" />
-      <path d={`M ${X(-0.085)} ${Y(1.825)} l ${0.05 * m} 0 l ${-0.012 * m} ${0.025 * m} Z M ${X(0.025)} ${Y(1.825)} l ${0.05 * m} 0 l ${-0.012 * m} ${0.025 * m} Z`} fill="#f08a5d" opacity={0.55} />
-      <path d={`M ${X(-0.025)} ${Y(1.705)} L ${X(0.025)} ${Y(1.705)}`} stroke="#6b3d26" strokeWidth={4} strokeLinecap="round" />
-      {/* warm rim light on the sun side */}
-      <path d={`M ${X(0.42)} ${Y(1.36)} Q ${X(0.43)} ${Y(1.24)} ${X(0.37)} ${Y(1.12)}`} fill="none" stroke="#ffd9a0" strokeWidth={4} opacity={0.8} />
-      <path d={`M ${X(0.1)} ${Y(1.9)} Q ${X(0.11)} ${Y(1.8)} ${X(0.1)} ${Y(1.74)}`} fill="none" stroke="#ffd9a0" strokeWidth={3} opacity={0.8} />
+      {[-1, 1].map((s) => <ellipse key={`ear${s}`} cx={X(s * 0.1)} cy={Y(1.8)} rx={0.022 * m} ry={0.035 * m} fill={skin} />)}
+      <path d={`M ${X(-0.095)} ${Y(1.93)} L ${X(0.095)} ${Y(1.93)} L ${X(0.1)} ${Y(1.76)} Q ${X(0.09)} ${Y(1.68)} ${X(0.04)} ${Y(1.66)} L ${X(-0.04)} ${Y(1.66)} Q ${X(-0.09)} ${Y(1.68)} ${X(-0.1)} ${Y(1.76)} Z`} fill={skin} />
+      <path d={`M ${X(-0.1)} ${Y(1.75)} Q ${X(-0.09)} ${Y(1.68)} ${X(-0.04)} ${Y(1.66)} L ${X(0.04)} ${Y(1.66)} Q ${X(0.09)} ${Y(1.68)} ${X(0.1)} ${Y(1.75)} Q ${X(0)} ${Y(1.71)} ${X(-0.1)} ${Y(1.75)} Z`} fill="#6b4a3a" opacity={0.3} />
+      <path d={`M ${X(-0.1)} ${Y(1.87)} Q ${X(-0.1)} ${Y(1.98)} ${X(0)} ${Y(1.985)} Q ${X(0.1)} ${Y(1.98)} ${X(0.1)} ${Y(1.87)} Q ${X(0.06)} ${Y(1.92)} ${X(0)} ${Y(1.91)} Q ${X(-0.06)} ${Y(1.92)} ${X(-0.1)} ${Y(1.87)} Z`} fill="#2b1d16" />
+      <path d={`M ${X(-0.1)} ${Y(1.87)} L ${X(-0.1)} ${Y(1.81)} M ${X(0.1)} ${Y(1.87)} L ${X(0.1)} ${Y(1.81)}`} stroke="#5a4033" strokeWidth={5} opacity={0.6} />
+      <path d={`M ${X(-0.105)} ${Y(1.845)} L ${X(0.105)} ${Y(1.845)} L ${X(0.1)} ${Y(1.8)} Q ${X(0.05)} ${Y(1.785)} ${X(0.012)} ${Y(1.81)} L ${X(-0.012)} ${Y(1.81)} Q ${X(-0.05)} ${Y(1.785)} ${X(-0.1)} ${Y(1.8)} Z`} fill="#111318" />
+      <path d={`M ${X(-0.085)} ${Y(1.835)} l ${0.05 * m} 0 l ${-0.012 * m} ${0.025 * m} Z M ${X(0.025)} ${Y(1.835)} l ${0.05 * m} 0 l ${-0.012 * m} ${0.025 * m} Z`} fill="#f08a5d" opacity={0.55} />
+      <path d={`M ${X(-0.025)} ${Y(1.715)} L ${X(0.025)} ${Y(1.715)}`} stroke="#6b3d26" strokeWidth={4} strokeLinecap="round" />
+      {/* warm rim light from the sun on his right side */}
+      <path d={`M ${X(0.435)} ${Y(1.42)} Q ${X(0.445)} ${Y(1.25)} ${X(0.42)} ${Y(1.12)}`} fill="none" stroke="#ffd9a0" strokeWidth={4} opacity={0.8} />
+      <path d={`M ${X(0.1)} ${Y(1.91)} Q ${X(0.11)} ${Y(1.81)} ${X(0.1)} ${Y(1.75)}`} fill="none" stroke="#ffd9a0" strokeWidth={3} opacity={0.8} />
     </g>
   );
 };

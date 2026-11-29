@@ -6,7 +6,7 @@
 import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Line } from "./engine";
-import { FlatAnt, FlatBro, FlatDefs, FlatElephant, FlatLens, FlatMark, FlatSavanna, GROUND, SCALE, Shade } from "./flatstyle";
+import { FlatAnt, FlatBro, FlatDefs, FlatElephant, FlatLens, FlatMark, FlatSavanna, FlatStone, GROUND, SCALE, Shade } from "./flatstyle";
 
 const ease = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const Z = 1080 / 1920; // engine zoom that maps 1 screen px to 1 world px in a vertical Short
@@ -178,6 +178,19 @@ const Scene: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   </>
 );
 
+/** The three contenders in a row: elephant, gym bro, and the ant on its stone with the lens above it. */
+export const LineUp: React.FC = () => (
+  <>
+    <FlatElephant x={270} />
+    <FlatBro x={755} />
+    <FlatStone x={935} />
+    <FlatMark x={30} h={3.3} label="3.3 m" />
+    <FlatMark x={848} h={1.8} label="1.8 m" side={-1} />
+    <FlatLens cx={915} cy={915} targetX={940} targetY={GROUND - 0.32 * SCALE - 2} s={0.48} />
+    <rect x={855} y={762} width={120} height={44} rx={22} fill="#ffffff" />
+    <text x={915} y={794} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={28} fill="#3d2c5c">~1 cm</text>
+  </>
+);
 const EX = 420; // elephant chest x
 const BX = 880; // gym bro x
 
@@ -192,11 +205,7 @@ export const STRENGTH_FLAT: Line[] = [
         draw: () => (
           <Scene>
             <FlatSavanna />
-            <FlatElephant x={EX} />
-            <FlatBro x={BX} />
-            <FlatMark x={60} h={3.3} label="3.3 m" />
-            <FlatMark x={1040} h={1.8} label="1.8 m" side={-1} />
-            <g transform="translate(260 1290) scale(0.62) translate(-260 -1290)"><FlatLens cx={260} cy={1290} targetX={700} /></g>
+            <LineUp />
           </Scene>
         ),
       },

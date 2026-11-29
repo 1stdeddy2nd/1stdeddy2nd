@@ -324,14 +324,14 @@ export const FlatAnt: React.FC = () => {
 };
 
 /** Magnifier: lens circle with a leafy bokeh background, pointing at the true-size ant on the ground. */
-export const FlatLens: React.FC<{ cx: number; cy: number; targetX: number }> = ({ cx, cy, targetX }) => {
+export const FlatLens: React.FC<{ cx: number; cy: number; targetX: number; targetY?: number; s?: number }> = ({ cx, cy, targetX, targetY = GROUND + 2, s = 1 }) => {
   const f = useCurrentFrame();
   return (
     <g>
-      <circle cx={targetX} cy={GROUND + 2} r={3} fill="#2e140c" />
-      <circle cx={targetX} cy={GROUND + 2} r={20 + Math.sin(f / 8) * 2} fill="none" stroke="#fff" strokeWidth={4} />
-      <path d={`M ${targetX - 14} ${GROUND + 16} L ${cx + 150} ${cy - 160}`} stroke="#fff" strokeWidth={4} strokeLinecap="round" />
-      <g transform={`translate(${cx} ${cy})`}>
+      <circle cx={targetX} cy={targetY} r={3} fill="#2e140c" />
+      <circle cx={targetX} cy={targetY} r={18 + Math.sin(f / 8) * 2} fill="none" stroke="#fff" strokeWidth={4} />
+      <path d={`M ${targetX} ${targetY - 20} L ${cx + (targetX - cx) * 0.25} ${cy + 222 * s}`} stroke="#fff" strokeWidth={4} strokeLinecap="round" />
+      <g transform={`translate(${cx} ${cy}) scale(${s})`}>
         <circle r={232} fill="#000" opacity={0.25} filter="url(#fsBlur)" />
         <g clipPath="url(#fsLensClip)">
           <rect x={-230} y={-230} width={460} height={460} fill="url(#fsLens)" />
@@ -373,3 +373,16 @@ export const FlatStyleTest: React.FC = () => (
     <text x={540} y={450} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={112} fill="#ffd36e">STRONGEST?</text>
   </svg>
 );
+
+/** A flat boulder for the ant to stand on (x = centre, about 0.56 m wide, 0.32 m tall). */
+export const FlatStone: React.FC<{ x: number }> = ({ x }) => {
+  const m = SCALE;
+  return (
+    <g>
+      <Shade x={x} w={0.32 * m} />
+      <path d={`M ${x - 0.28 * m} ${GROUND + 2} C ${x - 0.3 * m} ${GROUND - 0.2 * m} ${x - 0.12 * m} ${GROUND - 0.33 * m} ${x + 0.02 * m} ${GROUND - 0.32 * m} C ${x + 0.2 * m} ${GROUND - 0.31 * m} ${x + 0.3 * m} ${GROUND - 0.18 * m} ${x + 0.28 * m} ${GROUND + 2} Z`} fill="#8b7f86" />
+      <path d={`M ${x - 0.02 * m} ${GROUND - 0.3 * m} C ${x + 0.18 * m} ${GROUND - 0.29 * m} ${x + 0.28 * m} ${GROUND - 0.17 * m} ${x + 0.28 * m} ${GROUND + 2} L ${x + 0.12 * m} ${GROUND + 2} C ${x + 0.14 * m} ${GROUND - 0.12 * m} ${x + 0.08 * m} ${GROUND - 0.24 * m} ${x - 0.02 * m} ${GROUND - 0.3 * m} Z`} fill="#6f646b" />
+      <path d={`M ${x - 0.16 * m} ${GROUND - 0.24 * m} Q ${x - 0.05 * m} ${GROUND - 0.31 * m} ${x + 0.06 * m} ${GROUND - 0.29 * m}`} fill="none" stroke="#ffd9a0" strokeWidth={5} opacity={0.7} strokeLinecap="round" />
+    </g>
+  );
+};

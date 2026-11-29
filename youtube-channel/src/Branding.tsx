@@ -9,7 +9,8 @@ import { Basket, Cup, Ocean, Raft, Store } from "./shorts/worlds";
 import { Actor } from "./shorts/kit";
 import { BigTag, Bill, SplitScreen } from "./shorts/pack2";
 import { Ant, Arena, Elephant } from "./shorts/absurd";
-import { FlatBro, FlatDefs, FlatElephant, FlatLens, FlatSavanna } from "./shorts/flatstyle";
+import { FlatDefs, FlatSavanna } from "./shorts/flatstyle";
+import { LineUp } from "./shorts/strength2";
 import { FIRST, fireSet } from "./long/ep04";
 import { SOS } from "./long/island";
 
@@ -428,9 +429,7 @@ export const ThumbG1: React.FC = () => (
       <FlatDefs />
       <g transform="translate(0 170)">
         <FlatSavanna />
-        <FlatElephant x={420} />
-        <FlatBro x={880} />
-        <g transform="translate(250 1330) scale(0.7) translate(-250 -1330)"><FlatLens cx={250} cy={1330} targetX={700} /></g>
+        <LineUp />
       </g>
     </svg>
     <VText l1="ANT vs ELEPHANT vs GYM BRO" l1Size={58} l2="WHO'S STRONGEST?" tag="FOR ITS SIZE" />

@@ -182,6 +182,7 @@ const Scene: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <>
     <FlatDefs />
     <defs>
+      <filter id="fsSilAll" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.03  0 0 0 0 0.02  0 0 0 0 0.03  0 0 0 1 0" /></filter>
       <clipPath id="fsBallShade">
         <rect x={-200} y={0} width={400} height={200} />
       </clipPath>
@@ -222,6 +223,86 @@ const Mystery: React.FC = () => {
     </g>
   );
 };
+/** Final-boss warning: red alarm, hazard stripes, and a silhouette with glowing eyes rising from the dark. */
+const BossWarning: React.FC<{ d: number }> = ({ d }) => {
+  const f = useCurrentFrame();
+  const flash = 0.5 + 0.5 * Math.sin(f / 4);
+  const rise = interpolate(f, [0, d * 0.8], [260, 0], ease);
+  const stripes = (y: number, dir: number) => (
+    <g>
+      <rect x={-200} y={y} width={1500} height={90} fill="#ffd36e" />
+      {Array.from({ length: 24 }).map((_, i) => {
+        const x = ((i * 90 + f * 6 * dir) % 1800) - 300;
+        return <path key={i} d={`M ${x} ${y} l 45 0 l -60 90 l -45 0 Z`} fill="#14101f" />;
+      })}
+    </g>
+  );
+  return (
+    <g>
+      <rect x={-600} y={-600} width={2300} height={3600} fill="#1a0608" />
+      <rect x={-600} y={-600} width={2300} height={3600} fill="#b3121c" opacity={0.25 + 0.25 * flash} />
+      {/* rising silhouette with red eyes */}
+      <g transform={`translate(640 ${1150 + rise}) scale(1.45)`}>
+        <g filter="url(#fsSilAll)"><FlatBeetle roll={0} /></g>
+        <circle cx={115} cy={-60} r={11} fill="#ff2b2b" opacity={0.6 + 0.4 * flash} />
+        <circle cx={140} cy={-52} r={11} fill="#ff2b2b" opacity={0.6 + 0.4 * flash} />
+        <circle cx={127} cy={-56} r={36} fill="#ff2b2b" opacity={0.18 * flash} />
+      </g>
+      {stripes(420, 1)}
+      {stripes(1460, -1)}
+      <text x={540} y={700} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={118} fill="#ff3b3b" opacity={0.55 + 0.45 * flash} stroke="#14101f" strokeWidth={10} paintOrder="stroke">⚠ WARNING ⚠</text>
+      <text x={540} y={790} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={50} fill="#fff">A NEW CHALLENGER APPROACHES</text>
+    </g>
+  );
+};
+
+/** Final-boss reveal: spinning sun rays, embers, the beetle front and centre. */
+const BossReveal: React.FC<{ d: number }> = ({ d }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const pop = spring({ frame: f, fps, config: { damping: 9, mass: 0.8 } });
+  return (
+    <g>
+      <rect x={-600} y={-600} width={2300} height={3600} fill="#5c1a12" />
+      <g transform={`translate(540 980) rotate(${f * 0.6})`}>
+        {Array.from({ length: 18 }).map((_, i) => (
+          <path key={i} d="M 0 0 L -120 -1600 L 120 -1600 Z" fill={i % 2 ? "#ff8a3d" : "#ffd36e"} opacity={0.35} transform={`rotate(${i * 20})`} />
+        ))}
+      </g>
+      <circle cx={540} cy={980} r={420} fill="#ffd36e" opacity={0.25} filter="url(#fsBlur)" />
+      {/* embers drifting up */}
+      {Array.from({ length: 22 }).map((_, i) => {
+        const p = ((f * 0.9 + i * 37) % 160) / 160;
+        return <circle key={i} cx={(i * 131) % 1080 + Math.sin(f / 20 + i) * 20} cy={1500 - p * 1300} r={4 + (i % 3) * 3} fill={i % 2 ? "#ffd36e" : "#ff8a3d"} opacity={1 - p} />;
+      })}
+      <path d="M -200 1120 Q 540 1080 1300 1120 L 1300 3000 L -200 3000 Z" fill="#3a140c" />
+      <g transform={`translate(625 1110) scale(${1.45 * pop})`}>
+        <FlatBeetle roll={interpolate(f, [0, d], [0, -0.3])} />
+        <circle cx={115} cy={-60} r={8} fill="#ff2b2b" opacity={interpolate(f, [0, 20], [1, 0], ease)} />
+        <circle cx={140} cy={-52} r={8} fill="#ff2b2b" opacity={interpolate(f, [0, 20], [1, 0], ease)} />
+      </g>
+      {/* impact flash on the reveal */}
+      <rect x={-600} y={-600} width={2300} height={3600} fill="#fff" opacity={interpolate(f, [0, 8], [0.85, 0], ease)} />
+    </g>
+  );
+};
+
+/** Game-style boss health bar (screen space). */
+const BossBar: React.FC<{ d: number }> = ({ d }) => {
+  const f = useCurrentFrame();
+  const p = interpolate(f, [6, d * 0.5], [0, 1], ease);
+  return (
+    <g>
+      <text x={90} y={300} fontFamily="Inter" fontWeight={900} fontSize={52} fill="#fff" stroke="#14101f" strokeWidth={8} paintOrder="stroke">DUNG BEETLE</text>
+      <rect x={760} y={258} width={230} height={54} rx={12} fill="#b3121c" />
+      <text x={875} y={297} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={34} fill="#fff">FINAL BOSS</text>
+      <rect x={90} y={330} width={900} height={46} rx={10} fill="#14101f" />
+      <rect x={98} y={338} width={884 * p} height={30} rx={6} fill="#e23b2e" />
+      <rect x={98} y={338} width={884 * p} height={10} rx={5} fill="#ff8a7a" opacity={0.7} />
+    </g>
+  );
+};
+
 const EX = 420; // elephant chest x
 const BX = 880; // gym bro x
 
@@ -394,22 +475,14 @@ export const STRENGTH_FLAT: Line[] = [
   {
     text: "But the real winner isn't any of them. A dung beetle can pull over a thousand times its own weight.",
     shots: [
+      { w: 0.85, cam: flat(1), to: flat(1.08), shake: 7, sfx: { file: "alarm.wav", vol: 0.18 }, draw: ({ d }) => (<Scene><BossWarning d={d} /></Scene>) },
       {
-        cam: flat(1),
-        to: flat(1.05),
-        label: "THE REAL WINNER",
-        draw: ({ d }) => {
-          const f = useCurrentFrame();
-          return (
-            <Scene>
-              <MacroBg soil />
-              <g transform={`translate(${660 - interpolate(f, [0, d], [0, 60])} 1090) scale(1.8)`}>
-                <FlatBeetle roll={interpolate(f, [0, d], [0, -0.4])} />
-              </g>
-            </Scene>
-          );
-        },
-        overlay: ({ d }) => (<Over><Pill x={540} y={560} text="1,141x" at={Math.round(d * 0.4)} /></Over>),
+        cam: flat(1.15),
+        to: flat(1.0),
+        shake: 3,
+        sfx: { file: "boom.wav", vol: 0.45 },
+        draw: ({ d }) => (<Scene><BossReveal d={d} /></Scene>),
+        overlay: ({ d }) => (<Over><BossBar d={d} /><Pill x={540} y={510} text="1,141x" at={Math.round(d * 0.35)} size={110} /></Over>),
       },
     ],
   },

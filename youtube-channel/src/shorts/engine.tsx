@@ -14,7 +14,7 @@ const TAIL = 0.2;
 
 export type ShotCtx = { d: number };
 /** overlay: drawn in screen space on top of the camera view (e.g. a bank-balance HUD). */
-export type Shot = { w?: number; cam: Cam; to?: Cam; label?: string; shake?: number; bg?: string; draw: React.FC<ShotCtx>; overlay?: React.FC<ShotCtx> };
+export type Shot = { w?: number; cam: Cam; to?: Cam; label?: string; shake?: number; bg?: string; draw: React.FC<ShotCtx>; overlay?: React.FC<ShotCtx>; /** extra sound effect (file in public/audio/sfx) played when the shot starts */ sfx?: { file: string; vol?: number; at?: number } };
 export type Line = { text: string; shots: Shot[] };
 export type VoiceWord = { word: string; start: number; end: number; line: number };
 export type VoiceData = { words: VoiceWord[]; duration?: number };
@@ -106,6 +106,11 @@ export const ShortVideo: React.FC<{ def: ShortDef }> = ({ def }) => {
           {i > 0 && (
             <Sequence from={Math.max(0, r.from - 8)} durationInFrames={30} name="whoosh">
               <Audio src={staticFile("audio/sfx/whoosh.wav")} volume={WHOOSH_VOL} />
+            </Sequence>
+          )}
+          {lines[r.line].shots[r.shot].sfx && (
+            <Sequence from={r.from + (lines[r.line].shots[r.shot].sfx!.at ?? 0)} durationInFrames={120} name="sfx">
+              <Audio src={staticFile(`audio/sfx/${lines[r.line].shots[r.shot].sfx!.file}`)} volume={lines[r.line].shots[r.shot].sfx!.vol ?? 0.3} />
             </Sequence>
           )}
           {lines[r.line].shots[r.shot].label && (

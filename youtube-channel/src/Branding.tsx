@@ -30,21 +30,21 @@ export const ProfilePic: React.FC = () => (
   </AbsoluteFill>
 );
 
-/** 2560x1440 banner. Important content stays inside the 1546x423 center "safe area". */
+/** 2560x1440 banner. Everything important sits inside the 1546x423 centre strip that phones show. */
 export const Banner: React.FC = () => (
   <AbsoluteFill style={{ background: `linear-gradient(120deg, ${NAVY} 0%, #0d1124 100%)` }}>
     <svg viewBox="0 0 2560 1440" width={2560} height={1440} style={{ position: "absolute" }}>
       {Array.from({ length: 60 }).map((_, i) => (
         <circle key={i} cx={(i * 211) % 2560} cy={(i * 131) % 1440} r={3 + (i % 3)} fill="#fff" opacity={0.18} />
       ))}
-      <g transform="translate(760 905) scale(0.95)">
+      <g transform="translate(700 935) scale(0.68)">
         <PersonFigure who="leo" expr="happy" pose="wave" t={30} />
       </g>
     </svg>
-    <div style={{ position: "absolute", left: 900, top: 560, fontFamily: "Inter", fontWeight: 900, fontSize: 150, color: "#fff", lineHeight: 1, textShadow: `8px 8px 0 ${INK}` }}>
+    <div style={{ position: "absolute", left: 860, top: 575, fontFamily: "Inter", fontWeight: 900, fontSize: 124, color: "#fff", lineHeight: 1, textShadow: `7px 7px 0 ${INK}`, whiteSpace: "nowrap" }}>
       NOBODY <span style={{ color: GOLD }}>TOLD ME</span>
     </div>
-    <div style={{ position: "absolute", left: 905, top: 735, fontFamily: "Inter", fontWeight: 700, fontSize: 52, color: "#c9cfee" }}>Life lessons school forgot to teach</div>
+    <div style={{ position: "absolute", left: 866, top: 730, fontFamily: "Inter", fontWeight: 700, fontSize: 46, color: "#c9cfee", whiteSpace: "nowrap" }}>Life lessons school forgot to teach</div>
   </AbsoluteFill>
 );
 

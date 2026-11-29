@@ -150,6 +150,126 @@ const FlatBeetle: React.FC<{ roll: number }> = ({ roll }) => {
   );
 };
 
+/** Side-view dung beetle walking right, optionally with the bull-like horns of a male Onthophagus taurus. */
+const SideBeetle: React.FC<{ horns?: boolean; push?: number }> = ({ horns, push = 0 }) => {
+  const f = useCurrentFrame();
+  const st = Math.sin(f / 3 + push) * 7;
+  return (
+    <g>
+      <g stroke="#14161c" strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" fill="none">
+        {[-60, 10, 80].map((lx, i) => (
+          <g key={i}>
+            <path d={`M ${lx} -60 L ${lx - 30 + (i % 2 ? st : -st)} -25 L ${lx - 50 + (i % 2 ? st : -st)} 0`} />
+            <path d={`M ${lx + 10} -60 L ${lx + 40 - (i % 2 ? st : -st)} -25 L ${lx + 55 - (i % 2 ? st : -st)} 0`} opacity={0.7} />
+          </g>
+        ))}
+      </g>
+      <ellipse cx={0} cy={-85} rx={108} ry={62} fill="#1d2a2a" />
+      <ellipse cx={-20} cy={-118} rx={60} ry={16} fill="#4fb3a3" opacity={0.5} />
+      <path d="M -10 -145 L -10 -25" stroke="#2f4544" strokeWidth={5} />
+      <ellipse cx={112} cy={-70} rx={45} ry={34} fill="#16201f" />
+      {horns && (
+        <g fill="none" stroke="#16201f" strokeWidth={12} strokeLinecap="round">
+          <path d="M 120 -95 Q 120 -150 60 -170" />
+          <path d="M 100 -95 Q 95 -140 40 -150" opacity={0.75} />
+        </g>
+      )}
+      <circle cx={132} cy={-78} r={6} fill="#4fb3a3" />
+    </g>
+  );
+};
+
+/** The gym bro hauling a rope tied to a line of 15 elephants (91 t), receding into the distance. */
+const FifteenElephants: React.FC<{ d: number }> = ({ d }) => {
+  const f = useCurrentFrame();
+  const n = Math.round(interpolate(f, [0, d * 0.7], [1, 15], ease));
+  // a line of elephants stretching back toward the horizon, each one smaller
+  const row = Array.from({ length: 15 }).map((_, i) => ({ i, sc: 0.36 * Math.pow(0.9, i), x: 520 - i * 48, y: GROUND - i * 26 }));
+  const handY = GROUND - 0.84 * SCALE;
+  const tip = (r: { sc: number; x: number; y: number }) => [r.x + 1.1 * SCALE * r.sc, r.y - 0.4 * SCALE * r.sc];
+  const last = row[n - 1];
+  return (
+    <g>
+      {/* rope along the whole line, then to his hands */}
+      <path d={`M ${tip(last)[0]} ${tip(last)[1]} L ${tip(row[0])[0]} ${tip(row[0])[1]}`} stroke="#f1e3c6" strokeWidth={6} strokeLinecap="round" />
+      {row.slice(0, n).reverse().map(({ sc, x, y, i }) => (
+        <g key={i} transform={`translate(${x} ${y}) scale(${sc}) translate(0 ${-GROUND})`}>
+          <FlatElephant x={0} />
+        </g>
+      ))}
+      <path d={`M ${tip(row[0])[0]} ${tip(row[0])[1]} Q 760 ${handY + 40} 860 ${handY}`} fill="none" stroke="#f1e3c6" strokeWidth={10} strokeLinecap="round" />
+      <g transform={`translate(${Math.sin(f / 3) * 2} 0)`}>
+        <FlatBro x={900} pose="lift" lift={1} barH={0.84} strain={1} />
+      </g>
+      {[0, 1, 2].map((k) => { const p = ((f * 1.3 + k * 14) % 42) / 42; return <circle key={k} cx={900 + (k - 1) * 40} cy={GROUND - 6 - p * 40} r={10 + p * 14} fill="#e7b07a" opacity={0.5 * (1 - p)} />; })}
+    </g>
+  );
+};
+
+/** Underground cross-section: two horned males shoving inside a tunnel; a female waits behind. */
+const TunnelFight: React.FC<{ d: number }> = ({ d }) => {
+  const f = useCurrentFrame();
+  const shove = Math.sin(f / 6) * 14 + interpolate(f, [d * 0.5, d], [0, 60], ease);
+  return (
+    <g>
+      <rect x={-600} y={-600} width={2300} height={3600} fill="#5c3d28" />
+      <rect x={-600} y={-600} width={2300} height={1050} fill="#87b0d6" />
+      <rect x={-600} y={440} width={2300} height={40} fill="#5fa04e" />
+      {Array.from({ length: 40 }).map((_, i) => <ellipse key={i} cx={(i * 173) % 1150} cy={520 + ((i * 97) % 1300)} rx={10 + (i % 4) * 5} ry={6 + (i % 3) * 3} fill="#4a3020" />)}
+      {/* the tunnel */}
+      <path d="M 540 480 C 540 640 520 760 500 840 L 480 860 C 300 880 160 900 -100 900 L -100 1120 C 160 1110 320 1100 560 1080 C 720 1070 900 1075 1200 1070 L 1200 860 C 900 860 720 850 620 840 L 600 820 C 610 760 620 640 620 480 Z" fill="#2e1d12" />
+      <g transform={`translate(${430 - shove * 0.3} 1080) scale(1.25)`}>
+        <SideBeetle horns />
+      </g>
+      <g transform={`translate(${770 - shove * 0.3} 1080) scale(-1.25 1.25)`}>
+        <SideBeetle horns push={2} />
+      </g>
+      {[0, 1, 2].map((k) => { const p = ((f * 1.5 + k * 12) % 36) / 36; return <circle key={k} cx={600 + (k - 1) * 30} cy={1000 - p * 60} r={8 + p * 10} fill="#8a6447" opacity={1 - p} />; })}
+      <g transform="translate(1000 1080) scale(-0.8 0.8)" opacity={0.95}>
+        <SideBeetle />
+      </g>
+      <path d="M 1000 880 c -20 -30 -60 -10 -40 20 l 40 40 l 40 -40 c 20 -30 -20 -50 -40 -20 Z" fill="#e85d5d" />
+    </g>
+  );
+};
+
+/** Night savanna under the Milky Way; the beetle stands on its ball, then rolls it in a dead-straight line. */
+const MilkyWay: React.FC<{ d: number }> = ({ d }) => {
+  const f = useCurrentFrame();
+  const roll = interpolate(f, [d * 0.35, d], [0, 1], ease);
+  return (
+    <g>
+      <defs>
+        <linearGradient id="fsNight" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#0b0e2a" />
+          <stop offset="1" stopColor="#2b2350" />
+        </linearGradient>
+      </defs>
+      <rect x={-600} y={-600} width={2300} height={3600} fill="url(#fsNight)" />
+      {/* the Milky Way: a soft diagonal band of light and dense stars */}
+      <g transform="rotate(-28 540 600)">
+        <ellipse cx={540} cy={600} rx={1100} ry={130} fill="#c9c2ff" opacity={0.18} filter="url(#fsBlur)" />
+        <ellipse cx={540} cy={600} rx={900} ry={60} fill="#f3e9ff" opacity={0.18} filter="url(#fsBlur)" />
+        {Array.from({ length: 140 }).map((_, i) => <circle key={i} cx={-400 + ((i * 97) % 1900)} cy={600 + (((i * 53) % 240) - 120) * Math.abs(Math.sin(i))} r={1.5 + (i % 3)} fill="#fff" opacity={0.4 + 0.5 * Math.abs(Math.sin(f / 15 + i))} />)}
+      </g>
+      {Array.from({ length: 40 }).map((_, i) => <circle key={`s${i}`} cx={(i * 211) % 1080} cy={(i * 131) % 1000} r={2} fill="#fff" opacity={0.5} />)}
+      <path d="M -200 1120 Q 540 1090 1300 1120 L 1300 3000 L -200 3000 Z" fill="#3a2a2a" />
+      {/* the straight track behind the ball */}
+      <path d={`M 120 1125 L ${200 + roll * 520} 1125`} stroke="#ffd36e" strokeWidth={6} strokeDasharray="14 14" opacity={0.8} />
+      <g transform={`translate(${200 + roll * 520} 1125)`}>
+        <g transform={`translate(0 -130) rotate(${roll * 300})`}>
+          <circle r={130} fill="#6a4a33" />
+          {Array.from({ length: 8 }).map((_, i) => <circle key={i} cx={Math.cos(i) * 70} cy={Math.sin(i) * 70} r={10} fill="#4e3524" />)}
+        </g>
+        {/* standing on top of the ball to look at the sky, before it rolls */}
+        <g transform={`translate(${roll > 0 ? 160 : 0} ${roll > 0 ? 0 : -255}) scale(${roll > 0 ? -0.75 : 0.75} 0.75)`}>
+          <SideBeetle />
+        </g>
+      </g>
+    </g>
+  );
+};
+
 /** Final ranking on the dusk sky. */
 const Ranking: React.FC<{ d: number }> = ({ d }) => {
   const f = useCurrentFrame();
@@ -484,6 +604,20 @@ export const STRENGTH_FLAT: Line[] = [
         draw: ({ d }) => (<Scene><BossReveal d={d} /></Scene>),
         overlay: ({ d }) => (<Over><BossBar d={d} /><Pill x={540} y={510} text="1,141x" at={Math.round(d * 0.35)} size={110} /></Over>),
       },
+    ],
+  },
+  {
+    text: "That's like you pulling about fifteen elephants.",
+    shots: [{ cam: cam(1.0), to: cam(1.04), draw: ({ d }) => (<Scene><FlatSavanna /><FifteenElephants d={d} /></Scene>), overlay: ({ d }) => (<Over><Pill x={540} y={360} text="91 TONNES" at={4} /><Pill x={540} y={500} text={`= 15 ELEPHANTS`} at={Math.round(d * 0.5)} size={60} color="#ffffff" /></Over>) }],
+  },
+  {
+    text: "Why so strong? Male dung beetles battle inside narrow tunnels, shoving rivals out to win a mate.",
+    shots: [{ cam: flat(1), to: flat(1.06), label: "TUNNEL BATTLES", draw: ({ d }) => (<Scene><TunnelFight d={d} /></Scene>) }],
+  },
+  {
+    text: "And at night, some dung beetles roll their ball in a straight line by following the Milky Way. They're the first animals known to navigate by our galaxy.",
+    shots: [
+      { cam: flat(1), to: flat(1.05), label: "MILKY WAY GPS", draw: ({ d }) => (<Scene><MilkyWay d={d} /></Scene>) },
     ],
   },
   {

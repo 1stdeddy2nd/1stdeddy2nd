@@ -314,9 +314,9 @@ export const ThumbB1: React.FC = () => (
 );
 
 /** Shared layout for vertical Shorts covers: three-line hook inside the channel-grid safe area. */
-const VText: React.FC<{ l1: string; l2: string; tag: string; tagColor?: string }> = ({ l1, l2, tag, tagColor = "#e63946" }) => (
+const VText: React.FC<{ l1: string; l2: string; tag: string; tagColor?: string; l1Size?: number }> = ({ l1, l2, tag, tagColor = "#e63946", l1Size = 88 }) => (
   <div style={{ position: "absolute", left: 0, right: 0, top: 290, textAlign: "center" }}>
-    <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 88, color: "#fff", WebkitTextStroke: `8px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `8px 8px 0 ${INK}` }}>{l1}</div>
+    <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: l1Size, color: "#fff", WebkitTextStroke: `8px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `8px 8px 0 ${INK}`, whiteSpace: "nowrap" }}>{l1}</div>
     <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: l2.length > 12 ? 96 : 124, color: GOLD, WebkitTextStroke: `10px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `10px 10px 0 ${INK}`, marginTop: 8 }}>{l2}</div>
     <div style={{ display: "inline-block", marginTop: 26, fontFamily: "Inter", fontWeight: 900, fontSize: 70, color: "#fff", background: tagColor, border: `8px solid ${INK}`, borderRadius: 22, padding: "4px 30px", transform: "rotate(-3deg)", boxShadow: `8px 8px 0 ${INK}` }}>{tag}</div>
   </div>
@@ -433,6 +433,6 @@ export const ThumbG1: React.FC = () => (
         <g transform="translate(250 1330) scale(0.7) translate(-250 -1330)"><FlatLens cx={250} cy={1330} targetX={700} /></g>
       </g>
     </svg>
-    <VText l1="ANT vs ELEPHANT" l2="vs GYM BRO" tag="WHO'S STRONGEST?" />
+    <VText l1="ANT vs ELEPHANT vs GYM BRO" l1Size={58} l2="WHO'S STRONGEST?" tag="FOR ITS SIZE" />
   </AbsoluteFill>
 );

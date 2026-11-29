@@ -435,3 +435,50 @@ export const ThumbG1: React.FC = () => (
     <VText l1="ANT vs ELEPHANT vs GYM BRO" l1Size={58} l2="WHO'S STRONGEST?" tag="FOR ITS SIZE" />
   </AbsoluteFill>
 );
+
+/** Flying dollar bill with little wings. */
+const FlyingBill: React.FC<{ x: number; y: number; r: number; s?: number }> = ({ x, y, r, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
+    <path d="M -30 -10 Q -70 -50 -90 -20 Q -70 -10 -30 0 Z" fill="#fff" stroke={INK} strokeWidth={5} />
+    <path d="M 30 -10 Q 70 -50 90 -20 Q 70 -10 30 0 Z" fill="#fff" stroke={INK} strokeWidth={5} />
+    <rect x={-60} y={-30} width={120} height={64} rx={8} fill="#80b918" stroke={INK} strokeWidth={6} />
+    <circle cx={0} cy={2} r={20} fill="#a7c957" stroke={INK} strokeWidth={4} />
+    <text x={0} y={14} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={34} fill={INK}>$</text>
+  </g>
+);
+
+/** Leo thumbnail D (viral format): one big shocked face, phone in the red, money flying away, two words. */
+export const ThumbEp03D: React.FC = () => (
+  <AbsoluteFill style={{ background: "radial-gradient(circle at 30% 55%, #ffd166 0%, #f4a261 45%, #e76f51 100%)" }}>
+    <svg viewBox="0 0 1280 720" width={1280} height={720} style={{ position: "absolute" }}>
+      {/* sunburst behind the face */}
+      <g transform="translate(360 420)">
+        {Array.from({ length: 16 }).map((_, i) => <path key={i} d="M 0 0 L -60 -900 L 60 -900 Z" fill="#fff3b0" opacity={0.25} transform={`rotate(${i * 22.5})`} />)}
+      </g>
+      {/* money flying away to the right */}
+      <FlyingBill x={820} y={560} r={-18} s={1.0} />
+      <FlyingBill x={930} y={430} r={14} s={0.85} />
+      <FlyingBill x={1060} y={560} r={-8} s={0.75} />
+      <FlyingBill x={1150} y={360} r={20} s={0.65} />
+      <FlyingBill x={760} y={340} r={-14} s={0.55} />
+      {/* big shocked Leo holding his phone */}
+      <g transform="translate(360 1350) scale(2.6)">
+        <PersonFigure who="leo" expr="shocked" pose="text" t={30} />
+      </g>
+      {/* the phone screen, enlarged, in the red */}
+      <g transform="translate(610 470) rotate(8)">
+        <rect x={-95} y={-170} width={190} height={340} rx={26} fill="#1b1b1b" />
+        <rect x={-82} y={-155} width={164} height={310} rx={16} fill="#fff" />
+        <rect x={-82} y={-155} width={164} height={60} rx={16} fill="#3a86ff" />
+        <text x={0} y={-115} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={24} fill="#fff">My Bank</text>
+        <text x={0} y={-40} textAnchor="middle" fontFamily="Inter" fontWeight={700} fontSize={18} fill="#6c757d">Balance</text>
+        <text x={0} y={10} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={38} fill="#e63946">-$2,900</text>
+        {[0, 1, 2].map((k) => <rect key={k} x={-62} y={50 + k * 30} width={124} height={16} rx={6} fill="#e9ecef" />)}
+      </g>
+    </svg>
+    <div style={{ position: "absolute", right: 40, top: 40, textAlign: "right" }}>
+      <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 132, color: "#fff", WebkitTextStroke: `10px ${INK}`, paintOrder: "stroke fill", lineHeight: 1, textShadow: `9px 9px 0 ${INK}` }}>RICH</div>
+      <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 132, color: "#ff4d4d", WebkitTextStroke: `10px ${INK}`, paintOrder: "stroke fill", lineHeight: 1, textShadow: `9px 9px 0 ${INK}`, marginTop: 6 }}>→ BROKE</div>
+    </div>
+  </AbsoluteFill>
+);

@@ -16,6 +16,7 @@ import { LeoOptions } from "./LeoOptions";
 import { Banner, ProfilePic, ThumbEp03, ThumbEp04, ThumbEp04B, ThumbEp04C, ThumbS04, ThumbA3, ThumbEp03B, ThumbEp03C, ThumbB1, ThumbC2, ThumbD1, ThumbD2, ThumbE1, ThumbE2, ThumbF1, ThumbF2 } from "./Branding";
 import { SeaLab } from "./long/SeaLab";
 import { PACK2, Pack2Short } from "./shorts/pack2";
+import { ABSURD, AbsurdShort } from "./shorts/absurd";
 
 const episodes = [ep01];
 
@@ -45,6 +46,9 @@ export const Root: React.FC = () => (
     <Composition id="Ep04" component={Ep04Video} durationInFrames={timeShort(EP04).total} fps={FPS} width={WIDTH} height={HEIGHT} />
     {PACK2.map((def) => (
       <Composition key={def.id} id={`Short-${def.id}`} component={Pack2Short} durationInFrames={timeShort(def).total} fps={FPS} width={1080} height={1920} defaultProps={{ id: def.id }} />
+    ))}
+    {ABSURD.map((def) => (
+      <Composition key={def.id} id={`Short-${def.id}`} component={AbsurdShort} durationInFrames={timeShort(def).total} fps={FPS} width={1080} height={1920} defaultProps={{ id: def.id }} />
     ))}
     <Composition id="Short-s04-trap" component={TrapShort} durationInFrames={timeShort(S04_TRAP).total} fps={FPS} width={1080} height={1920} />
     <Composition id="Ep03" component={Ep03Video} durationInFrames={timeShort(EP03).total} fps={FPS} width={WIDTH} height={HEIGHT} />

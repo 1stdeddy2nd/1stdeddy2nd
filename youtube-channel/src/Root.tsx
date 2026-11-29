@@ -18,6 +18,7 @@ import { SeaLab } from "./long/SeaLab";
 import { PACK2, Pack2Short } from "./shorts/pack2";
 import { ABSURD, AbsurdShort } from "./shorts/absurd";
 import { RealStyleTest } from "./shorts/realstyle";
+import { FlatStyleTest } from "./shorts/flatstyle";
 
 const episodes = [ep01];
 
@@ -51,6 +52,7 @@ export const Root: React.FC = () => (
     {ABSURD.map((def) => (
       <Composition key={def.id} id={`Short-${def.id}`} component={AbsurdShort} durationInFrames={timeShort(def).total} fps={FPS} width={1080} height={1920} defaultProps={{ id: def.id }} />
     ))}
+    <Composition id="FlatStyleTest" component={FlatStyleTest} durationInFrames={60} fps={FPS} width={1080} height={1920} />
     <Composition id="RealStyleTest" component={RealStyleTest} durationInFrames={60} fps={FPS} width={1080} height={1920} />
     <Composition id="Short-s04-trap" component={TrapShort} durationInFrames={timeShort(S04_TRAP).total} fps={FPS} width={1080} height={1920} />
     <Composition id="Ep03" component={Ep03Video} durationInFrames={timeShort(EP03).total} fps={FPS} width={WIDTH} height={HEIGHT} />

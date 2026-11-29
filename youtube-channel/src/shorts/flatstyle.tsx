@@ -214,7 +214,7 @@ export const FlatBro: React.FC<{ x: number }> = ({ x }) => {
       <path d={`M ${X(-0.15)} ${Y(1.32)} Q ${X(0)} ${Y(1.25)} ${X(0.15)} ${Y(1.32)}`} fill="none" stroke={tankL} strokeWidth={4} />
       <path d={`M ${X(-0.05)} ${Y(1.1)} L ${X(0.05)} ${Y(1.1)}`} stroke={tankL} strokeWidth={3} />
       {/* back forearm (his left): elbow on the right, rising across to tuck under the far bicep */}
-      <path d={tube(P(0.32, 1.12), P(0.18, 1.15), P(-0.05, 1.22), P(-0.24, 1.28), 0.13 * m, 0.1 * m)} fill={skinD} />
+      <path d={tube(P(0.32, 1.12), P(0.18, 1.15), P(-0.05, 1.22), P(-0.33, 1.3), 0.13 * m, 0.1 * m)} fill={skinD} />
       {/* shoulders and upper arms hanging at the sides, biceps facing forward */}
       {[-1, 1].map((s) => (
         <g key={`ua${s}`}>
@@ -224,6 +224,17 @@ export const FlatBro: React.FC<{ x: number }> = ({ x }) => {
           <ellipse cx={X(s * 0.335)} cy={Y(1.27)} rx={0.05 * m} ry={0.075 * m} fill={s < 0 ? skinL : skin} opacity={0.8} />
         </g>
       ))}
+      {/* elbows: the bend sticks out a little, outward and down, with a crease on the inside */}
+      {[-1, 1].map((sd) => {
+        const c = sd < 0 ? skin : skinD;
+        return (
+          <g key={`elb${sd}`}>
+            <path d={`M ${X(sd * 0.4)} ${Y(1.17)} C ${X(sd * 0.42)} ${Y(1.11)} ${X(sd * 0.4)} ${Y(1.05)} ${X(sd * 0.36)} ${Y(1.04)} C ${X(sd * 0.31)} ${Y(1.03)} ${X(sd * 0.27)} ${Y(1.06)} ${X(sd * 0.26)} ${Y(1.1)} L ${X(sd * 0.27)} ${Y(1.16)} Z`} fill={c} />
+            <ellipse cx={X(sd * 0.375)} cy={Y(1.065)} rx={0.022 * m} ry={0.016 * m} fill={skinD} opacity={sd < 0 ? 0.5 : 0.8} />
+            <path d={`M ${X(sd * 0.3)} ${Y(1.15)} q ${sd * 0.03 * m} ${0.02 * m} ${sd * 0.06 * m} ${0.005 * m}`} fill="none" stroke={skinD} strokeWidth={3} opacity={0.8} />
+          </g>
+        );
+      })}
       {/* front forearm (his right): elbow on the left, rising across the chest */}
       <path d={tube(P(-0.33, 1.1), P(-0.15, 1.12), P(0.08, 1.2), P(0.27, 1.27), 0.14 * m, 0.105 * m)} fill={skin} />
       <path d={tube(P(-0.3, 1.13), P(-0.12, 1.155), P(0.08, 1.23), P(0.22, 1.29), 0.035 * m, 0.02 * m)} fill={skinL} opacity={0.7} />

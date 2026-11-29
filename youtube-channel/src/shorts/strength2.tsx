@@ -296,18 +296,20 @@ export const STRENGTH_FLAT: Line[] = [
         cam: cam(1.25, 540),
         draw: ({ d }) => {
           const f = useCurrentFrame();
-          const lift = interpolate(f, [8, d * 0.35], [0, 1], { ...ease });
-          const shake = lift < 1 ? Math.sin(f * 2.2) * 2 : 0;
-          const barY = GROUND - (0.225 + lift * (0.86 - 0.225)) * SCALE;
+          // set-up (hips down, hands on the bar), then the pull, then a held lockout
+          const t = interpolate(f, [d * 0.12, d * 0.45], [0, 1], { ...ease, easing: (u: number) => u * u * (3 - 2 * u) });
+          const barH = 0.225 + (0.84 - 0.225) * t;
+          const shake = t > 0 && t < 1 ? Math.sin(f * 2.4) * 2.5 : 0;
           return (
             <Scene>
               <FlatSavanna />
               <Shade x={540} w={0.9 * SCALE} />
               <g transform={`translate(${shake} 0)`}>
-                <FlatBro x={540} pose="lift">
-                  <Barbell x={540} y={barY} />
+                <FlatBro x={540} pose="lift" lift={t} barH={barH} strain={t < 1 ? 1 : 0.4}>
+                  <Barbell x={540} y={GROUND - barH * SCALE} />
                 </FlatBro>
               </g>
+              {t > 0.05 && t < 1 && [0, 1].map((k) => <circle key={k} cx={540 + (k ? 1 : -1) * 0.62 * SCALE} cy={GROUND - 10 - ((f * 2 + k * 9) % 30)} r={8} fill="#e7b07a" opacity={0.6} />)}
             </Scene>
           );
         },
@@ -342,17 +344,24 @@ export const STRENGTH_FLAT: Line[] = [
         draw: ({ d }) => {
           const f = useCurrentFrame();
           const lift = interpolate(f, [4, d * 0.3], [0.85, 1], ease);
-          const hy = GROUND - 2.02 * SCALE * lift;
+          // the bottom car's underside rests on his fists (top of the fists ~2.05 m); wheels hang either side
+          const press = Math.sin(f / 5) * 2;
+          const hy = GROUND - 2.05 * SCALE + 0.25 * SCALE + press;
           return (
             <Scene>
               <FlatSavanna />
+              {/* cracked ground and dust under his feet */}
+              {[-1, 1].map((sd) => (
+                <path key={`cr${sd}`} d={`M ${540 + sd * 30} ${GROUND + 6} l ${sd * 60} 14 l ${sd * 30} -6 m ${-sd * 50} 4 l ${sd * 20} 22`} fill="none" stroke="#7a4526" strokeWidth={5} strokeLinecap="round" opacity={0.8} />
+              ))}
+              {[0, 1, 2, 3].map((k) => { const p = ((f * 1.2 + k * 15) % 60) / 60; return <circle key={`du${k}`} cx={540 + (k % 2 ? 1 : -1) * (40 + p * 120)} cy={GROUND - 6 - p * 40} r={12 + p * 18} fill="#e7b07a" opacity={0.5 * (1 - p)} />; })}
               <g transform={`translate(540 ${hy})`}>
                 <FlatCar color="#e85d5d" shade="#c94848" />
                 <g transform={`translate(0 ${-1.42 * SCALE})`}>
                   <FlatCar color="#3a86ff" shade="#2f6fd6" />
                 </g>
               </g>
-              <FlatBro x={540} pose="overhead" />
+              <FlatBro x={540} pose="overhead" strain={1} />
             </Scene>
           );
         },

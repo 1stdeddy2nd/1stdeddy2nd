@@ -171,11 +171,23 @@ export const FlatElephant: React.FC<{ x: number; trunkUp?: number }> = ({ x, tru
 };
 
 /** Bodybuilder from clean shapes: front view, arms crossed in an X, stringer tank, sunglasses. One skin tone. */
-export const FlatBro: React.FC<{ x: number; pose?: "cross" | "lift" | "overhead"; children?: React.ReactNode }> = ({ x, pose = "cross", children }) => {
+export const FlatBro: React.FC<{ x: number; pose?: "cross" | "lift" | "overhead"; children?: React.ReactNode; lift?: number; barH?: number; strain?: number }> = ({ x, pose = "cross", children, lift = 1, barH = 0.86, strain = 0 }) => {
   const f = useCurrentFrame();
   const m = SCALE;
   const X = (d: number) => x + d * m;
-  const Y = (h: number) => GROUND - h * m;
+  // Deadlift hinge: hips drop and the torso leans toward the camera (foreshortened) so the straight arms reach the bar.
+  const hipH = pose === "lift" ? 0.6 + 0.32 * lift : 0.92;
+  const shoulderH = pose === "lift" ? Math.min(1.42, barH + 0.58) : 1.42;
+  const sy = (shoulderH - hipH) / 0.5;
+  const kneeDrop = (pose === "lift" ? 0.06 * (1 - lift) : 0);
+  const mapH = (h: number) => {
+    if (h <= 0.48) return h;
+    if (h <= 0.92) return 0.48 - kneeDrop + ((h - 0.48) / 0.44) * (hipH - kneeDrop - 0.48 + 0.0);
+    if (h <= 1.42) return hipH + (h - 0.92) * sy;
+    return shoulderH + (h - 1.42);
+  };
+  const Y = (h: number) => GROUND - mapH(h) * m;
+  const kx = pose === "lift" ? 0.13 * (1 - lift) : 0; // knees push outward at the bottom of a deadlift
   const P = (d: number, h: number) => [X(d), Y(h)];
   const pts = (arr: number[][]) => arr.map(([d, h]) => `${X(d).toFixed(1)} ${Y(h).toFixed(1)}`);
   const br = Math.sin(f / 40) * 1.2;
@@ -198,9 +210,9 @@ export const FlatBro: React.FC<{ x: number; pose?: "cross" | "lift" | "overhead"
       {/* legs: thick quads, knee, calf, one skin tone */}
       {[-1, 1].map((s) => (
         <g key={s}>
-          <path d={tube(P(s * 0.1, 0.92), P(s * 0.13, 0.78), P(s * 0.115, 0.6), P(s * 0.1, 0.48), 0.2 * m, 0.11 * m)} fill={skin} />
-          <path d={tube(P(s * 0.1, 0.5), P(s * 0.115, 0.35), P(s * 0.1, 0.2), P(s * 0.095, 0.08), 0.12 * m, 0.075 * m)} fill={skin} />
-          <ellipse cx={X(s * 0.125)} cy={Y(0.34)} rx={0.045 * m} ry={0.1 * m} fill={skin} />
+          <path d={tube(P(s * 0.1, 0.92), P(s * (0.13 + kx * 0.5), 0.78), P(s * (0.115 + kx), 0.6), P(s * (0.1 + kx), 0.48), 0.2 * m, 0.11 * m)} fill={skin} />
+          <path d={tube(P(s * (0.1 + kx), 0.5), P(s * (0.115 + kx * 0.6), 0.35), P(s * (0.1 + kx * 0.2), 0.2), P(s * 0.095, 0.08), 0.12 * m, 0.075 * m)} fill={skin} />
+          <ellipse cx={X(s * (0.125 + kx * 0.5))} cy={Y(0.34)} rx={0.045 * m} ry={0.1 * m} fill={skin} />
           <path d={`M ${X(s * 0.095 - 0.06)} ${Y(0.09)} Q ${X(s * 0.095)} ${Y(0.12)} ${X(s * 0.095 + 0.06)} ${Y(0.09)} L ${X(s * 0.095 + 0.075)} ${Y(0.02)} L ${X(s * 0.095 - 0.075)} ${Y(0.02)} Z`} fill="#f4f4f4" />
           <rect x={X(s * 0.095 - 0.08)} y={Y(0.025)} width={0.16 * m} height={0.025 * m} rx={3} fill="#c9ccd1" />
         </g>
@@ -250,12 +262,13 @@ export const FlatBro: React.FC<{ x: number; pose?: "cross" | "lift" | "overhead"
       )}
       {pose !== "cross" && (
         <>
+          {children}
           {/* arms for lifting: shoulder, elbow, wrist per side; one skin tone */}
           {[-1, 1].map((sd) => {
             const up = pose === "overhead";
             const sh = P(sd * 0.32, 1.42);
-            const el = up ? P(sd * 0.48, 1.66) : P(sd * 0.37, 1.12);
-            const wr = up ? P(sd * 0.44, 2.0) : P(sd * 0.33, 0.86);
+            const el = up ? P(sd * 0.48, 1.66) : [(X(sd * 0.32) + X(sd * 0.3)) / 2 + sd * 5, (Y(1.42) + GROUND - barH * m) / 2];
+            const wr = up ? P(sd * 0.44, 2.0) : [X(sd * 0.3), GROUND - barH * m];
             return (
               <g key={`arm${sd}`}>
                 <path d={tube(sh, [(sh[0] + el[0]) / 2 + sd * 6, (sh[1] + el[1]) / 2], [(sh[0] + el[0]) / 2 + sd * 6, (sh[1] + el[1]) / 2], el, 0.17 * m, 0.12 * m)} fill={skin} />
@@ -268,7 +281,6 @@ export const FlatBro: React.FC<{ x: number; pose?: "cross" | "lift" | "overhead"
               </g>
             );
           })}
-          {children}
         </>
       )}
       {/* gold chain */}
@@ -281,7 +293,11 @@ export const FlatBro: React.FC<{ x: number; pose?: "cross" | "lift" | "overhead"
       <path d={`M ${X(-0.1)} ${Y(1.87)} L ${X(-0.1)} ${Y(1.81)} M ${X(0.1)} ${Y(1.87)} L ${X(0.1)} ${Y(1.81)}`} stroke="#5a4033" strokeWidth={5} opacity={0.6} />
       <path d={`M ${X(-0.105)} ${Y(1.845)} L ${X(0.105)} ${Y(1.845)} L ${X(0.1)} ${Y(1.8)} Q ${X(0.05)} ${Y(1.785)} ${X(0.012)} ${Y(1.81)} L ${X(-0.012)} ${Y(1.81)} Q ${X(-0.05)} ${Y(1.785)} ${X(-0.1)} ${Y(1.8)} Z`} fill="#111318" />
       <path d={`M ${X(-0.085)} ${Y(1.835)} l ${0.05 * m} 0 l ${-0.012 * m} ${0.025 * m} Z M ${X(0.025)} ${Y(1.835)} l ${0.05 * m} 0 l ${-0.012 * m} ${0.025 * m} Z`} fill="#f08a5d" opacity={0.55} />
-      <path d={`M ${X(-0.025)} ${Y(1.715)} L ${X(0.025)} ${Y(1.715)}`} stroke="#6b3d26" strokeWidth={4} strokeLinecap="round" />
+      {pose === "cross" || strain < 0.3 ? (
+        <path d={`M ${X(-0.025)} ${Y(1.715)} L ${X(0.025)} ${Y(1.715)}`} stroke="#6b3d26" strokeWidth={4} strokeLinecap="round" />
+      ) : (
+        <rect x={X(-0.03)} y={Y(1.73)} width={0.06 * m} height={0.03 * m} rx={4} fill="#f4f4f4" stroke="#6b3d26" strokeWidth={3} />
+      )}
       {/* warm rim light from the sun on his right side */}
       <path d={`M ${X(0.435)} ${Y(1.42)} Q ${X(0.445)} ${Y(1.25)} ${X(0.42)} ${Y(1.12)}`} fill="none" stroke="#ffd9a0" strokeWidth={4} opacity={0.8} />
       <path d={`M ${X(0.1)} ${Y(1.91)} Q ${X(0.11)} ${Y(1.81)} ${X(0.1)} ${Y(1.75)}`} fill="none" stroke="#ffd9a0" strokeWidth={3} opacity={0.8} />

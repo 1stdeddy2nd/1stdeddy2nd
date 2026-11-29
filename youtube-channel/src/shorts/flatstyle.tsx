@@ -170,54 +170,81 @@ export const FlatElephant: React.FC<{ x: number; trunkUp?: number }> = ({ x, tru
   );
 };
 
-/** Bodybuilder from clean shapes: front view, arms crossed, sunglasses, gold chain. x = centre. */
+/** Bodybuilder from clean shapes: front view, arms crossed (one hand gripping the opposite bicep), stringer tank, sunglasses. */
 export const FlatBro: React.FC<{ x: number }> = ({ x }) => {
   const f = useCurrentFrame();
   const m = SCALE;
   const X = (d: number) => x + d * m;
   const Y = (h: number) => GROUND - h * m;
-  const br = Math.sin(f / 40) * 1.5;
+  const P = (d: number, h: number) => [X(d), Y(h)];
+  const br = Math.sin(f / 40) * 1.2;
   const skin = "#c98a62";
   const skinD = "#a86e4c";
+  const skinL = "#dba27a";
+  const tank = "#2a2d36";
+  const tankL = "#3a3e4a";
   return (
     <g>
-      <Shade x={x} w={0.45 * m} />
-      {/* legs and shoes */}
+      <Shade x={x} w={0.42 * m} />
+      {/* legs: thick quads, knee, calf */}
+      {[-1, 1].map((s) => {
+        const c = s < 0 ? skin : skinD;
+        return (
+          <g key={s}>
+            <path d={tube(P(s * 0.1, 0.92), P(s * 0.13, 0.78), P(s * 0.115, 0.6), P(s * 0.1, 0.48), 0.2 * m, 0.11 * m)} fill={c} />
+            <path d={tube(P(s * 0.1, 0.5), P(s * 0.115, 0.35), P(s * 0.1, 0.2), P(s * 0.095, 0.08), 0.12 * m, 0.075 * m)} fill={c} />
+            <ellipse cx={X(s * 0.125)} cy={Y(0.34)} rx={0.045 * m} ry={0.1 * m} fill={c} />
+            {/* sneakers */}
+            <path d={`M ${X(s * 0.095 - 0.06)} ${Y(0.09)} Q ${X(s * 0.095)} ${Y(0.12)} ${X(s * 0.095 + 0.06)} ${Y(0.09)} L ${X(s * 0.095 + 0.075)} ${Y(0.02)} L ${X(s * 0.095 - 0.075)} ${Y(0.02)} Z`} fill="#f4f4f4" />
+            <rect x={X(s * 0.095 - 0.08)} y={Y(0.025)} width={0.16 * m} height={0.025 * m} rx={3} fill="#c9ccd1" />
+          </g>
+        );
+      })}
+      {/* gym shorts: waistband, side slits */}
+      <path d={`M ${X(-0.19)} ${Y(1.0)} L ${X(0.19)} ${Y(1.0)} L ${X(0.235)} ${Y(0.7)} L ${X(0.025)} ${Y(0.68)} L ${X(0)} ${Y(0.8)} L ${X(-0.025)} ${Y(0.68)} L ${X(-0.235)} ${Y(0.7)} Z`} fill="#3d4a63" />
+      <rect x={X(-0.19)} y={Y(1.0)} width={0.38 * m} height={0.035 * m} fill="#2c364b" />
+      {[-1, 1].map((s) => <path key={`sl${s}`} d={`M ${X(s * 0.225)} ${Y(0.7)} L ${X(s * 0.205)} ${Y(0.78)} L ${X(s * 0.215)} ${Y(0.7)} Z`} fill="#2c364b" />)}
+      {/* torso skin: wide lats tapering to a small waist */}
+      <path d={`M ${X(-0.28)} ${Y(1.44) + br} C ${X(-0.3)} ${Y(1.3)} ${X(-0.22)} ${Y(1.12)} ${X(-0.18)} ${Y(0.99)} L ${X(0.18)} ${Y(0.99)} C ${X(0.22)} ${Y(1.12)} ${X(0.3)} ${Y(1.3)} ${X(0.28)} ${Y(1.44) + br} Z`} fill={skin} />
+      {/* traps and a thick neck */}
+      <path d={`M ${X(-0.3)} ${Y(1.43)} Q ${X(-0.14)} ${Y(1.53)} ${X(-0.075)} ${Y(1.62)} L ${X(0.075)} ${Y(1.62)} Q ${X(0.14)} ${Y(1.53)} ${X(0.3)} ${Y(1.43)} Z`} fill={skin} />
+      <rect x={X(-0.07)} y={Y(1.66)} width={0.14 * m} height={0.08 * m} fill={skinD} />
+      {/* stringer tank: thin straps, deep armholes, scoop neck */}
+      <path d={`M ${X(-0.17)} ${Y(0.99)} C ${X(-0.19)} ${Y(1.1)} ${X(-0.2)} ${Y(1.22)} ${X(-0.16)} ${Y(1.3)} C ${X(-0.12)} ${Y(1.38)} ${X(-0.1)} ${Y(1.48)} ${X(-0.085)} ${Y(1.56)} L ${X(-0.06)} ${Y(1.56)} C ${X(-0.06)} ${Y(1.47)} ${X(-0.03)} ${Y(1.42)} ${X(0)} ${Y(1.42)} C ${X(0.03)} ${Y(1.42)} ${X(0.06)} ${Y(1.47)} ${X(0.06)} ${Y(1.56)} L ${X(0.085)} ${Y(1.56)} C ${X(0.1)} ${Y(1.48)} ${X(0.12)} ${Y(1.38)} ${X(0.16)} ${Y(1.3)} C ${X(0.2)} ${Y(1.22)} ${X(0.19)} ${Y(1.1)} ${X(0.17)} ${Y(0.99)} Z`} fill={tank} />
+      <path d={`M ${X(-0.15)} ${Y(1.32)} Q ${X(0)} ${Y(1.25)} ${X(0.15)} ${Y(1.32)}`} fill="none" stroke={tankL} strokeWidth={4} />
+      <path d={`M ${X(-0.05)} ${Y(1.1)} L ${X(0.05)} ${Y(1.1)}`} stroke={tankL} strokeWidth={3} />
+      {/* back forearm (his left): elbow on the right, rising across to tuck under the far bicep */}
+      <path d={tube(P(0.32, 1.12), P(0.18, 1.15), P(-0.05, 1.22), P(-0.24, 1.28), 0.13 * m, 0.1 * m)} fill={skinD} />
+      {/* shoulders and upper arms hanging at the sides, biceps facing forward */}
       {[-1, 1].map((s) => (
-        <g key={s}>
-          <path d={tube([X(s * 0.1), Y(0.9)], [X(s * 0.14), Y(0.6)], [X(s * 0.12), Y(0.3)], [X(s * 0.11), Y(0.06)], 0.17 * m, 0.1 * m)} fill={s < 0 ? skin : skinD} />
-          <rect x={X(s * 0.11 - 0.08)} y={Y(0.07)} width={0.16 * m} height={0.07 * m} rx={0.03 * m} fill="#f2f2f2" />
+        <g key={`ua${s}`}>
+          <path d={tube(P(s * 0.3, 1.45), P(s * 0.36, 1.36), P(s * 0.37, 1.22), P(s * 0.33, 1.11), 0.17 * m, 0.13 * m)} fill={s < 0 ? skin : skinD} />
+          <circle cx={X(s * 0.3)} cy={Y(1.44)} r={0.1 * m} fill={s < 0 ? skin : skinD} />
+          <ellipse cx={X(s * 0.3 - 0.025)} cy={Y(1.48)} rx={0.05 * m} ry={0.03 * m} fill={skinL} opacity={s < 0 ? 0.8 : 0.4} />
+          <ellipse cx={X(s * 0.335)} cy={Y(1.27)} rx={0.05 * m} ry={0.075 * m} fill={s < 0 ? skinL : skin} opacity={0.8} />
         </g>
       ))}
-      {/* shorts */}
-      <path d={`M ${X(-0.2)} ${Y(1.0)} L ${X(0.2)} ${Y(1.0)} L ${X(0.24)} ${Y(0.66)} L ${X(0.02)} ${Y(0.66)} L ${X(0)} ${Y(0.78)} L ${X(-0.02)} ${Y(0.66)} L ${X(-0.24)} ${Y(0.66)} Z`} fill="#3d4a63" />
-      {/* V-taper torso: lats, tank top */}
-      <path d={`M ${X(-0.29)} ${Y(1.47) + br} C ${X(-0.33)} ${Y(1.3)} ${X(-0.24)} ${Y(1.12)} ${X(-0.18)} ${Y(0.98)} L ${X(0.18)} ${Y(0.98)} C ${X(0.24)} ${Y(1.12)} ${X(0.33)} ${Y(1.3)} ${X(0.29)} ${Y(1.47) + br} Z`} fill={skin} />
-      <path d={`M ${X(-0.2)} ${Y(1.45)} C ${X(-0.24)} ${Y(1.3)} ${X(-0.2)} ${Y(1.12)} ${X(-0.17)} ${Y(0.99)} L ${X(0.17)} ${Y(0.99)} C ${X(0.2)} ${Y(1.12)} ${X(0.24)} ${Y(1.3)} ${X(0.2)} ${Y(1.45)} L ${X(0.12)} ${Y(1.47)} Q ${X(0)} ${Y(1.38)} ${X(-0.12)} ${Y(1.47)} Z`} fill="#24242c" />
-      {/* traps and neck */}
-      <path d={`M ${X(-0.31)} ${Y(1.46)} Q ${X(-0.12)} ${Y(1.56)} ${X(-0.06)} ${Y(1.6)} L ${X(0.06)} ${Y(1.6)} Q ${X(0.12)} ${Y(1.56)} ${X(0.31)} ${Y(1.46)} Z`} fill={skin} />
-      {/* shoulders */}
-      {[-1, 1].map((s) => <circle key={s} cx={X(s * 0.29)} cy={Y(1.4)} r={0.1 * m} fill={s < 0 ? skin : skinD} />)}
-      {/* upper arms */}
-      {[-1, 1].map((s) => <path key={`u${s}`} d={tube([X(s * 0.32), Y(1.38)], [X(s * 0.37), Y(1.3)], [X(s * 0.36), Y(1.2)], [X(s * 0.31), Y(1.14)], 0.15 * m, 0.12 * m)} fill={s < 0 ? skin : skinD} />)}
-      {/* crossed forearms */}
-      <path d={tube([X(-0.31), Y(1.15)], [X(-0.15), Y(1.2)], [X(0.1), Y(1.22)], [X(0.27), Y(1.25)], 0.11 * m, 0.09 * m)} fill={skinD} />
-      <path d={tube([X(0.31), Y(1.13)], [X(0.15), Y(1.17)], [X(-0.1), Y(1.19)], [X(-0.27), Y(1.21)], 0.12 * m, 0.09 * m)} fill={skin} />
-      <circle cx={X(-0.27)} cy={Y(1.21)} r={0.05 * m} fill={skin} />
-      <circle cx={X(0.27)} cy={Y(1.25)} r={0.045 * m} fill={skinD} />
+      {/* front forearm (his right): elbow on the left, rising across the chest */}
+      <path d={tube(P(-0.33, 1.1), P(-0.15, 1.12), P(0.08, 1.2), P(0.27, 1.27), 0.14 * m, 0.105 * m)} fill={skin} />
+      <path d={tube(P(-0.3, 1.13), P(-0.12, 1.155), P(0.08, 1.23), P(0.22, 1.29), 0.035 * m, 0.02 * m)} fill={skinL} opacity={0.7} />
+      {/* his right hand gripping the left bicep: palm plus four finger tips */}
+      <ellipse cx={X(0.3)} cy={Y(1.28)} rx={0.055 * m} ry={0.05 * m} fill={skin} />
+      {[0, 1, 2, 3].map((k) => <ellipse key={`fg${k}`} cx={X(0.335 + k * 0.004)} cy={Y(1.325 - k * 0.028)} rx={0.026 * m} ry={0.015 * m} fill={skinL} />)}
+      {[0, 1, 2].map((k) => <path key={`kn${k}`} d={`M ${X(0.318)} ${Y(1.31 - k * 0.028)} l ${0.035 * m} 0`} stroke={skinD} strokeWidth={2} />)}
       {/* gold chain */}
-      <path d={`M ${X(-0.07)} ${Y(1.58)} Q ${X(0)} ${Y(1.47)} ${X(0.07)} ${Y(1.58)}`} fill="none" stroke="#f2c14e" strokeWidth={5} />
-      {/* head: jaw, ears, hair, sunglasses */}
-      <rect x={X(-0.1)} y={Y(1.86)} width={0.2 * m} height={0.27 * m} rx={0.09 * m} fill={skin} />
-      <path d={`M ${X(-0.1)} ${Y(1.68)} L ${X(0)} ${Y(1.6)} L ${X(0.1)} ${Y(1.68)} Z`} fill={skin} />
-      {[-1, 1].map((s) => <ellipse key={`e${s}`} cx={X(s * 0.105)} cy={Y(1.75)} rx={0.025 * m} ry={0.04 * m} fill={skinD} />)}
-      <path d={`M ${X(-0.105)} ${Y(1.8)} Q ${X(-0.1)} ${Y(1.9)} ${X(0)} ${Y(1.9)} Q ${X(0.1)} ${Y(1.9)} ${X(0.105)} ${Y(1.8)} Q ${X(0)} ${Y(1.85)} ${X(-0.105)} ${Y(1.8)} Z`} fill="#2b1d16" />
-      <rect x={X(-0.1)} y={Y(1.79)} width={0.2 * m} height={0.055 * m} rx={0.02 * m} fill="#111318" />
-      <rect x={X(-0.08)} y={Y(1.785)} width={0.05 * m} height={0.012 * m} rx={2} fill="#ffd9a0" opacity={0.7} />
-      <rect x={X(0.03)} y={Y(1.785)} width={0.05 * m} height={0.012 * m} rx={2} fill="#ffd9a0" opacity={0.7} />
-      <rect x={X(-0.03)} y={Y(1.665)} width={0.06 * m} height={4} rx={2} fill="#7a4a32" />
-      {/* rim light */}
-      <path d={`M ${X(0.38)} ${Y(1.35)} Q ${X(0.4)} ${Y(1.25)} ${X(0.34)} ${Y(1.16)}`} fill="none" stroke="#ffd9a0" strokeWidth={4} opacity={0.8} />
+      <path d={`M ${X(-0.065)} ${Y(1.6)} Q ${X(0)} ${Y(1.46)} ${X(0.065)} ${Y(1.6)}`} fill="none" stroke="#f2c14e" strokeWidth={5} />
+      {/* head: square jaw, stubble, ears, fade haircut, wraparound shades */}
+      {[-1, 1].map((s) => <ellipse key={`ear${s}`} cx={X(s * 0.1)} cy={Y(1.79)} rx={0.022 * m} ry={0.035 * m} fill={skinD} />)}
+      <path d={`M ${X(-0.095)} ${Y(1.92)} L ${X(0.095)} ${Y(1.92)} L ${X(0.1)} ${Y(1.75)} Q ${X(0.09)} ${Y(1.67)} ${X(0.04)} ${Y(1.65)} L ${X(-0.04)} ${Y(1.65)} Q ${X(-0.09)} ${Y(1.67)} ${X(-0.1)} ${Y(1.75)} Z`} fill={skin} />
+      <path d={`M ${X(-0.1)} ${Y(1.74)} Q ${X(-0.09)} ${Y(1.67)} ${X(-0.04)} ${Y(1.65)} L ${X(0.04)} ${Y(1.65)} Q ${X(0.09)} ${Y(1.67)} ${X(0.1)} ${Y(1.74)} Q ${X(0)} ${Y(1.7)} ${X(-0.1)} ${Y(1.74)} Z`} fill="#6b4a3a" opacity={0.35} />
+      <path d={`M ${X(-0.1)} ${Y(1.86)} Q ${X(-0.1)} ${Y(1.97)} ${X(0)} ${Y(1.975)} Q ${X(0.1)} ${Y(1.97)} ${X(0.1)} ${Y(1.86)} Q ${X(0.06)} ${Y(1.91)} ${X(0)} ${Y(1.9)} Q ${X(-0.06)} ${Y(1.91)} ${X(-0.1)} ${Y(1.86)} Z`} fill="#2b1d16" />
+      <path d={`M ${X(-0.1)} ${Y(1.86)} L ${X(-0.1)} ${Y(1.8)} M ${X(0.1)} ${Y(1.86)} L ${X(0.1)} ${Y(1.8)}`} stroke="#5a4033" strokeWidth={5} opacity={0.6} />
+      <path d={`M ${X(-0.105)} ${Y(1.835)} L ${X(0.105)} ${Y(1.835)} L ${X(0.1)} ${Y(1.79)} Q ${X(0.05)} ${Y(1.775)} ${X(0.012)} ${Y(1.8)} L ${X(-0.012)} ${Y(1.8)} Q ${X(-0.05)} ${Y(1.775)} ${X(-0.1)} ${Y(1.79)} Z`} fill="#111318" />
+      <path d={`M ${X(-0.085)} ${Y(1.825)} l ${0.05 * m} 0 l ${-0.012 * m} ${0.025 * m} Z M ${X(0.025)} ${Y(1.825)} l ${0.05 * m} 0 l ${-0.012 * m} ${0.025 * m} Z`} fill="#f08a5d" opacity={0.55} />
+      <path d={`M ${X(-0.025)} ${Y(1.705)} L ${X(0.025)} ${Y(1.705)}`} stroke="#6b3d26" strokeWidth={4} strokeLinecap="round" />
+      {/* warm rim light on the sun side */}
+      <path d={`M ${X(0.42)} ${Y(1.36)} Q ${X(0.43)} ${Y(1.24)} ${X(0.37)} ${Y(1.12)}`} fill="none" stroke="#ffd9a0" strokeWidth={4} opacity={0.8} />
+      <path d={`M ${X(0.1)} ${Y(1.9)} Q ${X(0.11)} ${Y(1.8)} ${X(0.1)} ${Y(1.74)}`} fill="none" stroke="#ffd9a0" strokeWidth={3} opacity={0.8} />
     </g>
   );
 };
@@ -287,8 +314,8 @@ export const FlatMark: React.FC<{ x: number; h: number; label: string; side?: 1 
     <g>
       <line x1={x} y1={GROUND} x2={x} y2={y1} stroke="#fff" strokeWidth={4} opacity={0.85} strokeDasharray="2 10" strokeLinecap="round" />
       <line x1={x - 16} y1={y1} x2={x + 16} y2={y1} stroke="#fff" strokeWidth={4} strokeLinecap="round" />
-      <rect x={side > 0 ? x + 18 : x - 150} y={y1 - 26} width={132} height={52} rx={26} fill="#ffffff" />
-      <text x={side > 0 ? x + 84 : x - 84} y={y1 + 12} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={32} fill="#3d2c5c">{label}</text>
+      <rect x={side > 0 ? x - 16 : x - 116} y={y1 - 78} width={132} height={52} rx={26} fill="#ffffff" />
+      <text x={side > 0 ? x + 50 : x - 50} y={y1 - 40} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={32} fill="#3d2c5c">{label}</text>
     </g>
   );
 };

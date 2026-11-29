@@ -2,809 +2,821 @@
  "voiceId": "iP95p4xoKVk53GoZ742B",
  "words": [
   {
-   "word": "Ant",
+   "word": "Elephant.",
    "start": 0,
-   "end": 0.197,
+   "end": 0.766,
    "line": 0
   },
   {
-   "word": "versus",
-   "start": 0.255,
-   "end": 0.557,
-   "line": 0
+   "word": "Ant.",
+   "start": 1.277,
+   "end": 1.904,
+   "line": 1
   },
   {
-   "word": "elephant",
-   "start": 0.673,
-   "end": 1.033,
-   "line": 0
-  },
-  {
-   "word": "versus",
-   "start": 1.068,
-   "end": 1.382,
-   "line": 0
-  },
-  {
-   "word": "gym",
-   "start": 1.463,
-   "end": 1.672,
-   "line": 0
+   "word": "Gym",
+   "start": 2.415,
+   "end": 2.728,
+   "line": 2
   },
   {
    "word": "bro.",
-   "start": 1.73,
-   "end": 2.125,
-   "line": 0
-  },
-  {
-   "word": "Who's",
-   "start": 2.728,
-   "end": 2.972,
-   "line": 0
-  },
-  {
-   "word": "the",
-   "start": 3.007,
-   "end": 3.077,
-   "line": 0
-  },
-  {
-   "word": "strongest",
-   "start": 3.111,
-   "end": 3.529,
-   "line": 0
-  },
-  {
-   "word": "for",
-   "start": 3.564,
-   "end": 3.657,
-   "line": 0
-  },
-  {
-   "word": "its",
-   "start": 3.704,
-   "end": 3.808,
-   "line": 0
-  },
-  {
-   "word": "size?",
-   "start": 3.831,
-   "end": 4.447,
-   "line": 0
-  },
-  {
-   "word": "An",
-   "start": 5.143,
-   "end": 5.317,
-   "line": 1
-  },
-  {
-   "word": "elephant's",
-   "start": 5.399,
-   "end": 5.805,
-   "line": 1
-  },
-  {
-   "word": "trunk",
-   "start": 5.851,
-   "end": 6.06,
-   "line": 1
-  },
-  {
-   "word": "can",
-   "start": 6.095,
-   "end": 6.188,
-   "line": 1
-  },
-  {
-   "word": "lift",
-   "start": 6.223,
-   "end": 6.362,
-   "line": 1
-  },
-  {
-   "word": "about",
-   "start": 6.397,
-   "end": 6.56,
-   "line": 1
-  },
-  {
-   "word": "three",
-   "start": 6.606,
-   "end": 6.815,
-   "line": 1
-  },
-  {
-   "word": "hundred",
-   "start": 6.85,
-   "end": 7.094,
-   "line": 1
-  },
-  {
-   "word": "kilograms.",
-   "start": 7.14,
-   "end": 7.93,
-   "line": 1
-  },
-  {
-   "word": "Huge.",
-   "start": 8.046,
-   "end": 8.766,
-   "line": 1
-  },
-  {
-   "word": "But",
-   "start": 9.276,
-   "end": 9.427,
-   "line": 1
-  },
-  {
-   "word": "the",
-   "start": 9.462,
-   "end": 9.532,
-   "line": 1
-  },
-  {
-   "word": "elephant",
-   "start": 9.578,
-   "end": 9.892,
-   "line": 1
-  },
-  {
-   "word": "weighs",
-   "start": 9.938,
-   "end": 10.136,
-   "line": 1
-  },
-  {
-   "word": "around",
-   "start": 10.17,
-   "end": 10.449,
-   "line": 1
-  },
-  {
-   "word": "six",
-   "start": 10.542,
-   "end": 10.774,
-   "line": 1
-  },
-  {
-   "word": "thousand.",
-   "start": 10.855,
-   "end": 11.564,
-   "line": 1
-  },
-  {
-   "word": "So",
-   "start": 12.376,
-   "end": 12.539,
+   "start": 2.786,
+   "end": 3.251,
    "line": 2
   },
   {
-   "word": "it",
-   "start": 12.585,
-   "end": 12.643,
-   "line": 2
-  },
-  {
-   "word": "lifts",
-   "start": 12.69,
-   "end": 12.899,
-   "line": 2
-  },
-  {
-   "word": "only",
-   "start": 12.957,
-   "end": 13.166,
-   "line": 2
-  },
-  {
-   "word": "five",
-   "start": 13.282,
-   "end": 13.653,
-   "line": 2
-  },
-  {
-   "word": "percent",
-   "start": 13.711,
-   "end": 14.071,
-   "line": 2
-  },
-  {
-   "word": "of",
-   "start": 14.106,
-   "end": 14.153,
-   "line": 2
-  },
-  {
-   "word": "its",
-   "start": 14.199,
-   "end": 14.303,
-   "line": 2
-  },
-  {
-   "word": "own",
-   "start": 14.35,
-   "end": 14.477,
-   "line": 2
-  },
-  {
-   "word": "weight.",
-   "start": 14.524,
-   "end": 14.965,
-   "line": 2
-  },
-  {
-   "word": "The",
-   "start": 15.662,
-   "end": 15.801,
+   "word": "And",
+   "start": 3.762,
+   "end": 3.947,
    "line": 3
-  },
-  {
-   "word": "gym",
-   "start": 15.871,
-   "end": 16.068,
-   "line": 3
-  },
-  {
-   "word": "bro",
-   "start": 16.114,
-   "end": 16.3,
-   "line": 3
-  },
-  {
-   "word": "deadlifts",
-   "start": 16.381,
-   "end": 16.811,
-   "line": 3
-  },
-  {
-   "word": "twice",
-   "start": 16.892,
-   "end": 17.299,
-   "line": 3
-  },
-  {
-   "word": "his",
-   "start": 17.345,
-   "end": 17.45,
-   "line": 3
-  },
-  {
-   "word": "body",
-   "start": 17.508,
-   "end": 17.751,
-   "line": 3
-  },
-  {
-   "word": "weight.",
-   "start": 17.786,
-   "end": 18.135,
-   "line": 3
-  },
-  {
-   "word": "Even",
-   "start": 18.738,
-   "end": 18.971,
-   "line": 3
-  },
-  {
-   "word": "the",
-   "start": 19.005,
-   "end": 19.075,
-   "line": 3
-  },
-  {
-   "word": "world",
-   "start": 19.121,
-   "end": 19.365,
-   "line": 3
-  },
-  {
-   "word": "record",
-   "start": 19.423,
-   "end": 19.69,
-   "line": 3
-  },
-  {
-   "word": "is",
-   "start": 19.725,
-   "end": 19.783,
-   "line": 3
-  },
-  {
-   "word": "only",
-   "start": 19.83,
-   "end": 19.957,
-   "line": 3
-  },
-  {
-   "word": "about",
-   "start": 19.981,
-   "end": 20.143,
-   "line": 3
-  },
-  {
-   "word": "two",
-   "start": 20.178,
-   "end": 20.317,
-   "line": 3
-  },
-  {
-   "word": "and",
-   "start": 20.364,
-   "end": 20.433,
-   "line": 3
-  },
-  {
-   "word": "a",
-   "start": 20.457,
-   "end": 20.48,
-   "line": 3
-  },
-  {
-   "word": "half",
-   "start": 20.526,
-   "end": 20.677,
-   "line": 3
-  },
-  {
-   "word": "times.",
-   "start": 20.724,
-   "end": 21.246,
-   "line": 3
-  },
-  {
-   "word": "Now",
-   "start": 22.198,
-   "end": 22.372,
-   "line": 4
-  },
-  {
-   "word": "the",
-   "start": 22.43,
-   "end": 22.512,
-   "line": 4
-  },
-  {
-   "word": "ant.",
-   "start": 22.593,
-   "end": 23.138,
-   "line": 4
-  },
-  {
-   "word": "It",
-   "start": 23.649,
-   "end": 23.765,
-   "line": 4
-  },
-  {
-   "word": "can",
-   "start": 23.789,
-   "end": 23.893,
-   "line": 4
-  },
-  {
-   "word": "lift",
-   "start": 23.951,
-   "end": 24.114,
-   "line": 4
-  },
-  {
-   "word": "up",
-   "start": 24.16,
-   "end": 24.241,
-   "line": 4
-  },
-  {
-   "word": "to",
-   "start": 24.299,
-   "end": 24.369,
-   "line": 4
-  },
-  {
-   "word": "fifty",
-   "start": 24.543,
-   "end": 24.95,
-   "line": 4
-  },
-  {
-   "word": "times",
-   "start": 25.019,
-   "end": 25.333,
-   "line": 4
-  },
-  {
-   "word": "its",
-   "start": 25.391,
-   "end": 25.507,
-   "line": 4
-  },
-  {
-   "word": "own",
-   "start": 25.542,
-   "end": 25.658,
-   "line": 4
-  },
-  {
-   "word": "weight.",
-   "start": 25.693,
-   "end": 26.111,
-   "line": 4
-  },
-  {
-   "word": "If",
-   "start": 26.807,
-   "end": 26.923,
-   "line": 5
-  },
-  {
-   "word": "you",
-   "start": 26.958,
-   "end": 27.028,
-   "line": 5
-  },
-  {
-   "word": "had",
-   "start": 27.063,
-   "end": 27.167,
-   "line": 5
-  },
-  {
-   "word": "ant",
-   "start": 27.237,
-   "end": 27.423,
-   "line": 5
-  },
-  {
-   "word": "strength,",
-   "start": 27.469,
-   "end": 27.991,
-   "line": 5
-  },
-  {
-   "word": "you",
-   "start": 28.166,
-   "end": 28.247,
-   "line": 5
-  },
-  {
-   "word": "could",
-   "start": 28.293,
-   "end": 28.421,
-   "line": 5
-  },
-  {
-   "word": "lift",
-   "start": 28.479,
-   "end": 28.665,
-   "line": 5
-  },
-  {
-   "word": "two",
-   "start": 28.723,
-   "end": 28.92,
-   "line": 5
-  },
-  {
-   "word": "cars",
-   "start": 29.002,
-   "end": 29.361,
-   "line": 5
-  },
-  {
-   "word": "over",
-   "start": 29.419,
-   "end": 29.57,
-   "line": 5
-  },
-  {
-   "word": "your",
-   "start": 29.617,
-   "end": 29.709,
-   "line": 5
-  },
-  {
-   "word": "head.",
-   "start": 29.756,
-   "end": 30.116,
-   "line": 5
-  },
-  {
-   "word": "Why?",
-   "start": 30.928,
-   "end": 31.404,
-   "line": 6
-  },
-  {
-   "word": "Small",
-   "start": 32.101,
-   "end": 32.438,
-   "line": 6
-  },
-  {
-   "word": "bodies",
-   "start": 32.496,
-   "end": 32.821,
-   "line": 6
-  },
-  {
-   "word": "have",
-   "start": 32.867,
-   "end": 33.007,
-   "line": 6
-  },
-  {
-   "word": "more",
-   "start": 33.053,
-   "end": 33.216,
-   "line": 6
-  },
-  {
-   "word": "muscle",
-   "start": 33.262,
-   "end": 33.552,
-   "line": 6
-  },
-  {
-   "word": "strength",
-   "start": 33.576,
-   "end": 33.889,
-   "line": 6
-  },
-  {
-   "word": "compared",
-   "start": 33.959,
-   "end": 34.295,
-   "line": 6
-  },
-  {
-   "word": "to",
-   "start": 34.319,
-   "end": 34.365,
-   "line": 6
-  },
-  {
-   "word": "their",
-   "start": 34.411,
-   "end": 34.539,
-   "line": 6
-  },
-  {
-   "word": "weight.",
-   "start": 34.586,
-   "end": 35.038,
-   "line": 6
-  },
-  {
-   "word": "Make",
-   "start": 35.735,
-   "end": 35.979,
-   "line": 6
-  },
-  {
-   "word": "an",
-   "start": 36.002,
-   "end": 36.06,
-   "line": 6
-  },
-  {
-   "word": "ant",
-   "start": 36.141,
-   "end": 36.316,
-   "line": 6
-  },
-  {
-   "word": "your",
-   "start": 36.374,
-   "end": 36.524,
-   "line": 6
-  },
-  {
-   "word": "size,",
-   "start": 36.583,
-   "end": 37.279,
-   "line": 6
-  },
-  {
-   "word": "and",
-   "start": 37.72,
-   "end": 37.848,
-   "line": 6
-  },
-  {
-   "word": "that",
-   "start": 37.894,
-   "end": 38.034,
-   "line": 6
-  },
-  {
-   "word": "advantage",
-   "start": 38.08,
-   "end": 38.603,
-   "line": 6
-  },
-  {
-   "word": "disappears.",
-   "start": 38.672,
-   "end": 39.659,
-   "line": 6
-  },
-  {
-   "word": "But",
-   "start": 40.774,
-   "end": 40.936,
-   "line": 7
-  },
-  {
-   "word": "the",
-   "start": 40.971,
-   "end": 41.041,
-   "line": 7
-  },
-  {
-   "word": "real",
-   "start": 41.11,
-   "end": 41.296,
-   "line": 7
-  },
-  {
-   "word": "winner",
-   "start": 41.354,
-   "end": 41.575,
-   "line": 7
-  },
-  {
-   "word": "isn't",
-   "start": 41.633,
-   "end": 41.853,
-   "line": 7
-  },
-  {
-   "word": "any",
-   "start": 41.912,
-   "end": 42.121,
-   "line": 7
-  },
-  {
-   "word": "of",
-   "start": 42.202,
-   "end": 42.271,
-   "line": 7
-  },
-  {
-   "word": "them.",
-   "start": 42.329,
-   "end": 42.62,
-   "line": 7
-  },
-  {
-   "word": "A",
-   "start": 43.316,
-   "end": 43.409,
-   "line": 7
-  },
-  {
-   "word": "dung",
-   "start": 43.525,
-   "end": 43.781,
-   "line": 7
-  },
-  {
-   "word": "beetle",
-   "start": 43.85,
-   "end": 44.117,
-   "line": 7
-  },
-  {
-   "word": "can",
-   "start": 44.152,
-   "end": 44.268,
-   "line": 7
-  },
-  {
-   "word": "pull",
-   "start": 44.315,
-   "end": 44.489,
-   "line": 7
-  },
-  {
-   "word": "over",
-   "start": 44.547,
-   "end": 44.698,
-   "line": 7
-  },
-  {
-   "word": "a",
-   "start": 44.756,
-   "end": 44.779,
-   "line": 7
-  },
-  {
-   "word": "thousand",
-   "start": 44.872,
-   "end": 45.395,
-   "line": 7
-  },
-  {
-   "word": "times",
-   "start": 45.453,
-   "end": 45.789,
-   "line": 7
-  },
-  {
-   "word": "its",
-   "start": 45.836,
-   "end": 45.952,
-   "line": 7
-  },
-  {
-   "word": "own",
-   "start": 45.998,
-   "end": 46.138,
-   "line": 7
-  },
-  {
-   "word": "weight.",
-   "start": 46.184,
-   "end": 46.625,
-   "line": 7
-  },
-  {
-   "word": "Which",
-   "start": 47.74,
-   "end": 47.949,
-   "line": 8
   },
   {
    "word": "one",
-   "start": 47.995,
-   "end": 48.123,
-   "line": 8
+   "start": 4.017,
+   "end": 4.145,
+   "line": 3
   },
   {
-   "word": "surprised",
-   "start": 48.158,
-   "end": 48.622,
-   "line": 8
+   "word": "mystery",
+   "start": 4.18,
+   "end": 4.447,
+   "line": 3
   },
   {
-   "word": "you?",
-   "start": 48.669,
-   "end": 49.005,
-   "line": 8
+   "word": "contender.",
+   "start": 4.505,
+   "end": 5.085,
+   "line": 3
   },
   {
-   "word": "Tell",
-   "start": 49.702,
-   "end": 49.922,
-   "line": 8
+   "word": "Who's",
+   "start": 5.596,
+   "end": 5.851,
+   "line": 4
   },
   {
-   "word": "me",
-   "start": 49.969,
-   "end": 50.027,
-   "line": 8
+   "word": "the",
+   "start": 5.886,
+   "end": 5.956,
+   "line": 4
   },
   {
-   "word": "in",
-   "start": 50.062,
-   "end": 50.108,
+   "word": "strongest",
+   "start": 6.014,
+   "end": 6.432,
+   "line": 4
+  },
+  {
+   "word": "for",
+   "start": 6.467,
+   "end": 6.56,
+   "line": 4
+  },
+  {
+   "word": "its",
+   "start": 6.606,
+   "end": 6.711,
+   "line": 4
+  },
+  {
+   "word": "size?",
+   "start": 6.745,
+   "end": 7.349,
+   "line": 4
+  },
+  {
+   "word": "An",
+   "start": 7.953,
+   "end": 8.092,
+   "line": 5
+  },
+  {
+   "word": "elephant's",
+   "start": 8.15,
+   "end": 8.499,
+   "line": 5
+  },
+  {
+   "word": "trunk",
+   "start": 8.533,
+   "end": 8.719,
+   "line": 5
+  },
+  {
+   "word": "can",
+   "start": 8.754,
+   "end": 8.835,
+   "line": 5
+  },
+  {
+   "word": "lift",
+   "start": 8.882,
+   "end": 9.021,
+   "line": 5
+  },
+  {
+   "word": "about",
+   "start": 9.056,
+   "end": 9.23,
+   "line": 5
+  },
+  {
+   "word": "three",
+   "start": 9.276,
+   "end": 9.462,
+   "line": 5
+  },
+  {
+   "word": "hundred",
+   "start": 9.497,
+   "end": 9.706,
+   "line": 5
+  },
+  {
+   "word": "kilograms.",
+   "start": 9.741,
+   "end": 10.403,
+   "line": 5
+  },
+  {
+   "word": "Huge.",
+   "start": 10.786,
+   "end": 11.482,
+   "line": 5
+  },
+  {
+   "word": "But",
+   "start": 12.086,
+   "end": 12.225,
+   "line": 5
+  },
+  {
+   "word": "the",
+   "start": 12.249,
+   "end": 12.318,
+   "line": 5
+  },
+  {
+   "word": "elephant",
+   "start": 12.353,
+   "end": 12.632,
+   "line": 5
+  },
+  {
+   "word": "weighs",
+   "start": 12.666,
+   "end": 12.864,
+   "line": 5
+  },
+  {
+   "word": "around",
+   "start": 12.899,
+   "end": 13.108,
+   "line": 5
+  },
+  {
+   "word": "six",
+   "start": 13.177,
+   "end": 13.375,
+   "line": 5
+  },
+  {
+   "word": "thousand.",
+   "start": 13.433,
+   "end": 14.013,
+   "line": 5
+  },
+  {
+   "word": "So",
+   "start": 14.71,
+   "end": 14.849,
+   "line": 6
+  },
+  {
+   "word": "it",
+   "start": 14.872,
+   "end": 14.919,
+   "line": 6
+  },
+  {
+   "word": "lifts",
+   "start": 14.942,
+   "end": 15.105,
+   "line": 6
+  },
+  {
+   "word": "only",
+   "start": 15.151,
+   "end": 15.325,
+   "line": 6
+  },
+  {
+   "word": "five",
+   "start": 15.418,
+   "end": 15.708,
+   "line": 6
+  },
+  {
+   "word": "percent",
+   "start": 15.743,
+   "end": 16.045,
+   "line": 6
+  },
+  {
+   "word": "of",
+   "start": 16.068,
+   "end": 16.115,
+   "line": 6
+  },
+  {
+   "word": "its",
+   "start": 16.15,
+   "end": 16.254,
+   "line": 6
+  },
+  {
+   "word": "own",
+   "start": 16.289,
+   "end": 16.405,
+   "line": 6
+  },
+  {
+   "word": "weight.",
+   "start": 16.44,
+   "end": 16.823,
+   "line": 6
+  },
+  {
+   "word": "The",
+   "start": 17.334,
+   "end": 17.45,
+   "line": 7
+  },
+  {
+   "word": "gym",
+   "start": 17.508,
+   "end": 17.659,
+   "line": 7
+  },
+  {
+   "word": "bro",
+   "start": 17.694,
+   "end": 17.856,
+   "line": 7
+  },
+  {
+   "word": "deadlifts",
+   "start": 17.926,
+   "end": 18.309,
+   "line": 7
+  },
+  {
+   "word": "twice",
+   "start": 18.356,
+   "end": 18.669,
+   "line": 7
+  },
+  {
+   "word": "his",
+   "start": 18.704,
+   "end": 18.785,
+   "line": 7
+  },
+  {
+   "word": "body",
+   "start": 18.843,
+   "end": 19.087,
+   "line": 7
+  },
+  {
+   "word": "weight.",
+   "start": 19.134,
+   "end": 19.494,
+   "line": 7
+  },
+  {
+   "word": "Even",
+   "start": 19.935,
+   "end": 20.178,
+   "line": 7
+  },
+  {
+   "word": "the",
+   "start": 20.213,
+   "end": 20.283,
+   "line": 7
+  },
+  {
+   "word": "world",
+   "start": 20.318,
+   "end": 20.562,
+   "line": 7
+  },
+  {
+   "word": "record",
+   "start": 20.62,
+   "end": 20.922,
+   "line": 7
+  },
+  {
+   "word": "is",
+   "start": 20.956,
+   "end": 21.072,
+   "line": 7
+  },
+  {
+   "word": "only",
+   "start": 21.189,
+   "end": 21.409,
+   "line": 7
+  },
+  {
+   "word": "about",
+   "start": 21.444,
+   "end": 21.63,
+   "line": 7
+  },
+  {
+   "word": "two",
+   "start": 21.665,
+   "end": 21.815,
+   "line": 7
+  },
+  {
+   "word": "and",
+   "start": 21.862,
+   "end": 21.932,
+   "line": 7
+  },
+  {
+   "word": "a",
+   "start": 21.955,
+   "end": 21.978,
+   "line": 7
+  },
+  {
+   "word": "half",
+   "start": 22.024,
+   "end": 22.175,
+   "line": 7
+  },
+  {
+   "word": "times.",
+   "start": 22.222,
+   "end": 22.686,
+   "line": 7
+  },
+  {
+   "word": "Now",
+   "start": 23.383,
+   "end": 23.661,
    "line": 8
   },
   {
    "word": "the",
-   "start": 50.155,
-   "end": 50.224,
+   "start": 23.778,
+   "end": 23.894,
    "line": 8
   },
   {
-   "word": "comments.",
-   "start": 50.259,
-   "end": 50.758,
+   "word": "ant.",
+   "start": 23.987,
+   "end": 24.497,
    "line": 8
+  },
+  {
+   "word": "It",
+   "start": 24.822,
+   "end": 24.927,
+   "line": 8
+  },
+  {
+   "word": "can",
+   "start": 24.962,
+   "end": 25.055,
+   "line": 8
+  },
+  {
+   "word": "lift",
+   "start": 25.113,
+   "end": 25.252,
+   "line": 8
+  },
+  {
+   "word": "up",
+   "start": 25.298,
+   "end": 25.368,
+   "line": 8
+  },
+  {
+   "word": "to",
+   "start": 25.415,
+   "end": 25.473,
+   "line": 8
+  },
+  {
+   "word": "fifty",
+   "start": 25.589,
+   "end": 25.891,
+   "line": 8
+  },
+  {
+   "word": "times",
+   "start": 25.949,
+   "end": 26.274,
+   "line": 8
+  },
+  {
+   "word": "its",
+   "start": 26.309,
+   "end": 26.413,
+   "line": 8
+  },
+  {
+   "word": "own",
+   "start": 26.448,
+   "end": 26.552,
+   "line": 8
+  },
+  {
+   "word": "weight.",
+   "start": 26.587,
+   "end": 26.959,
+   "line": 8
+  },
+  {
+   "word": "If",
+   "start": 27.655,
+   "end": 27.783,
+   "line": 9
+  },
+  {
+   "word": "you",
+   "start": 27.829,
+   "end": 27.911,
+   "line": 9
+  },
+  {
+   "word": "had",
+   "start": 27.98,
+   "end": 28.108,
+   "line": 9
+  },
+  {
+   "word": "ant",
+   "start": 28.224,
+   "end": 28.491,
+   "line": 9
+  },
+  {
+   "word": "strength,",
+   "start": 28.549,
+   "end": 29.06,
+   "line": 9
+  },
+  {
+   "word": "you",
+   "start": 29.304,
+   "end": 29.397,
+   "line": 9
+  },
+  {
+   "word": "could",
+   "start": 29.443,
+   "end": 29.594,
+   "line": 9
+  },
+  {
+   "word": "lift",
+   "start": 29.641,
+   "end": 29.815,
+   "line": 9
+  },
+  {
+   "word": "two",
+   "start": 29.85,
+   "end": 30.047,
+   "line": 9
+  },
+  {
+   "word": "cars",
+   "start": 30.128,
+   "end": 30.476,
+   "line": 9
+  },
+  {
+   "word": "over",
+   "start": 30.534,
+   "end": 30.685,
+   "line": 9
+  },
+  {
+   "word": "your",
+   "start": 30.731,
+   "end": 30.836,
+   "line": 9
+  },
+  {
+   "word": "head.",
+   "start": 30.882,
+   "end": 31.219,
+   "line": 9
+  },
+  {
+   "word": "Why?",
+   "start": 31.823,
+   "end": 32.299,
+   "line": 10
+  },
+  {
+   "word": "Small",
+   "start": 32.903,
+   "end": 33.17,
+   "line": 10
+  },
+  {
+   "word": "bodies",
+   "start": 33.228,
+   "end": 33.518,
+   "line": 10
+  },
+  {
+   "word": "have",
+   "start": 33.564,
+   "end": 33.692,
+   "line": 10
+  },
+  {
+   "word": "more",
+   "start": 33.738,
+   "end": 33.901,
+   "line": 10
+  },
+  {
+   "word": "muscle",
+   "start": 33.959,
+   "end": 34.261,
+   "line": 10
+  },
+  {
+   "word": "strength",
+   "start": 34.296,
+   "end": 34.656,
+   "line": 10
+  },
+  {
+   "word": "compared",
+   "start": 34.749,
+   "end": 35.097,
+   "line": 10
+  },
+  {
+   "word": "to",
+   "start": 35.12,
+   "end": 35.166,
+   "line": 10
+  },
+  {
+   "word": "their",
+   "start": 35.213,
+   "end": 35.341,
+   "line": 10
+  },
+  {
+   "word": "weight.",
+   "start": 35.399,
+   "end": 35.851,
+   "line": 10
+  },
+  {
+   "word": "Make",
+   "start": 36.455,
+   "end": 36.676,
+   "line": 10
+  },
+  {
+   "word": "an",
+   "start": 36.699,
+   "end": 36.757,
+   "line": 10
+  },
+  {
+   "word": "ant",
+   "start": 36.827,
+   "end": 37.012,
+   "line": 10
+  },
+  {
+   "word": "your",
+   "start": 37.071,
+   "end": 37.21,
+   "line": 10
+  },
+  {
+   "word": "size,",
+   "start": 37.268,
+   "end": 37.953,
+   "line": 10
+  },
+  {
+   "word": "and",
+   "start": 38.162,
+   "end": 38.301,
+   "line": 10
+  },
+  {
+   "word": "that",
+   "start": 38.348,
+   "end": 38.464,
+   "line": 10
+  },
+  {
+   "word": "advantage",
+   "start": 38.51,
+   "end": 39.009,
+   "line": 10
+  },
+  {
+   "word": "disappears.",
+   "start": 39.056,
+   "end": 39.938,
+   "line": 10
+  },
+  {
+   "word": "But",
+   "start": 40.542,
+   "end": 40.681,
+   "line": 11
+  },
+  {
+   "word": "the",
+   "start": 40.716,
+   "end": 40.786,
+   "line": 11
+  },
+  {
+   "word": "real",
+   "start": 40.855,
+   "end": 41.03,
+   "line": 11
+  },
+  {
+   "word": "winner",
+   "start": 41.076,
+   "end": 41.285,
+   "line": 11
+  },
+  {
+   "word": "isn't",
+   "start": 41.331,
+   "end": 41.54,
+   "line": 11
+  },
+  {
+   "word": "any",
+   "start": 41.598,
+   "end": 41.761,
+   "line": 11
+  },
+  {
+   "word": "of",
+   "start": 41.819,
+   "end": 41.877,
+   "line": 11
+  },
+  {
+   "word": "them.",
+   "start": 41.923,
+   "end": 42.249,
+   "line": 11
+  },
+  {
+   "word": "A",
+   "start": 42.574,
+   "end": 42.667,
+   "line": 11
+  },
+  {
+   "word": "dung",
+   "start": 42.759,
+   "end": 42.98,
+   "line": 11
+  },
+  {
+   "word": "beetle",
+   "start": 43.05,
+   "end": 43.317,
+   "line": 11
+  },
+  {
+   "word": "can",
+   "start": 43.352,
+   "end": 43.468,
+   "line": 11
+  },
+  {
+   "word": "pull",
+   "start": 43.526,
+   "end": 43.711,
+   "line": 11
+  },
+  {
+   "word": "over",
+   "start": 43.769,
+   "end": 43.944,
+   "line": 11
+  },
+  {
+   "word": "a",
+   "start": 43.99,
+   "end": 44.025,
+   "line": 11
+  },
+  {
+   "word": "thousand",
+   "start": 44.095,
+   "end": 44.489,
+   "line": 11
+  },
+  {
+   "word": "times",
+   "start": 44.536,
+   "end": 44.861,
+   "line": 11
+  },
+  {
+   "word": "its",
+   "start": 44.907,
+   "end": 45.023,
+   "line": 11
+  },
+  {
+   "word": "own",
+   "start": 45.07,
+   "end": 45.197,
+   "line": 11
+  },
+  {
+   "word": "weight.",
+   "start": 45.244,
+   "end": 45.673,
+   "line": 11
+  },
+  {
+   "word": "Which",
+   "start": 46.37,
+   "end": 46.579,
+   "line": 12
+  },
+  {
+   "word": "one",
+   "start": 46.626,
+   "end": 46.765,
+   "line": 12
+  },
+  {
+   "word": "surprised",
+   "start": 46.8,
+   "end": 47.241,
+   "line": 12
+  },
+  {
+   "word": "you?",
+   "start": 47.264,
+   "end": 47.543,
+   "line": 12
+  },
+  {
+   "word": "Tell",
+   "start": 48.054,
+   "end": 48.251,
+   "line": 12
+  },
+  {
+   "word": "me",
+   "start": 48.297,
+   "end": 48.355,
+   "line": 12
+  },
+  {
+   "word": "in",
+   "start": 48.379,
+   "end": 48.437,
+   "line": 12
+  },
+  {
+   "word": "the",
+   "start": 48.472,
+   "end": 48.541,
+   "line": 12
+  },
+  {
+   "word": "comments.",
+   "start": 48.576,
+   "end": 49.087,
+   "line": 12
   }
  ],
- "duration": 50.758
+ "duration": 49.087
 }

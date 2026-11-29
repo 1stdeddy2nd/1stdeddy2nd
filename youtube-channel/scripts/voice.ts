@@ -43,6 +43,8 @@ const data = (await res.json()) as {
   alignment: { characters: string[]; character_start_times_seconds: number[]; character_end_times_seconds: number[] };
 };
 fs.writeFileSync(path.join(outDir, "voice.mp3"), Buffer.from(data.audio_base64, "base64"));
+// A new take replaces any earlier untouched take kept by tighten_voice.py, so the tightening starts from this one.
+for (const f of ["voice.raw.mp3", "voice.raw.json"]) fs.rmSync(path.join(outDir, f), { force: true });
 
 // Rebuild words (with timings) from character alignment, and tag each word with its line.
 const { characters: ch, character_start_times_seconds: cs, character_end_times_seconds: ce } = data.alignment;

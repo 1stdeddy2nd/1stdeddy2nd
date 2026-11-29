@@ -14,6 +14,18 @@ const Z = 1080 / 1920; // engine zoom that maps 1 screen px to 1 world px in a v
 const cam = (zoom = 1, x = 540) => ({ x, y: GROUND - (1170 - 960) / zoom, z: Z * zoom });
 const DUSK = "#3d2c5c";
 const flat = (zoom = 1) => ({ x: 540, y: 960, z: Z * zoom });
+/** Spotlight vignette in screen space: darkens everything around the subject. */
+const Focus: React.FC<{ cx: number; cy: number; r: number }> = ({ cx, cy, r }) => (
+  <>
+    <defs>
+      <radialGradient id={`fsFocus${cx}${cy}`} gradientUnits="userSpaceOnUse" cx={cx} cy={cy} r={r}>
+        <stop offset="0.55" stopColor="#14101f" stopOpacity="0" />
+        <stop offset="1" stopColor="#14101f" stopOpacity="0.78" />
+      </radialGradient>
+    </defs>
+    <rect x={0} y={0} width={1080} height={1920} fill={`url(#fsFocus${cx}${cy})`} />
+  </>
+);
 /** Screen-space layer for score pills (always placed above the captions). */
 const Over: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>{children}</svg>
@@ -191,25 +203,48 @@ export const LineUp: React.FC = () => (
     <text x={915} y={794} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={28} fill="#3d2c5c">~1 cm</text>
   </>
 );
+/** Mystery contender: a black silhouette under a spotlight, with a big question mark. */
+const Mystery: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <g>
+      <defs>
+        <filter id="fsSil"><feColorMatrix type="matrix" values="0 0 0 0 0.05  0 0 0 0 0.05  0 0 0 0 0.08  0 0 0 1 0" /></filter>
+        <radialGradient id="fsSpot" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#ffe8b0" stopOpacity="0.55" /><stop offset="1" stopColor="#ffe8b0" stopOpacity="0" /></radialGradient>
+      </defs>
+      <rect x={-600} y={-600} width={2300} height={3600} fill="#14101f" />
+      <path d={`M 540 -100 L ${300 + Math.sin(f / 30) * 10} 1080 L ${780 + Math.sin(f / 30) * 10} 1080 Z`} fill="#ffe8b0" opacity={0.12} />
+      <ellipse cx={540} cy={1080} rx={330} ry={60} fill="url(#fsSpot)" />
+      <g transform="translate(600 1080) scale(1.5)" filter="url(#fsSil)">
+        <FlatBeetle roll={0} />
+      </g>
+      <text x={540} y={620} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={260} fill="#ffd36e" opacity={0.6 + 0.4 * Math.sin(f / 6)}>?</text>
+    </g>
+  );
+};
 const EX = 420; // elephant chest x
 const BX = 880; // gym bro x
 
 export const STRENGTH_FLAT: Line[] = [
   {
-    text: "Ant versus elephant versus gym bro. Who's the strongest for its size?",
-    shots: [
-      {
-        cam: cam(1),
-        to: cam(1.04),
-        label: "WHO'S STRONGEST?",
-        draw: () => (
-          <Scene>
-            <FlatSavanna />
-            <LineUp />
-          </Scene>
-        ),
-      },
-    ],
+    text: "Elephant.",
+    shots: [{ cam: { x: 330, y: GROUND - 2.25 * SCALE, z: Z * 1.5 }, to: { x: 370, y: GROUND - 2.45 * SCALE, z: Z * 1.8 }, draw: () => (<Scene><FlatSavanna /><LineUp /></Scene>), overlay: () => (<Over><Focus cx={620} cy={900} r={760} /><Pill x={540} y={360} text="ELEPHANT" at={2} size={80} /><Pill x={540} y={490} text="6,000 KG" at={8} size={52} color="#ffffff" /></Over>) }],
+  },
+  {
+    text: "Ant.",
+    shots: [{ cam: { x: 918, y: 985, z: Z * 3.2 }, to: { x: 918, y: 975, z: Z * 3.7 }, draw: () => (<Scene><FlatSavanna /><LineUp /></Scene>), overlay: () => (<Over><Focus cx={560} cy={720} r={520} /><Pill x={540} y={1490} text="ANT" at={2} size={80} color="#f08a5d" ink="#fff" /><Pill x={540} y={1630} text="~1 CM" at={8} size={52} color="#ffffff" /></Over>) }],
+  },
+  {
+    text: "Gym bro.",
+    shots: [{ cam: { x: 755, y: 1210, z: Z * 1.9 }, to: { x: 755, y: 1196, z: Z * 2.2 }, draw: () => (<Scene><FlatSavanna /><LineUp /></Scene>), overlay: () => (<Over><Focus cx={540} cy={950} r={680} /><Pill x={540} y={360} text="GYM BRO" at={2} size={80} color="#4fb3a3" ink="#fff" /><Pill x={540} y={490} text="80 KG" at={8} size={52} color="#ffffff" /></Over>) }],
+  },
+  {
+    text: "And one mystery contender.",
+    shots: [{ cam: flat(1), to: flat(1.08), shake: 3, draw: () => (<Scene><Mystery /></Scene>) }],
+  },
+  {
+    text: "Who's the strongest for its size?",
+    shots: [{ cam: cam(0.95), to: cam(1.02), label: "WHO'S STRONGEST?", draw: () => (<Scene><FlatSavanna /><LineUp /></Scene>) }],
   },
   {
     text: "An elephant's trunk can lift about three hundred kilograms. Huge. But the elephant weighs around six thousand.",

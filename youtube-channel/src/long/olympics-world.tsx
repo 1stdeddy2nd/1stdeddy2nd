@@ -206,13 +206,13 @@ export const Scoreboard: React.FC<{ a: number; h: number; prevA?: number; prevH?
       <rect x={-640} y={-260} width={1280} height={520} rx={40} fill="#1d1d24" />
       <rect x={-620} y={-240} width={1240} height={480} rx={30} fill="#262338" />
       {Array.from({ length: 26 }).map((_, i) => <circle key={i} cx={-600 + i * 48} cy={-250} r={7} fill={i % 2 ? "#ffd36e" : "#ff6b6b"} opacity={0.6 + 0.4 * Math.sin(f / 4 + i)} />)}
-      <text x={-310} y={-150} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={64} fill="#ffd36e">ANIMALS</text>
-      <text x={310} y={-150} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={64} fill="#4fb3a3">HUMANS</text>
+      <text x={310} y={-150} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={64} fill="#ffd36e">ANIMALS</text>
+      <text x={-310} y={-150} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={64} fill="#4fb3a3">HUMANS</text>
       <rect x={-6} y={-200} width={12} height={400} fill="#3d3a55" />
-      <g transform={`translate(-310 140) scale(${showA !== prevA ? 0.6 + 0.4 * flip : 1})`}>
+      <g transform={`translate(310 140) scale(${showA !== prevA ? 0.6 + 0.4 * flip : 1})`}>
         <text x={0} y={0} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={300} fill="#fff">{showA}</text>
       </g>
-      <g transform={`translate(310 140) scale(${showH !== prevH ? 0.6 + 0.4 * flip : 1})`}>
+      <g transform={`translate(-310 140) scale(${showH !== prevH ? 0.6 + 0.4 * flip : 1})`}>
         <text x={0} y={0} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={300} fill="#fff">{showH}</text>
       </g>
       <rect x={-620} y={-240} width={1240} height={480} rx={30} fill="#ffd36e" opacity={glow * 0.35} />

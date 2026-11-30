@@ -44,8 +44,8 @@ export const ThumbEp05: React.FC = () => (
       <g transform="translate(-200 -60) scale(1.1)"><Stadium mood={0} /></g>
       <Scoreboard a={5} h={0} at={-100} x={1300} y={520} s={0.98} />
       {/* winners showing off on top of the board */}
-      <g transform="translate(1690 268) scale(0.6)"><FlatBeetle roll={0} /></g>
-      <g transform="translate(1080 268) scale(0.95)"><Cheetah x={0} y={0} rest /></g>
+      <g transform="translate(1810 268) scale(0.5)"><FlatBeetle roll={0} /></g>
+      <g transform="translate(1450 268) scale(0.85)"><Cheetah x={0} y={0} rest /></g>
       <rect width={1920} height={1080} fill="url(#t5Vig)" />
       {/* the gym bro, big and beaten, cut at the knees */}
       <g transform={`translate(400 1600) scale(3) translate(-420 ${-GROUND})`}>

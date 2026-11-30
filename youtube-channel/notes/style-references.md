@@ -17,3 +17,8 @@ How we could use it:
   This sandbox can't generate AI images, so the user would make backgrounds in Gemini (Nano Banana) and upload them; we composite, animate and voice them.
 - Stay on the right side of YouTube's "inauthentic content" rules: original script, real facts with sources, our own voice and characters, and no template copy-paste.
 - Try the one-word centred caption style on a Short and compare retention with our 1–2 word captions.
+
+## Motion (user note: Rick Clip animation is very smooth, and ours is already close)
+- Keep 60 fps, eased camera moves and spring pop-ins (what we do now).
+- To close the gap: add small secondary motion everywhere (breathing, blinking, hair/clothes sway, props settling after they land),
+  avoid static holds longer than ~1 s, and ease every move in and out. Never use linear moves.

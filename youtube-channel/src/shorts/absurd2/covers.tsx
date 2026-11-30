@@ -4,7 +4,7 @@ import { AbsoluteFill } from "remotion";
 import { VText } from "../../Branding";
 import { FlatBro, FlatDefs, FlatSavanna, GROUND, SCALE } from "../flatstyle";
 import { BlueWhaleTrue, ChiPile, KangarooRat, Meerkat, Mosquito, SnakeFace, VampireBat } from "./chars";
-import { Camel, Desert, Flea, GY } from "../../long/olympics-world";
+import { Camel, Desert, Flea, GY, Pigeon } from "../../long/olympics-world";
 import { Croc2, River2 } from "../../long/olympics-chars";
 import { Race } from "../../long/olympics-scenes";
 
@@ -61,26 +61,44 @@ export const CoverH3: React.FC = () => (
 );
 
 export const CoverH4: React.FC = () => (
-  <Frame bg="#9ad1d4" l1="STRONGEST BITE ON EARTH" l1Size={56} l2="VS TAPE" tag="16,460 N">
-    <W cx={1000} gy={652} sy={1380} k={2.6}>
-      <River2 waterY={652}><Croc2 x={860} y={622} tape={3} floating /></River2>
-    </W>
-    <g transform="translate(850 1660) rotate(10)">
-      <circle r={70} fill="#b8bec6" stroke="#6c757d" strokeWidth={8} />
-      <circle r={28} fill="#e6eaef" />
-      <path d="M -62 -78 L -74 -150 L -30 -112 L 0 -162 L 30 -112 L 74 -150 L 62 -78 Z" fill="#ffd36e" stroke="#14101f" strokeWidth={7} strokeLinejoin="round" />
+  <Frame bg="#7a2e2e" l1="STRONGEST BITE ON EARTH" l1Size={56} l2="LOST TO TAPE?!" tag="16,460 NEWTONS">
+    <defs>
+      <radialGradient id="c4glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#ffd36e" stopOpacity="0.7" /><stop offset="1" stopColor="#ffd36e" stopOpacity="0" /></radialGradient>
+    </defs>
+    <path d="M 0 820 L 1080 760 L 1080 1920 L 0 1920 Z" fill="#2a9d8f" />
+    <path d="M 0 1340 L 1080 1180 L 1080 1920 L 0 1920 Z" fill="#1f6f78" />
+    <g transform="translate(240 1470) scale(2.5)"><Croc2 x={0} y={0} open={0.75} body={false} /></g>
+    <circle cx={820} cy={1640} r={260} fill="url(#c4glow)" />
+    <g transform="translate(820 1640) rotate(-12)">
+      <circle r={150} fill="#b8bec6" stroke="#14101f" strokeWidth={12} />
+      <circle r={62} fill="#e6eaef" stroke="#14101f" strokeWidth={8} />
+      <path d="M 140 40 L 260 110 L 250 150 L 120 85 Z" fill="#c9ccd1" stroke="#14101f" strokeWidth={8} strokeLinejoin="round" />
+      <path d="M -110 -150 L -130 -270 L -55 -205 L 0 -290 L 55 -205 L 130 -270 L 110 -150 Z" fill="#ffd36e" stroke="#14101f" strokeWidth={10} strokeLinejoin="round" />
+      {[-70, 0, 70].map((cx) => <circle key={cx} cx={cx} cy={-178} r={14} fill="#e63946" />)}
+    </g>
+    <g transform="translate(860 1150) rotate(-8)">
+      <circle r={95} fill="#14101f" stroke="#fff" strokeWidth={10} />
+      <text x={0} y={36} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={100} fill="#ffd36e">VS</text>
     </g>
   </Frame>
 );
 
 export const CoverH5: React.FC = () => (
-  <Frame bg="#5fa04e" l1="1 BLUE WHALE =" l1Size={84} l2="60,000 CHIHUAHUAS" tag="REAL MATH">
-    <rect x={0} y={0} width={1080} height={1200} fill="url(#fsSky)" />
-    <rect x={0} y={1200} width={1080} height={720} fill="#5fa04e" />
-    <W cx={5390} sy={1420} k={0.165}>
-      <BlueWhaleTrue x={2200} y={GY} />
-    </W>
-    <ChiPile x={540} y={1760} n={90} w={900} s={1.4} />
+  <Frame bg="#0b3c5d" l1="1 BLUE WHALE =" l1Size={84} l2="60,000 CHIHUAHUAS" tag="REAL MATH">
+    <defs>
+      <linearGradient id="c5sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1d7fa6" /><stop offset="1" stopColor="#08263f" /></linearGradient>
+    </defs>
+    <rect x={0} y={0} width={1080} height={930} fill="url(#fsSky)" />
+    <rect x={0} y={930} width={1080} height={990} fill="url(#c5sea)" />
+    {Array.from({ length: 7 }).map((_, i) => <path key={i} d={`M ${-100 + i * 200} 1000 q 100 -30 200 0`} fill="none" stroke="#fff" strokeWidth={4} opacity={0.25} />)}
+    {[200, 520, 840].map((x, i) => <path key={x} d={`M ${x} 930 L ${x - 120} 1920 L ${x + 60} 1920 Z`} fill="#bde0fe" opacity={0.08 + i * 0.02} />)}
+    <g transform="translate(-260 1640) rotate(-10)"><BlueWhaleTrue x={0} y={0} s={0.23} /></g>
+    {Array.from({ length: 14 }).map((_, i) => <circle key={i} cx={(i * 97) % 1080} cy={1080 + ((i * 131) % 700)} r={5 + (i % 3) * 3} fill="#bde0fe" opacity={0.35} />)}
+    <g transform="translate(540 930)">
+      <path d="M -330 0 L 330 0 L 300 40 L -300 40 Z" fill="#8a5a3c" />
+      {[-260, -130, 0, 130, 260].map((x) => <rect key={x} x={x - 6} y={0} width={12} height={40} fill="#6b4530" />)}
+      <ChiPile x={0} y={-2} n={78} w={620} s={1.25} />
+    </g>
   </Frame>
 );
 
@@ -94,13 +112,28 @@ export const CoverH6: React.FC = () => (
 );
 
 export const CoverH7: React.FC = () => (
-  <Frame bg="#2b2350" l1="IF YOU JUMPED" l1Size={92} l2="LIKE A FLEA" tag="60 FLOORS">
-    <rect x={560} y={1000} width={330} height={920} fill="#86a6c8" />
-    {Array.from({ length: 34 }).map((_, r) => <rect key={r} x={572} y={1012 + r * 26} width={306} height={12} fill="#ffe3a3" opacity={0.45} />)}
-    <rect x={548} y={985} width={354} height={18} fill="#3a4a62" />
-    <path d="M 120 1900 Q 380 600 760 940" fill="none" stroke="#fff" strokeWidth={8} strokeDasharray="20 18" opacity={0.8} />
-    <g transform="translate(560 860) rotate(-25)"><Flea s={3.6} /></g>
-    <g transform={`translate(230 1900) scale(0.55) translate(-230 ${-GROUND})`}><FlatBro x={230} /></g>
+  <Frame bg="#2b2350" l1="IF YOU COULD JUMP" l1Size={80} l2="LIKE A FLEA" tag="OVER 60 FLOORS">
+    <defs>
+      <linearGradient id="c7sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2b2350" /><stop offset="0.55" stopColor="#8a4a7a" /><stop offset="1" stopColor="#f49a6a" /></linearGradient>
+      <linearGradient id="c7glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#4f6d8f" /><stop offset="0.5" stopColor="#86a6c8" /><stop offset="1" stopColor="#4a6585" /></linearGradient>
+    </defs>
+    <rect x={0} y={0} width={1080} height={1920} fill="url(#c7sky)" />
+    {[[180, 1700, 230], [860, 1760, 260], [520, 1860, 200]].map(([x, y, r], i) => <g key={i}><ellipse cx={x} cy={y} rx={r} ry={r * 0.26} fill="#fff4ea" opacity={0.95} /><ellipse cx={x - r * 0.3} cy={y - r * 0.15} rx={r * 0.5} ry={r * 0.3} fill="#fff4ea" opacity={0.95} /></g>)}
+    <rect x={250} y={1420} width={580} height={500} fill="url(#c7glass)" />
+    {Array.from({ length: 8 }).map((_, r) => <g key={r}>{Array.from({ length: 6 }).map((__, c) => <rect key={c} x={258 + c * 96} y={1428 + r * 62} width={84} height={46} fill="#ffe3a3" opacity={(r * 7 + c * 3) % 5 ? 0.5 : 0.15} />)}</g>)}
+    <rect x={235} y={1395} width={610} height={30} fill="#3a4a62" />
+    <rect x={760} y={1170} width={10} height={230} fill="#8d8f9c" />
+    <circle cx={765} cy={1166} r={11} fill="#ff3b3b" />
+    <g transform="translate(400 1395) scale(1.1)"><Pigeon x={0} y={0} shock /></g>
+    <path d="M 130 1900 Q 320 720 980 1160" fill="none" stroke="#fff" strokeWidth={8} strokeDasharray="22 18" opacity={0.75} />
+    {[-40, 0, 40].map((dx, q) => <rect key={q} x={560 + dx} y={1080 + q * 14} width={10} height={170 - q * 40} rx={5} fill="#fff" opacity={0.75} />)}
+    <g transform={`translate(560 1070) scale(0.9) translate(-560 ${-GROUND})`}><FlatBro x={560} pose="cross" /></g>
+    <g transform="translate(880 960)">
+      <circle r={120} fill="#fff" stroke="#14101f" strokeWidth={10} />
+      <g transform="translate(-10 40)"><Flea s={2.2} /></g>
+      <rect x={-70} y={86} width={140} height={56} rx={16} fill="#e63946" stroke="#14101f" strokeWidth={6} />
+      <text x={0} y={128} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={40} fill="#fff">x100</text>
+    </g>
   </Frame>
 );
 

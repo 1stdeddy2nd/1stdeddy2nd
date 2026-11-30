@@ -184,7 +184,7 @@ export const Penguin: React.FC<{ x: number; s?: number; whistle?: boolean; card?
         </g>
       )}
       {card && (
-        <g transform="translate(120 -210) rotate(8)">
+        <g transform="translate(205 -250) rotate(8)">
           <rect x={-110} y={-48} width={220} height={96} rx={10} fill="#fff" />
           <text x={0} y={16} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={34} fill="#3d2c5c">{card}</text>
         </g>
@@ -461,7 +461,16 @@ export const Track: React.FC<{ scroll?: number; marks?: boolean }> = ({ scroll =
     <rect x={-3000} y={-3000} width={8000} height={4300} fill="url(#fsSky)" />
     {[0, 1].map((tier) => <rect key={tier} x={-3000} y={350 + tier * 100} width={8000} height={110} fill={["#4a3a6b", "#3e3160"][tier]} />)}
     {[0, 1].map((tier) => Array.from({ length: 134 }).map((_, i) => <Fan key={`${tier}-${i}`} x={((i * 60 - scroll * 0.3) % 8040 + 8040) % 8040 - 3000} y={430 + tier * 100} k={tier * 40 + i} s={0.9} t={0} mood={0} />))}
+    <rect x={-3000} y={300} width={8000} height={50} fill="#2b2340" />
+    {Array.from({ length: 14 }).map((_, i) => { const xx = ((i * 700 - scroll * 0.3) % 9800 + 9800) % 9800 - 3000; return (
+      <g key={`fl${i}`}>
+        <rect x={xx - 6} y={60} width={12} height={240} fill="#3a3150" />
+        <rect x={xx - 60} y={30} width={120} height={50} rx={6} fill="#4a4060" />
+        {[0, 1, 2].map((k) => <circle key={k} cx={xx - 36 + k * 36} cy={55} r={14} fill="#fff6d6" />)}
+      </g>
+    ); })}
     <rect x={-3000} y={560} width={8000} height={50} fill="#e63946" />
+    {Array.from({ length: 20 }).map((_, i) => { const xx = ((i * 500 - scroll) % 10000 + 10000) % 10000 - 3000; return <text key={`ad${i}`} x={xx} y={598} fontFamily="Inter" fontWeight={900} fontSize={34} fill="#fff">{["ANIMAL OLYMPICS", "TEAM ANIMAL", "100 M"][i % 3]}</text>; })}
     <rect x={-3000} y={610} width={8000} height={1400} fill="#c8553d" />
     {[0, 1, 2, 3, 4, 5].map((k) => <rect key={k} x={-3000} y={640 + k * 55} width={8000} height={5} fill="#f8f9fa" opacity={0.8} />)}
     {marks && Array.from({ length: 12 }).map((_, i) => {
@@ -596,9 +605,9 @@ export const BiteLab: React.FC<{ n: number; broken?: boolean }> = ({ n, broken }
         <text x={0} y={250} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={40} fill="#3d2c5c">BITE-O-METER</text>
         <rect x={-180} y={560} width={360} height={90} rx={14} fill="#14101f" />
         <text x={0} y={625} textAnchor="middle" fontFamily="Courier New" fontWeight={900} fontSize={58} fill={broken ? "#ff4d4d" : "#52b788"}>{broken ? "ERROR" : `${Math.round(n).toLocaleString("en-US")} N`}</text>
-        <rect x={-300} y={720} width={120} height={60} rx={14} fill="#adb5bd" />
-        <rect x={-420} y={700} width={140} height={100} rx={30} fill="#e9c46a" />
-        {broken && Array.from({ length: 10 }).map((_, i) => { const p = ((f * 2 + i * 9) % 40) / 40; return <path key={i} d={`M ${-350 + Math.cos(i) * 60 * p} ${740 + Math.sin(i * 1.7) * 60 * p} l 14 -6`} stroke="#ffd36e" strokeWidth={5} opacity={1 - p} />; })}
+        <rect x={-300} y={800} width={120} height={50} rx={14} fill="#adb5bd" />
+        <rect x={-420} y={785} width={140} height={80} rx={26} fill="#e9c46a" />
+        {broken && Array.from({ length: 10 }).map((_, i) => { const p = ((f * 2 + i * 9) % 40) / 40; return <path key={i} d={`M ${-350 + Math.cos(i) * 60 * p} ${825 + Math.sin(i * 1.7) * 60 * p} l 14 -6`} stroke="#ffd36e" strokeWidth={5} opacity={1 - p} />; })}
       </g>
     </g>
   );

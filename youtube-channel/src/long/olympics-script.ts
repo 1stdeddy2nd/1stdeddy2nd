@@ -1,6 +1,7 @@
 /** Narration for "I Tested Humans Against Animals. Humans Lost Every Round." (one entry per line/scene). */
 export const OLYMPICS_TEXT: string[] = [
   "Welcome to the Animal Olympics.",
+  "Humans versus animals, to settle one question: are we really the kings of the animal kingdom?",
   "Five events. One human. And a whole stadium of animals who already think they've won.",
   "Representing Team Human: one gym bro, with a lot of confidence and a gold chain.",
   "Let's see how long that confidence lasts.",

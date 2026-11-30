@@ -1,4 +1,4 @@
-FILE: out/final/ep05-olympics.mp4 (3:48, 1920x1080)
+FILE: out/final/ep05-olympics.mp4 (3:46, 1920x1080)
 THUMBNAIL: out/brand/ThumbEp05.png
 
 TITLE:
@@ -15,8 +15,8 @@ Which round surprised you the most? Tell me in the comments.
 1:29 Round 3: Jumping (flea)
 2:03 Round 4: Bite (crocodile)
 2:34 Round 5: Water (camel)
-3:05 Bonus round: The long run
-3:31 Final score
+3:03 Bonus round: The long run
+3:29 Final score
 
 Sources:
 - Dung beetle pulling 1,141x its body weight: Knell & Allen (2004), Proceedings of the Royal Society B

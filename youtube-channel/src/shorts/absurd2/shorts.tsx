@@ -8,7 +8,7 @@ import { ShortVideo, type Line, type Shot, type ShortDef, type VoiceData } from 
 import { FlatBro, FlatDefs, FlatElephant, FlatSavanna, GROUND, SCALE } from "../flatstyle";
 import { Barbell, FlatCar, Over, Pill } from "../strength2";
 import { ABSURD2_TEXT } from "./scripts";
-import { Balance, BlueWhale, BroEyes, ChiPile, GoldfishBowl, KangarooRat, LionSil, Meerkat, MiniChi, Mosquito, SnakeFace, VampireBat, WolfSil } from "./chars";
+import { Balance, BatCrawl, BlueWhaleTrue, BroEyes, CowTrue, ChiPile, GoldfishBowl, KangarooRat, LionSil, Meerkat, MiniChi, Mosquito, SnakeFace, VampireBat, WolfSil } from "./chars";
 import { BiteLab, Bucket, Camel, Desert, Flea, GY, HighJumpBar, OnGround, Stadium, Vending } from "../../long/olympics-world";
 import { Canoe2, Croc2, Hippo2, Ripples, River2, Runner } from "../../long/olympics-chars";
 import { Race, Rice, RiceTable, Sensor, Steak, TowerJump } from "../../long/olympics-scenes";
@@ -48,8 +48,31 @@ const SC: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 const at = (d: number, t: number) => Math.round(d * t);
 
 /* =========================== 1. RACE =========================== */
+type Xs = Parameters<typeof Race>[0]["xs"];
+/** One racer alone on the track, camera punching in, with its name card. */
+const intro = (w: number, cam: ReturnType<typeof og>, to: ReturnType<typeof og>, xs: Xs, name: string, lane: string, color: string): Shot => ({
+  w,
+  cam,
+  to,
+  shake: 4,
+  draw: () => (<SC><Race scroll={2} xs={xs} /></SC>),
+  overlay: () => (
+    <Over>
+      <Pill x={540} y={1530} text={name} at={0} size={96} color={color} ink="#fff" />
+      <Pill x={540} y={1680} text={lane} at={3} size={50} color="#fff" />
+    </Over>
+  ),
+});
 const H1: Shot[][] = [
-  [{ cam: og(960, 0.62, 887), to: og(980, 0.66, 887), draw: () => (<SC><Race scroll={4} xs={{ cat: () => 1250, gran: () => 1120, rex: () => 640, dog: () => 1000, bro: () => 1180 }} /></SC>), overlay: () => (<Over><Pill x={540} y={330} text="100 M RACE" at={4} size={84} /></Over>) }],
+  [
+    // roll call: punch in on each racer as it is named, then the whole line-up
+    intro(0.87, og(1180, 1.7, 887), og(1180, 1.9, 887), { bro: () => 1180 }, "GYM BRO", "LANE 1", TEAL),
+    intro(0.85, og(1000, 5.0, 832), og(1000, 5.6, 832), { dog: () => 1000 }, "CHIHUAHUA", "LANE 2", "#e0a96d"),
+    intro(0.83, og(1150, 0.6, 777), og(1180, 0.66, 777), { rex: () => 640 }, "T-REX", "LANE 3", "#5e8c61"),
+    intro(0.6, og(1130, 2.3, 722), og(1130, 2.55, 722), { gran: () => 1120 }, "GRANDMA", "LANE 4", "#f28482"),
+    intro(0.75, og(1250, 3.0, 667), og(1250, 3.4, 667), { cat: () => 1250 }, "CHEETAH", "LANE 5", "#e9b44c"),
+    { w: 1.5, cam: og(960, 0.62, 887), to: og(980, 0.66, 887), draw: () => (<SC><Race scroll={4} xs={{ cat: () => 1250, gran: () => 1120, rex: () => 640, dog: () => 1000, bro: () => 1180 }} /></SC>), overlay: () => (<Over><Pill x={540} y={330} text="100 M RACE" at={2} size={84} /></Over>) },
+  ],
   [{ cam: og(1000, 2.2, 832, 1100), to: og(980, 2.3, 832, 1100), draw: () => (<SC><Race xs={{ dog: (f) => 1000 - f * 0.4, bro: (f) => 1150 + f * 1.2 }} /></SC>), overlay: () => (<Over><Pill x={540} y={330} text="CHIHUAHUA" at={2} size={72} /><Pill x={540} y={470} text="24 KM/H" at={10} size={84} color="#fff" /></Over>) }],
   [{ cam: og(820, 0.48, 777), to: og(800, 0.52, 777), shake: 6, draw: () => (<SC><Race xs={{ rex: (f) => 700 - f * 0.3, bro: (f) => 1500 + f * 0.5 }} /></SC>), overlay: ({ d }) => (<Over><Pill x={540} y={300} text="T-REX" at={2} size={80} color="#5e8c61" ink="#fff" /><Pill x={300} y={440} text="8 TONNES" at={at(d, 0.3)} size={56} color={RED} ink="#fff" /><Pill x={760} y={440} text="20-30 KM/H" at={at(d, 0.6)} size={56} color="#fff" /></Over>) }],
   [{ cam: og(880, 1.6, 722, 1100), to: og(860, 1.7, 722, 1100), draw: () => (<SC><Race xs={{ gran: (f) => 900 - f * 0.4 }} /></SC>), overlay: () => (<Over><Pill x={540} y={330} text="GRANDMA" at={2} size={72} color="#f28482" ink="#fff" /><Pill x={540} y={470} text="13 KM/H" at={10} size={84} color="#fff" /></Over>) }],
@@ -193,7 +216,7 @@ const H3: Shot[][] = [
   [{ cam: SCREEN, draw: () => (<SC><StarePanels top={<BroFace />} bottom={<SnakePanel />} timer="00:00" /></SC>), overlay: () => (<Over><Pill x={540} y={110} text="STARING CONTEST" at={4} size={70} /></Over>) }],
   [{ cam: SCREEN, draw: () => { const f = useCurrentFrame(); return (<SC><StarePanels top={<BroFace blink={blinkAt(f)} />} bottom={<SnakePanel />} timer="00:03" /></SC>); }, overlay: () => (<Over><Pill x={540} y={110} text="15-20 BLINKS / MIN" at={4} size={60} color="#fff" /></Over>) }],
   [{ cam: SCREEN, draw: ({ d }) => { const f = useCurrentFrame(); const t = interpolate(f, [0, d], [10, 20]); const red = interpolate(f, [0, d * 0.8], [0.2, 1], ease); return (<SC><StarePanels top={<BroFace red={red} tears={red} k={3.6 + red * 0.6} />} bottom={<SnakePanel />} timer={`00:${String(Math.floor(t)).padStart(2, "0")}`} /></SC>); } }],
-  [{ cam: SCREEN, draw: () => (<SC><SnakePanel y={1150} s={2.2} /><rect x={0} y={0} width={1080} height={960} fill="#1f4d2b" /><g transform="translate(0 -960)"><rect x={0} y={960} width={1080} height={960} fill="#1f4d2b" /></g><SnakeFace x={540} y={980} s={2.3} /></SC>), overlay: () => (<Over><Pill x={540} y={300} text="0 BLINKS" at={6} size={96} color={RED} ink="#fff" /></Over>) }],
+  [{ cam: SCREEN, draw: () => (<SC><rect x={0} y={0} width={1080} height={1920} fill="#1f4d2b" />{Array.from({ length: 9 }).map((_, i) => <path key={i} d={`M ${(i * 137) % 1080} 1920 Q ${(i * 137) % 1080 + 60} ${1500 - (i % 3) * 120} ${(i * 137) % 1080 + 140} 1920 Z`} fill="#2a6b3a" opacity={0.7} />)}<SnakeFace x={540} y={980} s={2.3} /></SC>), overlay: () => (<Over><Pill x={540} y={300} text="0 BLINKS" at={6} size={96} color={RED} ink="#fff" /></Over>) }],
   [{
     cam: SCREEN,
     draw: () => (
@@ -290,7 +313,24 @@ const H5: Shot[][] = [
   [{ cam: og(960, 0.8), draw: ({ d }) => (<ScaleScene left={BroOnPan} count={(f) => Math.round(interpolate(f, [d * 0.05, d * 0.7], [0, 32], ease))} target={32} drawn={(n) => <ChiPile x={0} y={0} n={n} w={340} s={1.05} />} />), overlay: ({ d }) => { const f = useCurrentFrame(); const n = Math.round(interpolate(f, [d * 0.05, d * 0.7], [0, 32], ease)); return (<Over><Pill x={540} y={300} text={`${n} CHIHUAHUAS`} at={2} size={72} /><Pill x={540} y={440} text="= 80 KG" at={at(d, 0.7)} size={60} color="#fff" /></Over>); } }],
   [{ cam: og(960, 0.8), draw: ({ d }) => (<ScaleScene left={<g transform="scale(0.32)"><FlatCar color="#3a86ff" shade="#2f6fd6" /></g>} count={(f) => Math.round(interpolate(f, [0, d * 0.7], [0, 600], ease))} target={600} drawn={(n) => <ChiPile x={0} y={0} n={Math.round(n / 4)} w={340} s={0.62} cap={160} />} />), overlay: ({ d }) => { const f = useCurrentFrame(); const n = Math.round(interpolate(f, [0, d * 0.7], [0, 600], ease)); return (<Over><Pill x={540} y={300} text="1 CAR" at={2} size={80} color="#3a86ff" ink="#fff" /><Pill x={540} y={440} text={`= ${n}`} at={6} size={72} /></Over>); } }],
   [{ cam: og(960, 0.8), draw: ({ d }) => (<ScaleScene left={<g transform={`scale(0.16) translate(${1.2 * M} ${-GROUND})`}><FlatElephant x={0} /></g>} count={(f) => Math.round(interpolate(f, [0, d * 0.7], [0, 2400], ease))} target={2400} drawn={(n) => <ChiPile x={0} y={0} n={Math.round(n / 12)} w={340} s={0.5} cap={200} />} />), overlay: ({ d }) => { const f = useCurrentFrame(); const n = Math.round(interpolate(f, [0, d * 0.7], [0, 2400], ease)); return (<Over><Pill x={540} y={300} text="1 ELEPHANT" at={2} size={76} color="#8d8f9c" ink="#fff" /><Pill x={540} y={440} text={`= ${n.toLocaleString("en-US")}`} at={6} size={72} /></Over>); } }],
-  [{ cam: og(960, 0.8), draw: ({ d }) => (<ScaleScene left={<g transform="translate(0 -40)"><BlueWhale x={0} y={0} s={0.78} /></g>} count={(f) => Math.round(interpolate(f, [0, d * 0.75], [0, 60000], ease))} target={60000} drawn={(n) => <ChiPile x={0} y={0} n={Math.round(n / 280)} w={340} s={0.4} cap={220} />} />), overlay: ({ d }) => { const f = useCurrentFrame(); const n = Math.round(interpolate(f, [0, d * 0.75], [0, 60000], ease)); return (<Over><Pill x={540} y={300} text="1 BLUE WHALE" at={2} size={72} color="#5b7fa6" ink="#fff" /><Pill x={540} y={440} text={`= ${n.toLocaleString("en-US")}`} at={6} size={72} /></Over>); } }],
+  [{
+    // true scale: start on the gym bro, pull back to reveal a 25 m blue whale and a mountain of 60,000 chihuahuas
+    cam: og(7550, 1.5),
+    to: og(5390, 0.165),
+    draw: () => (
+      <SC>
+        <rect x={-30000} y={-30000} width={60000} height={30000 + GY} fill="url(#fsSky)" />
+        <rect x={-30000} y={GY - 1400} width={60000} height={1400} fill="#3e3160" />
+        {Array.from({ length: 70 }).map((_, i) => <rect key={i} x={-12000 + i * 400} y={GY - 1360 + (i % 3) * 30} width={300} height={60} rx={20} fill={["#c98a62", "#f4a261", "#e9c46a", "#90be6d"][i % 4]} opacity={0.5} />)}
+        <rect x={-30000} y={GY - 300} width={60000} height={300} fill="#e63946" />
+        <rect x={-30000} y={GY} width={60000} height={30000} fill="#5fa04e" />
+        <BlueWhaleTrue x={2200} y={GY} />
+        <ChiPile x={4600} y={GY + 40} n={620} w={2600} s={1.55} cap={620} />
+        <g transform={`translate(7550 ${GY}) scale(1) translate(-7550 ${-GROUND})`}><FlatBro x={7550} /></g>
+      </SC>
+    ),
+    overlay: ({ d }) => { const f = useCurrentFrame(); const n = Math.round(interpolate(f, [d * 0.25, d * 0.9], [0, 60000], ease)); return (<Over><Pill x={540} y={300} text="1 BLUE WHALE: 150 T" at={2} size={66} color="#5b7fa6" ink="#fff" /><Pill x={540} y={440} text={`= ${n.toLocaleString("en-US")} CHIHUAHUAS`} at={6} size={56} /></Over>); },
+  }],
   [{
     cam: og(960, 0.72),
     to: og(960, 0.8),
@@ -328,6 +368,20 @@ const MiniMozzie: React.FC<{ x: number; y: number }> = ({ x, y }) => (
     <ellipse cx={3} cy={-6} rx={8} ry={3} fill="#cfe0f0" opacity={0.7} />
   </g>
 );
+/** Night pasture in world space (ground at GY). */
+const Pasture: React.FC = () => (
+  <g>
+    <rect x={-3000} y={-3000} width={8000} height={3000 + GY} fill="#141a3a" />
+    <circle cx={1500} cy={300} r={80} fill="#fff6d6" opacity={0.9} />
+    {Array.from({ length: 40 }).map((_, i) => <circle key={i} cx={-500 + ((i * 211) % 3000)} cy={-300 + ((i * 137) % 1000)} r={2 + (i % 3)} fill="#fff" opacity={0.6} />)}
+    <path d="M -3000 820 Q 0 760 900 800 Q 1800 840 5000 790 L 5000 3000 L -3000 3000 Z" fill="#1f3a2a" />
+    <rect x={-3000} y={GY} width={8000} height={3000} fill="#2a4a32" />
+    {Array.from({ length: 60 }).map((_, i) => <path key={`g${i}`} d={`M ${-600 + i * 50} ${GY + 4} l 4 -16 l 4 16`} fill="#3b6a45" />)}
+  </g>
+);
+const COWX = 900;
+const HOOF = COWX + 0.9 * M;
+const BATX = HOOF - 0.1 * M;
 const H6: Shot[][] = [
   [{
     cam: SCREEN,
@@ -349,53 +403,118 @@ const H6: Shot[][] = [
     },
     overlay: () => (<Over><Pill x={540} y={130} text="BLOOD CONTEST" at={4} size={72} color={RED} ink="#fff" /></Over>),
   }],
+  [
+    {
+      // true scale: a 2.4 m cow and a 9 cm bat
+      w: 0.45,
+      cam: og(COWX + 60, 1.25),
+      to: og(COWX + 120, 1.45),
+      draw: ({ d }) => {
+        const f = useCurrentFrame();
+        const bx = interpolate(f, [0, d], [BATX - 0.6 * M, BATX - 0.15 * M]);
+        return (
+          <SC>
+            <Pasture />
+            <CowTrue x={COWX} y={GY} />
+            <BatCrawl x={bx} y={GY} />
+            <circle cx={bx + 6} cy={GY - 12} r={34} fill="none" stroke="#ffd36e" strokeWidth={5} />
+            <text x={COWX + 230} y={GY - 450} fontFamily="Inter" fontWeight={900} fontSize={46} fill="#fff" opacity={0.85}>z z z</text>
+          </SC>
+        );
+      },
+      overlay: ({ d }) => (<Over><Pill x={540} y={300} text="SLEEPING COW: 2.4 M" at={4} size={60} color="#fff" /><Pill x={540} y={440} text="VAMPIRE BAT: 9 CM" at={at(d, 0.35)} size={60} color="#6b4a3a" ink="#fff" /></Over>),
+    },
+    {
+      w: 0.55,
+      cam: og(BATX + 20, 4.0, GY, 1100),
+      to: og(BATX + 30, 5.2, GY, 1100),
+      draw: ({ d }) => {
+        const f = useCurrentFrame();
+        const heat = interpolate(f, [d * 0.15, d * 0.5], [0, 1], ease);
+        return (
+          <SC>
+            <Pasture />
+            <defs>
+              <radialGradient id="heatG" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#ffd36e" stopOpacity="0.95" /><stop offset="0.5" stopColor="#f3722c" stopOpacity="0.6" /><stop offset="1" stopColor="#7b2cbf" stopOpacity="0" /></radialGradient>
+            </defs>
+            <CowTrue x={COWX} y={GY} />
+            {/* what the bat's nose "sees": the warm blood near the skin above the hoof */}
+            <ellipse cx={HOOF} cy={GY - 0.16 * M} rx={0.09 * M} ry={0.12 * M} fill="url(#heatG)" opacity={heat} />
+            <path d={`M ${HOOF - 0.03 * M} ${GY - 0.25 * M} Q ${HOOF + 0.01 * M} ${GY - 0.15 * M} ${HOOF - 0.02 * M} ${GY - 0.05 * M}`} fill="none" stroke="#e63946" strokeWidth={4} opacity={heat} />
+            <BatCrawl x={BATX} y={GY} />
+            {f > d * 0.75 && <circle cx={HOOF - 0.04 * M} cy={GY - 0.1 * M} r={3} fill="#b5172a" />}
+          </SC>
+        );
+      },
+      overlay: ({ d }) => (<Over><Pill x={540} y={300} text="HEAT SENSORS IN ITS NOSE" at={at(d, 0.15)} size={56} color="#f3722c" ink="#fff" /><Pill x={540} y={440} text="A TINY CUT" at={at(d, 0.75)} size={56} color="#fff" /></Over>),
+    },
+  ],
   [{
-    cam: SCREEN,
+    cam: og(BATX + 25, 5.4, GY, 1100),
+    to: og(BATX + 25, 5.8, GY, 1100),
     draw: ({ d }) => {
       const f = useCurrentFrame();
       const full = interpolate(f, [0, d * 0.9], [0, 1], ease);
       return (
         <SC>
-          <Night />
-          <rect x={-100} y={1150} width={1300} height={900} fill="#3d3550" />
-          {/* a sleeping cow in the field at night: the vampire bat's usual meal */}
-          <g transform="translate(620 1150) scale(0.72)">
-            <ellipse cx={0} cy={-150} rx={330} ry={150} fill="#f1ece4" />
-            <path d="M -200 -260 Q -120 -300 -40 -250 Q -60 -160 -170 -170 Z" fill="#2b2b33" />
-            <path d="M 80 -120 Q 180 -150 230 -60 Q 150 -20 90 -60 Z" fill="#2b2b33" />
-            {[-230, -120, 120, 220].map((lx) => <rect key={lx} x={lx - 22} y={-60} width={44} height={60} rx={14} fill="#f1ece4" />)}
-            {[-230, -120, 120, 220].map((lx) => <rect key={`h${lx}`} x={lx - 24} y={-14} width={48} height={16} rx={4} fill="#2b2b33" />)}
-            <ellipse cx={360} cy={-230} rx={90} ry={70} fill="#f1ece4" />
-            <ellipse cx={420} cy={-200} rx={45} ry={35} fill="#e8b4a8" />
-            <path d="M 330 -275 q 20 6 40 0" fill="none" stroke="#14101f" strokeWidth={5} />
-            <text x={300} y={-330} fontFamily="Inter" fontWeight={900} fontSize={50} fill="#fff" opacity={0.8}>z z</text>
-            <circle cx={-60} cy={-12} r={10} fill="#b5172a" />
-          </g>
-          <VampireBat x={330} y={1160} s={1.0} full={full} />
-          <rect x={940} y={520} width={60} height={300} rx={30} fill="#ffffff44" />
-          <rect x={940} y={520 + 300 * (1 - full)} width={60} height={300 * full} rx={30} fill="#b5172a" />
-          <text x={970} y={880} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={40} fill="#fff">{`${Math.round(full * 20)} ML`}</text>
+          <Pasture />
+          <CowTrue x={COWX} y={GY} />
+          <circle cx={HOOF - 0.04 * M} cy={GY - 0.1 * M} r={3} fill="#b5172a" />
+          {[0, 1].map((k) => { const q = ((f + k * 20) % 40) / 40; return <circle key={k} cx={HOOF - 0.045 * M} cy={GY - 0.1 * M + q * 0.08 * M} r={2.2} fill="#b5172a" opacity={1 - q} />; })}
+          <BatCrawl x={BATX + 0.012 * M} y={GY} full={full} lap />
         </SC>
       );
     },
-    overlay: ({ d }) => (<Over><Pill x={540} y={300} text="VAMPIRE BAT" at={4} size={72} color="#6b4a3a" ink="#fff" /><Pill x={540} y={440} text="½ ITS BODY WEIGHT" at={at(d, 0.5)} size={56} color="#fff" /></Over>),
-  }],
-  [{
-    cam: SCREEN,
-    draw: ({ d }) => {
+    overlay: ({ d }) => {
       const f = useCurrentFrame();
-      const fill = interpolate(f, [0, d * 0.85], [0, 1], ease);
+      const full = interpolate(f, [0, d * 0.9], [0, 1], ease);
       return (
-        <SC>
-          <rect x={0} y={0} width={1080} height={1920} fill="#d9a07f" />
-          {Array.from({ length: 40 }).map((_, i) => <circle key={i} cx={(i * 173) % 1080} cy={(i * 97) % 1920} r={3} fill="#b9806a" />)}
-          {Array.from({ length: 16 }).map((_, i) => <path key={`h${i}`} d={`M ${(i * 241) % 1080} ${(i * 311) % 1920} q 20 -30 40 -50`} fill="none" stroke="#8a5a44" strokeWidth={3} />)}
-          <Mosquito x={640} y={760} s={2.1} fill={fill} />
-        </SC>
+        <Over>
+          <Pill x={540} y={300} text="ANTI-CLOTTING SPIT" at={4} size={62} />
+          <Pill x={540} y={440} text="½ ITS BODY WEIGHT" at={at(d, 0.55)} size={58} color={RED} ink="#fff" />
+          <rect x={900} y={1450} width={60} height={300} rx={30} fill="#ffffff44" />
+          <rect x={900} y={1450 + 300 * (1 - full)} width={60} height={300 * full} rx={30} fill="#b5172a" />
+        </Over>
       );
     },
-    overlay: ({ d }) => (<Over><Pill x={540} y={300} text="MOSQUITO" at={4} size={76} /><Pill x={540} y={1500} text="3x ITS WEIGHT" at={at(d, 0.55)} size={72} color={RED} ink="#fff" /></Over>),
   }],
+  [
+    {
+      w: 0.6,
+      cam: SCREEN,
+      draw: ({ d }) => {
+        const f = useCurrentFrame();
+        const fill = interpolate(f, [0, d * 0.9], [0, 1], ease);
+        return (
+          <SC>
+            <rect x={0} y={0} width={1080} height={1920} fill="#d9a07f" />
+            {Array.from({ length: 40 }).map((_, i) => <circle key={i} cx={(i * 173) % 1080} cy={(i * 97) % 1920} r={3} fill="#b9806a" />)}
+            {Array.from({ length: 16 }).map((_, i) => <path key={`h${i}`} d={`M ${(i * 241) % 1080} ${(i * 311) % 1920} q 20 -30 40 -50`} fill="none" stroke="#8a5a44" strokeWidth={3} />)}
+            <Mosquito x={640} y={760} s={2.1} fill={fill} />
+          </SC>
+        );
+      },
+      overlay: ({ d }) => (<Over><Pill x={540} y={300} text="A TINY DROP" at={4} size={70} /><Pill x={540} y={440} text="ONLY FEMALES BITE" at={at(d, 0.45)} size={62} color={RED} ink="#fff" /><Pill x={540} y={1500} text="BLOOD = EGGS" at={at(d, 0.75)} size={60} color="#fff" /></Over>),
+    },
+    {
+      w: 0.4,
+      cam: SCREEN,
+      draw: () => {
+        const f = useCurrentFrame();
+        return (
+          <SC>
+            <rect x={0} y={0} width={1080} height={1920} fill="#b7e4c7" />
+            <path d="M 560 1920 Q 540 1400 600 1000" fill="none" stroke="#40916c" strokeWidth={22} />
+            <path d="M 560 1500 Q 380 1400 300 1460 Q 420 1520 560 1500 Z" fill="#52b788" />
+            {Array.from({ length: 8 }).map((_, i) => <ellipse key={i} cx={600 + Math.cos((i / 8) * Math.PI * 2) * 120} cy={960 + Math.sin((i / 8) * Math.PI * 2) * 120} rx={95} ry={52} transform={`rotate(${(i / 8) * 360} ${600 + Math.cos((i / 8) * Math.PI * 2) * 120} ${960 + Math.sin((i / 8) * Math.PI * 2) * 120})`} fill="#ffafcc" />)}
+            <circle cx={600} cy={960} r={80} fill="#ffd60a" />
+            <g transform={`translate(0 ${Math.sin(f / 10) * 6})`}><Mosquito x={690} y={820} s={1.3} /></g>
+          </SC>
+        );
+      },
+      overlay: () => (<Over><Pill x={540} y={300} text="MALES: NECTAR ONLY" at={4} size={62} color="#40916c" ink="#fff" /></Over>),
+    },
+  ],
   [{
     cam: SCREEN,
     draw: ({ d }) => {
@@ -422,7 +541,25 @@ const H6: Shot[][] = [
         <Mosquito x={600} y={820} s={2.0} flying fill={0.6} />
       </SC>
     ),
-    overlay: ({ d }) => (<Over><Pill x={540} y={300} text="DEADLIEST ANIMAL" at={4} size={72} color={RED} ink="#fff" /><Pill x={540} y={1500} text="MALARIA" at={at(d, 0.45)} size={80} color="#fff" /></Over>),
+    overlay: ({ d }) => (<Over><Pill x={540} y={300} text="MALARIA" at={4} size={84} color={RED} ink="#fff" /><Pill x={540} y={1500} text="500,000+ DEATHS A YEAR" at={at(d, 0.5)} size={58} color="#fff" /></Over>),
+  }],
+  [{
+    cam: SCREEN,
+    draw: () => {
+      const f = useCurrentFrame();
+      const { fps } = useVideoConfig();
+      const p = spring({ frame: f - 4, fps, config: { damping: 10 } });
+      return (
+        <SC>
+          <Night red={0.35} />
+          <Mosquito x={620} y={900} s={1.6} flying />
+          <g transform={`translate(520 ${700 - (1 - p) * 300}) rotate(-12) scale(${0.6 + 0.4 * p})`}>
+            <path d="M -70 34 L -84 -34 L -36 0 L 0 -54 L 36 0 L 84 -34 L 70 34 Z" fill="#ffd36e" stroke="#14101f" strokeWidth={6} strokeLinejoin="round" />
+          </g>
+        </SC>
+      );
+    },
+    overlay: ({ d }) => (<Over><Pill x={540} y={300} text="SMALLEST DRINKER" at={2} size={64} color="#fff" /><Pill x={540} y={1500} text="DEADLIEST ANIMAL" at={at(d, 0.4)} size={70} color={RED} ink="#fff" /></Over>),
   }],
 ];
 
@@ -562,6 +699,74 @@ const H8: Shot[][] = [
     },
     overlay: ({ d }) => (<Over><Pill x={540} y={300} text="1 IN 5" at={at(d, 0.45)} size={110} color={RED} ink="#fff" /></Over>),
   }],
+  [{
+    // the dominant female, crowned, hogging the food; the pups and babysitters are hers
+    cam: vc(540, 1350, 1.15),
+    to: vc(540, 1350, 1.22),
+    draw: ({ d }) => {
+      const f = useCurrentFrame();
+      const { fps } = useVideoConfig();
+      const crown = spring({ frame: f - 6, fps, config: { damping: 10 } });
+      return (
+        <SC>
+          <FlatSavanna />
+          {/* scorpions and beetles: the group's food, all pulled toward her */}
+          {[0, 1, 2, 3].map((k) => <g key={k} transform={`translate(${470 + k * 50} ${MG - 8})`}><ellipse rx={18} ry={8} fill="#3a2a1a" /><path d="M 14 -4 q 16 -18 4 -26" fill="none" stroke="#3a2a1a" strokeWidth={4} /></g>)}
+          <Meerkat x={540} y={MG} s={1.15} menace={0.4} />
+          <g transform={`translate(540 ${MG - 1.15 * 300 - 10}) scale(${crown})`}>
+            <path d="M -45 20 L -54 -24 L -22 0 L 0 -34 L 22 0 L 54 -24 L 45 20 Z" fill="#ffd36e" stroke="#14101f" strokeWidth={5} strokeLinejoin="round" />
+          </g>
+          {/* her pups and the babysitters behind */}
+          {[300, 790].map((x, i) => <Meerkat key={x} x={x} y={MG} s={0.75} look={i ? -1 : 1} />)}
+          {[430, 650].map((x) => <g key={x} transform={`translate(${x} ${MG}) scale(0.38)`}><Meerkat x={0} y={0} /></g>)}
+          {f > d * 0.6 && [430, 650].map((x) => <path key={`h${x}`} d={`M ${x} ${MG - 140} c -10 -14 -30 -4 -20 10 l 20 20 l 20 -20 c 10 -14 -10 -24 -20 -10 Z`} fill="#e85d5d" />)}
+        </SC>
+      );
+    },
+    overlay: ({ d }) => (<Over><Pill x={540} y={300} text="MOST VICTIMS: PUPS" at={4} size={66} color={RED} ink="#fff" /><Pill x={540} y={440} text="THE BOSS WANTS IT ALL" at={at(d, 0.45)} size={56} /></Over>),
+  }],
+  [
+    {
+      // she evicts a pregnant rival
+      w: 0.55,
+      cam: vc(540, 1350, 1.15),
+      draw: ({ d }) => {
+        const f = useCurrentFrame();
+        const out = interpolate(f, [d * 0.3, d * 0.9], [0, 1], { ...ease, easing: Easing.in(Easing.quad) });
+        return (
+          <SC>
+            <FlatSavanna />
+            <Meerkat x={420} y={MG} s={1.1} menace={1} />
+            <g transform={`translate(${700 + out * 600} ${MG}) rotate(${out * 10})`}>
+              <Meerkat x={0} y={0} s={0.95} look={-1} />
+              <ellipse cx={0} cy={-60} rx={30} ry={24} fill="#d9b48a" />
+            </g>
+            <path d="M 560 1250 l 60 0 m -20 -20 l 20 20 l -20 20" fill="none" stroke="#fff" strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" opacity={out > 0 ? 0.9 : 0} />
+          </SC>
+        );
+      },
+      overlay: ({ d }) => (<Over><Pill x={540} y={300} text="KILLS RIVALS' PUPS" at={4} size={64} color={RED} ink="#fff" /><Pill x={540} y={440} text="KICKS OUT PREGNANT RIVALS" at={at(d, 0.35)} size={50} /></Over>),
+    },
+    {
+      // gang border war
+      w: 0.45,
+      cam: vc(540, 1340, 0.95),
+      shake: 6,
+      draw: () => {
+        const f = useCurrentFrame();
+        return (
+          <SC>
+            <FlatSavanna />
+            {[120, 230, 340].map((x, i) => <g key={x} transform={`translate(${x + Math.sin(f / 3 + i) * 10} 0)`}><Meerkat x={0} y={MG} s={0.8} menace={1} look={1} /></g>)}
+            {[740, 850, 960].map((x, i) => <g key={x} transform={`translate(${x + Math.sin(f / 3 + i + 1) * 10} 0)`}><Meerkat x={0} y={MG} s={0.8} menace={1} look={-1} /></g>)}
+            {[0, 1, 2, 3, 4].map((k) => { const q = ((f * 1.5 + k * 13) % 40) / 40; return <circle key={k} cx={540 + (k - 2) * 50} cy={MG - 20 - q * 90} r={18 + q * 24} fill="#e7b07a" opacity={0.6 * (1 - q)} />; })}
+            <path d="M 540 1240 L 540 1560" stroke="#fff" strokeWidth={6} strokeDasharray="20 16" opacity={0.7} />
+          </SC>
+        );
+      },
+      overlay: () => (<Over><Pill x={540} y={300} text="GANG BORDER WARS" at={4} size={66} color={RED} ink="#fff" /></Over>),
+    },
+  ],
   [{
     cam: SCREEN,
     draw: ({ d }) => {

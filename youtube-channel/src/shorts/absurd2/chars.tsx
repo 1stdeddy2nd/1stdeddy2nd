@@ -205,38 +205,78 @@ export const GoldfishBowl: React.FC<{ x: number; y: number; s?: number }> = ({ x
 };
 
 /* ---------------- kangaroo rat ---------------- */
-/** Merriam's kangaroo rat, side view facing right (px; ~0.3 m long including tail at s = 1 over M). `air` = hop. */
+/**
+ * Merriam's kangaroo rat, side view facing right (px; body ~190 px long at s = 1).
+ * Big head with huge dark eyes, short round ears, fur-lined cheek pouches, white belly and hip stripe,
+ * tiny front paws, huge hind feet, and a very long striped tail ending in a bushy dark-and-white tuft.
+ * `air` 0..1 = one hop (legs stretch out, tail streams behind). `chew` = stuffing seeds into the pouches.
+ */
 export const KangarooRat: React.FC<{ x: number; y: number; s?: number; air?: number; chew?: boolean }> = ({ x, y, s = 1, air = 0, chew }) => {
   const f = useCurrentFrame();
-  const lift = Math.sin(Math.min(1, Math.max(0, air)) * Math.PI) * 60;
-  const ext = air > 0 && air < 1 ? 1 : 0;
-  const c = "#d8a46a";
-  const d = "#b98450";
+  const t = Math.min(1, Math.max(0, air));
+  const lift = Math.sin(t * Math.PI) * 70;
+  const ext = air > 0 && air < 1 ? Math.sin(t * Math.PI) : 0;
+  const tilt = air > 0 && air < 1 ? -18 * (1 - 2 * t) : 0;
+  const fur = "#d9a466";
+  const furD = "#b8834a";
+  const furL = "#ecc48f";
+  const white = "#fbf5ea";
+  const br = Math.sin(f / 9) * 1.5;
+  const sniff = Math.sin(f / 2.2) * 1.5;
+  const pouch = chew ? 1 + 0.15 * Math.abs(Math.sin(f / 4)) : 1;
+  const P2 = (a: number, b: number) => `${a} ${b}`;
+  const curve = (pts: number[][]) => `M ${pts.map((q) => P2(q[0], q[1])).join(" L ")}`;
+  // tail: long, gently S-curved, streaming back in a hop
+  const tailPts = [[-70, -40], [-150, -30 - ext * 10], [-230, -52 + ext * 30], [-300, -46 + ext * 50], [-360, -80 + ext * 70]];
   return (
-    <g transform={`translate(${x} ${y - lift}) scale(${s})`}>
-      {air === 0 && <ellipse cx={0} cy={4} rx={70} ry={7} fill="#000" opacity={0.2} />}
-      {/* long tufted tail */}
-      <path d={band([[-0.15, 0.25], [-0.6, 0.35], [-1.05, 0.25], [-1.35, 0.4]].map(([a, b]) => [a * 100 / M, b * 100 / M] as V), [0.022, 0.018, 0.016, 0.03].map((w) => (w * 100) / M), [0.022, 0.018, 0.016, 0.03].map((w) => (w * 100) / M))} fill={d} />
-      <ellipse cx={-130} cy={-40} rx={22} ry={12} fill="#2b1d16" transform="rotate(-30 -130 -40)" />
-      <ellipse cx={-145} cy={-46} rx={12} ry={8} fill="#fff" transform="rotate(-30 -145 -46)" />
-      {/* big hind leg and foot */}
-      <ellipse cx={-10} cy={-30} rx={38} ry={30} fill={c} />
-      <path d={ext ? "M -10 -10 L -60 10 L -100 18" : "M -10 -10 L 20 -4 L 60 0"} fill="none" stroke={c} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M -40 -38 Q -10 -50 20 -40" fill="none" stroke="#fff" strokeWidth={6} opacity={0.8} />
-      {/* body and head */}
-      <ellipse cx={5} cy={-48} rx={45} ry={34} fill={c} />
-      <ellipse cx={10} cy={-32} rx={32} ry={16} fill="#fff4e2" />
-      <circle cx={48} cy={-72} r={28} fill={c} />
-      <ellipse cx={66} cy={-62} rx={18} ry={14} fill={c} />
-      <ellipse cx={42} cy={-60} rx={16} ry={12} fill="#f2d2a8" opacity={chew ? 0.9 + 0.1 * Math.sin(f) : 0.7} />
-      <circle cx={52} cy={-78} r={10} fill="#14101f" />
-      <circle cx={55} cy={-81} r={3} fill="#fff" />
-      <ellipse cx={30} cy={-98} rx={10} ry={14} fill={d} />
-      <ellipse cx={30} cy={-98} rx={5} ry={8} fill="#f4b6a8" />
-      <circle cx={82} cy={-62} r={4} fill="#c97b6b" />
-      {[0, 1, 2].map((k) => <path key={k} d={`M 80 ${-62 + k * 3} l 24 ${-6 + k * 6}`} stroke="#5a4a3a" strokeWidth={1.2} />)}
-      {/* tiny front paws */}
-      <path d={chew ? `M 40 -40 L 64 ${-50 + Math.sin(f * 1.2) * 3}` : "M 35 -30 L 45 -12"} stroke={c} strokeWidth={7} strokeLinecap="round" />
+    <g transform={`translate(${x} ${y - lift}) scale(${s}) rotate(${tilt} 0 -60)`}>
+      {air === 0 && <ellipse cx={-40} cy={4} rx={110} ry={9} fill="#000" opacity={0.2} />}
+      {/* tail with dark top stripe and the bushy tip */}
+      <path d={curve(tailPts)} fill="none" stroke={furD} strokeWidth={13} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={curve(tailPts)} fill="none" stroke={white} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" transform="translate(0 4)" />
+      <g transform={`translate(${tailPts[4][0]} ${tailPts[4][1]}) rotate(${-30 + ext * 20})`}>
+        <ellipse cx={-20} cy={0} rx={38} ry={15} fill="#3a2a1e" />
+        <ellipse cx={-42} cy={2} rx={22} ry={11} fill={white} />
+      </g>
+      {/* far hind foot */}
+      <path d={ext ? "M -30 -24 L -80 -6 L -126 2" : "M -30 -20 L 4 -6 L 48 -3"} fill="none" stroke={furD} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" />
+      {/* body: pear-shaped, heavy haunch */}
+      <path d={`M -95 -40 C -100 ${-110 + br} -20 ${-125 + br} 40 ${-100 + br} C 75 -85 80 -45 55 -24 C 20 -6 -60 -2 -95 -40 Z`} fill={fur} />
+      {/* back shading and the soft fur line */}
+      <path d={`M -90 -60 C -70 ${-112 + br} 0 ${-122 + br} 40 ${-100 + br} C 0 ${-108 + br} -55 ${-100 + br} -90 -60 Z`} fill={furD} opacity={0.55} />
+      {/* white belly */}
+      <path d={`M -60 -22 C -20 -4 30 -8 55 -26 C 40 -36 -20 -34 -60 -22 Z`} fill={white} />
+      {/* big haunch with the white hip stripe */}
+      <ellipse cx={-48} cy={-48} rx={50} ry={42} fill={fur} />
+      <path d="M -88 -60 C -70 -90 -30 -92 -6 -70" fill="none" stroke={white} strokeWidth={8} strokeLinecap="round" />
+      {/* near hind leg: long foot with white sole */}
+      <path d={ext ? "M -40 -20 L -92 -2 L -150 8" : "M -40 -16 L 0 -4 L 58 -1"} fill="none" stroke={fur} strokeWidth={15} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={ext ? "M -92 3 L -150 13" : "M 0 3 L 58 6"} fill="none" stroke={white} strokeWidth={5} strokeLinecap="round" />
+      {/* tiny front paws (busy with seeds when chewing) */}
+      <path d={chew ? `M 56 -58 Q 72 ${-50 + sniff} 82 ${-60 + sniff}` : "M 50 -44 Q 62 -30 58 -18"} fill="none" stroke={furL} strokeWidth={7} strokeLinecap="round" />
+      {chew && <ellipse cx={86} cy={-62 + sniff} rx={7} ry={5} fill="#c99a5b" />}
+      {/* head: big and round, sitting low on the shoulders */}
+      <g transform={`translate(58 ${-98 + br})`}>
+        <ellipse cx={0} cy={0} rx={50} ry={44} fill={fur} />
+        {/* cheek pouch bulge */}
+        <ellipse cx={6} cy={22} rx={30 * pouch} ry={20 * pouch} fill={furL} />
+        {/* muzzle and nose */}
+        <path d={`M 26 -8 C 52 -10 70 2 72 ${12 + sniff * 0.5} C 66 26 40 30 22 22 Z`} fill={fur} />
+        <circle cx={72} cy={10 + sniff * 0.5} r={6} fill="#c97b6b" />
+        <path d="M 56 26 q 6 4 12 0" fill="none" stroke="#8a5a3c" strokeWidth={2.5} />
+        {/* whiskers */}
+        {[-6, 2, 10].map((k, i) => <path key={i} d={`M 60 ${16 + k * 0.3} q 30 ${k - 4} 56 ${k * 1.6 - 6}`} fill="none" stroke="#5a4a3a" strokeWidth={1.3} opacity={0.8} />)}
+        {/* huge dark eye with a white ring and highlight */}
+        <ellipse cx={22} cy={-10} rx={17} ry={16} fill={white} />
+        <ellipse cx={24} cy={-10} rx={14} ry={14} fill="#14101f" />
+        <circle cx={29} cy={-15} r={4.5} fill="#fff" />
+        <circle cx={19} cy={-5} r={2} fill="#fff" opacity={0.7} />
+        {/* white spot above the eye */}
+        <ellipse cx={14} cy={-30} rx={8} ry={5} fill={white} opacity={0.9} />
+        {/* short round ear */}
+        <ellipse cx={-22} cy={-36} rx={15} ry={17} fill={furD} transform="rotate(-20 -22 -36)" />
+        <ellipse cx={-21} cy={-34} rx={8} ry={10} fill="#f0b3a5" transform="rotate(-20 -21 -34)" />
+      </g>
     </g>
   );
 };
@@ -377,6 +417,150 @@ export const VampireBat: React.FC<{ x: number; y: number; s?: number; full?: num
       ))}
       <path d="M -22 -150 Q 0 -140 22 -150" fill="none" stroke="#3a2420" strokeWidth={3} />
       {[-1, 1].map((sd) => <path key={`f${sd}`} d={`M ${sd * 6} -150 L ${sd * 10} -134 L ${sd * 14} -150 Z`} fill="#fff" />)}
+    </g>
+  );
+};
+
+/* ---------------- blue whale, true scale ---------------- */
+/**
+ * Blue whale lying on its belly, side view facing right, at TRUE scale (25 m long, M px per metre * s).
+ * Long slender body, broad flat head with the blowhole splash guard, throat pleats running from the chin
+ * to the navel, tiny dorsal fin far back, long pale flipper, mottled blue-grey skin, wide flukes.
+ * Origin = tail-end of the body on the ground.
+ */
+export const BlueWhaleTrue: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => {
+  const f = useCurrentFrame();
+  const m = M * s;
+  const Q = (a: number, b: number) => `${(a * m).toFixed(1)} ${(-b * m).toFixed(1)}`;
+  const breathe = Math.sin(f / 40) * 0.04;
+  const body: V[] = [
+    [0.0, 0.9], [2.5, 1.0], [6, 1.6], [10, 2.6 + breathe], [14, 3.4 + breathe], [18, 3.7], [21, 3.6], [23.2, 3.1], [24.6, 2.2], [25.0, 1.3],
+    [24.6, 0.55], [23, 0.15], [20, 0.0], [15, 0.0], [10, 0.05], [5, 0.25], [1.5, 0.5],
+  ];
+  const id = `bw${Math.round(x)}`;
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <ellipse cx={12.5 * m} cy={6} rx={13 * m} ry={0.5 * m} fill="#000" opacity={0.22} />
+      {/* flukes, flat on the grass, one raised a little */}
+      <path d={`M ${Q(0.6, 0.8)} C ${Q(-1.5, 2.4)} ${Q(-3.8, 3.2)} ${Q(-4.6, 3.0)} C ${Q(-3.2, 2.0)} ${Q(-2.2, 1.2)} ${Q(-1.8, 0.8)} C ${Q(-2.6, 0.5)} ${Q(-3.8, 0.1)} ${Q(-4.4, 0.05)} C ${Q(-2.6, -0.05)} ${Q(-1.0, 0.2)} ${Q(0.6, 0.6)} Z`} fill="#45648a" />
+      <defs><clipPath id={id}><path d={`M ${body.map((p) => Q(p[0], p[1])).join(" L ")} Z`} /></clipPath></defs>
+      <path d={`M ${body.map((p) => Q(p[0], p[1])).join(" L ")} Z`} fill="#5e82a8" />
+      <g clipPath={`url(#${id})`}>
+        {/* darker back, lighter belly */}
+        <path d={`M ${Q(0, 2.2)} C ${Q(8, 4.2)} ${Q(18, 4.6)} ${Q(26, 3.8)} L ${Q(26, 6)} L ${Q(0, 6)} Z`} fill="#4c6f96" />
+        <path d={`M ${Q(3, 0.2)} C ${Q(10, 0.6)} ${Q(18, 1.3)} ${Q(25, 1.0)} L ${Q(25, -1)} L ${Q(3, -1)} Z`} fill="#9fb8d1" />
+        {/* throat pleats from the chin to the navel */}
+        {Array.from({ length: 12 }).map((_, i) => <path key={i} d={`M ${Q(24.3 - i * 0.05, 0.45 + i * 0.07)} C ${Q(20, 0.3 + i * 0.07)} ${Q(15.5, 0.25 + i * 0.05)} ${Q(12.5 + i * 0.12, 0.2 + i * 0.03)}`} fill="none" stroke="#7d9bbd" strokeWidth={Math.max(1.5, 0.05 * m)} />)}
+        {/* mottling */}
+        {Array.from({ length: 70 }).map((_, i) => {
+          const u = ((i * 37) % 100) / 100;
+          const v = ((i * 59) % 100) / 100;
+          return <ellipse key={`m${i}`} cx={(1.5 + u * 22) * m} cy={-(0.9 + v * 2.6) * m} rx={(0.15 + (i % 3) * 0.08) * m} ry={(0.08 + (i % 2) * 0.05) * m} fill={i % 2 ? "#3f5f86" : "#7a9cc0"} opacity={0.55} />;
+        })}
+        {/* sun-lit ridge along the back */}
+        <path d={`M ${Q(2, 1.15)} C ${Q(9, 2.9)} ${Q(17, 3.85)} ${Q(23.4, 3.15)}`} fill="none" stroke="#a9c3dd" strokeWidth={0.12 * m} opacity={0.6} />
+      </g>
+      {/* splash guard ridge, blowholes */}
+      <path d={`M ${Q(20.4, 3.68)} q ${0.4 * m} ${-0.35 * m} ${0.9 * m} 0`} fill="#4c6f96" />
+      {[0, 1].map((k) => <ellipse key={k} cx={(20.7 + k * 0.35) * m} cy={-3.66 * m} rx={0.16 * m} ry={0.06 * m} fill="#23364f" />)}
+      {/* small dorsal fin far back */}
+      <path d={`M ${Q(5.6, 1.5)} C ${Q(5.9, 2.0)} ${Q(6.3, 2.05)} ${Q(6.6, 1.85)} L ${Q(6.4, 1.6)} Z`} fill="#45648a" />
+      {/* long flipper lying along the side */}
+      <path d={`M ${Q(18.2, 1.0)} C ${Q(17.2, 0.6)} ${Q(15.4, 0.35)} ${Q(14.3, 0.4)} C ${Q(15.6, 0.75)} ${Q(17.0, 1.1)} ${Q(18.2, 1.25)} Z`} fill="#bcd0e3" stroke="#7d9bbd" strokeWidth={Math.max(1, 0.04 * m)} />
+      {/* mouth line and eye (tiny for its size) */}
+      <path d={`M ${Q(24.9, 1.05)} C ${Q(23.5, 0.95)} ${Q(21.5, 1.0)} ${Q(20.2, 1.15)}`} fill="none" stroke="#23364f" strokeWidth={Math.max(2, 0.07 * m)} strokeLinecap="round" />
+      <ellipse cx={19.9 * m} cy={-1.35 * m} rx={0.16 * m} ry={0.12 * m} fill="#14101f" />
+      <circle cx={19.95 * m} cy={-1.39 * m} r={0.04 * m} fill="#fff" />
+    </g>
+  );
+};
+
+/* ---------------- cow, true scale ---------------- */
+/**
+ * Holstein cow standing asleep, side view facing right, TRUE scale (~2.4 m long, 1.45 m at the withers).
+ * Origin = ground under the middle of the body. Eyes closed; breathing slowly.
+ */
+export const CowTrue: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => {
+  const f = useCurrentFrame();
+  const m = M * s;
+  const Q = (a: number, b: number) => `${(a * m).toFixed(1)} ${(-b * m).toFixed(1)}`;
+  const br = Math.sin(f / 30) * 0.015;
+  const white = "#f4f1ea";
+  const black = "#24242b";
+  const body: V[] = [[-1.15, 1.35], [-0.6, 1.42 + br], [0.2, 1.45 + br], [0.8, 1.42], [1.05, 1.3], [1.08, 0.95], [0.85, 0.72 - br], [0.0, 0.66 - br], [-0.8, 0.72], [-1.15, 0.9], [-1.2, 1.15]];
+  const leg = (lx: number, col: string, k: number) => (
+    <g key={k}>
+      <path d={band([[lx, 0.85], [lx + 0.02, 0.45], [lx, 0.08]], [0.09, 0.055, 0.05], [0.09, 0.055, 0.05], 6)} fill={col} />
+      <path d={`M ${Q(lx - 0.07, 0.1)} L ${Q(lx + 0.07, 0.1)} L ${Q(lx + 0.08, 0)} L ${Q(lx - 0.08, 0)} Z`} fill="#3a2e28" />
+    </g>
+  );
+  const id = `cow${Math.round(x)}`;
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <ellipse cx={0} cy={4} rx={1.25 * m} ry={0.07 * m} fill="#000" opacity={0.22} />
+      {leg(-0.85, "#d9d4ca", 0)}
+      {leg(0.75, "#d9d4ca", 1)}
+      {/* tail hanging down with a tuft */}
+      <path d={band([[-1.15, 1.32], [-1.22, 0.9], [-1.18, 0.45]], [0.03, 0.02, 0.02], [0.03, 0.02, 0.02], 6)} fill={white} />
+      <ellipse cx={-1.18 * m} cy={-0.38 * m} rx={0.05 * m} ry={0.11 * m} fill={black} />
+      <defs><clipPath id={id}><path d={smooth(body)} /></clipPath></defs>
+      <path d={smooth(body)} fill={white} />
+      <g clipPath={`url(#${id})`}>
+        <path d={smooth([[-1.25, 1.5], [-0.5, 1.55], [-0.35, 1.1], [-0.8, 0.85], [-1.25, 1.0]])} fill={black} />
+        <path d={smooth([[0.05, 1.55], [0.65, 1.5], [0.6, 1.05], [0.25, 0.95], [0.0, 1.2]])} fill={black} />
+        <path d={smooth([[-0.3, 0.8], [0.1, 0.78], [0.0, 0.6], [-0.35, 0.62]])} fill={black} />
+        <path d={smooth([[-1.0, 0.7], [0.9, 0.7], [0.9, 0.82], [-1.0, 0.86]])} fill="#d9d4ca" opacity={0.6} />
+      </g>
+      {/* udder */}
+      <path d={smooth([[-0.62, 0.74], [-0.32, 0.74], [-0.36, 0.56], [-0.58, 0.56]])} fill="#f1b9b0" />
+      {/* near legs */}
+      {leg(-0.7, white, 2)}
+      {leg(0.9, white, 3)}
+      <path d={`M ${Q(-0.75, 0.95)} q ${0.1 * m} ${0.1 * m} 0 ${0.3 * m}`} fill="none" stroke={black} strokeWidth={0.04 * m} opacity={0} />
+      {/* neck and head, drooping in sleep */}
+      <path d={band([[0.95, 1.25], [1.2, 1.15], [1.38, 1.0]], [0.2, 0.17, 0.13], [0.22, 0.18, 0.13], 6)} fill={white} />
+      <g transform={`translate(${1.45 * m} ${-0.92 * m}) rotate(${12 + br * 100})`}>
+        <path d={smooth([[-0.15, 0.12], [0.1, 0.14], [0.33, 0.02], [0.38, -0.15], [0.25, -0.22], [0.0, -0.12], [-0.18, -0.02]])} fill={black} />
+        <path d={smooth([[0.0, 0.12], [0.12, 0.1], [0.2, -0.05], [0.08, -0.08]])} fill={white} />
+        <ellipse cx={0.33 * m} cy={0.16 * m} rx={0.09 * m} ry={0.075 * m} fill="#f1b9b0" />
+        {[0, 1].map((k) => <circle key={k} cx={(0.31 + k * 0.05) * m} cy={(0.15 + k * 0.01) * m} r={0.012 * m} fill="#8a4a44" />)}
+        <path d={`M ${Q(0.02, 0.0)} q ${0.04 * m} ${0.02 * m} ${0.08 * m} 0`} fill="none" stroke="#14101f" strokeWidth={0.015 * m} strokeLinecap="round" />
+        <ellipse cx={-0.12 * m} cy={-0.1 * m} rx={0.1 * m} ry={0.04 * m} fill={black} transform={`rotate(-20 ${-0.12 * m} ${-0.1 * m})`} />
+        <path d={`M ${Q(-0.08, 0.1)} q ${-0.03 * m} ${-0.08 * m} ${0.02 * m} ${-0.12 * m}`} fill="none" stroke="#d9d4ca" strokeWidth={0.025 * m} strokeLinecap="round" />
+      </g>
+    </g>
+  );
+};
+
+/** Vampire bat crawling on all fours, side view facing right, TRUE scale (~9 cm body). `full` swells the belly. */
+export const BatCrawl: React.FC<{ x: number; y: number; s?: number; full?: number; lap?: boolean }> = ({ x, y, s = 1, full = 0, lap }) => {
+  const f = useCurrentFrame();
+  const m = M * s;
+  const Q = (a: number, b: number) => `${(a * m).toFixed(2)} ${(-b * m).toFixed(2)}`;
+  const step = Math.sin(f / 5) * 0.006;
+  const c = "#6b4a3a";
+  const d = "#4a3226";
+  const sk = "#b88a7a";
+  const lick = lap ? Math.abs(Math.sin(f / 3)) * 0.006 : 0;
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <ellipse cx={0} cy={1} rx={0.06 * m} ry={0.006 * m} fill="#000" opacity={0.25} />
+      {/* folded wing-arms used as front legs, and hind legs */}
+      <path d={`M ${Q(0.02, 0.035)} L ${Q(0.05 + step, 0.06)} L ${Q(0.07 + step, 0.0)}`} fill="none" stroke={d} strokeWidth={0.008 * m} strokeLinejoin="round" />
+      <path d={`M ${Q(0.05 + step, 0.06)} l ${-0.035 * m} ${0.01 * m}`} stroke={d} strokeWidth={0.014 * m} />
+      <path d={`M ${Q(-0.03, 0.03)} L ${Q(-0.045 - step, 0.0)}`} stroke={d} strokeWidth={0.007 * m} strokeLinecap="round" />
+      {/* body, belly swells with the meal */}
+      <ellipse cx={0} cy={-0.035 * m} rx={(0.045 + full * 0.012) * m} ry={(0.025 + full * 0.01) * m} fill={c} />
+      {full > 0.3 && <ellipse cx={0} cy={-0.028 * m} rx={(0.025 + full * 0.01) * m} ry={(0.012 + full * 0.008) * m} fill="#b5172a" opacity={(full - 0.3) * 0.6} />}
+      {/* head with big ears and pig-like nose leaf */}
+      <g transform={`translate(${0.05 * m} ${-0.04 * m})`}>
+        <path d={`M ${Q(-0.01, 0.015)} L ${Q(-0.005, 0.045)} L ${Q(0.008, 0.018)} Z`} fill={c} />
+        <path d={`M ${Q(-0.004, 0.017)} L ${Q(-0.002, 0.036)} L ${Q(0.004, 0.019)} Z`} fill={sk} />
+        <ellipse cx={0.005 * m} cy={0} rx={0.018 * m} ry={0.015 * m} fill={c} />
+        <ellipse cx={0.021 * m} cy={(0.004 + lick) * m} rx={0.007 * m} ry={0.006 * m} fill={sk} />
+        <circle cx={0.008 * m} cy={-0.005 * m} r={0.0035 * m} fill="#14101f" />
+        {lap && <ellipse cx={0.026 * m} cy={(0.012 + lick) * m} rx={0.004 * m} ry={0.002 * m} fill="#e05a6a" />}
+      </g>
     </g>
   );
 };

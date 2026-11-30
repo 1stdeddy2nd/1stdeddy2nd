@@ -46,9 +46,9 @@ NUMBERS: chihuahua ~2.5 kg · gym bro 80 kg · car ~1.5 t · elephant ~6 t · bl
 6) h6-blood.mp4
 TITLE: Mosquito vs Vampire Bat: Who Drinks More Blood?
 DESCRIPTION:
-A vampire bat drinks about 20 ml a night, half its body weight. A mosquito drinks one tiny drop, but up to 3 times its own weight. And the tiny one is the deadliest animal on Earth.
+A vampire bat finds a sleeping cow with heat sensors in its nose, makes a tiny cut, and its spit keeps the blood flowing. It drinks about half its body weight. A mosquito takes a tiny drop, and only females bite: they need blood to make eggs. Males drink nectar. Guess which one is the deadliest animal on Earth.
 #animals #science #mosquito #shorts
-SOURCES: Vampire bat meal ~20 ml, up to ~50% of body mass (Smithsonian NMNH; Bat Conservation International) · Mosquitoes can take up to ~3x their body weight in blood · Malaria deaths: WHO World Malaria Report
+SOURCES: Vampire bat infrared sensing: Gracheva et al. 2011, Nature · Anticoagulant saliva ("draculin"): Fernandez et al. 1998 · Meal ~20 ml, up to ~50% of body mass (Smithsonian NMNH) · Only female mosquitoes take blood meals for egg production; males feed on nectar (CDC) · Malaria deaths ~600,000 a year: WHO World Malaria Report 2024
 
 
 7) h7-flea.mp4
@@ -62,9 +62,9 @@ SOURCES: Sutton & Burrows 2011, Journal of Experimental Biology (flea jump, ~1 m
 8) h8-meerkat.mp4
 TITLE: The Mammal Most Likely to Be Killed by Its Own Kind
 DESCRIPTION:
-Not lions. Not wolves. Not humans. A study of over 4 million deaths in 1,024 mammal species found the answer: the meerkat. About 1 in 5 meerkats is killed by another meerkat.
+Not lions. Not wolves. Not humans. A study of over 4 million deaths in 1,024 mammal species found the answer: the meerkat. About 1 in 5 meerkats is killed by another meerkat. Most victims are pups: the dominant female kills rivals' babies and kicks pregnant rivals out, so the group's food and babysitters go to her own pups. And neighbouring gangs fight border wars.
 #animals #science #meerkat #shorts
-SOURCES: Gómez et al. 2016, Nature, "The phylogenetic roots of human lethal violence" (human predicted ~2%)
+SOURCES: Gómez et al. 2016, Nature, "The phylogenetic roots of human lethal violence" · Young & Clutton-Brock 2006, Biology Letters (infanticide by dominant females in meerkats) · Clutton-Brock et al., Kalahari Meerkat Project (eviction of subordinate females, inter-group fights)
 
 
 PINNED COMMENT idea (any of them): "Which animal should the gym bro challenge next? 👇"

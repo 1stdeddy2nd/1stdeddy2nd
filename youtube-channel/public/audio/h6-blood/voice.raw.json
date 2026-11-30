@@ -4,339 +4,585 @@
   {
    "word": "Blood",
    "start": 0,
-   "end": 0.313,
+   "end": 0.279,
    "line": 0
   },
   {
    "word": "drinking",
-   "start": 0.337,
-   "end": 0.662,
+   "start": 0.302,
+   "end": 0.615,
    "line": 0
   },
   {
    "word": "contest.",
-   "start": 0.72,
-   "end": 1.556,
+   "start": 0.673,
+   "end": 1.393,
    "line": 0
   },
   {
    "word": "Mosquito",
-   "start": 2.368,
-   "end": 2.972,
+   "start": 2.206,
+   "end": 2.752,
    "line": 0
   },
   {
    "word": "versus",
-   "start": 3.088,
-   "end": 3.506,
+   "start": 2.902,
+   "end": 3.228,
    "line": 0
   },
   {
    "word": "vampire",
-   "start": 3.622,
-   "end": 4.191,
+   "start": 3.297,
+   "end": 3.75,
    "line": 0
   },
   {
    "word": "bat.",
-   "start": 4.249,
-   "end": 4.748,
+   "start": 3.796,
+   "end": 4.226,
    "line": 0
   },
   {
-   "word": "A",
-   "start": 5.352,
-   "end": 5.433,
+   "word": "The",
+   "start": 4.923,
+   "end": 5.039,
    "line": 1
   },
   {
    "word": "vampire",
-   "start": 5.526,
-   "end": 5.944,
+   "start": 5.097,
+   "end": 5.503,
    "line": 1
   },
   {
    "word": "bat",
-   "start": 5.991,
-   "end": 6.2,
+   "start": 5.55,
+   "end": 5.724,
    "line": 1
   },
   {
-   "word": "drinks",
-   "start": 6.258,
-   "end": 6.525,
+   "word": "sneaks",
+   "start": 5.782,
+   "end": 6.06,
    "line": 1
   },
   {
-   "word": "about",
-   "start": 6.571,
-   "end": 6.792,
+   "word": "up",
+   "start": 6.107,
+   "end": 6.211,
    "line": 1
   },
   {
-   "word": "twenty",
-   "start": 6.827,
-   "end": 7.221,
-   "line": 1
-  },
-  {
-   "word": "milliliters",
-   "start": 7.291,
-   "end": 7.906,
+   "word": "on",
+   "start": 6.269,
+   "end": 6.327,
    "line": 1
   },
   {
    "word": "a",
-   "start": 7.964,
-   "end": 7.988,
+   "start": 6.374,
+   "end": 6.397,
    "line": 1
   },
   {
-   "word": "night.",
-   "start": 8.057,
-   "end": 8.499,
+   "word": "sleeping",
+   "start": 6.444,
+   "end": 6.78,
    "line": 1
   },
   {
-   "word": "Half",
-   "start": 9.195,
-   "end": 9.451,
+   "word": "cow,",
+   "start": 6.838,
+   "end": 7.384,
+   "line": 1
+  },
+  {
+   "word": "finds",
+   "start": 7.825,
+   "end": 8.092,
+   "line": 1
+  },
+  {
+   "word": "a",
+   "start": 8.127,
+   "end": 8.15,
+   "line": 1
+  },
+  {
+   "word": "warm",
+   "start": 8.231,
+   "end": 8.51,
+   "line": 1
+  },
+  {
+   "word": "vein",
+   "start": 8.591,
+   "end": 8.858,
+   "line": 1
+  },
+  {
+   "word": "with",
+   "start": 8.905,
+   "end": 9.033,
+   "line": 1
+  },
+  {
+   "word": "heat",
+   "start": 9.102,
+   "end": 9.265,
+   "line": 1
+  },
+  {
+   "word": "sensors",
+   "start": 9.323,
+   "end": 9.776,
+   "line": 1
+  },
+  {
+   "word": "in",
+   "start": 9.822,
+   "end": 9.892,
    "line": 1
   },
   {
    "word": "its",
-   "start": 9.52,
-   "end": 9.648,
+   "start": 9.95,
+   "end": 10.066,
    "line": 1
   },
   {
-   "word": "body",
-   "start": 9.729,
-   "end": 10.019,
+   "word": "nose,",
+   "start": 10.124,
+   "end": 10.6,
    "line": 1
   },
   {
-   "word": "weight.",
-   "start": 10.066,
-   "end": 10.495,
+   "word": "and",
+   "start": 11.041,
+   "end": 11.169,
    "line": 1
   },
   {
-   "word": "A",
-   "start": 11.308,
-   "end": 11.389,
+   "word": "makes",
+   "start": 11.215,
+   "end": 11.378,
+   "line": 1
+  },
+  {
+   "word": "a",
+   "start": 11.424,
+   "end": 11.459,
+   "line": 1
+  },
+  {
+   "word": "tiny",
+   "start": 11.529,
+   "end": 11.865,
+   "line": 1
+  },
+  {
+   "word": "cut.",
+   "start": 11.947,
+   "end": 12.411,
+   "line": 1
+  },
+  {
+   "word": "Its",
+   "start": 13.015,
+   "end": 13.212,
    "line": 2
   },
   {
-   "word": "mosquito",
-   "start": 11.471,
-   "end": 11.935,
+   "word": "spit",
+   "start": 13.27,
+   "end": 13.56,
+   "line": 2
+  },
+  {
+   "word": "stops",
+   "start": 13.618,
+   "end": 13.909,
+   "line": 2
+  },
+  {
+   "word": "the",
+   "start": 13.955,
+   "end": 14.025,
+   "line": 2
+  },
+  {
+   "word": "blood",
+   "start": 14.071,
+   "end": 14.303,
+   "line": 2
+  },
+  {
+   "word": "from",
+   "start": 14.338,
+   "end": 14.466,
+   "line": 2
+  },
+  {
+   "word": "clotting.",
+   "start": 14.524,
+   "end": 15.174,
+   "line": 2
+  },
+  {
+   "word": "It",
+   "start": 15.871,
+   "end": 15.999,
    "line": 2
   },
   {
    "word": "drinks",
-   "start": 12.005,
-   "end": 12.283,
+   "start": 16.033,
+   "end": 16.242,
    "line": 2
   },
   {
-   "word": "one",
-   "start": 12.376,
-   "end": 12.701,
+   "word": "about",
+   "start": 16.277,
+   "end": 16.462,
    "line": 2
   },
   {
-   "word": "tiny",
-   "start": 12.759,
-   "end": 13.166,
-   "line": 2
-  },
-  {
-   "word": "drop.",
-   "start": 13.259,
-   "end": 13.897,
-   "line": 2
-  },
-  {
-   "word": "But",
-   "start": 14.71,
-   "end": 14.872,
-   "line": 2
-  },
-  {
-   "word": "that",
-   "start": 14.907,
-   "end": 15.058,
-   "line": 2
-  },
-  {
-   "word": "drop",
-   "start": 15.093,
-   "end": 15.383,
-   "line": 2
-  },
-  {
-   "word": "can",
-   "start": 15.592,
-   "end": 15.778,
-   "line": 2
-  },
-  {
-   "word": "be",
-   "start": 15.836,
-   "end": 15.94,
-   "line": 2
-  },
-  {
-   "word": "three",
-   "start": 16.01,
-   "end": 16.277,
-   "line": 2
-  },
-  {
-   "word": "times",
-   "start": 16.324,
-   "end": 16.66,
+   "word": "half",
+   "start": 16.52,
+   "end": 16.729,
    "line": 2
   },
   {
    "word": "its",
-   "start": 16.718,
-   "end": 16.834,
+   "start": 16.788,
+   "end": 16.904,
    "line": 2
   },
   {
-   "word": "own",
-   "start": 16.881,
-   "end": 17.009,
+   "word": "body",
+   "start": 16.962,
+   "end": 17.229,
    "line": 2
   },
   {
    "word": "weight.",
-   "start": 17.055,
-   "end": 17.485,
+   "start": 17.275,
+   "end": 17.693,
    "line": 2
   },
   {
-   "word": "Thousands",
-   "start": 18.297,
-   "end": 18.901,
-   "line": 3
-  },
-  {
-   "word": "of",
-   "start": 18.947,
-   "end": 19.017,
+   "word": "A",
+   "start": 18.39,
+   "end": 18.459,
    "line": 3
   },
   {
    "word": "mosquito",
-   "start": 19.098,
-   "end": 19.493,
+   "start": 18.541,
+   "end": 18.959,
    "line": 3
   },
   {
-   "word": "bites",
-   "start": 19.551,
-   "end": 19.83,
+   "word": "takes",
+   "start": 19.017,
+   "end": 19.26,
+   "line": 3
+  },
+  {
+   "word": "just",
+   "start": 19.377,
+   "end": 19.609,
+   "line": 3
+  },
+  {
+   "word": "a",
+   "start": 19.667,
+   "end": 19.702,
+   "line": 3
+  },
+  {
+   "word": "tiny",
+   "start": 19.818,
+   "end": 20.224,
+   "line": 3
+  },
+  {
+   "word": "drop.",
+   "start": 20.305,
+   "end": 20.851,
+   "line": 3
+  },
+  {
+   "word": "And",
+   "start": 21.13,
+   "end": 21.269,
+   "line": 3
+  },
+  {
+   "word": "only",
+   "start": 21.327,
+   "end": 21.513,
+   "line": 3
+  },
+  {
+   "word": "females",
+   "start": 21.606,
+   "end": 22.082,
+   "line": 3
+  },
+  {
+   "word": "bite.",
+   "start": 22.198,
+   "end": 22.697,
+   "line": 3
+  },
+  {
+   "word": "They",
+   "start": 23.208,
+   "end": 23.37,
+   "line": 3
+  },
+  {
+   "word": "need",
+   "start": 23.417,
+   "end": 23.591,
+   "line": 3
+  },
+  {
+   "word": "blood",
+   "start": 23.649,
+   "end": 23.951,
    "line": 3
   },
   {
    "word": "to",
-   "start": 19.899,
-   "end": 19.992,
+   "start": 24.021,
+   "end": 24.102,
    "line": 3
+  },
+  {
+   "word": "make",
+   "start": 24.171,
+   "end": 24.346,
+   "line": 3
+  },
+  {
+   "word": "eggs.",
+   "start": 24.427,
+   "end": 25.077,
+   "line": 3
+  },
+  {
+   "word": "Males",
+   "start": 25.588,
+   "end": 26.017,
+   "line": 3
+  },
+  {
+   "word": "drink",
+   "start": 26.087,
+   "end": 26.343,
+   "line": 3
+  },
+  {
+   "word": "nectar.",
+   "start": 26.424,
+   "end": 26.993,
+   "line": 3
+  },
+  {
+   "word": "It",
+   "start": 27.689,
+   "end": 27.805,
+   "line": 4
+  },
+  {
+   "word": "would",
+   "start": 27.84,
+   "end": 28.003,
+   "line": 4
+  },
+  {
+   "word": "take",
+   "start": 28.038,
+   "end": 28.247,
+   "line": 4
+  },
+  {
+   "word": "thousands",
+   "start": 28.339,
+   "end": 28.99,
+   "line": 4
+  },
+  {
+   "word": "of",
+   "start": 29.036,
+   "end": 29.106,
+   "line": 4
+  },
+  {
+   "word": "bites",
+   "start": 29.187,
+   "end": 29.524,
+   "line": 4
+  },
+  {
+   "word": "to",
+   "start": 29.593,
+   "end": 29.675,
+   "line": 4
   },
   {
    "word": "match",
-   "start": 20.073,
-   "end": 20.306,
-   "line": 3
+   "start": 29.756,
+   "end": 30.011,
+   "line": 4
   },
   {
    "word": "one",
-   "start": 20.398,
-   "end": 20.607,
-   "line": 3
+   "start": 30.093,
+   "end": 30.267,
+   "line": 4
   },
   {
    "word": "bat.",
-   "start": 20.654,
-   "end": 21.025,
-   "line": 3
+   "start": 30.325,
+   "end": 30.836,
+   "line": 4
   },
   {
    "word": "But",
-   "start": 21.536,
-   "end": 21.699,
-   "line": 4
-  },
-  {
-   "word": "by",
-   "start": 21.734,
-   "end": 21.838,
-   "line": 4
-  },
-  {
-   "word": "spreading",
-   "start": 21.884,
-   "end": 22.186,
-   "line": 4
-  },
-  {
-   "word": "malaria,",
-   "start": 22.221,
-   "end": 22.72,
-   "line": 4
+   "start": 31.439,
+   "end": 31.59,
+   "line": 5
   },
   {
    "word": "mosquitoes",
-   "start": 22.929,
-   "end": 23.347,
-   "line": 4
+   "start": 31.648,
+   "end": 32.136,
+   "line": 5
   },
   {
-   "word": "kill",
-   "start": 23.382,
-   "end": 23.522,
-   "line": 4
+   "word": "bite",
+   "start": 32.217,
+   "end": 32.473,
+   "line": 5
   },
   {
-   "word": "more",
-   "start": 23.568,
-   "end": 23.696,
-   "line": 4
+   "word": "people,",
+   "start": 32.507,
+   "end": 33.065,
+   "line": 5
   },
   {
-   "word": "people",
-   "start": 23.719,
-   "end": 23.998,
-   "line": 4
+   "word": "and",
+   "start": 33.506,
+   "end": 33.645,
+   "line": 5
   },
   {
-   "word": "than",
-   "start": 24.032,
-   "end": 24.195,
-   "line": 4
+   "word": "the",
+   "start": 33.692,
+   "end": 33.761,
+   "line": 5
   },
   {
-   "word": "any",
-   "start": 24.265,
-   "end": 24.45,
-   "line": 4
+   "word": "malaria",
+   "start": 33.808,
+   "end": 34.342,
+   "line": 5
   },
   {
-   "word": "other",
-   "start": 24.508,
-   "end": 24.671,
-   "line": 4
+   "word": "they",
+   "start": 34.388,
+   "end": 34.516,
+   "line": 5
+  },
+  {
+   "word": "spread",
+   "start": 34.585,
+   "end": 34.887,
+   "line": 5
+  },
+  {
+   "word": "kills",
+   "start": 34.957,
+   "end": 35.236,
+   "line": 5
+  },
+  {
+   "word": "over",
+   "start": 35.294,
+   "end": 35.479,
+   "line": 5
+  },
+  {
+   "word": "half",
+   "start": 35.561,
+   "end": 35.758,
+   "line": 5
+  },
+  {
+   "word": "a",
+   "start": 35.828,
+   "end": 35.851,
+   "line": 5
+  },
+  {
+   "word": "million",
+   "start": 35.932,
+   "end": 36.281,
+   "line": 5
+  },
+  {
+   "word": "of",
+   "start": 36.327,
+   "end": 36.385,
+   "line": 5
+  },
+  {
+   "word": "us",
+   "start": 36.443,
+   "end": 36.524,
+   "line": 5
+  },
+  {
+   "word": "every",
+   "start": 36.594,
+   "end": 36.826,
+   "line": 5
+  },
+  {
+   "word": "year.",
+   "start": 36.884,
+   "end": 37.279,
+   "line": 5
+  },
+  {
+   "word": "Smallest",
+   "start": 37.72,
+   "end": 38.196,
+   "line": 6
+  },
+  {
+   "word": "drinker.",
+   "start": 38.243,
+   "end": 38.695,
+   "line": 6
+  },
+  {
+   "word": "Deadliest",
+   "start": 38.974,
+   "end": 39.566,
+   "line": 6
   },
   {
    "word": "animal.",
-   "start": 24.729,
-   "end": 25.356,
-   "line": 4
+   "start": 39.624,
+   "end": 40.309,
+   "line": 6
   }
  ],
- "duration": 25.356
+ "duration": 40.309
 }

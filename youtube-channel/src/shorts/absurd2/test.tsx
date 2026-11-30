@@ -9,7 +9,7 @@ export const Pack2Test: React.FC = () => (
       <SnakeFace x={250} y={300} s={0.5} />
       <g transform={`translate(560 ${420}) scale(0.6) translate(-560 ${-GROUND})`}><FlatBro x={560} /><BroEyes x={560} blink={0.3} red={0.8} tears={1} /></g>
       <GoldfishBowl x={850} y={250} s={0.6} />
-      <KangarooRat x={1150} y={400} s={1.2} chew />
+      <KangarooRat x={1150} y={400} s={1.2} chew /><KangarooRat x={1150} y={1000} s={1.4} air={0.5} /><KangarooRat x={700} y={1000} s={1.4} />
       <Meerkat x={1400} y={430} s={1} />
       <Meerkat x={1600} y={430} s={1} menace={1} />
       <Meerkat x={1800} y={430} s={1} shades />

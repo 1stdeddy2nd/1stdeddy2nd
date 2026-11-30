@@ -1,0 +1,28 @@
+A/B TESTS FOR ALL LONG VIDEOS (YouTube Studio → Content → open the video → Thumbnail → "Test & compare")
+
+How it works
+- Run ONE test per video. YouTube shows each version to part of the audience and keeps the one with the most WATCH TIME (not just clicks). It usually takes a few days to two weeks.
+- If your Studio offers "Title + thumbnail" (or "Title") in Test & compare: use the 3 pairs below exactly as written (each title goes with its thumbnail).
+- If it only offers thumbnails: test the 3 thumbnails now. When the winner is picked, change the title to the one paired with that winning thumbnail.
+- Don't edit the title or thumbnail by hand while a test is running; it resets the test.
+
+
+1) How to Survive 60 Days Alone on an Island   (most impressions so far: start this one first)
+   A  How to Survive 60 Days Alone on an Island            → ThumbEp04.png   ("HOW TO SURVIVE 60 DAYS ALONE")
+   B  Day 1 vs Day 60 Alone on a Deserted Island           → ThumbEp04B.png  ("DAY 1 / DAY 60")
+   C  His First Night on the Island Almost Killed Him      → ThumbEp04C.png  ("DAY 1 MISTAKE", the flood)
+
+
+2) The $10,000 Mistake Almost Everyone Makes   (only 6 impressions so far, so this test will be slow)
+   A  The $10,000 Mistake Almost Everyone Makes            → ThumbEp03F.png  ("$10,000 GONE", current)
+   B  He Turned a $10,000 Bonus Into Debt in 6 Months      → ThumbEp03D.png  ("RICH → BROKE")
+   C  The Money Mistake Nobody Warns You About             → ThumbEp03G.png  ("YOU DO THIS TOO?")
+
+
+3) Animal Olympics (new upload: set the test up right after publishing)
+   A  I Tested Humans Against Animals. Humans Lost Every Round.   → ThumbEp05.png   ("HUMANS 0 – ANIMALS 5")
+   B  Are Humans Really the Kings of the Animal Kingdom?          → ThumbEp05B.png  ("WHO'S KING?", giant gorilla)
+   C  What If Humans Had Animal Powers?                           → ThumbEp05C.png  ("60 FLOORS, ONE JUMP")
+
+
+After each test: write down which version won here, so the next videos start from what works.

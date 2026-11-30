@@ -8,7 +8,7 @@ import { ShortVideo, type Line, type Shot, type ShortDef, type VoiceData } from 
 import { FlatBro, FlatDefs, FlatElephant, FlatSavanna, GROUND, SCALE } from "../flatstyle";
 import { Barbell, FlatCar, Over, Pill } from "../strength2";
 import { ABSURD2_TEXT } from "./scripts";
-import { Balance, BatCrawl, BlueWhaleTrue, BroEyes, CowTrue, ChiPile, GoldfishBowl, KangarooRat, LionSil, Meerkat, MiniChi, Mosquito, SnakeFace, VampireBat, WolfSil } from "./chars";
+import { Balance, BatCrawl, BlueWhaleTrue, BroEyes, ChiFront, CowTrue, CrocHeadBig, ChiPile, GoldfishBowl, KangarooRat, LionSil, Meerkat, MiniChi, Mosquito, SnakeFace, VampireBat, WolfSil } from "./chars";
 import { BiteLab, Bucket, Camel, Desert, Flea, GY, HighJumpBar, OnGround, Stadium, Vending } from "../../long/olympics-world";
 import { Canoe2, Croc2, Hippo2, Ripples, River2, Runner } from "../../long/olympics-chars";
 import { Race, Rice, RiceTable, Sensor, Steak, TowerJump } from "../../long/olympics-scenes";
@@ -234,6 +234,39 @@ const H3: Shot[][] = [
 ];
 
 /* =========================== 4. BITE =========================== */
+/** Crocodile head close-up in the river (screen space, vertical). */
+const CrocClose: React.FC<{ open?: number; tape?: number; crown?: boolean; arrows?: number }> = ({ open = 0, tape = 0, crown, arrows = 0 }) => {
+  const f = useCurrentFrame();
+  return (
+    <g transform="translate(0 -190)">
+      <rect x={0} y={0} width={1080} height={400} fill="#2f4a3a" />
+      <defs><linearGradient id="ccSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2f4a3a" /><stop offset="1" stopColor="#8fb08a" /></linearGradient></defs>
+      <rect x={0} y={190} width={1080} height={1060} fill="url(#ccSky)" />
+      <path d="M 0 1130 Q 300 1090 600 1120 Q 850 1140 1080 1110 L 1080 1260 L 0 1260 Z" fill="#3f6b33" />
+      {Array.from({ length: 22 }).map((_, i) => <path key={i} d={`M ${i * 52} 1190 q 6 -70 14 -110 q 4 50 6 110 Z`} fill="#2f5a2a" />)}
+      <g transform="translate(250 1150) rotate(-6)"><CrocHeadBig x={0} y={0} s={0.82} open={open} tape={tape} /></g>
+      <rect x={0} y={1180} width={1080} height={1000} fill="#1f6f78" />
+      {[0, 1, 2].map((k) => { const q = ((f + k * 20) % 60) / 60; return <ellipse key={k} cx={520} cy={1190} rx={200 + q * 300} ry={16 + q * 14} fill="none" stroke="#cdeff0" strokeWidth={4} opacity={0.6 * (1 - q)} />; })}
+      {arrows > 0 && (
+        <g opacity={arrows}>
+          <path d="M 640 800 L 640 930 M 605 890 L 640 935 L 675 890" fill="none" stroke="#e63946" strokeWidth={16} strokeLinecap="round" strokeLinejoin="round" />
+          <text x={690} y={870} fontFamily="Inter" fontWeight={900} fontSize={44} fill="#e63946" stroke="#14101f" strokeWidth={6} paintOrder="stroke">CLOSE: HUGE</text>
+          <path d="M 640 1300 L 640 1220 M 625 1240 L 640 1218 L 655 1240" fill="none" stroke="#fff" strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+          <text x={665} y={1300} fontFamily="Inter" fontWeight={900} fontSize={34} fill="#fff">open: weak</text>
+        </g>
+      )}
+      {crown && (
+        <g transform={`translate(880 ${780 + Math.sin(f / 10) * 8}) rotate(-12)`}>
+          <circle r={100} fill="#b8bec6" stroke="#14101f" strokeWidth={10} />
+          <circle r={42} fill="#e6eaef" stroke="#14101f" strokeWidth={6} />
+          <path d="M -74 -100 L -88 -180 L -36 -136 L 0 -194 L 36 -136 L 88 -180 L 74 -100 Z" fill="#ffd36e" stroke="#14101f" strokeWidth={8} strokeLinejoin="round" />
+          {[-46, 0, 46].map((cx) => <circle key={cx} cx={cx} cy={-118} r={10} fill="#e63946" />)}
+        </g>
+      )}
+    </g>
+  );
+};
+
 const H4: Shot[][] = [
   [{
     cam: og(1150, 0.74),
@@ -267,30 +300,18 @@ const H4: Shot[][] = [
     overlay: ({ d }) => (<Over><Pill x={540} y={300} text="CROCODILE" at={4} size={76} color="#525d39" ink="#fff" /><Pill x={540} y={440} text="16,460 N" at={at(d, 0.62)} size={84} color={RED} ink="#fff" /></Over>),
   }],
   [{
-    cam: vc(980, 600, 2.2),
-    draw: () => { const f = useCurrentFrame(); const strain = Math.max(0, Math.sin(f / 7)) * 0.08; return (<SC><River2 waterY={652} front={<Ripples x={1000} y={652} w={120} />}><Croc2 x={860} y={622} open={strain} floating /></River2></SC>); },
+    cam: SCREEN,
+    draw: ({ d }) => { const f = useCurrentFrame(); const strain = Math.max(0, Math.sin(f / 7)) * 0.09; return (<SC><CrocClose open={strain} arrows={interpolate(f, [d * 0.2, d * 0.35], [0, 1], ease)} /></SC>); },
     overlay: () => (<Over><Pill x={540} y={300} text="OPENING MUSCLES" at={4} size={64} /><Pill x={540} y={430} text="WEAK" at={14} size={84} color={RED} ink="#fff" /></Over>),
   }],
   [{
-    cam: vc(980, 600, 2.3),
-    draw: ({ d }) => { const f = useCurrentFrame(); const n = Math.floor(interpolate(f, [d * 0.1, d * 0.8], [0, 3.99], ease)); return (<SC><River2 waterY={652} front={<Ripples x={1000} y={652} w={120} />}><Croc2 x={860} y={622} tape={n} floating /></River2></SC>); },
+    cam: SCREEN,
+    draw: ({ d }) => { const f = useCurrentFrame(); const n = Math.floor(interpolate(f, [d * 0.1, d * 0.8], [0, 3.99], ease)); return (<SC><CrocClose tape={n} /></SC>); },
     overlay: ({ d }) => (<Over><Pill x={540} y={330} text="A FEW WRAPS OF TAPE" at={at(d, 0.1)} size={60} color="#c9ccd1" /></Over>),
   }],
   [{
-    cam: vc(1000, 560, 1.9),
-    draw: () => {
-      const f = useCurrentFrame();
-      return (
-        <SC>
-          <River2 waterY={652}><Croc2 x={860} y={622} tape={3} floating /></River2>
-          <g transform={`translate(1130 ${470 + Math.sin(f / 10) * 6})`}>
-            <circle r={44} fill="#b8bec6" stroke="#6c757d" strokeWidth={6} />
-            <circle r={18} fill="#e6eaef" />
-            <path d="M -40 -50 L -48 -96 L -20 -72 L 0 -104 L 20 -72 L 48 -96 L 40 -50 Z" fill="#ffd36e" stroke="#14101f" strokeWidth={5} strokeLinejoin="round" />
-          </g>
-        </SC>
-      );
-    },
+    cam: SCREEN,
+    draw: () => (<SC><CrocClose tape={3} crown /></SC>),
     overlay: () => (<Over><Pill x={540} y={330} text="TAPE WINS" at={4} size={96} /></Over>),
   }],
 ];
@@ -337,8 +358,8 @@ const H5: Shot[][] = [
     draw: () => (
       <SC>
         <Stadium crowd={0} mood={0} />
-        {[0, 1, 2].map((tier) => Array.from({ length: 70 }).map((_, i) => <MiniChi key={`${tier}-${i}`} x={-1200 + i * 62 + (tier % 2) * 30} y={410 + tier * 110} s={1.3 + tier * 0.08} k={tier * 70 + i} />))}
-        {Array.from({ length: 40 }).map((_, i) => <MiniChi key={`f${i}`} x={(i * 97) % 1900} y={760 + (i % 5) * 34} s={1.1} k={i} />)}
+        {[0, 1, 2].map((tier) => Array.from({ length: 34 }).map((_, i) => <ChiFront key={`${tier}-${i}`} x={-900 + i * 120 + (tier % 2) * 60} y={420 + tier * 110} s={0.36} k={tier * 34 + i} />))}
+        {Array.from({ length: 22 }).map((_, i) => <ChiFront key={`f${i}`} x={(i * 97) % 1950} y={820 + (i % 4) * 60} s={0.55} k={i} />)}
       </SC>
     ),
     overlay: () => (<Over><Pill x={540} y={300} text="60,000 CHIHUAHUAS" at={4} size={66} /><Pill x={540} y={440} text="= 1 FULL STADIUM" at={18} size={60} color="#fff" /></Over>),

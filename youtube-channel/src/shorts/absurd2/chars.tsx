@@ -570,7 +570,7 @@ export const BatCrawl: React.FC<{ x: number; y: number; s?: number; full?: numbe
  * Origin = jaw hinge. Bumpy armoured snout, raised orbit with a glowing slit eye, nostril knob at the tip,
  * irregular interlocking teeth on both jaws, dark mouth with the pale throat valve, heavy lower jaw.
  */
-export const CrocHeadBig: React.FC<{ x: number; y: number; s?: number; open?: number }> = ({ x, y, s = 1, open = 1 }) => {
+export const CrocHeadBig: React.FC<{ x: number; y: number; s?: number; open?: number; tape?: number }> = ({ x, y, s = 1, open = 1, tape = 0 }) => {
   const f = useCurrentFrame();
   const up = -26 * open;
   const down = 9 * open;
@@ -620,6 +620,13 @@ export const CrocHeadBig: React.FC<{ x: number; y: number; s?: number; open?: nu
         {/* skull table scutes */}
         {[-170, -130, -90].map((sx) => <rect key={sx} x={sx - 16} y={-150} width={32} height={20} rx={6} fill={skinD} opacity={0.5} />)}
       </g>
+      {/* silver tape wrapped around the shut snout */}
+      {Array.from({ length: tape }).map((_, i) => (
+        <g key={`t${i}`} transform={`translate(${380 + i * 110} 0) rotate(-4)`}>
+          <rect x={-26} y={-118} width={52} height={250} rx={10} fill="#b8bec6" stroke="#6c757d" strokeWidth={3} />
+          <rect x={-26} y={-118} width={16} height={250} rx={6} fill="#e6eaef" />
+        </g>
+      ))}
       {/* neck / back scutes trailing off to the left */}
       <path d="M -200 20 Q -300 -100 -700 -120 L -700 140 Q -300 130 -150 110 Z" fill={skin} />
       {Array.from({ length: 6 }).map((_, i) => <path key={i} d={`M ${-260 - i * 80} -110 l 26 -40 l 26 40 Z`} fill={skinD} />)}

@@ -525,13 +525,13 @@ const CHI: QuadCfg = {
   legW: [0.018, 0.01, 0.022, 0.01], chest: [0.035, 0.06], hip: [0.035, 0.035], belly: 0.035,
   neck: [0.06, 32, 0.03], tail: [0.11, -60, 0.009], col: "#e0a96d", dark: "#c08552", belly2: "#f3d2a2", paw: 0.014,
 };
-export const Chihuahua2: React.FC<{ x: number; y: number; s?: number; rate?: number }> = ({ x, y, s = 1, rate = 4.2 }) => {
+export const Chihuahua2: React.FC<{ x: number; y: number; s?: number; rate?: number; stand?: boolean }> = ({ x, y, s = 1, rate = 4.2, stand }) => {
   const f = useCurrentFrame();
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
       <Quad
         cfg={CHI}
-        gait="gallop"
+        gait={stand ? "stand" : "gallop"}
         p={(f / 60) * rate}
         draw={{
           head: (e) => {
@@ -974,10 +974,9 @@ export const Croc2: React.FC<{ x: number; y: number; open?: number; s?: number; 
       {/* mouth interior when it opens: pale palate and tongue, dark throat (drawn behind both jaws) */}
       {open > 0.05 && (
         <g>
-          <path d={`M ${P([-0.32, 0.0])} L ${P(rot([0.7, 0.04], up))} L ${P(rot([0.7, -0.04], down))} Z`} fill="#d98f7e" />
-          <path d={`M ${P([-0.25, 0.0])} L ${P(rot([0.5, 0.03], up * 0.55 + down * 0.45))} L ${P(rot([0.5, -0.03], up * 0.45 + down * 0.55))} Z`} fill="#f2d4b8" opacity={0.9} />
-          <ellipse cx={-0.22 * M} cy={0} rx={0.08 * M} ry={0.05 * M} fill="#5a2a2a" />
-          <path d={`M ${P(rot([0.05, -0.02], down))} Q ${P(rot([0.35, 0.02], down))} ${P(rot([0.55, -0.03], down))} L ${P(rot([0.05, -0.05], down))} Z`} fill="#e8a99a" />
+          <path d={`M ${P([-0.32, 0.0])} L ${P(rot([0.7, 0.04], up))} L ${P(rot([0.7, -0.04], down))} Z`} fill="#9c4a4a" />
+          <ellipse cx={-0.24 * M} cy={0} rx={0.09 * M} ry={0.05 * M} fill="#3a1414" />
+          <path d={`M ${P(rot([0.0, -0.02], down))} Q ${P(rot([0.3, 0.03], down))} ${P(rot([0.5, -0.03], down))} L ${P(rot([0.0, -0.05], down))} Z`} fill="#c27272" />
         </g>
       )}
       {/* lower jaw: heavy, with the jaw muscle bulge; teeth stick up outside the upper lip */}

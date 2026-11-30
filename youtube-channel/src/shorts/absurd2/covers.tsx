@@ -3,9 +3,9 @@ import React from "react";
 import { AbsoluteFill } from "remotion";
 import { VText } from "../../Branding";
 import { FlatBro, FlatDefs, FlatSavanna, GROUND, SCALE } from "../flatstyle";
-import { BlueWhaleTrue, ChiPile, KangarooRat, Meerkat, MiniChi, Mosquito, SnakeFace, VampireBat } from "./chars";
+import { BlueWhaleTrue, ChiFront, ChiPile, CrocHeadBig, KangarooRat, Meerkat, MiniChi, Mosquito, SnakeFace, VampireBat } from "./chars";
 import { Camel, Desert, Flea, GY, Pigeon } from "../../long/olympics-world";
-import { Croc2, River2 } from "../../long/olympics-chars";
+import { Chihuahua2, Croc2, River2 } from "../../long/olympics-chars";
 import { Race } from "../../long/olympics-scenes";
 
 const M = SCALE;
@@ -61,33 +61,25 @@ export const CoverH3: React.FC = () => (
 );
 
 export const CoverH4: React.FC = () => (
-  <Frame bg="#6a8f6a" l1="STRONGEST BITE ON EARTH" l1Size={56} l2="LOST TO TAPE?!" tag="16,460 NEWTONS">
+  <Frame bg="#4a6a52" l1="STRONGEST BITE ON EARTH" l1Size={56} l2="LOST TO TAPE?!" tag="16,460 NEWTONS">
     <defs>
-      <radialGradient id="c4glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#ffd36e" stopOpacity="0.75" /><stop offset="1" stopColor="#ffd36e" stopOpacity="0" /></radialGradient>
-      <linearGradient id="c4sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3e5c4a" /><stop offset="1" stopColor="#a7c4a0" /></linearGradient>
+      <linearGradient id="c4sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2f4a3a" /><stop offset="1" stopColor="#8fb08a" /></linearGradient>
     </defs>
-    <rect x={0} y={0} width={1080} height={1300} fill="url(#c4sky)" />
-    {/* far river bank with reeds */}
-    <path d="M 0 1190 Q 300 1150 600 1180 Q 850 1200 1080 1170 L 1080 1300 L 0 1300 Z" fill="#4c7a3d" />
-    {Array.from({ length: 22 }).map((_, i) => <path key={i} d={`M ${i * 52} 1240 q 6 -70 14 -110 q 4 50 6 110 Z`} fill="#386641" />)}
-    <rect x={0} y={1290} width={1080} height={630} fill="#2a8c8f" />
-    {/* the crocodile, lying in the water, jaws wide open toward the tape */}
-    <g transform="translate(560 1330) scale(2.4)"><Croc2 x={0} y={0} open={0.85} floating /></g>
-    {/* water in front of its body */}
-    <rect x={0} y={1350} width={1080} height={570} fill="#1f6f78" opacity={0.75} />
-    {[0, 1, 2, 3, 4].map((k) => <rect key={k} x={60 + k * 210} y={1420 + (k % 2) * 60} width={120} height={8} rx={4} fill="#cdeff0" opacity={0.5} />)}
-    {/* the champion: a crowned roll of tape */}
-    <circle cx={880} cy={1010} r={240} fill="url(#c4glow)" />
-    <g transform="translate(880 1010) rotate(-12)">
-      <circle r={120} fill="#b8bec6" stroke="#14101f" strokeWidth={11} />
-      <circle r={50} fill="#e6eaef" stroke="#14101f" strokeWidth={7} />
-      <path d="M 110 30 L 210 90 L 200 124 L 92 66 Z" fill="#c9ccd1" stroke="#14101f" strokeWidth={7} strokeLinejoin="round" />
-      <path d="M -88 -120 L -104 -216 L -44 -164 L 0 -232 L 44 -164 L 104 -216 L 88 -120 Z" fill="#ffd36e" stroke="#14101f" strokeWidth={9} strokeLinejoin="round" />
-      {[-56, 0, 56].map((cx) => <circle key={cx} cx={cx} cy={-142} r={12} fill="#e63946" />)}
-    </g>
-    <g transform="translate(560 900) rotate(-8)">
-      <circle r={80} fill="#14101f" stroke="#fff" strokeWidth={9} />
-      <text x={0} y={31} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={86} fill="#ffd36e">VS</text>
+    <rect x={0} y={0} width={1080} height={1500} fill="url(#c4sky)" />
+    <path d="M 0 1400 Q 300 1360 600 1390 Q 850 1410 1080 1380 L 1080 1520 L 0 1520 Z" fill="#3f6b33" />
+    {Array.from({ length: 22 }).map((_, i) => <path key={i} d={`M ${i * 52} 1450 q 6 -70 14 -110 q 4 50 6 110 Z`} fill="#2f5a2a" />)}
+    {/* the head bursts up out of the water, jaws open */}
+    <g transform="translate(250 1480) rotate(-12)"><CrocHeadBig x={0} y={0} s={0.82} open={0.62} /></g>
+    <rect x={0} y={1500} width={1080} height={420} fill="#1f6f78" />
+    {[0, 1, 2, 3].map((k) => <ellipse key={k} cx={420} cy={1510} rx={180 + k * 90} ry={18 + k * 8} fill="none" stroke="#cdeff0" strokeWidth={5} opacity={0.6 - k * 0.12} />)}
+    {[[300, 1470], [520, 1460], [700, 1480]].map(([x, yy], i) => <circle key={i} cx={x} cy={yy} r={12 + i * 4} fill="#cdeff0" opacity={0.7} />)}
+    {/* the champion: a crowned roll of tape, just out of reach */}
+    <g transform="translate(870 880) rotate(-12)">
+      <circle r={115} fill="#b8bec6" stroke="#14101f" strokeWidth={11} />
+      <circle r={48} fill="#e6eaef" stroke="#14101f" strokeWidth={7} />
+      <path d="M 105 30 L 200 88 L 190 120 L 88 64 Z" fill="#c9ccd1" stroke="#14101f" strokeWidth={7} strokeLinejoin="round" />
+      <path d="M -84 -115 L -100 -206 L -42 -156 L 0 -222 L 42 -156 L 100 -206 L 84 -115 Z" fill="#ffd36e" stroke="#14101f" strokeWidth={9} strokeLinejoin="round" />
+      {[-54, 0, 54].map((cx) => <circle key={cx} cx={cx} cy={-136} r={12} fill="#e63946" />)}
     </g>
   </Frame>
 );
@@ -102,10 +94,14 @@ export const CoverH5: React.FC = () => (
     {[160, 480, 820].map((x, i) => <path key={x} d={`M ${x} 0 L ${x - 140} 1330 L ${x + 70} 1330 Z`} fill="#bde0fe" opacity={0.06 + i * 0.02} />)}
     <g transform="translate(-180 1180) rotate(-4)"><BlueWhaleTrue x={0} y={0} s={0.2} /></g>
     {Array.from({ length: 12 }).map((_, i) => <circle key={i} cx={(i * 97) % 1080} cy={820 + ((i * 131) % 400)} r={5 + (i % 3) * 3} fill="#bde0fe" opacity={0.35} />)}
-    {/* bottom half: the chihuahua army on the beach */}
-    <path d="M 0 1330 Q 540 1290 1080 1330 L 1080 1920 L 0 1920 Z" fill="#f2d49b" />
+    {/* bottom half: the chihuahua army on the grass, big and bold */}
+    <path d="M 0 1330 Q 540 1290 1080 1330 L 1080 1920 L 0 1920 Z" fill="#3a7d44" />
     <path d="M 0 1330 Q 540 1290 1080 1330" fill="none" stroke="#fff" strokeWidth={10} opacity={0.7} />
-    {Array.from({ length: 6 }).map((_, r) => Array.from({ length: 15 }).map((__, c) => <MiniChi key={`${r}-${c}`} x={40 + c * 72 + (r % 2) * 36} y={1460 + r * 62} s={1.3 + r * 0.12} k={r * 15 + c} />))}
+    {/* back rows: a crowd that goes on forever */}
+    {Array.from({ length: 12 }).map((_, i) => <ChiFront key={`b${i}`} x={45 + i * 90} y={1470} s={0.42} k={i + 3} />)}
+    {Array.from({ length: 8 }).map((_, i) => <ChiFront key={`m${i}`} x={70 + i * 135} y={1600} s={0.6} k={i + 7} />)}
+    {[150, 420, 690, 960].map((x, i) => <ChiFront key={`f${i}`} x={x} y={1820} s={1.0} k={i} />)}
+    <defs><filter id="c5edge" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="3" result="d" /><feFlood floodColor="#14101f" /><feComposite in2="d" operator="in" result="o" /><feMerge><feMergeNode in="o" /><feMergeNode in="SourceGraphic" /></feMerge></filter></defs>
     <g transform="translate(540 1330) rotate(-6)">
       <circle r={100} fill="#14101f" stroke="#fff" strokeWidth={10} />
       <text x={0} y={38} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={106} fill="#ffd36e">VS</text>

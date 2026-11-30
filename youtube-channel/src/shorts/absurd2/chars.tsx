@@ -564,3 +564,111 @@ export const BatCrawl: React.FC<{ x: number; y: number; s?: number; full?: numbe
     </g>
   );
 };
+
+/**
+ * Big saltwater-crocodile head for covers: side profile facing right, jaws open (px, ~950 px long at s = 1).
+ * Origin = jaw hinge. Bumpy armoured snout, raised orbit with a glowing slit eye, nostril knob at the tip,
+ * irregular interlocking teeth on both jaws, dark mouth with the pale throat valve, heavy lower jaw.
+ */
+export const CrocHeadBig: React.FC<{ x: number; y: number; s?: number; open?: number }> = ({ x, y, s = 1, open = 1 }) => {
+  const f = useCurrentFrame();
+  const up = -26 * open;
+  const down = 9 * open;
+  const skin = "#4f5a36";
+  const skinL = "#66734a";
+  const skinD = "#2f3820";
+  const cream = "#d8cf9e";
+  const tooth = "#f3ecd2";
+  const glow = 0.6 + 0.4 * Math.sin(f / 9);
+  const fang = (tx: number, len: number, dir: 1 | -1, k: number) => (
+    <path key={k} d={`M ${tx - 11} 0 Q ${tx - 3} ${dir * len * 0.7} ${tx + 2} ${dir * len} Q ${tx + 7} ${dir * len * 0.5} ${tx + 11} 0 Z`} fill={tooth} stroke="#b9ad86" strokeWidth={1.5} />
+  );
+  const upperT = [[880, 42], [835, 70], [790, 38], [745, 56], [700, 44], [655, 74], [610, 46], [565, 52], [520, 40], [475, 58], [430, 44], [385, 48], [340, 36], [295, 40], [250, 30]];
+  const lowerT = [[860, 40], [815, 78], [765, 40], [720, 50], [675, 38], [630, 56], [585, 42], [540, 48], [495, 36], [450, 46], [405, 34], [360, 40], [315, 30]];
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      {/* mouth interior, behind both jaws */}
+      <path d={`M -40 0 L ${Math.cos((up * Math.PI) / 180) * 900} ${Math.sin((up * Math.PI) / 180) * 900} L ${Math.cos((down * Math.PI) / 180) * 880} ${Math.sin((down * Math.PI) / 180) * 880} Z`} fill="#b07a62" />
+      <ellipse cx={20} cy={0} rx={70} ry={36} fill="#4a2620" />
+      <path d="M 40 -28 Q 70 0 40 28 Q 58 0 40 -28 Z" fill="#d4a98a" />
+      {/* lower jaw */}
+      <g transform={`rotate(${down})`}>
+        <path d="M -150 -10 L 900 -4 Q 930 10 910 34 Q 700 60 400 70 Q 100 90 -80 120 Q -170 90 -150 -10 Z" fill={skin} />
+        <path d="M -120 60 Q 200 70 600 52 Q 820 40 905 30 Q 700 70 400 82 Q 100 100 -80 118 Z" fill={cream} />
+        <path d="M 120 6 Q 500 4 880 6" fill="none" stroke="#9a5f4e" strokeWidth={14} strokeLinecap="round" />
+        {lowerT.map(([tx, l], i) => <g key={i} transform="translate(0 -4)">{fang(tx, l, -1, i)}</g>)}
+        {Array.from({ length: 10 }).map((_, i) => <circle key={`d${i}`} cx={160 + i * 72} cy={40 + (i % 2) * 8} r={5} fill={skinD} opacity={0.6} />)}
+      </g>
+      {/* upper jaw and skull */}
+      <g transform={`rotate(${up})`}>
+        {upperT.map(([tx, l], i) => <g key={i} transform="translate(0 4)">{fang(tx, l, 1, i)}</g>)}
+        <path d="M -200 20 Q -230 -120 -120 -170 Q -40 -200 40 -150 Q 120 -100 300 -92 Q 600 -80 820 -70 Q 900 -86 940 -56 Q 960 -20 930 10 Q 700 12 400 8 Q 100 12 -60 30 Z" fill={skin} />
+        {/* bumpy snout texture and lip scales */}
+        {Array.from({ length: 24 }).map((_, i) => <ellipse key={i} cx={120 + (i % 12) * 65} cy={-60 - Math.floor(i / 12) * 20 + (i % 2) * 6} rx={14} ry={8} fill={skinD} opacity={0.45} />)}
+        {Array.from({ length: 16 }).map((_, i) => <path key={`l${i}`} d={`M ${200 + i * 45} 6 q 10 -12 20 0`} fill="none" stroke={skinD} strokeWidth={4} opacity={0.6} />)}
+        <path d="M -120 -150 Q 200 -110 900 -70" fill="none" stroke={skinL} strokeWidth={10} strokeLinecap="round" opacity={0.7} />
+        {/* nostril knob at the tip */}
+        <ellipse cx={890} cy={-78} rx={34} ry={20} fill={skinL} />
+        <ellipse cx={900} cy={-82} rx={12} ry={7} fill="#14180e" />
+        {/* raised orbit with the eye */}
+        <ellipse cx={-40} cy={-170} rx={78} ry={52} fill={skinL} />
+        <ellipse cx={-30} cy={-172} rx={44} ry={32} fill="#e0d23a" opacity={0.35 * glow} />
+        <ellipse cx={-30} cy={-172} rx={30} ry={23} fill="#d9c43a" />
+        <rect x={-35} y={-195} width={9} height={46} rx={4} fill="#0e0c12" />
+        <circle cx={-19} cy={-181} r={6} fill="#fff" />
+        <path d="M -105 -195 Q -40 -232 30 -200" fill="none" stroke={skinD} strokeWidth={16} strokeLinecap="round" />
+        {/* skull table scutes */}
+        {[-170, -130, -90].map((sx) => <rect key={sx} x={sx - 16} y={-150} width={32} height={20} rx={6} fill={skinD} opacity={0.5} />)}
+      </g>
+      {/* neck / back scutes trailing off to the left */}
+      <path d="M -200 20 Q -300 -100 -700 -120 L -700 140 Q -300 130 -150 110 Z" fill={skin} />
+      {Array.from({ length: 6 }).map((_, i) => <path key={i} d={`M ${-260 - i * 80} -110 l 26 -40 l 26 40 Z`} fill={skinD} />)}
+    </g>
+  );
+};
+
+/** Chihuahua facing the camera (px, ~240 px tall at s = 1): huge ears, bulging glossy eyes, tiny snout, collar. */
+export const ChiFront: React.FC<{ x: number; y: number; s?: number; k?: number }> = ({ x, y, s = 1, k = 0 }) => {
+  const f = useCurrentFrame();
+  const c = ["#e0a96d", "#d4975a", "#efc28e", "#c98a52"][k % 4];
+  const d = "#b77a45";
+  const tilt = Math.sin(f / 20 + k) * 3 + ((k % 3) - 1) * 6;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <ellipse cx={0} cy={0} rx={70} ry={10} fill="#000" opacity={0.2} />
+      {/* body and front legs */}
+      <path d="M -50 -10 Q -60 -90 0 -100 Q 60 -90 50 -10 Z" fill={c} />
+      <path d="M -22 -80 Q 0 -60 22 -80 L 18 -20 L -18 -20 Z" fill="#f6e0c0" />
+      {[-24, 24].map((lx) => <rect key={lx} x={lx - 10} y={-40} width={20} height={40} rx={9} fill={c} />)}
+      <rect x={-36} y={-76} width={72} height={12} rx={6} fill="#e63946" />
+      <circle cx={0} cy={-60} r={7} fill="#ffd36e" />
+      <g transform={`translate(0 -110) rotate(${tilt})`}>
+        {/* big ears */}
+        {[-1, 1].map((sd) => (
+          <g key={sd}>
+            <path d={`M ${sd * 30} -40 L ${sd * 95} -130 L ${sd * 70} -20 Z`} fill={c} />
+            <path d={`M ${sd * 38} -42 L ${sd * 84} -110 L ${sd * 64} -30 Z`} fill="#f4b6a8" />
+          </g>
+        ))}
+        {/* apple head */}
+        <ellipse cx={0} cy={-20} rx={66} ry={58} fill={c} />
+        <path d="M -20 -70 Q 0 -78 20 -70 L 10 0 L -10 0 Z" fill="#f6e0c0" opacity={0.8} />
+        {/* bulging eyes */}
+        {[-1, 1].map((sd) => (
+          <g key={`e${sd}`}>
+            <circle cx={sd * 30} cy={-22} r={20} fill="#1d1d24" />
+            <circle cx={sd * 30 - 6} cy={-29} r={7} fill="#fff" />
+            <circle cx={sd * 30 + 7} cy={-15} r={3} fill="#fff" opacity={0.7} />
+          </g>
+        ))}
+        {/* snout */}
+        <ellipse cx={0} cy={14} rx={26} ry={18} fill="#f6e0c0" />
+        <ellipse cx={0} cy={6} rx={10} ry={7} fill="#1d1d24" />
+        <path d="M -10 22 Q 0 28 10 22" fill="none" stroke="#5a3a22" strokeWidth={3} strokeLinecap="round" />
+        <path d="M 0 13 L 0 22" stroke="#5a3a22" strokeWidth={3} />
+      </g>
+
+      <path d="M -46 -60 q -8 -14 -2 -30" fill="none" stroke={d} strokeWidth={3} opacity={0.4} />
+    </g>
+  );
+};

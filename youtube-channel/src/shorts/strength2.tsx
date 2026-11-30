@@ -79,7 +79,7 @@ export const Barbell: React.FC<{ x: number; y: number }> = ({ x, y }) => {
 };
 
 /** A real car (4.5 m long, 1.45 m tall) seen from the side; origin = bottom centre. */
-const FlatCar: React.FC<{ color: string; shade: string }> = ({ color, shade }) => {
+export const FlatCar: React.FC<{ color: string; shade: string }> = ({ color, shade }) => {
   const m = SCALE;
   return (
     <g>

@@ -1,0 +1,426 @@
+{
+ "voiceId": "iP95p4xoKVk53GoZ742B",
+ "words": [
+  {
+   "word": "A",
+   "start": 0,
+   "end": 0.093,
+   "line": 0
+  },
+  {
+   "word": "flea",
+   "start": 0.186,
+   "end": 0.395,
+   "line": 0
+  },
+  {
+   "word": "is",
+   "start": 0.418,
+   "end": 0.476,
+   "line": 0
+  },
+  {
+   "word": "smaller",
+   "start": 0.534,
+   "end": 0.859,
+   "line": 0
+  },
+  {
+   "word": "than",
+   "start": 0.894,
+   "end": 0.998,
+   "line": 0
+  },
+  {
+   "word": "a",
+   "start": 1.033,
+   "end": 1.057,
+   "line": 0
+  },
+  {
+   "word": "grain",
+   "start": 1.103,
+   "end": 1.289,
+   "line": 0
+  },
+  {
+   "word": "of",
+   "start": 1.335,
+   "end": 1.382,
+   "line": 0
+  },
+  {
+   "word": "rice,",
+   "start": 1.44,
+   "end": 1.707,
+   "line": 0
+  },
+  {
+   "word": "but",
+   "start": 1.73,
+   "end": 1.834,
+   "line": 0
+  },
+  {
+   "word": "it",
+   "start": 1.869,
+   "end": 1.916,
+   "line": 0
+  },
+  {
+   "word": "can",
+   "start": 1.939,
+   "end": 2.043,
+   "line": 0
+  },
+  {
+   "word": "jump",
+   "start": 2.101,
+   "end": 2.252,
+   "line": 0
+  },
+  {
+   "word": "around",
+   "start": 2.299,
+   "end": 2.485,
+   "line": 0
+  },
+  {
+   "word": "a",
+   "start": 2.519,
+   "end": 2.543,
+   "line": 0
+  },
+  {
+   "word": "hundred",
+   "start": 2.601,
+   "end": 2.833,
+   "line": 0
+  },
+  {
+   "word": "times",
+   "start": 2.856,
+   "end": 3.1,
+   "line": 0
+  },
+  {
+   "word": "its",
+   "start": 3.135,
+   "end": 3.239,
+   "line": 0
+  },
+  {
+   "word": "own",
+   "start": 3.274,
+   "end": 3.367,
+   "line": 0
+  },
+  {
+   "word": "height.",
+   "start": 3.413,
+   "end": 3.796,
+   "line": 0
+  },
+  {
+   "word": "With",
+   "start": 4.238,
+   "end": 4.412,
+   "line": 1
+  },
+  {
+   "word": "flea",
+   "start": 4.458,
+   "end": 4.656,
+   "line": 1
+  },
+  {
+   "word": "legs,",
+   "start": 4.702,
+   "end": 4.934,
+   "line": 1
+  },
+  {
+   "word": "the",
+   "start": 4.969,
+   "end": 5.05,
+   "line": 1
+  },
+  {
+   "word": "gym",
+   "start": 5.108,
+   "end": 5.271,
+   "line": 1
+  },
+  {
+   "word": "bro",
+   "start": 5.317,
+   "end": 5.468,
+   "line": 1
+  },
+  {
+   "word": "would",
+   "start": 5.503,
+   "end": 5.631,
+   "line": 1
+  },
+  {
+   "word": "clear",
+   "start": 5.677,
+   "end": 5.886,
+   "line": 1
+  },
+  {
+   "word": "a",
+   "start": 5.933,
+   "end": 5.956,
+   "line": 1
+  },
+  {
+   "word": "sixty-story",
+   "start": 6.026,
+   "end": 6.653,
+   "line": 1
+  },
+  {
+   "word": "building.",
+   "start": 6.699,
+   "end": 7.14,
+   "line": 1
+  },
+  {
+   "word": "Its",
+   "start": 7.465,
+   "end": 7.628,
+   "line": 2
+  },
+  {
+   "word": "legs",
+   "start": 7.686,
+   "end": 7.883,
+   "line": 2
+  },
+  {
+   "word": "store",
+   "start": 7.906,
+   "end": 8.15,
+   "line": 2
+  },
+  {
+   "word": "energy",
+   "start": 8.208,
+   "end": 8.533,
+   "line": 2
+  },
+  {
+   "word": "in",
+   "start": 8.568,
+   "end": 8.626,
+   "line": 2
+  },
+  {
+   "word": "a",
+   "start": 8.673,
+   "end": 8.696,
+   "line": 2
+  },
+  {
+   "word": "springy",
+   "start": 8.766,
+   "end": 9.125,
+   "line": 2
+  },
+  {
+   "word": "protein,",
+   "start": 9.183,
+   "end": 9.787,
+   "line": 2
+  },
+  {
+   "word": "then",
+   "start": 9.961,
+   "end": 10.124,
+   "line": 2
+  },
+  {
+   "word": "fire",
+   "start": 10.24,
+   "end": 10.635,
+   "line": 2
+  },
+  {
+   "word": "like",
+   "start": 10.67,
+   "end": 10.797,
+   "line": 2
+  },
+  {
+   "word": "a",
+   "start": 10.82,
+   "end": 10.844,
+   "line": 2
+  },
+  {
+   "word": "catapult",
+   "start": 10.902,
+   "end": 11.436,
+   "line": 2
+  },
+  {
+   "word": "in",
+   "start": 11.564,
+   "end": 11.715,
+   "line": 2
+  },
+  {
+   "word": "a",
+   "start": 11.773,
+   "end": 11.796,
+   "line": 2
+  },
+  {
+   "word": "thousandth",
+   "start": 11.877,
+   "end": 12.353,
+   "line": 2
+  },
+  {
+   "word": "of",
+   "start": 12.411,
+   "end": 12.469,
+   "line": 2
+  },
+  {
+   "word": "a",
+   "start": 12.516,
+   "end": 12.539,
+   "line": 2
+  },
+  {
+   "word": "second.",
+   "start": 12.597,
+   "end": 13.096,
+   "line": 2
+  },
+  {
+   "word": "The",
+   "start": 13.537,
+   "end": 13.653,
+   "line": 3
+  },
+  {
+   "word": "human",
+   "start": 13.711,
+   "end": 14.002,
+   "line": 3
+  },
+  {
+   "word": "high",
+   "start": 14.06,
+   "end": 14.211,
+   "line": 3
+  },
+  {
+   "word": "jump",
+   "start": 14.257,
+   "end": 14.431,
+   "line": 3
+  },
+  {
+   "word": "record",
+   "start": 14.489,
+   "end": 14.768,
+   "line": 3
+  },
+  {
+   "word": "is",
+   "start": 14.814,
+   "end": 14.93,
+   "line": 3
+  },
+  {
+   "word": "two",
+   "start": 15.012,
+   "end": 15.174,
+   "line": 3
+  },
+  {
+   "word": "point",
+   "start": 15.256,
+   "end": 15.476,
+   "line": 3
+  },
+  {
+   "word": "four",
+   "start": 15.534,
+   "end": 15.72,
+   "line": 3
+  },
+  {
+   "word": "five",
+   "start": 15.79,
+   "end": 16.057,
+   "line": 3
+  },
+  {
+   "word": "meters.",
+   "start": 16.091,
+   "end": 16.649,
+   "line": 3
+  },
+  {
+   "word": "The",
+   "start": 17.252,
+   "end": 17.369,
+   "line": 4
+  },
+  {
+   "word": "flea",
+   "start": 17.415,
+   "end": 17.612,
+   "line": 4
+  },
+  {
+   "word": "wins",
+   "start": 17.636,
+   "end": 17.833,
+   "line": 4
+  },
+  {
+   "word": "by",
+   "start": 17.879,
+   "end": 17.984,
+   "line": 4
+  },
+  {
+   "word": "about",
+   "start": 18.019,
+   "end": 18.204,
+   "line": 4
+  },
+  {
+   "word": "a",
+   "start": 18.239,
+   "end": 18.263,
+   "line": 4
+  },
+  {
+   "word": "hundred",
+   "start": 18.309,
+   "end": 18.53,
+   "line": 4
+  },
+  {
+   "word": "and",
+   "start": 18.553,
+   "end": 18.622,
+   "line": 4
+  },
+  {
+   "word": "seventy-seven.",
+   "start": 18.692,
+   "end": 19.644,
+   "line": 4
+  }
+ ],
+ "duration": 19.644
+}

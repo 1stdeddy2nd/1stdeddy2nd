@@ -1,0 +1,378 @@
+{
+ "voiceId": "iP95p4xoKVk53GoZ742B",
+ "words": [
+  {
+   "word": "Welcome",
+   "start": 0,
+   "end": 0.36,
+   "line": 0
+  },
+  {
+   "word": "to",
+   "start": 0.383,
+   "end": 0.43,
+   "line": 0
+  },
+  {
+   "word": "the",
+   "start": 0.464,
+   "end": 0.534,
+   "line": 0
+  },
+  {
+   "word": "Bite-O-Meter.",
+   "start": 0.592,
+   "end": 1.416,
+   "line": 0
+  },
+  {
+   "word": "The",
+   "start": 1.741,
+   "end": 1.858,
+   "line": 0
+  },
+  {
+   "word": "gym",
+   "start": 1.927,
+   "end": 2.09,
+   "line": 0
+  },
+  {
+   "word": "bro",
+   "start": 2.136,
+   "end": 2.31,
+   "line": 0
+  },
+  {
+   "word": "bites",
+   "start": 2.38,
+   "end": 2.624,
+   "line": 0
+  },
+  {
+   "word": "with",
+   "start": 2.647,
+   "end": 2.752,
+   "line": 0
+  },
+  {
+   "word": "about",
+   "start": 2.786,
+   "end": 2.972,
+   "line": 0
+  },
+  {
+   "word": "seven",
+   "start": 3.042,
+   "end": 3.344,
+   "line": 0
+  },
+  {
+   "word": "hundred",
+   "start": 3.379,
+   "end": 3.622,
+   "line": 0
+  },
+  {
+   "word": "newtons.",
+   "start": 3.657,
+   "end": 4.307,
+   "line": 0
+  },
+  {
+   "word": "A",
+   "start": 4.748,
+   "end": 4.83,
+   "line": 1
+  },
+  {
+   "word": "hippo:",
+   "start": 4.923,
+   "end": 5.468,
+   "line": 1
+  },
+  {
+   "word": "over",
+   "start": 5.793,
+   "end": 6.037,
+   "line": 1
+  },
+  {
+   "word": "eight",
+   "start": 6.107,
+   "end": 6.293,
+   "line": 1
+  },
+  {
+   "word": "thousand.",
+   "start": 6.327,
+   "end": 6.896,
+   "line": 1
+  },
+  {
+   "word": "Enough",
+   "start": 7.175,
+   "end": 7.488,
+   "line": 1
+  },
+  {
+   "word": "to",
+   "start": 7.535,
+   "end": 7.605,
+   "line": 1
+  },
+  {
+   "word": "snap",
+   "start": 7.721,
+   "end": 8.046,
+   "line": 1
+  },
+  {
+   "word": "a",
+   "start": 8.104,
+   "end": 8.127,
+   "line": 1
+  },
+  {
+   "word": "canoe.",
+   "start": 8.185,
+   "end": 8.707,
+   "line": 1
+  },
+  {
+   "word": "A",
+   "start": 9.149,
+   "end": 9.218,
+   "line": 2
+  },
+  {
+   "word": "saltwater",
+   "start": 9.311,
+   "end": 9.799,
+   "line": 2
+  },
+  {
+   "word": "crocodile:",
+   "start": 9.845,
+   "end": 10.484,
+   "line": 2
+  },
+  {
+   "word": "sixteen",
+   "start": 10.809,
+   "end": 11.308,
+   "line": 2
+  },
+  {
+   "word": "thousand",
+   "start": 11.355,
+   "end": 11.691,
+   "line": 2
+  },
+  {
+   "word": "four",
+   "start": 11.761,
+   "end": 11.935,
+   "line": 2
+  },
+  {
+   "word": "hundred",
+   "start": 11.97,
+   "end": 12.214,
+   "line": 2
+  },
+  {
+   "word": "and",
+   "start": 12.237,
+   "end": 12.307,
+   "line": 2
+  },
+  {
+   "word": "sixty.",
+   "start": 12.376,
+   "end": 12.968,
+   "line": 2
+  },
+  {
+   "word": "The",
+   "start": 13.479,
+   "end": 13.607,
+   "line": 2
+  },
+  {
+   "word": "strongest",
+   "start": 13.665,
+   "end": 14.153,
+   "line": 2
+  },
+  {
+   "word": "bite",
+   "start": 14.211,
+   "end": 14.478,
+   "line": 2
+  },
+  {
+   "word": "ever",
+   "start": 14.571,
+   "end": 14.873,
+   "line": 2
+  },
+  {
+   "word": "measured.",
+   "start": 14.942,
+   "end": 15.5,
+   "line": 2
+  },
+  {
+   "word": "But",
+   "start": 16.011,
+   "end": 16.162,
+   "line": 3
+  },
+  {
+   "word": "the",
+   "start": 16.196,
+   "end": 16.266,
+   "line": 3
+  },
+  {
+   "word": "muscles",
+   "start": 16.336,
+   "end": 16.684,
+   "line": 3
+  },
+  {
+   "word": "that",
+   "start": 16.719,
+   "end": 16.847,
+   "line": 3
+  },
+  {
+   "word": "open",
+   "start": 16.916,
+   "end": 17.183,
+   "line": 3
+  },
+  {
+   "word": "its",
+   "start": 17.23,
+   "end": 17.369,
+   "line": 3
+  },
+  {
+   "word": "jaws",
+   "start": 17.45,
+   "end": 17.868,
+   "line": 3
+  },
+  {
+   "word": "are",
+   "start": 17.926,
+   "end": 18.089,
+   "line": 3
+  },
+  {
+   "word": "weak.",
+   "start": 18.124,
+   "end": 18.553,
+   "line": 3
+  },
+  {
+   "word": "A",
+   "start": 19.25,
+   "end": 19.331,
+   "line": 4
+  },
+  {
+   "word": "few",
+   "start": 19.424,
+   "end": 19.61,
+   "line": 4
+  },
+  {
+   "word": "wraps",
+   "start": 19.633,
+   "end": 19.9,
+   "line": 4
+  },
+  {
+   "word": "of",
+   "start": 19.935,
+   "end": 20.004,
+   "line": 4
+  },
+  {
+   "word": "tape",
+   "start": 20.062,
+   "end": 20.341,
+   "line": 4
+  },
+  {
+   "word": "can",
+   "start": 20.364,
+   "end": 20.469,
+   "line": 4
+  },
+  {
+   "word": "hold",
+   "start": 20.527,
+   "end": 20.689,
+   "line": 4
+  },
+  {
+   "word": "them",
+   "start": 20.736,
+   "end": 20.852,
+   "line": 4
+  },
+  {
+   "word": "shut.",
+   "start": 20.922,
+   "end": 21.34,
+   "line": 4
+  },
+  {
+   "word": "Strongest",
+   "start": 22.036,
+   "end": 22.559,
+   "line": 5
+  },
+  {
+   "word": "bite",
+   "start": 22.64,
+   "end": 23.035,
+   "line": 5
+  },
+  {
+   "word": "on",
+   "start": 23.151,
+   "end": 23.36,
+   "line": 5
+  },
+  {
+   "word": "Earth.",
+   "start": 23.453,
+   "end": 23.963,
+   "line": 5
+  },
+  {
+   "word": "Defeated",
+   "start": 24.347,
+   "end": 24.881,
+   "line": 5
+  },
+  {
+   "word": "by",
+   "start": 24.939,
+   "end": 25.066,
+   "line": 5
+  },
+  {
+   "word": "tape.",
+   "start": 25.148,
+   "end": 25.821,
+   "line": 5
+  }
+ ],
+ "duration": 25.821
+}

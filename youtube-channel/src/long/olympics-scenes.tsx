@@ -393,12 +393,12 @@ const BeetlePull: React.FC<{ d: number }> = ({ d }) => {
 /* ---------------- round 2 (side-view race) ---------------- */
 
 /** Lane foot lines (lane 1 nearest) and perspective scale. */
-const LANE = [0, 887, 832, 777, 722, 667];
-const LS = [0, 1, 0.94, 0.9, 0.86, 0.82];
+export const LANE = [0, 887, 832, 777, 722, 667];
+export const LS = [0, 1, 0.94, 0.9, 0.86, 0.82];
 
 type Racer = "bro" | "dog" | "rex" | "gran" | "cat";
 /** Race frame: every racer's screen x is given as a function of the frame. The track scrolls with the camera. */
-const Race: React.FC<{ xs: Partial<Record<Racer, (f: number) => number>>; scroll?: number; finish?: number; catRest?: boolean; catBlur?: boolean; broStage?: number }> = ({ xs, scroll = 14, finish, catRest, catBlur, broStage = 1 }) => {
+export const Race: React.FC<{ xs: Partial<Record<Racer, (f: number) => number>>; scroll?: number; finish?: number; catRest?: boolean; catBlur?: boolean; broStage?: number }> = ({ xs, scroll = 14, finish, catRest, catBlur, broStage = 1 }) => {
   const f = useCurrentFrame();
   const at = (r: Racer) => xs[r]?.(f);
   return (
@@ -448,17 +448,17 @@ const BroJump: React.FC<{ d: number }> = ({ d }) => {
 };
 
 /** Macro table top: flea next to a grain of rice. */
-const RiceTable: React.FC<{ children?: React.ReactNode }> = ({ children }) => (
+export const RiceTable: React.FC<{ children?: React.ReactNode }> = ({ children }) => (
   <g>
-    <rect x={-200} y={-200} width={2400} height={1500} fill="#d8c3a5" />
+    <rect x={-1500} y={-1500} width={5000} height={4000} fill="#d8c3a5" />
     {Array.from({ length: 10 }).map((_, i) => <circle key={i} cx={(i * 311) % 1920} cy={120 + ((i * 173) % 500)} r={90 + (i % 3) * 50} fill="#fff" opacity={0.08} />)}
-    <rect x={-200} y={GY - 40} width={2400} height={700} fill="#b99b7a" />
-    <rect x={-200} y={GY - 40} width={2400} height={10} fill="#cdb393" />
+    <rect x={-1500} y={GY - 40} width={5000} height={1800} fill="#b99b7a" />
+    <rect x={-1500} y={GY - 40} width={5000} height={10} fill="#cdb393" />
     {children}
   </g>
 );
 
-const Rice: React.FC<{ x: number }> = ({ x }) => (
+export const Rice: React.FC<{ x: number }> = ({ x }) => (
   <g transform={`translate(${x} ${GY - 40})`}>
     <ellipse cx={0} cy={-80} rx={300} ry={80} fill="#fbf7ee" />
     <ellipse cx={-60} cy={-112} rx={180} ry={22} fill="#fff" opacity={0.9} />
@@ -541,7 +541,7 @@ const Skyscraper: React.FC<{ y0: number; y1: number; nearFloor: number }> = ({ y
   );
 };
 
-const TowerJump: React.FC<{ d: number }> = ({ d }) => {
+export const TowerJump: React.FC<{ d: number; vw?: number; vh?: number; zk?: number }> = ({ d, vw = 1920, vh = 1080, zk = 1 }) => {
   const f = useCurrentFrame();
   const u = f / d;
   const launch = 0.14;
@@ -551,18 +551,18 @@ const TowerJump: React.FC<{ d: number }> = ({ d }) => {
   const vel = 2 * (1 - tau);
   const feetY = GY - H;
   const bx = 960 + interpolate(u, [apex - 0.05, 1], [0, 90], ease);
-  const z = u < launch ? 3.9 : interpolate(u, [launch, launch + 0.1, apex - 0.1, 1], [3.9, 3.4, 3.4, 3.2], ease);
+  const z = zk * (u < launch ? 3.9 : interpolate(u, [launch, launch + 0.1, apex - 0.1, 1], [3.9, 3.4, 3.4, 3.2], ease));
   const cy = feetY + 15;
   const cx = interpolate(u, [apex - 0.1, 1], [960, 1020], ease);
-  const y0 = cy - 540 / z;
-  const y1 = cy + 540 / z;
+  const y0 = cy - vh / 2 / z;
+  const y1 = cy + vh / 2 / z;
   const k = PXM / SCALE;
   const crouch = u < launch;
   const nearFloor = Math.floor(H / FLOOR);
   const boom = interpolate(u, [launch, launch + 0.08], [0, 1], ease);
   const nb: [number, number, number, string][] = [[60, 640, 34, "#6d6a8a"], [1290, 1760, 42, "#5d5a7a"], [-500, 40, 22, "#7d7a96"], [1800, 2400, 28, "#7d7a96"]];
   return (
-    <g transform={`translate(${960 - cx * z} ${540 - cy * z}) scale(${z})`}>
+    <g transform={`translate(${vw / 2 - cx * z} ${vh / 2 - cy * z}) scale(${z})`}>
       <defs>
         <linearGradient id="olyCity" gradientUnits="userSpaceOnUse" x1="0" y1={TOWER_TOP - 900} x2="0" y2={GY}>
           <stop offset="0" stopColor="#2b2350" />
@@ -638,7 +638,7 @@ const TowerJump: React.FC<{ d: number }> = ({ d }) => {
 /* ---------------- round 4 ---------------- */
 
 /** Bite sensor in the gym bro's teeth, cabled to the machine. */
-const Sensor: React.FC<{ x: number }> = ({ x }) => {
+export const Sensor: React.FC<{ x: number }> = ({ x }) => {
   const my = GY - 1.72 * SCALE;
   return (
     <g>
@@ -648,7 +648,7 @@ const Sensor: React.FC<{ x: number }> = ({ x }) => {
   );
 };
 
-const Steak: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+export const Steak: React.FC<{ x: number; y: number }> = ({ x, y }) => (
   <g transform={`translate(${x} ${y})`}>
     <ellipse cx={0} cy={20} rx={150} ry={40} fill="#fff" />
     <path d="M -100 0 Q -110 -60 -20 -60 Q 90 -70 100 -10 Q 100 30 20 30 Q -90 40 -100 0 Z" fill="#9c3d2c" />

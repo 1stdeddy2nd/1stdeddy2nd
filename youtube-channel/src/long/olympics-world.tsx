@@ -611,9 +611,9 @@ export const BiteLab: React.FC<{ n: number; broken?: boolean }> = ({ n, broken }
   const ang = -90 + Math.min(1, n / 20000) * 180 + (broken ? Math.sin(f) * 6 : 0);
   return (
     <g>
-      <rect x={-200} y={-200} width={2400} height={1500} fill="#cfe8ef" />
-      {Array.from({ length: 30 }).map((_, i) => <rect key={i} x={-200 + i * 80} y={-200} width={4} height={1100} fill="#b8d8e2" />)}
-      <rect x={-200} y={GY} width={2400} height={400} fill="#8fa3b0" />
+      <rect x={-1500} y={-1500} width={5000} height={4000} fill="#cfe8ef" />
+      {Array.from({ length: 60 }).map((_, i) => <rect key={i} x={-1500 + i * 80} y={-1500} width={4} height={2400} fill="#b8d8e2" />)}
+      <rect x={-1500} y={GY} width={5000} height={1700} fill="#8fa3b0" />
       <rect x={60} y={260} width={420} height={18} fill="#9aa5b1" />
       {[0, 1, 2].map((k) => <path key={k} d={`M ${110 + k * 120} 260 l -20 -90 l 60 0 l -20 90 Z`} fill={["#90e0ef", "#f28482", "#b5e48c"][k]} />)}
       {/* the machine */}
@@ -702,12 +702,12 @@ export const Desert: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <g>
-      <rect x={-200} y={-200} width={2400} height={1500} fill="#ffcf8b" />
+      <rect x={-1500} y={-1500} width={5000} height={4000} fill="#ffcf8b" />
       <circle cx={1500} cy={220} r={150} fill="#fff3b0" />
       <circle cx={1500} cy={220} r={260} fill="#fff3b0" opacity={0.3} />
-      <path d="M -200 640 Q 300 540 800 620 Q 1300 700 2200 600 L 2200 1300 L -200 1300 Z" fill="#f4b860" />
-      <path d="M -200 780 Q 500 700 1100 780 Q 1600 840 2200 760 L 2200 1300 L -200 1300 Z" fill="#e9a34a" />
-      <rect x={-200} y={GY} width={2400} height={400} fill="#dc9a45" />
+      <path d="M -1500 640 Q 300 540 800 620 Q 1300 700 3500 600 L 3500 2600 L -1500 2600 Z" fill="#f4b860" />
+      <path d="M -1500 780 Q 500 700 1100 780 Q 1600 840 3500 760 L 3500 2600 L -1500 2600 Z" fill="#e9a34a" />
+      <rect x={-1500} y={GY} width={5000} height={1700} fill="#dc9a45" />
       {[0, 1, 2, 3].map((k) => <path key={k} d={`M ${200 + k * 420} ${560 - ((f * 1.2 + k * 20) % 40)} q 14 -20 0 -40 q -14 -20 0 -40`} fill="none" stroke="#fff" strokeWidth={4} opacity={0.4} />)}
     </g>
   );

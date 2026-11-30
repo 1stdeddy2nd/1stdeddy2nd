@@ -10,11 +10,11 @@ import { SCALE } from "../shorts/flatstyle";
 
 const M = SCALE;
 const R = Math.PI / 180;
-type V = [number, number]; // metres, y up
+export type V = [number, number]; // metres, y up
 
-const add = (a: V, b: V): V => [a[0] + b[0], a[1] + b[1]];
+export const add = (a: V, b: V): V => [a[0] + b[0], a[1] + b[1]];
 /** Vector of length `len` at `ang` degrees from straight down, positive = forward (+x). */
-const dir = (ang: number, len: number): V => [Math.sin(ang * R) * len, -Math.cos(ang * R) * len];
+export const dir = (ang: number, len: number): V => [Math.sin(ang * R) * len, -Math.cos(ang * R) * len];
 /** Rotate a vector by `ang` degrees (positive = clockwise in screen = tipping forward for a body facing right). */
 const rot = (v: V, ang: number): V => {
   const c = Math.cos(-ang * R);
@@ -22,7 +22,7 @@ const rot = (v: V, ang: number): V => {
   return [v[0] * c - v[1] * s, v[0] * s + v[1] * c];
 };
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-const P = (p: V) => `${(p[0] * M).toFixed(1)} ${(-p[1] * M).toFixed(1)}`;
+export const P = (p: V) => `${(p[0] * M).toFixed(1)} ${(-p[1] * M).toFixed(1)}`;
 
 /**
  * Smooth band through points (Catmull-Rom), with separate half-widths on the left and right of the
@@ -609,7 +609,7 @@ export const Kudu: React.FC<{ x: number; y: number; s?: number; mode?: "run" | "
  * ========================================================================= */
 
 /** Closed smooth outline (Catmull-Rom) through points in metres. */
-const smooth = (pts: V[]) => {
+export const smooth = (pts: V[]) => {
   const n = pts.length;
   const g = (i: number) => pts[(i + n) % n];
   let d = `M ${P(pts[0])}`;

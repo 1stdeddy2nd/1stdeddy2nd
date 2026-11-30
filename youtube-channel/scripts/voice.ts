@@ -15,11 +15,12 @@ import { EP04, S04_TRAP } from "../src/long/ep04";
 import { PACK2 } from "../src/shorts/pack2";
 import { ABSURD } from "../src/shorts/absurd";
 import { EP05 } from "../src/long/olympics";
+import { ABSURD2_TEXT } from "../src/shorts/absurd2/scripts";
 
 // Usage: npx tsx scripts/voice.ts <shortId> <voiceId>   (shortId: short01, a3-ocean, b1-coffee, c2-milk)
 const [shortId, voiceId] = process.argv.slice(2);
 if (!shortId || !voiceId) throw new Error("Usage: npx tsx scripts/voice.ts <shortId> <voiceId>");
-const LINES = shortId === "short01" ? SHORT01_LINES : [...NICHE_SHORTS, ...PACK2, ...ABSURD, EP05, EP02, EP03, EP04, S04_TRAP].find((s) => s.id === shortId)?.lines;
+const LINES = shortId === "short01" ? SHORT01_LINES : ABSURD2_TEXT[shortId] ? ABSURD2_TEXT[shortId].map((text) => ({ text })) : [...NICHE_SHORTS, ...PACK2, ...ABSURD, EP05, EP02, EP03, EP04, S04_TRAP].find((s) => s.id === shortId)?.lines;
 if (!LINES) throw new Error(`Unknown short ${shortId}`);
 const outDir = path.join("public", "audio", shortId);
 fs.mkdirSync(outDir, { recursive: true });

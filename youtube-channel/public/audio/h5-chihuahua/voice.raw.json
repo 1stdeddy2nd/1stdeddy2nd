@@ -1,0 +1,306 @@
+{
+ "voiceId": "iP95p4xoKVk53GoZ742B",
+ "words": [
+  {
+   "word": "How",
+   "start": 0,
+   "end": 0.174,
+   "line": 0
+  },
+  {
+   "word": "many",
+   "start": 0.221,
+   "end": 0.372,
+   "line": 0
+  },
+  {
+   "word": "chihuahuas",
+   "start": 0.418,
+   "end": 0.998,
+   "line": 0
+  },
+  {
+   "word": "weigh",
+   "start": 1.068,
+   "end": 1.231,
+   "line": 0
+  },
+  {
+   "word": "as",
+   "start": 1.254,
+   "end": 1.312,
+   "line": 0
+  },
+  {
+   "word": "much",
+   "start": 1.358,
+   "end": 1.498,
+   "line": 0
+  },
+  {
+   "word": "as",
+   "start": 1.533,
+   "end": 1.602,
+   "line": 0
+  },
+  {
+   "word": "one",
+   "start": 1.695,
+   "end": 1.869,
+   "line": 0
+  },
+  {
+   "word": "gym",
+   "start": 1.904,
+   "end": 2.078,
+   "line": 0
+  },
+  {
+   "word": "bro?",
+   "start": 2.125,
+   "end": 2.508,
+   "line": 0
+  },
+  {
+   "word": "A",
+   "start": 3.111,
+   "end": 3.193,
+   "line": 1
+  },
+  {
+   "word": "chihuahua",
+   "start": 3.251,
+   "end": 3.727,
+   "line": 1
+  },
+  {
+   "word": "is",
+   "start": 3.75,
+   "end": 3.82,
+   "line": 1
+  },
+  {
+   "word": "about",
+   "start": 3.855,
+   "end": 4.052,
+   "line": 1
+  },
+  {
+   "word": "two",
+   "start": 4.098,
+   "end": 4.249,
+   "line": 1
+  },
+  {
+   "word": "and",
+   "start": 4.307,
+   "end": 4.377,
+   "line": 1
+  },
+  {
+   "word": "a",
+   "start": 4.4,
+   "end": 4.423,
+   "line": 1
+  },
+  {
+   "word": "half",
+   "start": 4.47,
+   "end": 4.632,
+   "line": 1
+  },
+  {
+   "word": "kilos.",
+   "start": 4.69,
+   "end": 5.352,
+   "line": 1
+  },
+  {
+   "word": "The",
+   "start": 5.561,
+   "end": 5.666,
+   "line": 1
+  },
+  {
+   "word": "gym",
+   "start": 5.724,
+   "end": 5.886,
+   "line": 1
+  },
+  {
+   "word": "bro",
+   "start": 5.933,
+   "end": 6.118,
+   "line": 1
+  },
+  {
+   "word": "is",
+   "start": 6.188,
+   "end": 6.281,
+   "line": 1
+  },
+  {
+   "word": "eighty.",
+   "start": 6.397,
+   "end": 6.954,
+   "line": 1
+  },
+  {
+   "word": "Thirty-two",
+   "start": 7.396,
+   "end": 7.999,
+   "line": 1
+  },
+  {
+   "word": "chihuahuas.",
+   "start": 8.081,
+   "end": 8.963,
+   "line": 1
+  },
+  {
+   "word": "A",
+   "start": 9.137,
+   "end": 9.218,
+   "line": 2
+  },
+  {
+   "word": "car?",
+   "start": 9.334,
+   "end": 9.903,
+   "line": 2
+  },
+  {
+   "word": "About",
+   "start": 10.228,
+   "end": 10.484,
+   "line": 2
+  },
+  {
+   "word": "six",
+   "start": 10.542,
+   "end": 10.751,
+   "line": 2
+  },
+  {
+   "word": "hundred.",
+   "start": 10.809,
+   "end": 11.262,
+   "line": 2
+  },
+  {
+   "word": "An",
+   "start": 11.703,
+   "end": 11.842,
+   "line": 3
+  },
+  {
+   "word": "elephant?",
+   "start": 11.923,
+   "end": 12.643,
+   "line": 3
+  },
+  {
+   "word": "Twenty-four",
+   "start": 13.026,
+   "end": 13.584,
+   "line": 3
+  },
+  {
+   "word": "hundred",
+   "start": 13.63,
+   "end": 13.874,
+   "line": 3
+  },
+  {
+   "word": "chihuahuas.",
+   "start": 13.909,
+   "end": 14.733,
+   "line": 3
+  },
+  {
+   "word": "A",
+   "start": 15.012,
+   "end": 15.105,
+   "line": 4
+  },
+  {
+   "word": "blue",
+   "start": 15.197,
+   "end": 15.464,
+   "line": 4
+  },
+  {
+   "word": "whale?",
+   "start": 15.499,
+   "end": 15.975,
+   "line": 4
+  },
+  {
+   "word": "Around",
+   "start": 16.219,
+   "end": 16.602,
+   "line": 4
+  },
+  {
+   "word": "sixty",
+   "start": 16.718,
+   "end": 17.159,
+   "line": 4
+  },
+  {
+   "word": "thousand.",
+   "start": 17.217,
+   "end": 17.914,
+   "line": 4
+  },
+  {
+   "word": "That's",
+   "start": 18.355,
+   "end": 18.599,
+   "line": 5
+  },
+  {
+   "word": "enough",
+   "start": 18.657,
+   "end": 18.877,
+   "line": 5
+  },
+  {
+   "word": "chihuahuas",
+   "start": 18.912,
+   "end": 19.446,
+   "line": 5
+  },
+  {
+   "word": "to",
+   "start": 19.481,
+   "end": 19.528,
+   "line": 5
+  },
+  {
+   "word": "fill",
+   "start": 19.574,
+   "end": 19.702,
+   "line": 5
+  },
+  {
+   "word": "a",
+   "start": 19.737,
+   "end": 19.76,
+   "line": 5
+  },
+  {
+   "word": "football",
+   "start": 19.795,
+   "end": 20.097,
+   "line": 5
+  },
+  {
+   "word": "stadium.",
+   "start": 20.143,
+   "end": 20.851,
+   "line": 5
+  }
+ ],
+ "duration": 20.851
+}

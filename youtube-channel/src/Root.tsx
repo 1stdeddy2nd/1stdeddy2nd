@@ -17,10 +17,12 @@ import { Banner, ProfilePic, ThumbEp03, ThumbEp04, ThumbEp04B, ThumbEp04C, Thumb
 import { SeaLab } from "./long/SeaLab";
 import { PACK2, Pack2Short } from "./shorts/pack2";
 import { ABSURD, AbsurdShort } from "./shorts/absurd";
+import { ABSURD2, Absurd2Short } from "./shorts/absurd2/shorts";
 import { RealStyleTest } from "./shorts/realstyle";
 import { EP05, Ep05Video } from "./long/olympics";
 import { ThumbEp05, ThumbEp05B, ThumbEp05C } from "./long/olympics-thumb";
 import { CharTest, RexTest, WaterTest } from "./long/olympics-chartest";
+import { Pack2Test } from "./shorts/absurd2/test";
 import { FlatStyleTest } from "./shorts/flatstyle";
 
 const episodes = [ep01];
@@ -52,6 +54,9 @@ export const Root: React.FC = () => (
     {PACK2.map((def) => (
       <Composition key={def.id} id={`Short-${def.id}`} component={Pack2Short} durationInFrames={timeShort(def).total} fps={FPS} width={1080} height={1920} defaultProps={{ id: def.id }} />
     ))}
+    {ABSURD2.map((def) => (
+      <Composition key={def.id} id={`Short-${def.id}`} component={Absurd2Short} durationInFrames={timeShort(def).total} fps={FPS} width={1080} height={1920} defaultProps={{ id: def.id }} />
+    ))}
     {ABSURD.map((def) => (
       <Composition key={def.id} id={`Short-${def.id}`} component={AbsurdShort} durationInFrames={timeShort(def).total} fps={FPS} width={1080} height={1920} defaultProps={{ id: def.id }} />
     ))}
@@ -76,6 +81,7 @@ export const Root: React.FC = () => (
     <Still id="ThumbEp05B" component={ThumbEp05B} width={1280} height={720} />
     <Still id="ThumbEp05C" component={ThumbEp05C} width={1280} height={720} />
     <Composition id="CharTest" component={CharTest} durationInFrames={120} fps={FPS} width={1920} height={1080} />
+    <Composition id="Pack2Test" component={Pack2Test} durationInFrames={120} fps={FPS} width={1920} height={1080} />
     <Composition id="RexTest" component={RexTest} durationInFrames={200} fps={FPS} width={1920} height={1080} />
     <Composition id="WaterTest" component={WaterTest} durationInFrames={120} fps={FPS} width={1920} height={1080} />
     <Still id="ThumbEp04B" component={ThumbEp04B} width={1280} height={720} />

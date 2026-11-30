@@ -15,7 +15,7 @@ const cam = (zoom = 1, x = 540) => ({ x, y: GROUND - (1170 - 960) / zoom, z: Z *
 const DUSK = "#3d2c5c";
 const flat = (zoom = 1) => ({ x: 540, y: 960, z: Z * zoom });
 /** Spotlight vignette in screen space: darkens everything around the subject. */
-const Focus: React.FC<{ cx: number; cy: number; r: number }> = ({ cx, cy, r }) => (
+export const Focus: React.FC<{ cx: number; cy: number; r: number }> = ({ cx, cy, r }) => (
   <>
     <defs>
       <radialGradient id={`fsFocus${cx}${cy}`} gradientUnits="userSpaceOnUse" cx={cx} cy={cy} r={r}>
@@ -27,12 +27,12 @@ const Focus: React.FC<{ cx: number; cy: number; r: number }> = ({ cx, cy, r }) =
   </>
 );
 /** Screen-space layer for score pills (always placed above the captions). */
-const Over: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+export const Over: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>{children}</svg>
 );
 
 /** Pop-in score pill. */
-const Pill: React.FC<{ x: number; y: number; text: string; at?: number; color?: string; ink?: string; size?: number }> = ({ x, y, text, at = 0, color = "#ffd36e", ink = DUSK, size = 96 }) => {
+export const Pill: React.FC<{ x: number; y: number; text: string; at?: number; color?: string; ink?: string; size?: number }> = ({ x, y, text, at = 0, color = "#ffd36e", ink = DUSK, size = 96 }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   if (f < at) return null;
@@ -62,7 +62,7 @@ const Log: React.FC<{ cx: number; cy: number }> = ({ cx, cy }) => {
 };
 
 /** Olympic barbell held at the hips: plates 45 cm across. */
-const Barbell: React.FC<{ x: number; y: number }> = ({ x, y }) => {
+export const Barbell: React.FC<{ x: number; y: number }> = ({ x, y }) => {
   const r = 0.225 * SCALE;
   return (
     <g>
@@ -123,7 +123,7 @@ const MacroBg: React.FC<{ soil?: boolean }> = ({ soil }) => {
 };
 
 /** Dung beetle (flat, glossy) pushing a dung ball backwards with its hind legs. */
-const FlatBeetle: React.FC<{ roll: number }> = ({ roll }) => {
+export const FlatBeetle: React.FC<{ roll: number }> = ({ roll }) => {
   const f = useCurrentFrame();
   const st = Math.sin(f / 4) * 6;
   return (
@@ -151,7 +151,7 @@ const FlatBeetle: React.FC<{ roll: number }> = ({ roll }) => {
 };
 
 /** Side-view dung beetle walking right, optionally with the bull-like horns of a male Onthophagus taurus. */
-const SideBeetle: React.FC<{ horns?: boolean; push?: number }> = ({ horns, push = 0 }) => {
+export const SideBeetle: React.FC<{ horns?: boolean; push?: number }> = ({ horns, push = 0 }) => {
   const f = useCurrentFrame();
   const st = Math.sin(f / 3 + push) * 7;
   return (
@@ -180,7 +180,7 @@ const SideBeetle: React.FC<{ horns?: boolean; push?: number }> = ({ horns, push 
 };
 
 /** The gym bro hauling a rope tied to a line of 15 elephants (91 t), receding into the distance. */
-const FifteenElephants: React.FC<{ d: number }> = ({ d }) => {
+export const FifteenElephants: React.FC<{ d: number }> = ({ d }) => {
   const f = useCurrentFrame();
   const n = Math.round(interpolate(f, [0, d * 0.7], [1, 15], ease));
   // a line of elephants stretching back toward the horizon, each one smaller
@@ -207,7 +207,7 @@ const FifteenElephants: React.FC<{ d: number }> = ({ d }) => {
 };
 
 /** Underground cross-section: two horned males shoving inside a tunnel; a female waits behind. */
-const TunnelFight: React.FC<{ d: number }> = ({ d }) => {
+export const TunnelFight: React.FC<{ d: number }> = ({ d }) => {
   const f = useCurrentFrame();
   const shove = Math.sin(f / 6) * 14 + interpolate(f, [d * 0.5, d], [0, 60], ease);
   return (
@@ -344,7 +344,7 @@ const Mystery: React.FC = () => {
   );
 };
 /** Final-boss warning: red alarm, hazard stripes, and a silhouette with glowing eyes rising from the dark. */
-const BossWarning: React.FC<{ d: number }> = ({ d }) => {
+export const BossWarning: React.FC<{ d: number }> = ({ d }) => {
   const f = useCurrentFrame();
   const flash = 0.5 + 0.5 * Math.sin(f / 4);
   const rise = interpolate(f, [0, d * 0.8], [260, 0], ease);
@@ -377,7 +377,7 @@ const BossWarning: React.FC<{ d: number }> = ({ d }) => {
 };
 
 /** Final-boss reveal: spinning sun rays, embers, the beetle front and centre. */
-const BossReveal: React.FC<{ d: number }> = ({ d }) => {
+export const BossReveal: React.FC<{ d: number }> = ({ d }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const pop = spring({ frame: f, fps, config: { damping: 9, mass: 0.8 } });
@@ -408,7 +408,7 @@ const BossReveal: React.FC<{ d: number }> = ({ d }) => {
 };
 
 /** Game-style boss health bar (screen space). */
-const BossBar: React.FC<{ d: number }> = ({ d }) => {
+export const BossBar: React.FC<{ d: number }> = ({ d }) => {
   const f = useCurrentFrame();
   const p = interpolate(f, [6, d * 0.5], [0, 1], ease);
   return (

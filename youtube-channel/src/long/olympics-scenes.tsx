@@ -1,0 +1,1224 @@
+/**
+ * Scenes for "I Tested Humans Against Animals. Humans Lost Every Round." (Ep05, landscape 1920x1080).
+ * One entry per narration line (see olympics-script.ts). Camera {x:960, y:540, z:1} maps the world 1:1 to the screen.
+ *
+ * Facts (sources in upload/ep05-olympics.txt):
+ * - Dung beetle Onthophagus taurus pulled 1,141x its body mass (Knell & Allen 2004); 80 kg x 1,141 = 91 t = ~15 elephants.
+ * - Usain Bolt's peak ~44.7 km/h (2009); chihuahua ~24 km/h; T-Rex est. 20-30 km/h (Sellers et al. 2017); mobility scooters max ~13 km/h (8 mph).
+ * - Cheetah 93-104 km/h bursts, usually < 300-400 m.
+ * - High jump record 2.45 m (Sotomayor 1993); kangaroo ~3 m; flea jumps ~100x its height using resilin, release ~1 ms.
+ * - Human bite ~700 N (molars); hippo ~8,100 N; saltwater crocodile 16,460 N (Erickson et al. 2012); jaw-opening muscles weak.
+ * - Human ~3 days without water in heat; camel ~2 weeks, drinks ~100+ L in ~10 min; hump stores fat.
+ * - Persistence hunting by San hunters in the Kalahari (Liebenberg 2006); endurance running hypothesis (Bramble & Lieberman 2004).
+ */
+import React from "react";
+import { Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import type { Shot } from "../shorts/engine";
+import { FlatBro, FlatDefs, FlatSavanna, GROUND, SCALE, Shade } from "../shorts/flatstyle";
+import { Barbell, FifteenElephants, FlatBeetle, SideBeetle, TunnelFight } from "../shorts/strength2";
+import { NobodyToldMe } from "../shorts/CatchphrasePreview";
+import {
+  Antelope, BiteLab, Bucket, Camel, Canoe, Cheetah, Chihuahua, Clock, CrocHead, Desert, Fan, Flea, GrandmaScooter, GY, HighJumpBar, HippoHead, Kangaroo, M, OnGround, Penguin, Pigeon, Road, RoundCard, Scoreboard, SideBro, Stadium, Tag, TRex, Track, Vending,
+} from "./olympics-world";
+
+const ease = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+const CAM = { x: 960, y: 540, z: 1 };
+const c = (x: number, y: number, z: number) => ({ x, y, z });
+const DUSK = "#3d2c5c";
+const TEAL = "#4fb3a3";
+const RED = "#e63946";
+
+/* ---------------- shared wrappers ---------------- */
+
+const Scene: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <>
+    <FlatDefs />
+    <defs>
+      <filter id="fsSilAll" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.03  0 0 0 0 0.02  0 0 0 0 0.03  0 0 0 1 0" /></filter>
+      <filter id="olySil" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.16  0 0 0 0 0.07  0 0 0 0 0.1  0 0 0 1 0" /></filter>
+      <clipPath id="fsBallShade"><rect x={-200} y={0} width={400} height={200} /></clipPath>
+    </defs>
+    {children}
+  </>
+);
+
+/** Screen-space overlay layer (landscape). */
+const LOver: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <svg viewBox="0 0 1920 1080" width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>{children}</svg>
+);
+
+/**
+ * The gym bro (front view, true scale) standing on GY, with the running gags of the episode:
+ * stage 1 sweatband, 2 bandage, 3 cracked lens, 4 second bandage (bite), 5 sunburn.
+ */
+const Bro: React.FC<{ x: number; stage?: number; pose?: "cross" | "lift" | "overhead"; lift?: number; barH?: number; strain?: number; medal?: boolean; children?: React.ReactNode }> = ({ x, stage = 0, pose = "cross", lift = 1, barH = 0.86, strain = 0, medal, children }) => {
+  const f = useCurrentFrame();
+  const m = SCALE;
+  const shoulderH = pose === "lift" ? Math.min(1.42, barH + 0.58) : 1.42;
+  const drop = 1.42 - shoulderH;
+  const X = (d: number) => x + d * m;
+  const Y = (h: number) => GROUND - (h - drop) * m;
+  return (
+    <OnGround>
+      <FlatBro x={x} pose={pose} lift={lift} barH={barH} strain={strain}>{children}</FlatBro>
+      {stage >= 5 && (
+        <g>
+          <ellipse cx={X(0)} cy={Y(1.78)} rx={0.085 * m} ry={0.1 * m} fill="#ff4d4d" opacity={0.28} />
+          <ellipse cx={X(0)} cy={Y(1.76)} rx={0.02 * m} ry={0.016 * m} fill="#ff4d4d" opacity={0.5} />
+        </g>
+      )}
+      {stage >= 1 && (
+        <g>
+          <path d={`M ${X(-0.1)} ${Y(1.9)} Q ${X(0)} ${Y(1.925)} ${X(0.1)} ${Y(1.9)} L ${X(0.1)} ${Y(1.865)} Q ${X(0)} ${Y(1.89)} ${X(-0.1)} ${Y(1.865)} Z`} fill={RED} />
+          <path d={`M ${X(-0.1)} ${Y(1.885)} Q ${X(0)} ${Y(1.91)} ${X(0.1)} ${Y(1.885)}`} fill="none" stroke="#fff" strokeWidth={3} />
+        </g>
+      )}
+      {stage >= 2 && (
+        <g transform={`translate(${X(0.058)} ${Y(1.745)}) rotate(-25)`}>
+          <rect x={-16} y={-6} width={32} height={12} rx={5} fill="#f1c8a0" />
+          <rect x={-5} y={-5} width={10} height={10} rx={2} fill="#e0b088" />
+        </g>
+      )}
+      {stage >= 3 && (
+        <path d={`M ${X(-0.07)} ${Y(1.835)} l 7 9 l -5 5 l 8 6 M ${X(-0.05)} ${Y(1.84)} l -4 8`} fill="none" stroke="#ffffff" strokeWidth={2.5} strokeLinecap="round" />
+      )}
+      {stage >= 4 && (
+        <g transform={`translate(${X(-0.06)} ${Y(1.725)}) rotate(20)`}>
+          <rect x={-16} y={-6} width={32} height={12} rx={5} fill="#f1c8a0" />
+          <rect x={-5} y={-5} width={10} height={10} rx={2} fill="#e0b088" />
+        </g>
+      )}
+      {stage >= 5 && pose !== "cross" && [0, 1].map((k) => { const p = ((f + k * 20) % 40) / 40; return <path key={k} d={`M ${X(k ? 0.09 : -0.11)} ${Y(1.86) + p * 40} q -5 10 0 15 q 5 -5 0 -15 Z`} fill="#90e0ef" opacity={1 - p} />; })}
+      {medal && (
+        <g>
+          <path d={`M ${X(-0.06)} ${Y(1.62)} L ${X(0)} ${Y(1.32)} L ${X(0.06)} ${Y(1.62)}`} fill="none" stroke="#3a86ff" strokeWidth={10} />
+          <circle cx={X(0)} cy={Y(1.3)} r={0.07 * m} fill="#ffd36e" stroke="#e0a93b" strokeWidth={5} />
+          <text x={X(0)} y={Y(1.3) + 9} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={26} fill="#a8741a">1</text>
+        </g>
+      )}
+    </OnGround>
+  );
+};
+
+/** Event icons, drawn around the origin in ink (about 200 px wide). */
+type IconKind = "lift" | "run" | "jump" | "bite" | "water" | "long";
+const Icon: React.FC<{ k: IconKind; color?: string }> = ({ k, color = DUSK }) => {
+  if (k === "lift")
+    return (
+      <g fill={color}>
+        <rect x={-90} y={-8} width={180} height={16} rx={8} />
+        <rect x={-75} y={-50} width={26} height={100} rx={8} />
+        <rect x={49} y={-50} width={26} height={100} rx={8} />
+        <rect x={-100} y={-34} width={20} height={68} rx={7} />
+        <rect x={80} y={-34} width={20} height={68} rx={7} />
+      </g>
+    );
+  if (k === "run")
+    return (
+      <g>
+        <circle cx={0} cy={10} r={70} fill="none" stroke={color} strokeWidth={16} />
+        <rect x={-14} y={-90} width={28} height={22} rx={6} fill={color} />
+        <path d="M 0 10 L 0 -32 M 0 10 L 30 30" stroke={color} strokeWidth={14} strokeLinecap="round" />
+      </g>
+    );
+  if (k === "jump")
+    return (
+      <g fill="none" stroke={color} strokeWidth={14} strokeLinecap="round" strokeLinejoin="round">
+        <path d="M -50 80 L 50 60 L -50 40 L 50 20 L -50 0 L 50 -20" />
+        <path d="M 0 -40 L 0 -95 M -28 -68 L 0 -96 L 28 -68" />
+      </g>
+    );
+  if (k === "bite")
+    return <path d="M -60 -60 Q -70 -90 -30 -90 Q 0 -80 30 -90 Q 70 -90 60 -60 Q 55 0 40 60 Q 30 90 15 60 L 0 10 L -15 60 Q -30 90 -40 60 Q -55 0 -60 -60 Z" fill={color} />;
+  if (k === "water") return <path d="M 0 -95 Q 70 0 60 35 Q 50 85 0 85 Q -50 85 -60 35 Q -70 0 0 -95 Z" fill={color} />;
+  return <path d="M 0 0 C -30 -50 -95 -50 -95 0 C -95 50 -30 50 0 0 C 30 -50 95 -50 95 0 C 95 50 30 50 0 0 Z" fill="none" stroke={color} strokeWidth={18} />;
+};
+
+/** Fireworks over the stadium. */
+const Fireworks: React.FC<{ n?: number }> = ({ n = 5 }) => {
+  const f = useCurrentFrame();
+  return (
+    <g>
+      {Array.from({ length: n }).map((_, i) => {
+        const t = ((f + i * 23) % 70) / 70;
+        const x = 200 + ((i * 397) % 1520);
+        const y = 90 + ((i * 131) % 180);
+        const col = ["#ffd36e", "#ff6b6b", TEAL, "#bde0fe", "#f28482"][i % 5];
+        return (
+          <g key={i} opacity={1 - t}>
+            {Array.from({ length: 12 }).map((__, k) => {
+              const a = (k / 12) * Math.PI * 2;
+              return <circle key={k} cx={x + Math.cos(a) * 90 * t} cy={y + Math.sin(a) * 90 * t + t * t * 30} r={6} fill={col} />;
+            })}
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+/** "BOO" bubbles rising from the stands. */
+const Boos: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <g>
+      {Array.from({ length: 7 }).map((_, i) => {
+        const t = ((f + i * 17) % 60) / 60;
+        const x = [180, 420, 640, 1300, 1520, 1760, 300][i];
+        return (
+          <g key={i} transform={`translate(${x} ${460 - t * 120})`} opacity={1 - t}>
+            <rect x={-70} y={-34} width={140} height={60} rx={30} fill="#fff" />
+            <text x={0} y={10} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={36} fill={RED}>BOO</text>
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+/** Scoreboard shot: stadium, board, penguin referee and the (increasingly battered) gym bro. */
+const scoreShot = (a: number, h: number, stage: number, opts: { prevA?: number; prevH?: number; medal?: boolean; party?: boolean } = {}): Shot => ({
+  cam: c(960, 520, 1),
+  to: c(960, 520, 1.06),
+  sfx: { file: "boom.wav", vol: 0.22, at: 36 },
+  draw: () => (
+    <Scene>
+      <Stadium mood={1} />
+      {opts.party && <Fireworks n={7} />}
+      <Scoreboard a={a} h={h} prevA={opts.prevA ?? (h === 0 ? a - 1 : a)} prevH={opts.prevH ?? h} x={960} y={300} s={0.62} />
+      <Bro x={330} stage={stage} medal={opts.medal} />
+      <Penguin x={1600} s={1.3} whistle />
+    </Scene>
+  ),
+});
+
+const roundShot = (n: string, name: string, k: IconKind, color?: string): Shot => ({ cam: CAM, to: c(960, 540, 1.04), draw: () => (<Scene><RoundCard n={n} name={name} icon={<Icon k={k} />} color={color} /></Scene>) });
+
+/* ---------------- round 1 ---------------- */
+
+/** Animal judges at a table, holding up score cards. */
+const Judges: React.FC<{ x: number; y: number; at: number; s?: number }> = ({ x, y, at, s = 1 }) => {
+  const f = useCurrentFrame();
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      {[0, 1, 2].map((k) => (
+        <g key={k}>
+          <Fan x={-120 + k * 120} y={-70} k={[3, 5, 4][k]} s={1.6} t={0} mood={0} />
+          {f >= at + k * 6 && (
+            <g transform={`translate(${-120 + k * 120} -190)`}>
+              <rect x={-6} y={0} width={12} height={90} fill="#8a5a3c" />
+              <rect x={-40} y={-50} width={80} height={60} rx={8} fill="#fff" />
+              <text x={0} y={-6} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={40} fill={RED}>{["2", "1", "3"][k]}</text>
+            </g>
+          )}
+        </g>
+      ))}
+      <rect x={-200} y={-40} width={400} height={80} rx={10} fill="#e9c46a" />
+      <text x={0} y={14} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={34} fill={DUSK}>JUDGES</text>
+    </g>
+  );
+};
+
+/** Final boss warning, landscape. */
+const LBossWarning: React.FC<{ d: number }> = ({ d }) => {
+  const f = useCurrentFrame();
+  const flash = 0.5 + 0.5 * Math.sin(f / 4);
+  const rise = interpolate(f, [0, d * 0.8], [220, 0], ease);
+  const stripes = (y: number, dir: number) => (
+    <g>
+      <rect x={-200} y={y} width={2400} height={70} fill="#ffd36e" />
+      {Array.from({ length: 36 }).map((_, i) => {
+        const x = ((i * 80 + f * 6 * dir) % 2880) - 400;
+        return <path key={i} d={`M ${x} ${y} l 40 0 l -46 70 l -40 0 Z`} fill="#14101f" />;
+      })}
+    </g>
+  );
+  return (
+    <g>
+      <rect x={-200} y={-200} width={2400} height={1500} fill="#1a0608" />
+      <rect x={-200} y={-200} width={2400} height={1500} fill="#b3121c" opacity={0.25 + 0.25 * flash} />
+      <g transform={`translate(1030 ${880 + rise}) scale(1.15)`}>
+        <g filter="url(#fsSilAll)"><FlatBeetle roll={0} /></g>
+        <circle cx={115} cy={-60} r={11} fill="#ff2b2b" opacity={0.6 + 0.4 * flash} />
+        <circle cx={140} cy={-52} r={11} fill="#ff2b2b" opacity={0.6 + 0.4 * flash} />
+      </g>
+      {stripes(40, 1)}
+      <text x={960} y={260} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={130} fill="#ff3b3b" opacity={0.55 + 0.45 * flash} stroke="#14101f" strokeWidth={10} paintOrder="stroke">⚠ WARNING ⚠</text>
+      <text x={960} y={340} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={52} fill="#fff">A NEW CHALLENGER APPROACHES</text>
+    </g>
+  );
+};
+
+/** Final boss reveal, landscape. */
+const LBossReveal: React.FC<{ d: number }> = ({ d }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const pop = spring({ frame: f, fps, config: { damping: 9, mass: 0.8 } });
+  return (
+    <g>
+      <rect x={-200} y={-200} width={2400} height={1500} fill="#5c1a12" />
+      <g transform={`translate(960 640) rotate(${f * 0.6})`}>
+        {Array.from({ length: 18 }).map((_, i) => <path key={i} d="M 0 0 L -120 -1600 L 120 -1600 Z" fill={i % 2 ? "#ff8a3d" : "#ffd36e"} opacity={0.35} transform={`rotate(${i * 20})`} />)}
+      </g>
+      <circle cx={960} cy={640} r={400} fill="#ffd36e" opacity={0.25} filter="url(#fsBlur)" />
+      {Array.from({ length: 26 }).map((_, i) => {
+        const p = ((f * 0.9 + i * 37) % 160) / 160;
+        return <circle key={i} cx={(i * 151) % 1920 + Math.sin(f / 20 + i) * 20} cy={1100 - p * 1000} r={4 + (i % 3) * 3} fill={i % 2 ? "#ffd36e" : "#ff8a3d"} opacity={1 - p} />;
+      })}
+      <path d="M -200 880 Q 960 850 2200 880 L 2200 1400 L -200 1400 Z" fill="#3a140c" />
+      <g transform={`translate(1040 875) scale(${1.25 * pop})`}>
+        <FlatBeetle roll={interpolate(f, [0, d], [0, -0.3])} />
+      </g>
+      <rect x={-200} y={-200} width={2400} height={1500} fill="#fff" opacity={interpolate(f, [0, 8], [0.85, 0], ease)} />
+    </g>
+  );
+};
+
+const LBossBar: React.FC<{ d: number }> = ({ d }) => {
+  const f = useCurrentFrame();
+  const p = interpolate(f, [6, d * 0.5], [0, 1], ease);
+  return (
+    <LOver>
+      <text x={160} y={100} fontFamily="Inter" fontWeight={900} fontSize={56} fill="#fff" stroke="#14101f" strokeWidth={8} paintOrder="stroke">DUNG BEETLE</text>
+      <rect x={1500} y={56} width={260} height={58} rx={12} fill="#b3121c" />
+      <text x={1630} y={97} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={36} fill="#fff">FINAL BOSS</text>
+      <rect x={160} y={130} width={1600} height={46} rx={10} fill="#14101f" />
+      <rect x={168} y={138} width={1584 * p} height={30} rx={6} fill="#e23b2e" />
+      <rect x={168} y={138} width={1584 * p} height={10} rx={5} fill="#ff8a7a" opacity={0.7} />
+    </LOver>
+  );
+};
+
+/** Macro soil, landscape. */
+const Soil: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <g>
+      <rect x={-200} y={-200} width={2400} height={1500} fill="#3f7a45" />
+      {Array.from({ length: 12 }).map((_, i) => <circle key={i} cx={(i * 263) % 1920 + Math.sin(f / 60 + i) * 10} cy={100 + ((i * 337) % 600)} r={60 + (i % 3) * 40} fill="#d8f0b0" opacity={0.15} />)}
+      <path d="M -200 860 Q 600 830 1200 860 Q 1600 880 2200 850 L 2200 1400 L -200 1400 Z" fill="#8a6447" />
+      {Array.from({ length: 30 }).map((_, i) => <ellipse key={i} cx={(i * 137) % 1950} cy={890 + ((i * 53) % 160)} rx={6 + (i % 4) * 3} ry={4 + (i % 3) * 2} fill="#5c3d28" />)}
+    </g>
+  );
+};
+
+/** Dung beetle hauling a string tied to a pile of weights. */
+const BeetlePull: React.FC<{ d: number }> = ({ d }) => {
+  const f = useCurrentFrame();
+  const t = interpolate(f, [10, d], [0, 1], ease);
+  const bx = 1160 + t * 120;
+  const wx = 470 + t * 120;
+  return (
+    <g>
+      <Soil />
+      <path d={`M ${wx + 170} 760 L ${bx - 70} ${840}`} stroke="#f1e3c6" strokeWidth={6} />
+      <g transform={`translate(${wx} 862)`}>
+        {[0, 1, 2, 3].map((k) => <rect key={k} x={-150 + k * 8} y={-60 - k * 56} width={300 - k * 16} height={52} rx={10} fill={k % 2 ? "#495057" : "#343a40"} />)}
+        <text x={0} y={-130} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={34} fill="#fff">1,141x</text>
+      </g>
+      <g transform={`translate(${bx} 862) scale(1.2)`}>
+        <SideBeetle />
+      </g>
+      {[0, 1].map((k) => { const p = ((f * 1.3 + k * 18) % 36) / 36; return <circle key={k} cx={bx - 40 + k * 60} cy={850 - p * 30} r={8 + p * 10} fill="#a37b5c" opacity={1 - p} />; })}
+    </g>
+  );
+};
+
+/* ---------------- round 2 (side-view race) ---------------- */
+
+/** Lane foot lines (lane 1 nearest) and perspective scale. */
+const LANE = [0, 887, 832, 777, 722, 667];
+const LS = [0, 1, 0.94, 0.9, 0.86, 0.82];
+
+type Racer = "bro" | "dog" | "rex" | "gran" | "cat";
+/** Race frame: every racer's screen x is given as a function of the frame. The track scrolls with the camera. */
+const Race: React.FC<{ xs: Partial<Record<Racer, (f: number) => number>>; scroll?: number; finish?: number; catRest?: boolean; catBlur?: boolean }> = ({ xs, scroll = 14, finish, catRest, catBlur }) => {
+  const f = useCurrentFrame();
+  const at = (r: Racer) => xs[r]?.(f);
+  return (
+    <g>
+      <Track scroll={f * scroll} />
+      {finish !== undefined && (
+        <g>
+          <rect x={finish - 8} y={640} width={16} height={280} fill="#fff" />
+          {Array.from({ length: 10 }).map((_, k) => <rect key={k} x={finish - 8} y={640 + k * 28} width={16} height={14} fill="#14101f" />)}
+          <rect x={finish - 10} y={360} width={20} height={280} fill="#adb5bd" />
+          <rect x={finish - 160} y={330} width={320} height={70} rx={10} fill={RED} />
+          <text x={finish} y={380} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={44} fill="#fff">FINISH</text>
+        </g>
+      )}
+      {at("cat") !== undefined && <g transform={`translate(${at("cat")} ${LANE[5]}) scale(${LS[5]})`}><Cheetah x={0} y={0} rest={catRest} blur={catBlur} /></g>}
+      {at("gran") !== undefined && <g transform={`translate(${at("gran")} ${LANE[4]}) scale(${LS[4]})`}><GrandmaScooter x={0} y={0} /></g>}
+      {at("rex") !== undefined && <g transform={`translate(${at("rex")} ${LANE[3]}) scale(${LS[3]})`}><TRex x={0} y={0} s={2.4} /></g>}
+      {at("dog") !== undefined && <g transform={`translate(${at("dog")} ${LANE[2]}) scale(${LS[2]})`}><Chihuahua x={0} y={0} /></g>}
+      {at("bro") !== undefined && <SideBro x={at("bro")!} y={LANE[1]} speed={1.3} />}
+    </g>
+  );
+};
+
+/* ---------------- round 3 ---------------- */
+
+/** Gym bro run-up and a failed jump; the bar falls. */
+const BroJump: React.FC<{ d: number }> = ({ d }) => {
+  const f = useCurrentFrame();
+  const t = f / d;
+  const x = interpolate(t, [0, 0.45, 0.7], [-100, 760, 1010], ease);
+  const air = interpolate(t, [0.45, 0.7], [0, 1], ease);
+  const up = Math.sin(air * Math.PI) * 1.1 * M * (air < 1 ? 1 : 0);
+  const fall = interpolate(t, [0.6, 0.75], [0, 1], ease);
+  const land = t > 0.7;
+  return (
+    <g>
+      <Stadium mood={1} />
+      <HighJumpBar x={1010} h={2.45} fall={fall} label="2.45 M" />
+      {land ? (
+        <g transform={`translate(1060 ${GY - 30}) rotate(-80)`}><SideBro x={0} y={0} speed={0} /></g>
+      ) : (
+        <g transform={`translate(0 ${-up})`}><SideBro x={x} speed={1.2} /></g>
+      )}
+      {land && [0, 1, 2].map((k) => { const p = (((f - d * 0.7) * 1.4 + k * 10) % 30) / 30; return <circle key={k} cx={1010 + (k - 1) * 80} cy={GY - 40 - p * 30} r={14 + p * 14} fill="#e7b07a" opacity={0.5 * (1 - p)} />; })}
+    </g>
+  );
+};
+
+/** Macro table top: flea next to a grain of rice. */
+const RiceTable: React.FC<{ children?: React.ReactNode }> = ({ children }) => (
+  <g>
+    <rect x={-200} y={-200} width={2400} height={1500} fill="#d8c3a5" />
+    {Array.from({ length: 10 }).map((_, i) => <circle key={i} cx={(i * 311) % 1920} cy={120 + ((i * 173) % 500)} r={90 + (i % 3) * 50} fill="#fff" opacity={0.08} />)}
+    <rect x={-200} y={GY - 40} width={2400} height={700} fill="#b99b7a" />
+    <rect x={-200} y={GY - 40} width={2400} height={10} fill="#cdb393" />
+    {children}
+  </g>
+);
+
+const Rice: React.FC<{ x: number }> = ({ x }) => (
+  <g transform={`translate(${x} ${GY - 40})`}>
+    <ellipse cx={0} cy={-80} rx={300} ry={80} fill="#fbf7ee" />
+    <ellipse cx={-60} cy={-112} rx={180} ry={22} fill="#fff" opacity={0.9} />
+    <ellipse cx={0} cy={-4} rx={260} ry={14} fill="#000" opacity={0.12} />
+  </g>
+);
+
+/** The 60-storey tower; the gym bro jumps over it with flea power. Camera tilts with him. */
+const TOWER_TOP = -2800;
+const towerEase = Easing.inOut(Easing.cubic);
+const TowerJump: React.FC<{ d: number }> = ({ d }) => {
+  const f = useCurrentFrame();
+  const p = interpolate(f, [0, d - 1], [0, 1], { ...ease, easing: towerEase });
+  const camY = 840 + (TOWER_TOP - 100 - 840) * p;
+  const s = 0.08;
+  const bx = 760 + Math.pow(p, 6) * 380;
+  const by = Math.min(GY, camY + 60);
+  const floorH = (GY - TOWER_TOP) / 60;
+  const atTop = p > 0.92;
+  return (
+    <g>
+      <defs>
+        <linearGradient id="olyTall" gradientUnits="userSpaceOnUse" x1="0" y1={TOWER_TOP - 600} x2="0" y2={GY}>
+          <stop offset="0" stopColor="#1d1840" />
+          <stop offset="0.5" stopColor="#a8516e" />
+          <stop offset="1" stopColor="#f9c784" />
+        </linearGradient>
+      </defs>
+      <rect x={-1000} y={TOWER_TOP - 1500} width={4000} height={GY - TOWER_TOP + 2500} fill="url(#olyTall)" />
+      {[[400, 180], [600, 260], [1300, 220], [1500, 140]].map(([x, h], i) => <rect key={i} x={x} y={GY - h} width={160} height={h} fill="#5a4a6e" />)}
+      <rect x={860} y={TOWER_TOP} width={200} height={GY - TOWER_TOP} fill="#3d405b" />
+      {Array.from({ length: 60 }).map((_, k) => (
+        <g key={k}>
+          {[0, 1, 2, 3].map((w) => <rect key={w} x={870 + w * 48} y={TOWER_TOP + 8 + k * floorH} width={36} height={floorH - 18} fill="#ffe3a3" opacity={(k * 7 + w * 3) % 5 ? 0.7 : 0.2} />)}
+        </g>
+      ))}
+      <rect x={850} y={TOWER_TOP - 14} width={220} height={16} fill="#2b2d42" />
+      <text x={1080} y={TOWER_TOP + 40} fontFamily="Inter" fontWeight={900} fontSize={22} fill="#fff">60</text>
+      <rect x={-1000} y={GY} width={4000} height={400} fill="#5c5470" />
+      <g transform={`translate(1020 ${TOWER_TOP - 14})`}>
+        <g transform="scale(0.12)"><Pigeon x={0} y={0} shock={atTop} /></g>
+      </g>
+      <g transform={`translate(${bx} ${by}) scale(${s}) translate(${-bx} ${-GY})`}>
+        <SideBro x={bx} speed={p > 0.02 ? 0.6 : 0} />
+      </g>
+    </g>
+  );
+};
+
+/* ---------------- round 4 ---------------- */
+
+/** Bite sensor in the gym bro's teeth, cabled to the machine. */
+const Sensor: React.FC<{ x: number }> = ({ x }) => {
+  const my = GY - 1.72 * SCALE;
+  return (
+    <g>
+      <path d={`M ${x} ${my + 8} C ${x + 200} ${my + 80} ${x + 300} 760 1120 720`} fill="none" stroke="#343a40" strokeWidth={8} />
+      <rect x={x - 22} y={my - 6} width={44} height={16} rx={6} fill="#ffd36e" />
+    </g>
+  );
+};
+
+const Steak: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <ellipse cx={0} cy={20} rx={150} ry={40} fill="#fff" />
+    <path d="M -100 0 Q -110 -60 -20 -60 Q 90 -70 100 -10 Q 100 30 20 30 Q -90 40 -100 0 Z" fill="#9c3d2c" />
+    <path d="M -60 -20 Q 0 -40 60 -20" fill="none" stroke="#f1d2a8" strokeWidth={8} />
+    <path d="M 70 -40 a 22 22 0 0 0 30 30" fill="#fff" />
+  </g>
+);
+
+const River: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <g>
+      <rect x={-200} y={-200} width={2400} height={1500} fill="#9ad1d4" />
+      <path d="M -200 420 Q 400 380 900 420 Q 1400 450 2200 400 L 2200 560 L -200 560 Z" fill="#6a994e" />
+      {[[200, 410], [700, 400], [1500, 390]].map(([x, y], i) => <path key={i} d={`M ${x} ${y} q 60 -90 120 0 Z`} fill="#386641" />)}
+      <rect x={-200} y={540} width={2400} height={900} fill="#2a9d8f" />
+      {Array.from({ length: 12 }).map((_, i) => <rect key={i} x={((i * 230 + f * 2) % 2400) - 200} y={600 + (i % 4) * 90} width={140} height={8} rx={4} fill="#a8dadc" opacity={0.5} />)}
+    </g>
+  );
+};
+
+/* ---------------- bonus round ---------------- */
+
+/** Acacia shade tree with resting animals. */
+const ShadeTree: React.FC<{ x: number }> = ({ x }) => (
+  <g transform={`translate(${x} 0)`}>
+    <ellipse cx={0} cy={GY + 10} rx={520} ry={40} fill="#5c3d28" opacity={0.35} />
+    <rect x={-22} y={GY - 520} width={44} height={520} fill="#7a4a3a" />
+    <path d={`M -10 ${GY - 400} L -160 ${GY - 560} M 10 ${GY - 420} L 170 ${GY - 580}`} stroke="#7a4a3a" strokeWidth={22} strokeLinecap="round" />
+    <path d={`M -480 ${GY - 560} Q 0 ${GY - 760} 480 ${GY - 560} Q 0 ${GY - 500} -480 ${GY - 560} Z`} fill="#6a8f3a" />
+  </g>
+);
+
+/** Strike-through list item (screen space). */
+const Strike: React.FC<{ x: number; y: number; text: string; at: number }> = ({ x, y, text, at }) => {
+  const f = useCurrentFrame();
+  if (f < at) return null;
+  const p = interpolate(f, [at + 8, at + 20], [0, 1], ease);
+  const w = text.length * 40;
+  return (
+    <g opacity={interpolate(f, [at, at + 6], [0, 1], ease)}>
+      <rect x={x - 24} y={y - 62} width={w + 48} height={84} rx={18} fill="#14101f" opacity={0.6} />
+      <text x={x} y={y} fontFamily="Inter" fontWeight={900} fontSize={60} fill="#fff">{text}</text>
+      <rect x={x - 10} y={y - 26} width={(w + 20) * p} height={10} rx={5} fill={RED} />
+    </g>
+  );
+};
+
+/** Bench seen from the front; seat at hip height of the seated gym bro. */
+const Bench: React.FC = () => {
+  const top = GY - 0.6 * SCALE;
+  return (
+    <g>
+      <rect x={700} y={top - 120} width={520} height={22} rx={8} fill="#6b4530" />
+      <rect x={720} y={top - 100} width={18} height={100} fill="#5a3a28" />
+      <rect x={1182} y={top - 100} width={18} height={100} fill="#5a3a28" />
+      <rect x={700} y={top} width={520} height={28} rx={8} fill="#8a5a3c" />
+      <rect x={724} y={top + 28} width={22} height={0.6 * SCALE - 28} fill="#6b4530" />
+      <rect x={1174} y={top + 28} width={22} height={0.6 * SCALE - 28} fill="#6b4530" />
+    </g>
+  );
+};
+
+/* ---------------- scenes ---------------- */
+
+const SAV = c(540, 1200, 1); // FlatSavanna (portrait world) framed in landscape: ground at screen y 900
+
+export const SCENES: Shot[][] = [
+  // 0 Welcome to the Animal Olympics.
+  [
+    {
+      cam: c(960, 560, 1.12),
+      to: c(960, 540, 1),
+      draw: () => (<Scene><Stadium /><Fireworks /><Penguin x={960} s={1.2} whistle /></Scene>),
+      overlay: () => (<LOver><Tag x={960} y={200} text="THE ANIMAL OLYMPICS" at={4} size={92} /></LOver>),
+    },
+  ],
+  // 1 Five events. One human. And a whole stadium of animals...
+  [
+    {
+      w: 0.55,
+      cam: CAM,
+      draw: () => (<Scene><Stadium mood={0.5} /></Scene>),
+      overlay: ({ d }) => {
+        const f = useCurrentFrame();
+        const ks: IconKind[] = ["lift", "run", "jump", "bite", "water"];
+        return (
+          <LOver>
+            <Tag x={960} y={170} text="5 EVENTS" at={2} size={80} />
+            {ks.map((k, i) => {
+              const p = spring({ frame: f - 8 - i * 5, fps: 60, config: { damping: 12 } });
+              return (
+                <g key={k} transform={`translate(${480 + i * 240} 470) scale(${p})`}>
+                  <circle r={100} fill="#fff" />
+                  <g transform="scale(0.75)"><Icon k={k} /></g>
+                </g>
+              );
+            })}
+            <Tag x={960} y={740} text="1 HUMAN" at={Math.round(d * 0.6)} size={70} color={TEAL} ink="#fff" />
+          </LOver>
+        );
+      },
+    },
+    {
+      w: 0.45,
+      cam: c(700, 430, 2.1),
+      to: c(760, 430, 2.2),
+      draw: () => {
+        const f = useCurrentFrame();
+        const wave = (x: number) => Math.max(0, Math.sin(f / 6 - x / 120)) * 30;
+        return (
+          <Scene>
+            <Stadium mood={1.4} />
+            {/* foam fingers and a sign */}
+            {[480, 640, 900].map((x) => (
+              <g key={x} transform={`translate(${x} ${300 - wave(x)})`}>
+                <rect x={-14} y={0} width={28} height={70} rx={10} fill="#ffd36e" />
+                <rect x={-26} y={40} width={52} height={60} rx={14} fill="#ffd36e" />
+                <text x={0} y={80} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={22} fill={DUSK}>#1</text>
+              </g>
+            ))}
+            <g transform={`translate(760 ${250 + Math.sin(f / 8) * 6}) rotate(-4)`}>
+              <rect x={-6} y={30} width={12} height={120} fill="#8a5a3c" />
+              <rect x={-150} y={-40} width={300} height={80} rx={8} fill="#fff" />
+              <text x={0} y={14} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={34} fill={RED}>WE ALREADY WON</text>
+            </g>
+          </Scene>
+        );
+      },
+    },
+  ],
+  // 2 Representing Team Human: one gym bro, with a lot of confidence and a gold chain.
+  [
+    {
+      cam: c(960, 600, 1.1),
+      to: c(960, 590, 1.18),
+      draw: () => {
+        const f = useCurrentFrame();
+        const tw = Math.abs(Math.sin(f / 6));
+        return (
+          <Scene>
+            <Stadium mood={0.8} />
+            <path d="M 900 -100 L 640 900 L 1280 900 Z" fill="#ffe8b0" opacity={0.14} />
+            <ellipse cx={960} cy={900} rx={300} ry={36} fill="#ffe8b0" opacity={0.35} />
+            <Bro x={960} />
+            <Boos />
+            <g transform={`translate(1000 ${GY - 1.52 * SCALE}) scale(${0.6 + tw * 0.6})`}>
+              <path d="M 0 -22 L 6 -6 L 22 0 L 6 6 L 0 22 L -6 6 L -22 0 L -6 -6 Z" fill="#fff6c8" />
+            </g>
+          </Scene>
+        );
+      },
+      overlay: ({ d }) => (<LOver><Tag x={960} y={140} text="TEAM HUMAN" at={4} size={72} color={TEAL} ink="#fff" /><Tag x={1450} y={660} text="GOLD CHAIN" at={Math.round(d * 0.7)} size={44} rot={-4} /></LOver>),
+    },
+  ],
+  // 3 Let's see how long that confidence lasts.
+  [
+    {
+      cam: c(960, GY - 1.72 * SCALE, 2.4),
+      to: c(960, GY - 1.74 * SCALE, 2.6),
+      draw: () => (<Scene><Stadium mood={0.8} /><Bro x={960} /></Scene>),
+      overlay: () => {
+        const f = useCurrentFrame();
+        const flick = f > 60 && Math.sin(f / 2) > 0.3 ? 0.97 : 1;
+        return (
+          <LOver>
+            <rect x={460} y={60} width={1000} height={110} rx={24} fill="#14101f" opacity={0.75} />
+            <text x={500} y={130} fontFamily="Inter" fontWeight={900} fontSize={44} fill="#fff">CONFIDENCE</text>
+            <rect x={830} y={88} width={600} height={50} rx={25} fill="#ffffff33" />
+            <rect x={830} y={88} width={600 * flick} height={50} rx={25} fill={TEAL} />
+            <text x={1130} y={126} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={36} fill="#fff">{flick < 1 ? "97%" : "100%"}</text>
+          </LOver>
+        );
+      },
+    },
+  ],
+  // 4 The rules are simple. Every event is judged with real science. No tricks.
+  [
+    {
+      cam: c(960, 600, 1.15),
+      to: c(960, 590, 1.25),
+      draw: () => (<Scene><Stadium /><Penguin x={900} s={1.6} whistle card="SCIENCE" /></Scene>),
+      overlay: ({ d }) => (<LOver><Tag x={960} y={140} text="REAL SCIENCE" at={Math.round(d * 0.35)} size={72} /><Tag x={1500} y={330} text="NO TRICKS" at={Math.round(d * 0.8)} size={56} color={RED} ink="#fff" rot={6} /></LOver>),
+    },
+  ],
+  // 5 Round one. Strength.
+  [roundShot("ROUND 1", "STRENGTH", "lift")],
+  // 6 The gym bro deadlifts 2.5x his body weight. That's elite. The crowd is not impressed.
+  [
+    {
+      cam: SAV,
+      to: c(560, 1200, 1.06),
+      draw: ({ d }) => {
+        const f = useCurrentFrame();
+        const t = interpolate(f, [d * 0.08, d * 0.35], [0, 1], { ...ease, easing: (u: number) => u * u * (3 - 2 * u) });
+        const barH = 0.225 + (0.84 - 0.225) * t;
+        const shake = t > 0 && t < 1 ? Math.sin(f * 2.4) * 2.5 : 0;
+        return (
+          <Scene>
+            <FlatSavanna />
+            <rect x={540 - 1.4 * SCALE} y={GROUND - 8} width={2.8 * SCALE} height={30} rx={6} fill="#8a5a3c" />
+            <rect x={540 - 0.6 * SCALE} y={GROUND - 8} width={1.2 * SCALE} height={30} fill="#a36d49" />
+            <Shade x={540} w={0.9 * SCALE} />
+            <g transform={`translate(${shake} 0)`}>
+              <FlatBro x={540} pose="lift" lift={t} barH={barH} strain={t < 1 ? 1 : 0.4}>
+                <Barbell x={540} y={GROUND - barH * SCALE} />
+              </FlatBro>
+            </g>
+            <g transform={`translate(0 ${GROUND - GY})`}><Judges x={1240} y={GY + 20} at={Math.round(d * 0.72)} s={1.4} /></g>
+          </Scene>
+        );
+      },
+      overlay: ({ d }) => (<LOver><Tag x={760} y={140} text="2.5x BODY WEIGHT" at={Math.round(d * 0.3)} size={64} /><Tag x={1260} y={250} text="ELITE" at={Math.round(d * 0.45)} size={56} color={TEAL} ink="#fff" rot={-4} /></LOver>),
+    },
+  ],
+  // 7 Because his opponent is a dung beetle.
+  [
+    { w: 0.45, cam: CAM, to: c(960, 540, 1.06), shake: 7, sfx: { file: "alarm.wav", vol: 0.18 }, draw: ({ d }) => (<Scene><LBossWarning d={d} /></Scene>) },
+    { w: 0.55, cam: c(960, 560, 1.05), to: c(980, 600, 1.15), shake: 14, sfx: { file: "boom.wav", vol: 0.3 }, draw: ({ d }) => (<Scene><LBossReveal d={d} /></Scene>), overlay: ({ d }) => <LBossBar d={d} /> },
+  ],
+  // 8 In lab tests, a dung beetle pulled over 1,000x its weight. ...like dragging fifteen elephants.
+  [
+    { w: 0.42, cam: c(900, 640, 1), to: c(960, 650, 1.08), draw: ({ d }) => (<Scene><BeetlePull d={d} /></Scene>), overlay: () => (<LOver><Tag x={960} y={140} text="1,141x ITS WEIGHT" at={8} size={72} /></LOver>) },
+    {
+      w: 0.58,
+      cam: c(430, 1230, 1),
+      to: c(460, 1220, 1.06),
+      draw: ({ d }) => (<Scene><FlatSavanna /><FifteenElephants d={d} /></Scene>),
+      overlay: ({ d }) => (<LOver><Tag x={960} y={140} text="= 15 ELEPHANTS" at={Math.round(d * 0.5)} size={72} /><Tag x={960} y={260} text="91 TONNES" at={Math.round(d * 0.7)} size={52} color="#fff" /></LOver>),
+    },
+  ],
+  // 9 And the beetle isn't even showing off. Males get this strong by shoving rivals out of narrow tunnels.
+  [
+    {
+      cam: c(560, 860, 1.05),
+      to: c(600, 900, 1.12),
+      draw: ({ d }) => (<Scene><TunnelFight d={d} /></Scene>),
+      overlay: ({ d }) => (<LOver><Tag x={960} y={120} text="TUNNEL FIGHTS" at={Math.round(d * 0.45)} size={64} /></LOver>),
+    },
+  ],
+  // 10 Animals, one. Humans, zero.
+  [scoreShot(1, 0, 1)],
+  // 11 Round two. Speed.
+  [roundShot("ROUND 2", "SPEED", "run")],
+  // 12 Fastest human ~44 km/h. Chihuahua ~24. Easy win.
+  [
+    {
+      w: 0.5,
+      cam: CAM,
+      draw: () => (<Scene><Race xs={{ bro: () => 1000 }} /></Scene>),
+      overlay: () => (<LOver><Tag x={960} y={140} text="HUMAN RECORD: 44 KM/H" at={10} size={64} color={TEAL} ink="#fff" /></LOver>),
+    },
+    {
+      w: 0.5,
+      cam: c(960, 640, 1.2),
+      draw: () => (<Scene><Race xs={{ bro: (f) => 1150 + f * 0.6, dog: (f) => 1000 - f * 3.2 }} /></Scene>),
+      overlay: ({ d }) => (<LOver><Tag x={760} y={140} text="CHIHUAHUA: 24 KM/H" at={6} size={60} /><Tag x={1450} y={270} text="EASY WIN" at={Math.round(d * 0.65)} size={56} color={TEAL} ink="#fff" rot={-5} /></LOver>),
+    },
+  ],
+  // 13 In lane three, a T-Rex... maybe 20 to 30 km/h, because it was simply too heavy to sprint.
+  [
+    {
+      w: 0.4,
+      cam: CAM,
+      shake: 6,
+      draw: () => (<Scene><Race xs={{ rex: (f) => 760 - f * 0.5, bro: () => 1500 }} /></Scene>),
+      overlay: () => (<LOver><Tag x={960} y={140} text="LANE 3: T-REX" at={6} size={64} color="#5e8c61" ink="#fff" /></LOver>),
+    },
+    {
+      w: 0.6,
+      cam: c(980, 80, 0.5),
+      to: c(980, 100, 0.54),
+      draw: () => (<Scene><Race xs={{ rex: (f) => 700 - f * 0.4, bro: (f) => 1500 + f * 0.4 }} /></Scene>),
+      overlay: ({ d }) => (<LOver><Tag x={1500} y={300} text="20-30 KM/H" at={8} size={60} /><Tag x={1500} y={420} text="~8 TONNES" at={Math.round(d * 0.55)} size={52} color={RED} ink="#fff" /></LOver>),
+    },
+  ],
+  // 14 In lane four, grandma, on a mobility scooter doing thirteen.
+  [
+    {
+      cam: c(960, 560, 1.25),
+      to: c(960, 560, 1.32),
+      draw: () => (<Scene><Race xs={{ gran: (f) => 900 - f * 0.4, bro: (f) => 1700 + f * 1.4 }} /></Scene>),
+      overlay: () => (<LOver><Tag x={960} y={130} text="GRANDMA: 13 KM/H" at={10} size={64} color="#f28482" ink="#fff" /></LOver>),
+    },
+  ],
+  // 15 The gym bro is winning. Then lane five finally shows up.
+  [
+    {
+      w: 0.55,
+      cam: c(960, 420, 0.62),
+      draw: () => (<Scene><Race xs={{ bro: () => 1700, dog: (f) => 1150 - f * 1.5, gran: (f) => 700 - f * 1.6, rex: (f) => 300 - f * 1.2 }} /></Scene>),
+      overlay: () => (<LOver><Tag x={1500} y={150} text="LEADING!" at={6} size={64} color={TEAL} ink="#fff" rot={-4} /></LOver>),
+    },
+    {
+      w: 0.45,
+      cam: c(960, 560, 1.1),
+      shake: 10,
+      draw: () => (<Scene><Race xs={{ cat: (f) => -500 + f * 16, bro: () => 1500 }} catBlur /></Scene>),
+      overlay: () => (<LOver><Tag x={760} y={150} text="LANE 5" at={20} size={64} color="#e9b44c" /></LOver>),
+    },
+  ],
+  // 16 A cheetah. Over ninety km/h. More than twice as fast as any human.
+  [
+    {
+      cam: c(960, 560, 1),
+      to: c(1000, 560, 1.05),
+      draw: () => (<Scene><Race scroll={40} xs={{ cat: (f) => 300 + f * 4.5, bro: (f) => 1300 - f * 2.2 }} catBlur /></Scene>),
+      overlay: ({ d }) => (<LOver><Tag x={960} y={140} text="CHEETAH: 90+ KM/H" at={8} size={66} color="#e9b44c" /><Tag x={960} y={265} text="2x ANY HUMAN" at={Math.round(d * 0.55)} size={52} color="#fff" /></LOver>),
+    },
+  ],
+  // 17 It can only hold that speed for a few hundred meters. But that's all it needs.
+  [
+    {
+      cam: c(1100, 560, 1),
+      to: c(1100, 560, 1.06),
+      draw: () => (<Scene><Race scroll={0} finish={1000} catRest xs={{ cat: () => 1450, bro: (f) => -200 + f * 4 }} /></Scene>),
+      overlay: ({ d }) => (<LOver><Tag x={1300} y={150} text="TOP SPEED: ~300 M" at={8} size={60} /><Tag x={1300} y={270} text="STILL WINS" at={Math.round(d * 0.6)} size={52} color="#e9b44c" rot={-4} /></LOver>),
+    },
+  ],
+  // 18 Animals, two. Humans, zero.
+  [scoreShot(2, 0, 2)],
+  // 19 Round three. Jumping.
+  [roundShot("ROUND 3", "JUMPING", "jump")],
+  // 20 High jump record 2.45 m. A kangaroo can clear about three.
+  [
+    {
+      w: 0.45,
+      cam: c(1010, 520, 0.9),
+      draw: () => (<Scene><Stadium /><HighJumpBar x={1010} h={2.45} label="2.45 M" /><OnGround><FlatBro x={560} /></OnGround></Scene>),
+      overlay: () => (<LOver><Tag x={960} y={120} text="HUMAN RECORD: 2.45 M" at={8} size={62} color={TEAL} ink="#fff" /></LOver>),
+    },
+    {
+      w: 0.55,
+      cam: c(1010, 320, 0.62),
+      draw: ({ d }) => {
+        const f = useCurrentFrame();
+        const air = interpolate(f, [d * 0.2, d * 0.75], [0, 1], ease);
+        const x = interpolate(f, [d * 0.2, d * 0.75], [560, 1460], ease);
+        return (<Scene><Stadium /><HighJumpBar x={1010} h={3} label="3 M" /><Kangaroo x={f < d * 0.2 ? 560 : x} air={air} h={3.15} /></Scene>);
+      },
+      overlay: () => (<LOver><Tag x={960} y={120} text="KANGAROO: ~3 M" at={8} size={62} color="#b07d52" ink="#fff" /></LOver>),
+    },
+  ],
+  // 21 The gym bro takes his run-up, jumps, and knocks the bar down.
+  [
+    {
+      cam: c(1000, 500, 0.85),
+      draw: ({ d }) => (<Scene><BroJump d={d} /></Scene>),
+      overlay: ({ d }) => (<LOver><Tag x={1400} y={170} text="BAR: DOWN" at={Math.round(d * 0.72)} size={64} color={RED} ink="#fff" rot={6} /></LOver>),
+    },
+  ],
+  // 22 But the champion of this round is smaller than a grain of rice.
+  [
+    {
+      cam: CAM,
+      to: c(960, 560, 1.08),
+      draw: () => (<Scene><RiceTable><Rice x={1280} /><g transform={`translate(620 ${GY - 40})`}><Flea s={2.4} /></g></RiceTable></Scene>),
+      overlay: ({ d }) => (<LOver><Tag x={620} y={430} text="FLEA ~2 MM" at={8} size={50} color="#7a3b22" ink="#fff" /><Tag x={1280} y={560} text="RICE ~6 MM" at={Math.round(d * 0.4)} size={50} color="#fff" /></LOver>),
+    },
+  ],
+  // 23 A flea can jump ~100x its own height. ...you'd jump over a sixty-story building.
+  [
+    {
+      w: 0.38,
+      cam: c(960, 400, 1),
+      draw: ({ d }) => {
+        const f = useCurrentFrame();
+        const t = interpolate(f, [d * 0.15, d * 0.85], [0, 1], ease);
+        const y = GY - 40 - Math.sin(t * Math.PI) * 1100;
+        const x = 620 + t * 700;
+        return (
+          <Scene>
+            <RiceTable>
+              <Rice x={1500} />
+              <path d={`M 620 ${GY - 40} Q 970 ${GY - 2300} 1320 ${GY - 40}`} fill="none" stroke="#fff" strokeWidth={6} strokeDasharray="16 16" opacity={0.7} />
+              <g transform={`translate(${x} ${y})`}><Flea s={2.4} crouch={t === 0 ? 1 : 0} /></g>
+            </RiceTable>
+          </Scene>
+        );
+      },
+      overlay: () => (<LOver><Tag x={960} y={120} text="100x ITS HEIGHT" at={8} size={66} /></LOver>),
+    },
+    {
+      w: 0.62,
+      cam: c(760, 840, 3.6),
+      to: c(1060, TOWER_TOP - 100, 3.2),
+      draw: ({ d }) => (<Scene><TowerJump d={d} /></Scene>),
+      overlay: ({ d }) => (<LOver><Tag x={960} y={130} text="60 STORIES" at={Math.round(d * 0.7)} size={70} /></LOver>),
+    },
+  ],
+  // 24 Its secret is a catapult in its legs... releases it in about a thousandth of a second.
+  [
+    {
+      w: 0.55,
+      cam: c(700, 640, 1.6),
+      to: c(700, 640, 1.75),
+      draw: ({ d }) => {
+        const f = useCurrentFrame();
+        const load = interpolate(f, [10, d * 0.8], [0, 1], ease);
+        return (
+          <Scene>
+            <RiceTable>
+              <g transform={`translate(700 ${GY - 40})`}><Flea s={3.2} crouch={load} /></g>
+              <g transform={`translate(560 ${GY - 260})`}>
+                <path d={`M 0 0 ${Array.from({ length: 8 }).map((_, k) => `L ${(k % 2 ? 1 : -1) * 22} ${-(k + 1) * (16 - load * 8)}`).join(" ")}`} fill="none" stroke="#ffd36e" strokeWidth={8} strokeLinejoin="round" />
+              </g>
+            </RiceTable>
+          </Scene>
+        );
+      },
+      overlay: ({ d }) => {
+        const f = useCurrentFrame();
+        const load = interpolate(f, [10, d * 0.8], [0, 1], ease);
+        return (
+          <LOver>
+            <Tag x={960} y={120} text="SPRING-LOADED LEGS" at={6} size={62} />
+            <rect x={1640} y={300} width={60} height={400} rx={30} fill="#ffffff55" />
+            <rect x={1640} y={300 + 400 * (1 - load)} width={60} height={400 * load} rx={30} fill="#ffd36e" />
+            <text x={1670} y={760} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={36} fill={DUSK}>ENERGY</text>
+          </LOver>
+        );
+      },
+    },
+    {
+      w: 0.45,
+      cam: c(700, 640, 1.6),
+      shake: 12,
+      draw: () => {
+        const f = useCurrentFrame();
+        return (
+          <Scene>
+            <RiceTable>
+              <rect x={660} y={-1400} width={80} height={2240} fill="#fff" opacity={interpolate(f, [0, 30], [0.8, 0], ease)} />
+              {[0, 1, 2].map((k) => <rect key={`st${k}`} x={690 + k * 14} y={-600} width={6} height={1400} rx={3} fill="#fff" opacity={interpolate(f, [10, 60], [0.9, 0.3], ease)} />)}
+              <g transform={`translate(${760 + f * 0.6} ${Math.max(60, 420 - f * 6)}) rotate(-50)`}><Flea s={1} /></g>
+              <text x={820} y={GY - 160} fontFamily="Inter" fontWeight={900} fontSize={70} fill="#7a3b22" opacity={interpolate(f, [0, 40], [1, 0], ease)}>BOING!</text>
+              {[0, 1, 2, 3].map((k) => <circle key={k} cx={680 + k * 14} cy={GY - 44} r={8 + f * 0.4} fill="#a37b5c" opacity={interpolate(f, [0, 40], [0.7, 0], ease)} />)}
+            </RiceTable>
+          </Scene>
+        );
+      },
+      overlay: () => (<LOver><Tag x={960} y={120} text="RELEASE: 0.001 SECONDS" at={4} size={62} color={RED} ink="#fff" /></LOver>),
+    },
+  ],
+  // 25 Animals, three. Humans, zero.
+  [scoreShot(3, 0, 3)],
+  // 26 Round four. Bite.
+  [roundShot("ROUND 4", "BITE", "bite")],
+  // 27 Welcome to the Bite-O-Meter. The gym bro bites down with about 700 N. Enough for a steak.
+  [
+    {
+      cam: CAM,
+      to: c(980, 540, 1.05),
+      draw: ({ d }) => {
+        const f = useCurrentFrame();
+        const n = interpolate(f, [d * 0.35, d * 0.6], [0, 700], ease);
+        return (<Scene><BiteLab n={n} /><Bro x={560} stage={3} /><Sensor x={560} /></Scene>);
+      },
+      overlay: ({ d }) => (<LOver><Tag x={560} y={120} text="BITE-O-METER" at={6} size={60} /><Tag x={1380} y={980 - 860} text="700 N" at={Math.round(d * 0.55)} size={60} color={TEAL} ink="#fff" /><g opacity={interpolate(useCurrentFrame(), [d * 0.75, d * 0.8], [0, 1], ease)}><circle cx={230} cy={420} r={150} fill="#fff" /><g transform="scale(1)"><Steak x={230} y={420} /></g><text x={230} y={620} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={38} fill={DUSK}>ENOUGH FOR A STEAK</text></g></LOver>),
+    },
+  ],
+  // 28 A hippo bites with more than ten times that. Enough to crush a canoe.
+  [
+    {
+      w: 0.42,
+      cam: c(1380, 480, 1.5),
+      draw: ({ d }) => { const f = useCurrentFrame(); return (<Scene><BiteLab n={interpolate(f, [4, d * 0.8], [700, 8100], ease)} /></Scene>); },
+      overlay: () => (<LOver><Tag x={960} y={120} text="HIPPO: 8,100 N" at={6} size={64} color="#9a8c98" ink="#fff" /></LOver>),
+    },
+    {
+      w: 0.58,
+      cam: c(980, 560, 1),
+      shake: 0,
+      draw: ({ d }) => {
+        const f = useCurrentFrame();
+        const open = interpolate(f, [0, d * 0.35, d * 0.5], [0.2, 1, 0.15], ease);
+        const crush = interpolate(f, [d * 0.45, d * 0.6], [0, 1], ease);
+        return (
+          <Scene>
+            <River />
+            <Canoe x={1250} y={600} crush={crush} />
+            <HippoHead x={760} y={600} open={open} s={1.5} />
+            <rect x={-200} y={640} width={2400} height={800} fill="#2a9d8f" opacity={0.85} />
+            {crush > 0 && [0, 1, 2, 3, 4].map((k) => { const p = Math.min(1, crush * 1.4); return <circle key={k} cx={1100 + k * 50} cy={630 - p * (60 + k * 20)} r={14} fill="#caf0f8" opacity={1 - p * 0.6} />; })}
+          </Scene>
+        );
+      },
+      overlay: ({ d }) => (<LOver><Tag x={1450} y={180} text="CANOE: CRUSHED" at={Math.round(d * 0.6)} size={56} color={RED} ink="#fff" rot={5} /></LOver>),
+    },
+  ],
+  // 29 Saltwater crocodile: over 16,000 N. The strongest bite ever measured.
+  [
+    {
+      w: 0.5,
+      cam: c(1100, 560, 1),
+      draw: ({ d }) => {
+        const f = useCurrentFrame();
+        const n = interpolate(f, [d * 0.2, d * 0.95], [0, 16460], { ...ease, easing: Easing.in(Easing.quad) });
+        return (<Scene><BiteLab n={n} /><CrocHead x={640} y={750} open={interpolate(f, [0, d * 0.2], [0.8, 0], ease)} s={0.9} /></Scene>);
+      },
+      overlay: () => (<LOver><Tag x={760} y={120} text="SALTWATER CROCODILE" at={6} size={60} color="#5e8c61" ink="#fff" /></LOver>),
+    },
+    {
+      w: 0.5,
+      cam: c(1100, 560, 1),
+      shake: 12,
+      sfx: { file: "boom.wav", vol: 0.2 },
+      draw: () => (<Scene><BiteLab n={16460} broken /><CrocHead x={640} y={750} s={0.9} /></Scene>),
+      overlay: ({ d }) => (<LOver><Tag x={760} y={120} text="16,460 N" at={2} size={80} color={RED} ink="#fff" /><Tag x={760} y={250} text="STRONGEST BITE EVER MEASURED" at={Math.round(d * 0.3)} size={46} /></LOver>),
+    },
+  ],
+  // 30 Funny thing is, the muscles that open a crocodile's mouth are weak. A few wraps of strong tape...
+  [
+    {
+      w: 0.45,
+      cam: c(980, 560, 1),
+      draw: ({ d }) => { const f = useCurrentFrame(); const o = 0.25 + Math.abs(Math.sin(f / 18)) * 0.12; return (<Scene><River /><CrocHead x={860} y={640} open={interpolate(f, [0, d], [o, o * 0.6])} s={1.4} /><rect x={-200} y={690} width={2400} height={800} fill="#2a9d8f" opacity={0.85} /></Scene>); },
+      overlay: () => (<LOver><Tag x={960} y={130} text="JAW-OPENING MUSCLES: WEAK" at={8} size={58} /></LOver>),
+    },
+    {
+      w: 0.55,
+      cam: c(1100, 580, 1.2),
+      draw: ({ d }) => { const f = useCurrentFrame(); const n = Math.floor(interpolate(f, [d * 0.2, d * 0.8], [0, 3.99], ease)); return (<Scene><River /><CrocHead x={860} y={640} open={0} tape={n} s={1.4} /><rect x={-200} y={690} width={2400} height={800} fill="#2a9d8f" opacity={0.85} /></Scene>); },
+      overlay: ({ d }) => (<LOver><Tag x={960} y={130} text="A FEW WRAPS OF TAPE" at={Math.round(d * 0.25)} size={60} color="#c9ccd1" /></LOver>),
+    },
+  ],
+  // 31 Animals, four. Humans, zero.
+  [scoreShot(4, 0, 4)],
+  // 32 Round five. Water.
+  [roundShot("ROUND 5", "WATER", "water", "#90e0ef")],
+  // 33 In the desert heat, a human can last only about three days without water.
+  [
+    {
+      cam: c(960, 560, 1),
+      to: c(900, 600, 1.12),
+      draw: () => (<Scene><Desert /><Vending x={1300} /><Bro x={760} stage={5} pose="lift" lift={0.75} barH={0.5} strain={1} /></Scene>),
+      overlay: ({ d }) => (<LOver><Tag x={760} y={130} text="HUMAN: ~3 DAYS" at={Math.round(d * 0.45)} size={66} color={TEAL} ink="#fff" /></LOver>),
+    },
+  ],
+  // 34 A camel can go about two weeks... drink over 100 liters in about ten minutes.
+  [
+    {
+      w: 0.38,
+      cam: c(960, 560, 1),
+      draw: () => (<Scene><Desert /><Camel x={900} /><Bro x={1600} stage={5} pose="lift" lift={0.75} barH={0.5} strain={1} /></Scene>),
+      overlay: () => (<LOver><Tag x={900} y={130} text="CAMEL: ~2 WEEKS" at={6} size={66} color="#d4a373" ink="#fff" /></LOver>),
+    },
+    {
+      w: 0.62,
+      cam: c(1100, 640, 1.2),
+      draw: () => {
+        const f = useCurrentFrame();
+        const mouthX = 900 + 1.95 * M;
+        const mouthY = GY - 0.56 * M;
+        return (
+          <Scene>
+            <Desert />
+            <Camel x={900} drink={1} />
+            <Bucket x={mouthX + 10} level={0.8} />
+            <path d={`M ${mouthX} ${mouthY} L ${mouthX + 14} ${GY - 80}`} stroke="#ff6b6b" strokeWidth={10} strokeLinecap="round" />
+            <path d={`M ${mouthX} ${mouthY} L ${mouthX + 14} ${GY - 80}`} stroke="#fff" strokeWidth={10} strokeDasharray="12 12" strokeDashoffset={-f * 2} strokeLinecap="round" opacity={0.7} />
+          </Scene>
+        );
+      },
+      overlay: ({ d }) => {
+        const f = useCurrentFrame();
+        const L = Math.round(interpolate(f, [8, d * 0.85], [0, 100], ease));
+        return (
+          <LOver>
+            <Tag x={760} y={130} text="100 L IN 10 MIN" at={6} size={64} color="#90e0ef" ink={DUSK} />
+            <rect x={1660} y={240} width={90} height={500} rx={20} fill="#ffffff66" />
+            <rect x={1660} y={240 + 500 * (1 - L / 100)} width={90} height={500 * (L / 100)} rx={20} fill="#48cae4" />
+            <text x={1705} y={800} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={44} fill={DUSK}>{`${L} L`}</text>
+          </LOver>
+        );
+      },
+    },
+  ],
+  // 35 And no, the hump isn't full of water. It's mostly fat, which the camel can burn for energy.
+  [
+    {
+      w: 0.4,
+      cam: c(920, 480, 1.5),
+      draw: () => (<Scene><Desert /><Camel x={900} /></Scene>),
+      overlay: ({ d }) => (<LOver><Tag x={960} y={130} text="FULL OF WATER?" at={6} size={64} color="#90e0ef" /><g opacity={useCurrentFrame() > d * 0.6 ? 1 : 0}><path d="M 680 70 L 1240 190 M 1240 70 L 680 190" stroke={RED} strokeWidth={16} strokeLinecap="round" /></g></LOver>),
+    },
+    {
+      w: 0.6,
+      cam: c(920, 480, 1.5),
+      to: c(920, 470, 1.65),
+      draw: () => (<Scene><Desert /><Camel x={900} cut /></Scene>),
+      overlay: ({ d }) => (<LOver><Tag x={960} y={130} text="MOSTLY FAT" at={6} size={70} color="#f4d35e" ink="#8a5a3c" /><Tag x={1500} y={330} text="= ENERGY" at={Math.round(d * 0.5)} size={52} color={TEAL} ink="#fff" rot={-4} /></LOver>),
+    },
+  ],
+  // 36 Animals, five. Humans, zero.
+  [scoreShot(5, 0, 5)],
+  // 37 The gym bro sits down. Sunburned, bitten, and out of breath. The crowd starts to leave.
+  [
+    {
+      cam: c(960, 540, 1),
+      to: c(960, 560, 1.1),
+      draw: ({ d }) => {
+        const f = useCurrentFrame();
+        return (
+          <Scene>
+            <Stadium crowd={interpolate(f, [d * 0.6, d], [1, 0.35], ease)} mood={0} />
+            <Bench />
+            <Bro x={960} stage={5} pose="lift" lift={0} barH={0.5} strain={1} />
+          </Scene>
+        );
+      },
+      overlay: ({ d }) => (
+        <LOver>
+          <Tag x={420} y={200} text="SUNBURNED" at={Math.round(d * 0.2)} size={52} color="#ff6b6b" ink="#fff" rot={-4} />
+          <Tag x={960} y={130} text="BITTEN" at={Math.round(d * 0.32)} size={52} color="#fff" />
+          <Tag x={1500} y={200} text="OUT OF BREATH" at={Math.round(d * 0.44)} size={52} color={TEAL} ink="#fff" rot={4} />
+        </LOver>
+      ),
+    },
+  ],
+  // 38 But there's one event nobody told him about.
+  [
+    {
+      cam: c(960, 620, 1.3),
+      to: c(960, 640, 1.5),
+      shake: 8,
+      draw: () => (<Scene><Stadium crowd={0.35} mood={0} night /><Bench /><Bro x={960} stage={5} pose="lift" lift={0} barH={0.5} /></Scene>),
+      overlay: () => <NobodyToldMe at={10} />,
+    },
+  ],
+  // 39 Bonus round. The long run.
+  [roundShot("BONUS ROUND", "THE LONG RUN", "long", TEAL)],
+  // 40 Humans sweat better than almost any other animal, so we cool down while we move.
+  [
+    {
+      cam: c(960, 560, 1.15),
+      to: c(960, 560, 1.25),
+      draw: () => {
+        const f = useCurrentFrame();
+        return (
+          <Scene>
+            <Road scroll={f * 7} />
+            <SideBro x={900} speed={0.6} tired />
+            {[0, 1, 2].map((k) => { const p = ((f + k * 25) % 75) / 75; return <path key={k} d={`M ${880 + k * 30} ${GY - 470 - p * 120} q 14 -20 0 -40`} fill="none" stroke="#fff" strokeWidth={6} strokeLinecap="round" opacity={0.6 * (1 - p)} />; })}
+          </Scene>
+        );
+      },
+      overlay: ({ d }) => (<LOver><Tag x={960} y={130} text="SWEAT = BUILT-IN COOLING" at={Math.round(d * 0.3)} size={62} color={TEAL} ink="#fff" /></LOver>),
+    },
+  ],
+  // 41 In the midday heat, many animals have to stop and rest. A human can keep jogging for hours.
+  [
+    {
+      w: 0.5,
+      cam: c(960, 560, 1),
+      draw: () => (<Scene><Road /><ShadeTree x={960} /><Antelope x={700} mode="rest" /><g transform={`translate(1240 ${GY}) scale(0.85)`}><Cheetah x={0} y={0} rest /></g></Scene>),
+      overlay: () => (<LOver><Tag x={960} y={120} text="TOO HOT: REST" at={8} size={62} color="#ff6b6b" ink="#fff" /></LOver>),
+    },
+    {
+      w: 0.5,
+      cam: c(960, 560, 1),
+      draw: () => {
+        const f = useCurrentFrame();
+        return (<Scene><Road /><ShadeTree x={500} /><Antelope x={300} mode="rest" /><g transform={`translate(640 ${GY}) scale(0.85)`}><Cheetah x={0} y={0} rest /></g><SideBro x={900 + f * 2.2} speed={0.6} tired /></Scene>);
+      },
+      overlay: () => (<LOver><Clock x={1400} y={140} text="STILL GOING: 3 HOURS" /></LOver>),
+    },
+  ],
+  // 42 Some hunters in the Kalahari have caught antelope just by following them, until the animal was too exhausted to run.
+  [
+    {
+      w: 0.5,
+      cam: c(960, 560, 1),
+      draw: () => {
+        const f = useCurrentFrame();
+        return (<Scene><Road sunset scroll={f * 5} /><g filter="url(#olySil)"><Antelope x={1350 + Math.sin(f / 20) * 20} mode="run" /><SideBro x={500} speed={0.6} /></g></Scene>);
+      },
+      overlay: () => (<LOver><Tag x={960} y={120} text="KALAHARI DESERT" at={8} size={60} color="#cf7f57" ink="#fff" /></LOver>),
+    },
+    {
+      w: 0.5,
+      cam: c(960, 560, 1),
+      to: c(1100, 580, 1.15),
+      draw: ({ d }) => {
+        const f = useCurrentFrame();
+        return (<Scene><Road sunset /><g filter="url(#olySil)"><Antelope x={1350} mode="rest" /><SideBro x={interpolate(f, [0, d], [400, 900])} speed={0.3} /></g></Scene>);
+      },
+      overlay: ({ d }) => (<LOver><Tag x={960} y={120} text="TOO EXHAUSTED TO RUN" at={Math.round(d * 0.35)} size={60} /></LOver>),
+    },
+  ],
+  // 43 It's called persistence hunting, and it may be one reason our ancestors evolved to run such long distances.
+  [
+    {
+      cam: c(960, 560, 1.1),
+      to: c(960, 560, 1),
+      draw: () => {
+        const f = useCurrentFrame();
+        return (
+          <Scene>
+            <Road sunset scroll={f * 5} />
+            {Array.from({ length: 12 }).map((_, k) => <ellipse key={k} cx={((k * 90 - f * 5) % 1100 + 1100) % 1100 - 300} cy={GY + 20 + (k % 2) * 16} rx={16} ry={6} fill="#5c3d28" opacity={0.5} />)}
+            <g filter="url(#olySil)"><SideBro x={880} speed={0.6} /></g>
+          </Scene>
+        );
+      },
+      overlay: ({ d }) => (<LOver><Tag x={960} y={130} text="PERSISTENCE HUNTING" at={6} size={66} /><Tag x={960} y={250} text="BUILT FOR DISTANCE?" at={Math.round(d * 0.55)} size={50} color="#fff" /></LOver>),
+    },
+  ],
+  // 44 Final score. Animals, five. Humans, one.
+  [scoreShot(5, 1, 5, { prevA: 5, prevH: 0, medal: true, party: true })],
+  // 45 We're not the strongest, the fastest, or the best jumpers. But we're the animal that never stops going.
+  [
+    {
+      cam: c(960, 560, 1.05),
+      to: c(960, 560, 1.12),
+      draw: () => {
+        const f = useCurrentFrame();
+        return (<Scene><Road sunset scroll={f * 6} /><SideBro x={1250} speed={0.7} /></Scene>);
+      },
+      overlay: ({ d }) => (
+        <LOver>
+          <Strike x={120} y={200} text="STRONGEST" at={Math.round(d * 0.05)} />
+          <Strike x={120} y={320} text="FASTEST" at={Math.round(d * 0.17)} />
+          <Strike x={120} y={440} text="BEST JUMPERS" at={Math.round(d * 0.3)} />
+          <Tag x={960} y={650} text="NEVER STOPS GOING" at={Math.round(d * 0.6)} size={80} />
+        </LOver>
+      ),
+    },
+  ],
+  // 46 Which round surprised you the most? Tell me in the comments, and subscribe.
+  [
+    {
+      cam: CAM,
+      draw: () => (<Scene><Stadium night /><Fireworks n={4} /></Scene>),
+      overlay: ({ d }) => {
+        const f = useCurrentFrame();
+        const ks: IconKind[] = ["lift", "run", "jump", "bite", "water"];
+        const names = ["STRENGTH", "SPEED", "JUMPING", "BITE", "WATER"];
+        const pulse = 1 + Math.sin(f / 8) * 0.04;
+        return (
+          <LOver>
+            <rect x={0} y={300} width={1920} height={360} fill="#14101f" opacity={0.55} />
+            <Tag x={960} y={140} text="WHICH ROUND SURPRISED YOU?" at={4} size={66} />
+            {ks.map((k, i) => {
+              const p = spring({ frame: f - 10 - i * 5, fps: 60, config: { damping: 12 } });
+              return (
+                <g key={k} transform={`translate(${400 + i * 280} 440) scale(${p})`}>
+                  <circle r={110} fill="#fff" />
+                  <g transform="scale(0.8)"><Icon k={k} /></g>
+                  <text x={0} y={170} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={36} fill="#fff">{`${i + 1}. ${names[i]}`}</text>
+                </g>
+              );
+            })}
+            {f > d * 0.55 && (
+              <g transform={`translate(960 780) scale(${pulse})`}>
+                <rect x={-220} y={-55} width={440} height={110} rx={55} fill={RED} />
+                <text x={0} y={20} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={56} fill="#fff">SUBSCRIBE</text>
+              </g>
+            )}
+          </LOver>
+        );
+      },
+    },
+  ],
+];
+

@@ -18,6 +18,8 @@ import { SeaLab } from "./long/SeaLab";
 import { PACK2, Pack2Short } from "./shorts/pack2";
 import { ABSURD, AbsurdShort } from "./shorts/absurd";
 import { RealStyleTest } from "./shorts/realstyle";
+import { EP05, Ep05Video } from "./long/olympics";
+import { ThumbEp05 } from "./long/olympics-thumb";
 import { FlatStyleTest } from "./shorts/flatstyle";
 
 const episodes = [ep01];
@@ -55,6 +57,7 @@ export const Root: React.FC = () => (
     <Composition id="FlatStyleTest" component={FlatStyleTest} durationInFrames={60} fps={FPS} width={1080} height={1920} />
     <Composition id="RealStyleTest" component={RealStyleTest} durationInFrames={60} fps={FPS} width={1080} height={1920} />
     <Composition id="Short-s04-trap" component={TrapShort} durationInFrames={timeShort(S04_TRAP).total} fps={FPS} width={1080} height={1920} />
+    <Composition id="Ep05" component={Ep05Video} durationInFrames={timeShort(EP05).total} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="Ep03" component={Ep03Video} durationInFrames={timeShort(EP03).total} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="Ep02" component={Ep02Video} durationInFrames={timeShort(EP02).total} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="SeaLab" component={SeaLab} durationInFrames={300} fps={FPS} width={WIDTH} height={HEIGHT} defaultProps={{ tide: 1, enter: 0.5 }} />
@@ -68,6 +71,7 @@ export const Root: React.FC = () => (
     <Still id="ThumbEp03F" component={ThumbEp03F} width={1280} height={720} />
     <Still id="ThumbEp03G" component={ThumbEp03G} width={1280} height={720} />
     <Still id="ThumbEp04" component={ThumbEp04} width={1280} height={720} />
+    <Still id="ThumbEp05" component={ThumbEp05} width={1280} height={720} />
     <Still id="ThumbEp04B" component={ThumbEp04B} width={1280} height={720} />
     <Still id="ThumbEp04C" component={ThumbEp04C} width={1280} height={720} />
     <Still id="ThumbS04" component={ThumbS04} width={1080} height={1920} />

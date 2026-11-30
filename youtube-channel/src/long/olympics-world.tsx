@@ -151,40 +151,59 @@ export const Stadium: React.FC<{ crowd?: number; mood?: number; night?: boolean 
   );
 };
 
-/** Penguin referee: striped shirt, whistle. x = centre, feet on GY. */
-export const Penguin: React.FC<{ x: number; s?: number; whistle?: boolean; card?: string }> = ({ x, s = 1, whistle, card }) => {
+/**
+ * Emperor penguin referee (~1.15 m): black head and back, golden ear patches, long beak with an orange stripe,
+ * striped referee shirt over the white belly. `tpose` holds the flippers straight out.
+ */
+export const Penguin: React.FC<{ x: number; s?: number; whistle?: boolean; card?: string; tpose?: boolean; shades?: boolean }> = ({ x, s = 1, whistle, card, tpose, shades }) => {
   const f = useCurrentFrame();
-  const sway = Math.sin(f / 15) * 3;
+  const sway = tpose ? 0 : Math.sin(f / 15) * 2.5;
+  const id = `pg${Math.round(x)}`;
+  const body = "M 0 -262 C -48 -262 -62 -228 -64 -196 C -88 -150 -96 -80 -84 -36 C -76 -10 -50 0 0 0 C 50 0 76 -10 84 -36 C 96 -80 88 -150 64 -196 C 62 -228 48 -262 0 -262 Z";
+  const belly = "M 0 -196 C -36 -196 -58 -150 -62 -96 C -64 -50 -50 -14 0 -12 C 50 -14 64 -50 62 -96 C 58 -150 36 -196 0 -196 Z";
+  const flipper = (sd: number) =>
+    tpose ? (
+      <path key={sd} d={`M ${sd * 70} -170 L ${sd * 190} -160 Q ${sd * 205} -150 ${sd * 190} -140 L ${sd * 72} -128 Z`} fill="#1d1d24" />
+    ) : (
+      <path key={sd} d={`M ${sd * 74} -170 Q ${sd * 104} -110 ${sd * 96} -52 Q ${sd * 90} -40 ${sd * 82} -52 Q ${sd * 80} -110 ${sd * 64} -160 Z`} fill="#1d1d24" transform={card && sd > 0 ? `rotate(-55 ${sd * 70} -165)` : undefined} />
+    );
   return (
     <g transform={`translate(${x} ${GY}) scale(${s}) rotate(${sway})`}>
-      <ellipse cx={0} cy={4} rx={70} ry={8} fill="#000" opacity={0.2} />
-      <ellipse cx={-25} cy={-6} rx={22} ry={9} fill="#f4a261" />
-      <ellipse cx={25} cy={-6} rx={22} ry={9} fill="#f4a261" />
-      <ellipse cx={0} cy={-120} rx={70} ry={115} fill="#1d1d24" />
-      <ellipse cx={0} cy={-105} rx={50} ry={90} fill="#f8f9fa" />
-      {/* referee shirt stripes */}
-      <g clipPath="url(#olyPengBelly)">
-        {[-40, -20, 0, 20, 40].map((dx) => <rect key={dx} x={dx - 5} y={-190} width={10} height={170} fill="#1d1d24" />)}
+      <ellipse cx={0} cy={4} rx={74} ry={9} fill="#000" opacity={0.2} />
+      {[-1, 1].map((sd) => <path key={sd} d={`M ${sd * 12} -6 l ${sd * 34} 4 l ${sd * 4} 8 l ${-sd * 42} 0 Z`} fill="#3a3a44" />)}
+      <path d={body} fill="#1d1d24" />
+      <defs><clipPath id={id}><path d={belly} /></clipPath></defs>
+      <path d={belly} fill="#f8f9fa" />
+      <path d="M 0 -196 C -30 -196 -48 -170 -54 -140 C -20 -150 20 -150 54 -140 C 48 -170 30 -196 0 -196 Z" fill="#ffe8a3" opacity={0.8} />
+      {/* referee shirt */}
+      <g clipPath={`url(#${id})`}>
+        {[-48, -24, 0, 24, 48].map((dx) => <rect key={dx} x={dx - 6} y={-150} width={12} height={150} fill="#1d1d24" />)}
       </g>
-      <defs>
-        <clipPath id="olyPengBelly"><ellipse cx={0} cy={-105} rx={50} ry={90} /></clipPath>
-      </defs>
-      <circle cx={-20} cy={-185} r={8} fill="#fff" />
-      <circle cx={20} cy={-185} r={8} fill="#fff" />
-      <circle cx={-18} cy={-184} r={4} fill="#1d1d24" />
-      <circle cx={22} cy={-184} r={4} fill="#1d1d24" />
-      <path d="M -14 -168 L 14 -168 L 0 -150 Z" fill="#f4a261" />
-      {/* flippers */}
-      <ellipse cx={-72} cy={-120} rx={14} ry={50} fill="#1d1d24" transform="rotate(14 -72 -120)" />
-      <ellipse cx={72} cy={-130} rx={14} ry={50} fill="#1d1d24" transform={`rotate(${card ? -60 : -14} 72 -130)`} />
+      {/* golden ear patches, beak, eyes */}
+      {[-1, 1].map((sd) => <path key={sd} d={`M ${sd * 30} -214 q ${sd * 22} 4 ${sd * 22} 26 q ${sd * -14} -4 ${sd * -22} -18 Z`} fill="#f4b400" />)}
+      <path d="M -8 -222 L 8 -222 L 2 -186 L -2 -186 Z" fill="#1d1d24" />
+      <path d="M -5 -210 L 5 -210 L 2 -190 L -2 -190 Z" fill="#f08a2c" />
+      {shades ? (
+        <path d="M -40 -236 L 40 -236 L 36 -222 Q 18 -214 4 -226 L -4 -226 Q -18 -214 -36 -222 Z" fill="#111318" />
+      ) : (
+        [-1, 1].map((sd) => (
+          <g key={`e${sd}`}>
+            <circle cx={sd * 20} cy={-230} r={7} fill="#2b2b33" />
+            <circle cx={sd * 20} cy={-230} r={4} fill="#111" />
+            <circle cx={sd * 21.5} cy={-231.5} r={1.5} fill="#fff" />
+          </g>
+        ))
+      )}
+      {flipper(-1)}
+      {flipper(1)}
       {whistle && (
         <g>
-          <rect x={-4} y={-160} width={30} height={14} rx={6} fill="#c9ccd1" />
-          {[0, 1, 2].map((k) => <path key={k} d={`M ${32 + k * 10} ${-170 - k * 6} q 10 -4 16 -14`} fill="none" stroke="#fff" strokeWidth={4} opacity={Math.sin(f / 3 + k) > 0 ? 0.9 : 0.2} />)}
+          <rect x={-2} y={-196} width={28} height={12} rx={5} fill="#c9ccd1" />
+          {[0, 1, 2].map((k) => <path key={k} d={`M ${32 + k * 10} ${-204 - k * 6} q 10 -4 16 -14`} fill="none" stroke="#fff" strokeWidth={4} opacity={Math.sin(f / 3 + k) > 0 ? 0.9 : 0.2} />)}
         </g>
       )}
       {card && (
-        <g transform="translate(205 -250) rotate(8)">
+        <g transform="translate(205 -270) rotate(8)">
           <rect x={-110} y={-48} width={220} height={96} rx={10} fill="#fff" />
           <text x={0} y={16} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={34} fill="#3d2c5c">{card}</text>
         </g>
@@ -750,9 +769,18 @@ export const Camel: React.FC<{ x: number; drink?: number; cut?: boolean }> = ({ 
         <path d={`M ${-0.02 * M} ${-0.06 * M} q 8 -5 16 0`} fill="none" stroke="#8a5a3c" strokeWidth={3} />
         <path d={`M ${0.26 * M} ${0.08 * M} q 8 4 14 0`} fill="none" stroke="#8a5a3c" strokeWidth={4} />
         <ellipse cx={0.31 * M} cy={-0.01 * M} rx={5} ry={3} fill="#8a5a3c" />
+        {/* heavy eyelid with long lashes, small rounded ear, split upper lip */}
+        <path d={`M ${-0.01 * M} ${-0.05 * M} q 10 -7 20 0`} fill={cd} />
+        {[0, 1, 2].map((q) => <path key={q} d={`M ${(-0.005 + q * 0.012) * M} ${-0.045 * M} l -3 6`} stroke="#3d2c1f" strokeWidth={2} />)}
+        <ellipse cx={-0.16 * M} cy={-0.07 * M} rx={0.035 * M} ry={0.02 * M} fill={cd} transform={`rotate(-30 ${-0.16 * M} ${-0.07 * M})`} />
+        <path d={`M ${0.33 * M} ${0.02 * M} l -8 10`} stroke="#8a5a3c" strokeWidth={3} />
       </g>
       {leg(-0.7, c, true, 0)}
       {leg(0.7, c, false, 0)}
+      {/* knee callouses and a shaggy tuft on the hump */}
+      {[-0.7, 0.7].map((lx) => <ellipse key={`k${lx}`} cx={(lx + (lx < 0 ? -0.05 : 0.04)) * M} cy={-0.62 * M} rx={0.07 * M} ry={0.05 * M} fill={cd} />)}
+      {!cut && [0, 1, 2, 3].map((q) => <path key={`t${q}`} d={`M ${(-0.18 + q * 0.08) * M} ${-2.27 * M} q 4 -14 10 0`} fill="none" stroke={cd} strokeWidth={5} strokeLinecap="round" />)}
+      <ellipse cx={-1.07 * M} cy={-0.88 * M} rx={0.04 * M} ry={0.08 * M} fill="#8a6a4a" />
       {drink > 0.5 && [0, 1].map((k) => { const p = ((f + k * 12) % 24) / 24; return <circle key={k} cx={hx * M + 0.3 * M} cy={hy * M + 60 - p * 30} r={6} fill="#90e0ef" opacity={1 - p} />; })}
     </g>
   );

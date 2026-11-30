@@ -1816,7 +1816,7 @@
   {
    "word": "of",
    "start": 103.953,
-   "end": 104.0,
+   "end": 104,
    "line": 23
   },
   {
@@ -2979,858 +2979,846 @@
   },
   {
    "word": "The",
-   "start": 176.578,
-   "end": 176.74,
+   "start": 176.721,
+   "end": 176.884,
    "line": 38
   },
   {
    "word": "gym",
-   "start": 176.798,
-   "end": 176.984,
+   "start": 176.942,
+   "end": 177.104,
    "line": 38
   },
   {
    "word": "bro",
-   "start": 177.019,
-   "end": 177.205,
+   "start": 177.139,
+   "end": 177.301,
    "line": 38
   },
   {
    "word": "sits",
-   "start": 177.263,
-   "end": 177.483,
+   "start": 177.371,
+   "end": 177.557,
    "line": 38
   },
   {
-   "word": "down.",
-   "start": 177.518,
-   "end": 177.889,
+   "word": "down",
+   "start": 177.603,
+   "end": 177.789,
    "line": 38
   },
   {
-   "word": "Sunburned,",
-   "start": 178.18,
-   "end": 178.83,
+   "word": "to",
+   "start": 177.824,
+   "end": 177.87,
    "line": 38
   },
   {
-   "word": "bitten,",
-   "start": 178.911,
-   "end": 179.468,
+   "word": "catch",
+   "start": 177.905,
+   "end": 178.079,
    "line": 38
   },
   {
-   "word": "and",
-   "start": 179.724,
-   "end": 179.886,
-   "line": 38
-  },
-  {
-   "word": "out",
-   "start": 179.944,
-   "end": 180.06,
-   "line": 38
-  },
-  {
-   "word": "of",
-   "start": 180.095,
-   "end": 180.153,
+   "word": "his",
+   "start": 178.103,
+   "end": 178.172,
    "line": 38
   },
   {
    "word": "breath.",
-   "start": 180.223,
-   "end": 180.673,
+   "start": 178.207,
+   "end": 178.648,
    "line": 38
   },
   {
    "word": "The",
-   "start": 180.836,
-   "end": 180.952,
+   "start": 179.089,
+   "end": 179.206,
    "line": 38
   },
   {
    "word": "crowd",
-   "start": 180.998,
-   "end": 181.254,
+   "start": 179.252,
+   "end": 179.484,
    "line": 38
   },
   {
    "word": "starts",
-   "start": 181.312,
-   "end": 181.579,
+   "start": 179.531,
+   "end": 179.763,
    "line": 38
   },
   {
    "word": "to",
-   "start": 181.625,
-   "end": 181.683,
+   "start": 179.798,
+   "end": 179.867,
    "line": 38
   },
   {
    "word": "leave.",
-   "start": 181.753,
-   "end": 182.171,
+   "start": 179.937,
+   "end": 180.576,
    "line": 38
   },
   {
    "word": "But",
-   "start": 182.358,
-   "end": 182.509,
+   "start": 180.936,
+   "end": 181.087,
    "line": 39
   },
   {
    "word": "there's",
-   "start": 182.543,
-   "end": 182.776,
+   "start": 181.121,
+   "end": 181.354,
    "line": 39
   },
   {
    "word": "one",
-   "start": 182.845,
-   "end": 182.985,
+   "start": 181.423,
+   "end": 181.563,
    "line": 39
   },
   {
    "word": "event",
-   "start": 183.019,
-   "end": 183.252,
+   "start": 181.597,
+   "end": 181.83,
    "line": 39
   },
   {
    "word": "nobody",
-   "start": 183.321,
-   "end": 183.612,
+   "start": 181.899,
+   "end": 182.19,
    "line": 39
   },
   {
    "word": "told",
-   "start": 183.67,
-   "end": 183.855,
+   "start": 182.248,
+   "end": 182.433,
    "line": 39
   },
   {
    "word": "him",
-   "start": 183.89,
-   "end": 183.971,
+   "start": 182.468,
+   "end": 182.549,
    "line": 39
   },
   {
    "word": "about.",
-   "start": 184.006,
-   "end": 184.424,
+   "start": 182.584,
+   "end": 183.002,
    "line": 39
   },
   {
    "word": "Bonus",
-   "start": 184.626,
-   "end": 184.986,
+   "start": 183.204,
+   "end": 183.564,
    "line": 40
   },
   {
    "word": "round.",
-   "start": 185.055,
-   "end": 185.566,
+   "start": 183.633,
+   "end": 184.144,
    "line": 40
   },
   {
    "word": "The",
-   "start": 185.775,
-   "end": 185.903,
+   "start": 184.353,
+   "end": 184.481,
    "line": 40
   },
   {
    "word": "long",
-   "start": 185.984,
-   "end": 186.286,
+   "start": 184.562,
+   "end": 184.864,
    "line": 40
   },
   {
    "word": "run.",
-   "start": 186.367,
-   "end": 186.797,
+   "start": 184.945,
+   "end": 185.375,
    "line": 40
   },
   {
    "word": "Humans",
-   "start": 187.034,
-   "end": 187.463,
+   "start": 185.612,
+   "end": 186.041,
    "line": 41
   },
   {
    "word": "sweat",
-   "start": 187.521,
-   "end": 187.777,
+   "start": 186.099,
+   "end": 186.355,
    "line": 41
   },
   {
    "word": "better",
-   "start": 187.835,
-   "end": 188.056,
+   "start": 186.413,
+   "end": 186.634,
    "line": 41
   },
   {
    "word": "than",
-   "start": 188.102,
-   "end": 188.218,
+   "start": 186.68,
+   "end": 186.796,
    "line": 41
   },
   {
    "word": "almost",
-   "start": 188.276,
-   "end": 188.555,
+   "start": 186.854,
+   "end": 187.133,
    "line": 41
   },
   {
    "word": "any",
-   "start": 188.636,
-   "end": 188.903,
+   "start": 187.214,
+   "end": 187.481,
    "line": 41
   },
   {
    "word": "other",
-   "start": 188.973,
-   "end": 189.158,
+   "start": 187.551,
+   "end": 187.736,
    "line": 41
   },
   {
    "word": "animal,",
-   "start": 189.228,
-   "end": 189.762,
+   "start": 187.806,
+   "end": 188.34,
    "line": 41
   },
   {
    "word": "so",
-   "start": 190.087,
-   "end": 190.215,
+   "start": 188.665,
+   "end": 188.793,
    "line": 41
   },
   {
    "word": "we",
-   "start": 190.273,
-   "end": 190.331,
+   "start": 188.851,
+   "end": 188.909,
    "line": 41
   },
   {
    "word": "cool",
-   "start": 190.412,
-   "end": 190.645,
+   "start": 188.99,
+   "end": 189.223,
    "line": 41
   },
   {
    "word": "down",
-   "start": 190.714,
-   "end": 190.923,
+   "start": 189.292,
+   "end": 189.501,
    "line": 41
   },
   {
    "word": "while",
-   "start": 190.958,
-   "end": 191.109,
+   "start": 189.536,
+   "end": 189.687,
    "line": 41
   },
   {
    "word": "we",
-   "start": 191.132,
-   "end": 191.202,
+   "start": 189.71,
+   "end": 189.78,
    "line": 41
   },
   {
    "word": "move.",
-   "start": 191.26,
-   "end": 191.66,
+   "start": 189.838,
+   "end": 190.238,
    "line": 41
   },
   {
    "word": "In",
-   "start": 191.822,
-   "end": 191.95,
+   "start": 190.4,
+   "end": 190.528,
    "line": 42
   },
   {
    "word": "the",
-   "start": 191.985,
-   "end": 192.054,
+   "start": 190.563,
+   "end": 190.632,
    "line": 42
   },
   {
    "word": "midday",
-   "start": 192.089,
-   "end": 192.414,
+   "start": 190.667,
+   "end": 190.992,
    "line": 42
   },
   {
    "word": "heat,",
-   "start": 192.472,
-   "end": 192.902,
+   "start": 191.05,
+   "end": 191.48,
    "line": 42
   },
   {
    "word": "many",
-   "start": 193.18,
-   "end": 193.401,
+   "start": 191.758,
+   "end": 191.979,
    "line": 42
   },
   {
    "word": "animals",
-   "start": 193.459,
-   "end": 193.784,
+   "start": 192.037,
+   "end": 192.362,
    "line": 42
   },
   {
    "word": "have",
-   "start": 193.819,
-   "end": 193.947,
+   "start": 192.397,
+   "end": 192.525,
    "line": 42
   },
   {
    "word": "to",
-   "start": 193.97,
-   "end": 194.016,
+   "start": 192.548,
+   "end": 192.594,
    "line": 42
   },
   {
    "word": "stop",
-   "start": 194.098,
-   "end": 194.446,
+   "start": 192.676,
+   "end": 193.024,
    "line": 42
   },
   {
    "word": "and",
-   "start": 194.516,
-   "end": 194.597,
+   "start": 193.094,
+   "end": 193.175,
    "line": 42
   },
   {
    "word": "rest.",
-   "start": 194.666,
-   "end": 195.201,
+   "start": 193.244,
+   "end": 193.779,
    "line": 42
   },
   {
    "word": "A",
-   "start": 195.452,
-   "end": 195.522,
+   "start": 194.03,
+   "end": 194.1,
    "line": 42
   },
   {
    "word": "human",
-   "start": 195.603,
-   "end": 195.905,
+   "start": 194.181,
+   "end": 194.483,
    "line": 42
   },
   {
    "word": "can",
-   "start": 195.975,
-   "end": 196.103,
+   "start": 194.553,
+   "end": 194.681,
    "line": 42
   },
   {
    "word": "keep",
-   "start": 196.172,
-   "end": 196.335,
+   "start": 194.75,
+   "end": 194.913,
    "line": 42
   },
   {
    "word": "jogging",
-   "start": 196.393,
-   "end": 196.729,
+   "start": 194.971,
+   "end": 195.307,
    "line": 42
   },
   {
    "word": "for",
-   "start": 196.776,
-   "end": 196.88,
+   "start": 195.354,
+   "end": 195.458,
    "line": 42
   },
   {
    "word": "hours.",
-   "start": 196.927,
-   "end": 197.472,
+   "start": 195.505,
+   "end": 196.05,
    "line": 42
   },
   {
    "word": "Some",
-   "start": 197.776,
-   "end": 197.997,
+   "start": 196.354,
+   "end": 196.575,
    "line": 43
   },
   {
    "word": "hunters",
-   "start": 198.032,
-   "end": 198.345,
+   "start": 196.61,
+   "end": 196.923,
    "line": 43
   },
   {
    "word": "in",
-   "start": 198.392,
-   "end": 198.484,
+   "start": 196.97,
+   "end": 197.062,
    "line": 43
   },
   {
    "word": "the",
-   "start": 198.554,
-   "end": 198.647,
+   "start": 197.132,
+   "end": 197.225,
    "line": 43
   },
   {
    "word": "Kalahari",
-   "start": 198.728,
-   "end": 199.367,
+   "start": 197.306,
+   "end": 197.945,
    "line": 43
   },
   {
    "word": "have",
-   "start": 199.808,
-   "end": 199.971,
+   "start": 198.386,
+   "end": 198.549,
    "line": 43
   },
   {
    "word": "caught",
-   "start": 200.005,
-   "end": 200.203,
+   "start": 198.583,
+   "end": 198.781,
    "line": 43
   },
   {
    "word": "antelope",
-   "start": 200.249,
-   "end": 200.667,
+   "start": 198.827,
+   "end": 199.245,
    "line": 43
   },
   {
    "word": "just",
-   "start": 200.702,
-   "end": 200.853,
+   "start": 199.28,
+   "end": 199.431,
    "line": 43
   },
   {
    "word": "by",
-   "start": 200.888,
-   "end": 200.992,
+   "start": 199.466,
+   "end": 199.57,
    "line": 43
   },
   {
    "word": "following",
-   "start": 201.085,
-   "end": 201.538,
+   "start": 199.663,
+   "end": 200.116,
    "line": 43
   },
   {
    "word": "them,",
-   "start": 201.596,
-   "end": 201.933,
+   "start": 200.174,
+   "end": 200.511,
    "line": 43
   },
   {
    "word": "until",
-   "start": 202.258,
-   "end": 202.513,
+   "start": 200.836,
+   "end": 201.091,
    "line": 43
   },
   {
    "word": "the",
-   "start": 202.548,
-   "end": 202.618,
+   "start": 201.126,
+   "end": 201.196,
    "line": 43
   },
   {
    "word": "animal",
-   "start": 202.676,
-   "end": 202.966,
+   "start": 201.254,
+   "end": 201.544,
    "line": 43
   },
   {
    "word": "was",
-   "start": 203.024,
-   "end": 203.128,
+   "start": 201.602,
+   "end": 201.706,
    "line": 43
   },
   {
    "word": "too",
-   "start": 203.198,
-   "end": 203.326,
+   "start": 201.776,
+   "end": 201.904,
    "line": 43
   },
   {
    "word": "exhausted",
-   "start": 203.372,
-   "end": 203.895,
+   "start": 201.95,
+   "end": 202.473,
    "line": 43
   },
   {
    "word": "to",
-   "start": 203.929,
-   "end": 203.999,
+   "start": 202.507,
+   "end": 202.577,
    "line": 43
   },
   {
    "word": "run.",
-   "start": 204.08,
-   "end": 204.475,
+   "start": 202.658,
+   "end": 203.053,
    "line": 43
   },
   {
    "word": "It's",
-   "start": 204.916,
-   "end": 205.114,
+   "start": 203.494,
+   "end": 203.692,
    "line": 44
   },
   {
    "word": "called",
-   "start": 205.16,
-   "end": 205.392,
+   "start": 203.738,
+   "end": 203.97,
    "line": 44
   },
   {
    "word": "persistence",
-   "start": 205.45,
-   "end": 206.158,
+   "start": 204.028,
+   "end": 204.736,
    "line": 44
   },
   {
    "word": "hunting,",
-   "start": 206.182,
-   "end": 206.692,
+   "start": 204.76,
+   "end": 205.27,
    "line": 44
   },
   {
    "word": "and",
-   "start": 206.826,
-   "end": 206.965,
+   "start": 205.404,
+   "end": 205.543,
    "line": 44
   },
   {
    "word": "it",
-   "start": 207.011,
-   "end": 207.069,
+   "start": 205.589,
+   "end": 205.647,
    "line": 44
   },
   {
    "word": "may",
-   "start": 207.104,
-   "end": 207.22,
+   "start": 205.682,
+   "end": 205.798,
    "line": 44
   },
   {
    "word": "be",
-   "start": 207.278,
-   "end": 207.383,
+   "start": 205.856,
+   "end": 205.961,
    "line": 44
   },
   {
    "word": "one",
-   "start": 207.441,
-   "end": 207.592,
+   "start": 206.019,
+   "end": 206.17,
    "line": 44
   },
   {
    "word": "reason",
-   "start": 207.638,
-   "end": 207.894,
+   "start": 206.216,
+   "end": 206.472,
    "line": 44
   },
   {
    "word": "our",
-   "start": 207.94,
-   "end": 208.033,
+   "start": 206.518,
+   "end": 206.611,
    "line": 44
   },
   {
    "word": "ancestors",
-   "start": 208.08,
-   "end": 208.59,
+   "start": 206.658,
+   "end": 207.168,
    "line": 44
   },
   {
    "word": "evolved",
-   "start": 208.625,
-   "end": 208.985,
+   "start": 207.203,
+   "end": 207.563,
    "line": 44
   },
   {
    "word": "to",
-   "start": 209.02,
-   "end": 209.101,
+   "start": 207.598,
+   "end": 207.679,
    "line": 44
   },
   {
    "word": "run",
-   "start": 209.171,
-   "end": 209.31,
+   "start": 207.749,
+   "end": 207.888,
    "line": 44
   },
   {
    "word": "such",
-   "start": 209.368,
-   "end": 209.531,
+   "start": 207.946,
+   "end": 208.109,
    "line": 44
   },
   {
    "word": "long",
-   "start": 209.577,
-   "end": 209.775,
+   "start": 208.155,
+   "end": 208.353,
    "line": 44
   },
   {
    "word": "distances.",
-   "start": 209.833,
-   "end": 210.564,
+   "start": 208.411,
+   "end": 209.142,
    "line": 44
   },
   {
    "word": "Final",
-   "start": 210.803,
-   "end": 211.14,
+   "start": 209.381,
+   "end": 209.718,
    "line": 45
   },
   {
    "word": "score.",
-   "start": 211.186,
-   "end": 211.686,
+   "start": 209.764,
+   "end": 210.264,
    "line": 45
   },
   {
    "word": "Animals,",
-   "start": 212.104,
-   "end": 212.835,
+   "start": 210.682,
+   "end": 211.413,
    "line": 45
   },
   {
    "word": "five.",
-   "start": 213.149,
-   "end": 213.752,
+   "start": 211.727,
+   "end": 212.33,
    "line": 45
   },
   {
    "word": "Humans,",
-   "start": 213.947,
-   "end": 214.644,
+   "start": 212.525,
+   "end": 213.222,
    "line": 45
   },
   {
    "word": "one.",
-   "start": 214.98,
-   "end": 215.437,
+   "start": 213.558,
+   "end": 214.015,
    "line": 45
   },
   {
    "word": "We're",
-   "start": 215.607,
-   "end": 215.839,
+   "start": 214.185,
+   "end": 214.417,
    "line": 46
   },
   {
    "word": "not",
-   "start": 215.874,
-   "end": 215.978,
+   "start": 214.452,
+   "end": 214.556,
    "line": 46
   },
   {
    "word": "the",
-   "start": 216.013,
-   "end": 216.071,
+   "start": 214.591,
+   "end": 214.649,
    "line": 46
   },
   {
    "word": "strongest,",
-   "start": 216.152,
-   "end": 216.837,
+   "start": 214.73,
+   "end": 215.415,
    "line": 46
   },
   {
    "word": "the",
-   "start": 216.919,
-   "end": 217.035,
+   "start": 215.497,
+   "end": 215.613,
    "line": 46
   },
   {
    "word": "fastest,",
-   "start": 217.093,
-   "end": 217.836,
+   "start": 215.671,
+   "end": 216.414,
    "line": 46
   },
   {
    "word": "or",
-   "start": 217.998,
-   "end": 218.149,
+   "start": 216.576,
+   "end": 216.727,
    "line": 46
   },
   {
    "word": "the",
-   "start": 218.207,
-   "end": 218.277,
+   "start": 216.785,
+   "end": 216.855,
    "line": 46
   },
   {
    "word": "best",
-   "start": 218.358,
-   "end": 218.614,
+   "start": 216.936,
+   "end": 217.192,
    "line": 46
   },
   {
    "word": "jumpers.",
-   "start": 218.683,
-   "end": 219.31,
+   "start": 217.261,
+   "end": 217.888,
    "line": 46
   },
   {
    "word": "But",
-   "start": 219.521,
-   "end": 219.695,
+   "start": 218.099,
+   "end": 218.273,
    "line": 46
   },
   {
    "word": "we're",
-   "start": 219.73,
-   "end": 219.927,
+   "start": 218.308,
+   "end": 218.505,
    "line": 46
   },
   {
    "word": "the",
-   "start": 219.95,
-   "end": 220.031,
+   "start": 218.528,
+   "end": 218.609,
    "line": 46
   },
   {
    "word": "animal",
-   "start": 220.124,
-   "end": 220.484,
+   "start": 218.702,
+   "end": 219.062,
    "line": 46
   },
   {
    "word": "that",
-   "start": 220.542,
-   "end": 220.682,
+   "start": 219.12,
+   "end": 219.26,
    "line": 46
   },
   {
    "word": "never",
-   "start": 220.763,
-   "end": 221.03,
+   "start": 219.341,
+   "end": 219.608,
    "line": 46
   },
   {
    "word": "stops",
-   "start": 221.088,
-   "end": 221.413,
+   "start": 219.666,
+   "end": 219.991,
    "line": 46
   },
   {
    "word": "going.",
-   "start": 221.459,
-   "end": 221.916,
+   "start": 220.037,
+   "end": 220.494,
    "line": 46
   },
   {
    "word": "Which",
-   "start": 222.097,
-   "end": 222.306,
+   "start": 220.675,
+   "end": 220.884,
    "line": 47
   },
   {
    "word": "round",
-   "start": 222.364,
-   "end": 222.527,
+   "start": 220.942,
+   "end": 221.105,
    "line": 47
   },
   {
    "word": "surprised",
-   "start": 222.573,
-   "end": 222.945,
+   "start": 221.151,
+   "end": 221.523,
    "line": 47
   },
   {
    "word": "you",
-   "start": 222.968,
-   "end": 223.061,
+   "start": 221.546,
+   "end": 221.639,
    "line": 47
   },
   {
    "word": "the",
-   "start": 223.108,
-   "end": 223.166,
+   "start": 221.686,
+   "end": 221.744,
    "line": 47
   },
   {
    "word": "most?",
-   "start": 223.212,
-   "end": 223.676,
+   "start": 221.79,
+   "end": 222.254,
    "line": 47
   },
   {
    "word": "Tell",
-   "start": 223.991,
-   "end": 224.165,
+   "start": 222.569,
+   "end": 222.743,
    "line": 47
   },
   {
    "word": "me",
-   "start": 224.2,
-   "end": 224.258,
+   "start": 222.778,
+   "end": 222.836,
    "line": 47
   },
   {
    "word": "in",
-   "start": 224.281,
-   "end": 224.328,
+   "start": 222.859,
+   "end": 222.906,
    "line": 47
   },
   {
    "word": "the",
-   "start": 224.351,
-   "end": 224.421,
+   "start": 222.929,
+   "end": 222.999,
    "line": 47
   },
   {
    "word": "comments,",
-   "start": 224.455,
-   "end": 225.001,
+   "start": 223.033,
+   "end": 223.579,
    "line": 47
   },
   {
    "word": "and",
-   "start": 225.117,
-   "end": 225.268,
+   "start": 223.695,
+   "end": 223.846,
    "line": 47
   },
   {
    "word": "subscribe",
-   "start": 225.315,
-   "end": 225.756,
+   "start": 223.893,
+   "end": 224.334,
    "line": 47
   },
   {
    "word": "for",
-   "start": 225.779,
-   "end": 225.86,
+   "start": 224.357,
+   "end": 224.438,
    "line": 47
   },
   {
    "word": "the",
-   "start": 225.895,
-   "end": 225.965,
+   "start": 224.473,
+   "end": 224.543,
    "line": 47
   },
   {
    "word": "next",
-   "start": 226.023,
-   "end": 226.232,
+   "start": 224.601,
+   "end": 224.81,
    "line": 47
   },
   {
    "word": "Animal",
-   "start": 226.278,
-   "end": 226.534,
+   "start": 224.856,
+   "end": 225.112,
    "line": 47
   },
   {
    "word": "Olympics.",
-   "start": 226.58,
-   "end": 227.369,
+   "start": 225.158,
+   "end": 225.947,
    "line": 47
   }
  ],
- "duration": 227.419,
+ "duration": 225.997,
  "tightened": {
   "max_gap": 0.7,
   "keep_gap": 0.45

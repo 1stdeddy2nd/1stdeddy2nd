@@ -49,7 +49,7 @@ export const ThumbEp05: React.FC = () => (
       <rect width={1920} height={1080} fill="url(#t5Vig)" />
       {/* the gym bro, big and beaten, cut at the knees */}
       <g transform={`translate(400 1600) scale(3) translate(-420 ${-GROUND})`}>
-        <Beaten x={420} />
+        <FlatBro x={420} pose="cross" />
       </g>
     </svg>
   </AbsoluteFill>

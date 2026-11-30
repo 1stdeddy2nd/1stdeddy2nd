@@ -38,7 +38,7 @@ export const OLYMPICS_TEXT: string[] = [
   "A camel can go about two weeks. And when it finally finds water, it can drink over a hundred liters in about ten minutes.",
   "And no, the hump isn't full of water. It's mostly fat, which the camel can burn for energy.",
   "Animals, five. Humans, zero.",
-  "The gym bro sits down. Sunburned, bitten, and out of breath. The crowd starts to leave.",
+  "The gym bro sits down to catch his breath. The crowd starts to leave.",
   "But there's one event nobody told him about.",
   "Bonus round. The long run.",
   "Humans sweat better than almost any other animal, so we cool down while we move.",

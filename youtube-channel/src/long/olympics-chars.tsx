@@ -253,9 +253,6 @@ export const Runner: React.FC<RunnerProps> = ({ x, y, rate = 2.2, jog, s = 1, le
       <path d={shades} fill="#111318" />
       <path d={`M ${P(H([0.06, 0.05]))} L ${P(H([0.11, 0.05]))}`} stroke="#f08a5d" strokeWidth={3} opacity={0.6} />
       <path d={`M ${P(H([0.105, -0.055]))} L ${P(H([0.075, -0.05]))}`} stroke="#6b3d26" strokeWidth={3} strokeLinecap="round" />
-      {stage >= 1 && <path d={band([H([-0.1, 0.075]), H([0.0, 0.11]), H([0.085, 0.09])], [0.018, 0.018, 0.018], [0.018, 0.018, 0.018], 6)} fill="#e63946" />}
-      {stage >= 2 && <circle cx={H([0.05, -0.04])[0] * M} cy={-H([0.05, -0.04])[1] * M} r={0.018 * M} fill="#f1c8a0" />}
-      {stage >= 5 && <ellipse cx={H([0.06, 0.0])[0] * M} cy={-H([0.06, 0.0])[1] * M} rx={0.07 * M} ry={0.09 * M} fill="#ff4d4d" opacity={0.25} />}
       {/* near side */}
       <path d={legPath(near)} fill={SKIN} />
       {kneeCap(near, SKIN)}
@@ -421,7 +418,15 @@ const CHEETAH: QuadCfg = {
   legW: [0.07, 0.035, 0.09, 0.035], chest: [0.1, 0.27], hip: [0.11, 0.12], belly: 0.1,
   neck: [0.26, 18, 0.09], tail: [0.75, 25, 0.035], col: "#e9b44c", dark: "#c9902f", belly2: "#f7e1b0", paw: 0.05,
 };
-const cheetahSpots = (seed: number) => Array.from({ length: 120 }).map((_, i) => [((i * 37 + seed) % 101) / 101, ((i * 59 + seed * 3) % 97) / 97, 0.011 + ((i * 7) % 3) * 0.004] as const);
+/** Evenly spread solid spots (jittered grid), like a real cheetah coat. */
+const cheetahSpots = (seed: number) => {
+  const out: (readonly [number, number, number])[] = [];
+  for (let r = 0; r < 9; r++) for (let q = 0; q < 24; q++) {
+    const j = Math.sin(r * 91.7 + q * 47.3 + seed) * 0.5;
+    out.push([(q + 0.5 + j * 0.6 + (r % 2) * 0.5) / 24, (r + 0.5 + j * 0.5) / 9, 0.012 + Math.abs(j) * 0.008] as const);
+  }
+  return out;
+};
 const CheetahHead = (e: V, ang: number, panting = 0) => {
   const f0 = (k: V): V => add(e, rot(k, -ang * 0.5 + 10));
   const sk = f0([0.08, 0.02]);
@@ -919,6 +924,155 @@ export const Kangaroo2: React.FC<{ x: number; y: number; air?: number; h?: numbe
       <circle cx={H([0.05, 0.02])[0] * M} cy={-H([0.05, 0.02])[1] * M} r={0.018 * M} fill="#1d1d24" />
       <circle cx={H([0.055, 0.026])[0] * M} cy={-H([0.055, 0.026])[1] * M} r={0.006 * M} fill="#fff" />
       <circle cx={H([0.23, -0.035])[0] * M} cy={-H([0.23, -0.035])[1] * M} r={0.017 * M} fill="#2b1d16" />
+    </g>
+  );
+};
+
+/* =========================================================================
+ * Sigma animals: front-view poses for the opening (absurd on purpose, anatomy kept real).
+ * ========================================================================= */
+
+/** Sigma sunglasses + optional gold chain, in metres around a face centre. */
+const Shades: React.FC<{ c: V; w: number }> = ({ c, w }) => (
+  <g>
+    <path d={`M ${P([c[0] - w, c[1] + 0.02])} L ${P([c[0] + w, c[1] + 0.02])} L ${P([c[0] + w * 0.92, c[1] - 0.025])} Q ${P([c[0] + w * 0.5, c[1] - 0.05])} ${P([c[0] + 0.012, c[1] - 0.01])} L ${P([c[0] - 0.012, c[1] - 0.01])} Q ${P([c[0] - w * 0.5, c[1] - 0.05])} ${P([c[0] - w * 0.92, c[1] - 0.025])} Z`} fill="#111318" />
+    <path d={`M ${P([c[0] - w * 0.8, c[1] + 0.008])} l ${w * 0.35 * M} 0`} stroke="#f08a5d" strokeWidth={3} opacity={0.6} />
+    <path d={`M ${P([c[0] + w * 0.15, c[1] + 0.008])} l ${w * 0.35 * M} 0`} stroke="#f08a5d" strokeWidth={3} opacity={0.6} />
+  </g>
+);
+
+/**
+ * Silverback gorilla standing upright (~1.75 m), front view.
+ * pose: "flex" = double biceps, "beat" = beating its chest, "stand" = knuckles down by its sides.
+ */
+export const Gorilla: React.FC<{ x: number; y: number; s?: number; pose?: "flex" | "beat" | "stand"; shades?: boolean; chain?: boolean }> = ({ x, y, s = 1, pose = "flex", shades, chain }) => {
+  const f = useCurrentFrame();
+  const fur = "#24242b";
+  const furL = "#3d3d48";
+  const skin = "#34343c";
+  const skinL = "#4a4a55";
+  const silver = "#9a9cab";
+  const br = Math.sin(f / 20) * 0.006;
+  const beat = pose === "beat" ? Math.sin(f / 3) : 0;
+  const arm = (sd: number) => {
+    const sh: V = [sd * 0.44, 1.4];
+    if (pose === "flex") {
+      const el: V = [sd * 0.9, 1.47];
+      const fi: V = [sd * 0.84, 1.92 + br * 4];
+      return { sh, el, fi };
+    }
+    if (pose === "beat") {
+      const el: V = [sd * 0.72, 1.12];
+      const fi: V = [sd * (0.18 + Math.max(0, sd * beat) * 0.12), 1.28];
+      return { sh, el, fi };
+    }
+    return { sh, el: [sd * 0.62, 0.95] as V, fi: [sd * 0.66, 0.42] as V };
+  };
+  const limbArm = (sd: number) => {
+    const a = arm(sd);
+    const um: V = [(a.sh[0] + a.el[0]) / 2, (a.sh[1] + a.el[1]) / 2 + (pose === "flex" ? 0.05 : 0)];
+    const fm: V = [(a.el[0] + a.fi[0]) / 2, (a.el[1] + a.fi[1]) / 2];
+    return (
+      <g key={sd}>
+        <path d={band([a.sh, um, a.el, fm, a.fi], [0.17, 0.2, 0.13, 0.13, 0.1], [0.17, 0.17, 0.13, 0.12, 0.1])} fill={fur} />
+        {/* bulging biceps on the flex */}
+        {pose === "flex" && <ellipse cx={(um[0] + sd * 0.02) * M} cy={-(um[1] + 0.09) * M} rx={0.14 * M} ry={0.1 * M} fill={furL} />}
+        <path d={band([[a.sh[0] + sd * 0.02, a.sh[1] + 0.12], [um[0], um[1] + 0.16]], [0.03, 0.02], [0.03, 0.02], 4)} fill={furL} opacity={0.7} />
+        {/* leathery fist */}
+        <ellipse cx={a.fi[0] * M} cy={-a.fi[1] * M} rx={0.1 * M} ry={0.09 * M} fill={skin} />
+        {[0, 1, 2].map((k) => <circle key={k} cx={(a.fi[0] - sd * 0.05 + sd * k * 0.045) * M} cy={-(a.fi[1] + (pose === "flex" ? 0.07 : -0.07)) * M} r={0.024 * M} fill={skinL} />)}
+      </g>
+    );
+  };
+  const head: V = [0, 1.6];
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <ellipse cx={0} cy={4} rx={0.6 * M} ry={0.05 * M} fill="#000" opacity={0.22} />
+      {/* short bowed legs, big feet */}
+      {[-1, 1].map((sd) => (
+        <g key={sd}>
+          <path d={band([[sd * 0.2, 0.8], [sd * 0.3, 0.45], [sd * 0.27, 0.08]], [0.16, 0.15, 0.11], [0.16, 0.15, 0.11])} fill={fur} />
+          <ellipse cx={sd * 0.31 * M} cy={-0.04 * M} rx={0.17 * M} ry={0.06 * M} fill={skin} />
+          <path d={band([[sd * 0.34, 0.65], [sd * 0.36, 0.3]], [0.03, 0.02], [0.03, 0.02], 4)} fill={silver} opacity={0.55} />
+        </g>
+      ))}
+      {/* torso: pot belly, huge chest and shoulders, silver flanks */}
+      <path d={band([[0, 0.7], [0, 0.95], [0, 1.2], [0, 1.42], [0, 1.52]], [0.3, 0.38, 0.42, 0.5, 0.36], [0.3, 0.38, 0.42, 0.5, 0.36])} fill={fur} />
+      {[-1, 1].map((sd) => <path key={sd} d={band([[sd * 0.36, 0.8], [sd * 0.4, 1.05]], [0.04, 0.03], [0.04, 0.03], 4)} fill={silver} opacity={0.6} />)}
+      {/* bare chest skin: two heavy pecs */}
+      {[-1, 1].map((sd) => <ellipse key={sd} cx={sd * 0.15 * M} cy={-(1.27 + br) * M} rx={0.16 * M} ry={0.12 * M} fill={skin} />)}
+      {[-1, 1].map((sd) => <ellipse key={`h${sd}`} cx={sd * 0.13 * M} cy={-(1.32 + br) * M} rx={0.08 * M} ry={0.03 * M} fill={skinL} opacity={0.7} />)}
+      <ellipse cx={0} cy={-0.98 * M} rx={0.2 * M} ry={0.16 * M} fill={furL} opacity={0.5} />
+      {/* head: sagittal crest, heavy brow, flat wide nose */}
+      <path d={band([[0, 1.48], [0, 1.66], [0, 1.82]], [0.17, 0.16, 0.06], [0.17, 0.16, 0.06], 8)} fill={fur} />
+      <path d={`M ${P([-0.13, 1.66])} Q ${P([0, 1.72])} ${P([0.13, 1.66])} L ${P([0.12, 1.47])} Q ${P([0, 1.4])} ${P([-0.12, 1.47])} Z`} fill={skin} />
+      <path d={band([[-0.14, 1.645], [0, 1.675], [0.14, 1.645]], [0.035, 0.035, 0.035], [0.02, 0.02, 0.02], 6)} fill={skinL} />
+      {shades ? (
+        <Shades c={[0, 1.625]} w={0.12} />
+      ) : (
+        [-1, 1].map((sd) => (
+          <g key={sd}>
+            <circle cx={sd * 0.055 * M} cy={-1.62 * M} r={0.018 * M} fill="#6b3d26" />
+            <circle cx={sd * 0.055 * M} cy={-1.62 * M} r={0.009 * M} fill="#111" />
+          </g>
+        ))
+      )}
+      <ellipse cx={0} cy={-1.555 * M} rx={0.075 * M} ry={0.045 * M} fill={skinL} />
+      {[-1, 1].map((sd) => <ellipse key={sd} cx={sd * 0.03 * M} cy={-1.55 * M} rx={0.02 * M} ry={0.014 * M} fill="#15151a" />)}
+      <path d={`M ${P([-0.07, 1.48])} Q ${P([0, 1.46])} ${P([0.07, 1.48])}`} fill="none" stroke="#15151a" strokeWidth={4} strokeLinecap="round" />
+      {chain && <path d={`M ${P([-0.14, 1.47])} Q ${P([0, 1.3])} ${P([0.14, 1.47])}`} fill="none" stroke="#f2c14e" strokeWidth={7} />}
+      {limbArm(-1)}
+      {limbArm(1)}
+    </g>
+  );
+};
+
+/** Buff kangaroo standing tall (~2 m), front view, flexing. */
+export const KangarooFlex: React.FC<{ x: number; y: number; s?: number; shades?: boolean }> = ({ x, y, s = 1, shades }) => {
+  const f = useCurrentFrame();
+  const c = "#b5734a";
+  const d = "#94593a";
+  const l = "#e8c29a";
+  const br = Math.sin(f / 18) * 0.008;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <ellipse cx={0} cy={4} rx={0.55 * M} ry={0.05 * M} fill="#000" opacity={0.22} />
+      {/* tail behind, resting on the ground */}
+      <path d={band([[0.05, 0.5], [0.25, 0.12], [0.55, 0.03]], [0.1, 0.07, 0.03], [0.1, 0.07, 0.03])} fill={d} />
+      {/* huge thighs, long feet pointing at the camera */}
+      {[-1, 1].map((sd) => (
+        <g key={sd}>
+          <path d={band([[sd * 0.13, 0.85], [sd * 0.24, 0.55], [sd * 0.2, 0.2], [sd * 0.17, 0.06]], [0.17, 0.2, 0.08, 0.06], [0.17, 0.2, 0.08, 0.06])} fill={c} />
+          <ellipse cx={sd * 0.17 * M} cy={-0.04 * M} rx={0.09 * M} ry={0.07 * M} fill={d} />
+          <path d={band([[sd * 0.3, 0.75], [sd * 0.34, 0.5]], [0.03, 0.02], [0.03, 0.02], 4)} fill={l} opacity={0.5} />
+        </g>
+      ))}
+      {/* torso: narrow hips and waist, big chest, pale belly */}
+      <path d={band([[0, 0.75], [0, 1.0], [0, 1.25], [0, 1.45], [0, 1.56]], [0.22, 0.2, 0.24, 0.23, 0.13], [0.22, 0.2, 0.24, 0.23, 0.13])} fill={c} />
+      <path d={band([[0, 0.82], [0, 1.05], [0, 1.25]], [0.12, 0.12, 0.13], [0.12, 0.12, 0.13])} fill={l} />
+      {[-1, 1].map((sd) => <ellipse key={sd} cx={sd * 0.1 * M} cy={-(1.33 + br) * M} rx={0.11 * M} ry={0.08 * M} fill={l} />)}
+      {[0, 1, 2].map((k) => <path key={k} d={`M ${P([-0.05, 1.18 - k * 0.09])} L ${P([0.05, 1.18 - k * 0.09])}`} stroke="#c99a6e" strokeWidth={4} strokeLinecap="round" />)}
+      {/* flexing arms */}
+      {[-1, 1].map((sd) => (
+        <g key={`a${sd}`}>
+          <path d={band([[sd * 0.18, 1.45], [sd * 0.33, 1.5], [sd * 0.45, 1.5], [sd * 0.44, 1.65], [sd * 0.4, 1.76]], [0.07, 0.085, 0.055, 0.05, 0.04], [0.07, 0.07, 0.055, 0.045, 0.04])} fill={c} />
+          <ellipse cx={sd * 0.33 * M} cy={-1.56 * M} rx={0.07 * M} ry={0.055 * M} fill={c} />
+          <ellipse cx={sd * 0.4 * M} cy={-1.78 * M} rx={0.045 * M} ry={0.04 * M} fill={d} />
+        </g>
+      ))}
+      {/* head: long upright ears, broad forehead narrowing to a long muzzle, dark nose */}
+      <path d={band([[0, 1.5], [0, 1.6]], [0.07, 0.06], [0.07, 0.06], 4)} fill={c} />
+      {[-1, 1].map((sd) => (
+        <g key={`e${sd}`}>
+          <path d={band([[sd * 0.07, 1.86], [sd * 0.1, 1.98], [sd * 0.11, 2.08]], [0.045, 0.035, 0.008], [0.04, 0.03, 0.008], 6)} fill={c} />
+          <path d={band([[sd * 0.074, 1.88], [sd * 0.1, 2.02]], [0.022, 0.006], [0.02, 0.006], 4)} fill="#e7a1a8" />
+        </g>
+      ))}
+      <path d={`M ${[[-0.1, 1.86], [-0.11, 1.78], [-0.07, 1.68], [-0.045, 1.6], [0, 1.585], [0.045, 1.6], [0.07, 1.68], [0.11, 1.78], [0.1, 1.86], [0.05, 1.9], [-0.05, 1.9]].map((p) => P(p as V)).join(" L ")} Z`} fill={c} />
+      <path d={`M ${[[-0.06, 1.7], [-0.045, 1.61], [0, 1.595], [0.045, 1.61], [0.06, 1.7], [0, 1.72]].map((p) => P(p as V)).join(" L ")} Z`} fill={l} opacity={0.8} />
+      <path d={`M ${P([-0.035, 1.645])} Q ${P([0, 1.66])} ${P([0.035, 1.645])} L ${P([0.02, 1.62])} L ${P([-0.02, 1.62])} Z`} fill="#2b1d16" />
+      <path d={`M ${P([0, 1.62])} L ${P([0, 1.6])}`} stroke="#2b1d16" strokeWidth={3} />
+      {shades ? <Shades c={[0, 1.775]} w={0.105} /> : [-1, 1].map((sd) => <circle key={sd} cx={sd * 0.055 * M} cy={-1.775 * M} r={0.016 * M} fill="#1d1d24" />)}
     </g>
   );
 };

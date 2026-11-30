@@ -17,7 +17,7 @@ import type { Shot } from "../shorts/engine";
 import { FlatBro, FlatDefs, FlatSavanna, GROUND, SCALE, Shade, tube } from "../shorts/flatstyle";
 import { Barbell, FifteenElephants, FlatBeetle, SideBeetle, TunnelFight } from "../shorts/strength2";
 import { NobodyToldMe } from "../shorts/CatchphrasePreview";
-import { Canoe2, Cheetah2, Chihuahua2, Croc2, Grandma2, Hippo2, Kangaroo2, Kudu, Ripples, River2, Runner, TRex2 } from "./olympics-chars";
+import { Canoe2, Cheetah2, Chihuahua2, Croc2, Gorilla, Grandma2, Hippo2, Kangaroo2, KangarooFlex, Kudu, Ripples, River2, Runner, TRex2 } from "./olympics-chars";
 import {
   BiteLab, Bucket, Sh, Camel, Clock, Desert, Fan, Flea, GY, HighJumpBar, M, OnGround, Penguin, Pigeon, Road, RoundCard, Scoreboard, Stadium, Tag, Track, Vending,
 } from "./olympics-world";
@@ -50,9 +50,9 @@ const LOver: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 
 /**
  * The gym bro (front view, true scale) standing on GY, with the running gags of the episode:
- * stage 1 sweatband, 2 bandage, 3 cracked lens, 4 second bandage (bite), 5 sunburn.
+ * He stays sigma all episode: no injuries, only sweat when he is bent over.
  */
-const Bro: React.FC<{ x: number; stage?: number; pose?: "cross" | "lift" | "overhead"; lift?: number; barH?: number; strain?: number; medal?: boolean; children?: React.ReactNode }> = ({ x, stage = 0, pose = "cross", lift = 1, barH = 0.86, strain = 0, medal, children }) => {
+const Bro: React.FC<{ x: number; stage?: number; sweat?: boolean; pose?: "cross" | "lift" | "overhead"; lift?: number; barH?: number; strain?: number; medal?: boolean; children?: React.ReactNode }> = ({ x, sweat, pose = "cross", lift = 1, barH = 0.86, strain = 0, medal, children }) => {
   const f = useCurrentFrame();
   const m = SCALE;
   const shoulderH = pose === "lift" ? Math.min(1.42, barH + 0.58) : 1.42;
@@ -62,34 +62,7 @@ const Bro: React.FC<{ x: number; stage?: number; pose?: "cross" | "lift" | "over
   return (
     <OnGround>
       <FlatBro x={x} pose={pose} lift={lift} barH={barH} strain={strain}>{children}</FlatBro>
-      {stage >= 5 && (
-        <g>
-          <ellipse cx={X(0)} cy={Y(1.78)} rx={0.085 * m} ry={0.1 * m} fill="#ff4d4d" opacity={0.28} />
-          <ellipse cx={X(0)} cy={Y(1.76)} rx={0.02 * m} ry={0.016 * m} fill="#ff4d4d" opacity={0.5} />
-        </g>
-      )}
-      {stage >= 1 && (
-        <g>
-          <path d={`M ${X(-0.1)} ${Y(1.9)} Q ${X(0)} ${Y(1.925)} ${X(0.1)} ${Y(1.9)} L ${X(0.1)} ${Y(1.865)} Q ${X(0)} ${Y(1.89)} ${X(-0.1)} ${Y(1.865)} Z`} fill={RED} />
-          <path d={`M ${X(-0.1)} ${Y(1.885)} Q ${X(0)} ${Y(1.91)} ${X(0.1)} ${Y(1.885)}`} fill="none" stroke="#fff" strokeWidth={3} />
-        </g>
-      )}
-      {stage >= 2 && (
-        <g transform={`translate(${X(0.058)} ${Y(1.745)}) rotate(-25)`}>
-          <rect x={-16} y={-6} width={32} height={12} rx={5} fill="#f1c8a0" />
-          <rect x={-5} y={-5} width={10} height={10} rx={2} fill="#e0b088" />
-        </g>
-      )}
-      {stage >= 3 && (
-        <path d={`M ${X(-0.07)} ${Y(1.835)} l 7 9 l -5 5 l 8 6 M ${X(-0.05)} ${Y(1.84)} l -4 8`} fill="none" stroke="#ffffff" strokeWidth={2.5} strokeLinecap="round" />
-      )}
-      {stage >= 4 && (
-        <g transform={`translate(${X(-0.06)} ${Y(1.725)}) rotate(20)`}>
-          <rect x={-16} y={-6} width={32} height={12} rx={5} fill="#f1c8a0" />
-          <rect x={-5} y={-5} width={10} height={10} rx={2} fill="#e0b088" />
-        </g>
-      )}
-      {stage >= 5 && pose !== "cross" && [0, 1].map((k) => { const p = ((f + k * 20) % 40) / 40; return <path key={k} d={`M ${X(k ? 0.09 : -0.11)} ${Y(1.86) + p * 40} q -5 10 0 15 q 5 -5 0 -15 Z`} fill="#90e0ef" opacity={1 - p} />; })}
+      {sweat && pose !== "cross" && [0, 1].map((k) => { const p = ((f + k * 20) % 40) / 40; return <path key={k} d={`M ${X(k ? 0.09 : -0.11)} ${Y(1.86) + p * 40} q -5 10 0 15 q 5 -5 0 -15 Z`} fill="#90e0ef" opacity={1 - p} />; })}
       {medal && (
         <g>
           <path d={`M ${X(-0.06)} ${Y(1.62)} L ${X(0)} ${Y(1.32)} L ${X(0.06)} ${Y(1.62)}`} fill="none" stroke="#3a86ff" strokeWidth={10} />
@@ -474,43 +447,170 @@ const Rice: React.FC<{ x: number }> = ({ x }) => (
   </g>
 );
 
-/** The 60-storey tower; the gym bro jumps over it with flea power. Camera tilts with him. */
-const TOWER_TOP = -2800;
-const towerEase = Easing.inOut(Easing.cubic);
-const TowerJump: React.FC<{ d: number }> = ({ d }) => {
+/**
+ * The 60-storey jump, at true scale (20 px per metre: 60 floors x 3 m = 180 m).
+ * The gym bro squats on the street, launches with flea power and rockets straight up the glass facade,
+ * arms crossed like it's nothing, past office windows and through a cloud, slowing like a real throw
+ * until he floats over the roof. The camera follows him; only what is in view is drawn.
+ */
+const PXM = 20;
+const FLOOR = 3 * PXM;
+const TOWER_TOP = GY - 60 * FLOOR; // -2700
+const TX0 = 700;
+const TX1 = 1220;
+const hash = (a: number, b: number) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
+
+const Skyscraper: React.FC<{ y0: number; y1: number; nearFloor: number }> = ({ y0, y1, nearFloor }) => {
   const f = useCurrentFrame();
-  const p = interpolate(f, [0, d - 1], [0, 1], { ...ease, easing: towerEase });
-  const camY = 840 + (TOWER_TOP - 100 - 840) * p;
-  const s = 0.08;
-  const bx = 760 + Math.pow(p, 6) * 380;
-  const by = Math.min(GY, camY + 60);
-  const floorH = (GY - TOWER_TOP) / 60;
-  const atTop = p > 0.92;
+  const floors: number[] = [];
+  for (let k = 0; k < 60; k++) { const fy = GY - (k + 1) * FLOOR; if (fy < y1 + 80 && fy > y0 - 80) floors.push(k); }
+  const cols = 8;
+  const cw = (TX1 - TX0) / cols;
+  const top = Math.max(TOWER_TOP, y0 - 100);
   return (
     <g>
       <defs>
-        <linearGradient id="olyTall" gradientUnits="userSpaceOnUse" x1="0" y1={TOWER_TOP - 600} x2="0" y2={GY}>
-          <stop offset="0" stopColor="#1d1840" />
-          <stop offset="0.5" stopColor="#a8516e" />
+        <linearGradient id="glassG" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#4f6d8f" />
+          <stop offset="0.5" stopColor="#7d9cc0" />
+          <stop offset="1" stopColor="#4a6585" />
+        </linearGradient>
+      </defs>
+      <rect x={TX0} y={top} width={TX1 - TX0} height={Math.max(0, Math.min(GY, y1 + 100) - top)} fill="url(#glassG)" />
+      {floors.map((k) => {
+        const fy = GY - (k + 1) * FLOOR;
+        return (
+          <g key={k}>
+            {Array.from({ length: cols }).map((_, cI) => {
+              const lit = hash(k, cI) > 0.45;
+              const who = hash(cI, k) > 0.7;
+              const x = TX0 + cI * cw;
+              const shocked = Math.abs(k - nearFloor) <= 1 && who;
+              return (
+                <g key={cI}>
+                  {lit && <rect x={x + 3} y={fy + 6} width={cw - 6} height={FLOOR - 14} fill="#ffe3a3" opacity={0.55} />}
+                  {lit && who && (
+                    <g transform={`translate(${x + cw / 2} ${fy + FLOOR - 10})`}>
+                      <rect x={-9} y={-6} width={18} height={6} fill="#5a4a3a" />
+                      <rect x={6} y={-16} width={9} height={7} fill="#bde0fe" />
+                      <path d="M -7 -6 Q -7 -18 0 -18 Q 7 -18 7 -6 Z" fill="#3d3550" />
+                      <circle cx={0} cy={shocked ? -24 : -22} r={4.5} fill="#3d3550" />
+                      {shocked && <text x={8} y={-26} fontFamily="Inter" fontWeight={900} fontSize={12} fill={RED}>!?</text>}
+                    </g>
+                  )}
+                  <rect x={x} y={fy} width={2} height={FLOOR} fill="#2f405a" />
+                </g>
+              );
+            })}
+            <rect x={TX0} y={fy + FLOOR - 6} width={TX1 - TX0} height={6} fill="#2a3a52" />
+            <rect x={TX0 + ((((fy * 0.7 + f * 0.5) % 480) + 480) % 480)} y={fy} width={40} height={FLOOR} fill="#fff" opacity={0.08} />
+          </g>
+        );
+      })}
+      <rect x={TX0} y={TOWER_TOP} width={6} height={GY - TOWER_TOP} fill="#2a3a52" />
+      <rect x={TX1 - 6} y={TOWER_TOP} width={6} height={GY - TOWER_TOP} fill="#2a3a52" />
+      {/* roof: parapet, plant room, water tank, antenna with a red light */}
+      <rect x={TX0 - 6} y={TOWER_TOP - 24} width={TX1 - TX0 + 12} height={24} fill="#3a4a62" />
+      <rect x={TX0 + 60} y={TOWER_TOP - 84} width={150} height={60} fill="#56647c" />
+      {[0, 1, 2].map((q) => <rect key={q} x={TX0 + 72 + q * 46} y={TOWER_TOP - 72} width={30} height={20} fill="#3a4a62" />)}
+      <rect x={TX1 - 170} y={TOWER_TOP - 96} width={70} height={60} rx={6} fill="#7a6a5a" />
+      <rect x={TX1 - 175} y={TOWER_TOP - 40} width={80} height={16} fill="#4a3a2a" />
+      <rect x={TX1 - 60} y={TOWER_TOP - 260} width={6} height={236} fill="#8d8f9c" />
+      <circle cx={TX1 - 57} cy={TOWER_TOP - 262} r={6} fill="#ff3b3b" opacity={0.5 + 0.5 * Math.sin(f / 8)} />
+      <text x={TX0 + 260} y={TOWER_TOP + 44} fontFamily="Inter" fontWeight={900} fontSize={34} fill="#fff" opacity={0.85}>60</text>
+    </g>
+  );
+};
+
+const TowerJump: React.FC<{ d: number }> = ({ d }) => {
+  const f = useCurrentFrame();
+  const u = f / d;
+  const launch = 0.14;
+  const apex = 0.86;
+  const tau = interpolate(u, [launch, apex], [0, 1], ease);
+  const H = (60 * FLOOR + 70) * (1 - (1 - tau) * (1 - tau)); // ballistic: fast off the ground, slowing to the apex
+  const vel = 2 * (1 - tau);
+  const feetY = GY - H;
+  const bx = 960 + interpolate(u, [apex - 0.05, 1], [0, 90], ease);
+  const z = u < launch ? 3.9 : interpolate(u, [launch, launch + 0.1, apex - 0.1, 1], [3.9, 3.4, 3.4, 3.2], ease);
+  const cy = feetY + 15;
+  const cx = interpolate(u, [apex - 0.1, 1], [960, 1020], ease);
+  const y0 = cy - 540 / z;
+  const y1 = cy + 540 / z;
+  const k = PXM / SCALE;
+  const crouch = u < launch;
+  const nearFloor = Math.floor(H / FLOOR);
+  const boom = interpolate(u, [launch, launch + 0.08], [0, 1], ease);
+  const nb: [number, number, number, string][] = [[60, 640, 34, "#6d6a8a"], [1290, 1760, 42, "#5d5a7a"], [-500, 40, 22, "#7d7a96"], [1800, 2400, 28, "#7d7a96"]];
+  return (
+    <g transform={`translate(${960 - cx * z} ${540 - cy * z}) scale(${z})`}>
+      <defs>
+        <linearGradient id="olyCity" gradientUnits="userSpaceOnUse" x1="0" y1={TOWER_TOP - 900} x2="0" y2={GY}>
+          <stop offset="0" stopColor="#2b2350" />
+          <stop offset="0.35" stopColor="#6d4a7a" />
+          <stop offset="0.7" stopColor="#d77a61" />
           <stop offset="1" stopColor="#f9c784" />
         </linearGradient>
       </defs>
-      <rect x={-1000} y={TOWER_TOP - 1500} width={4000} height={GY - TOWER_TOP + 2500} fill="url(#olyTall)" />
-      {[[1300, 220], [1500, 140], [-200, 200]].map(([x, h], i) => <rect key={i} x={x} y={GY - h} width={160} height={h} fill="#5a4a6e" />)}
-      <rect x={860} y={TOWER_TOP} width={200} height={GY - TOWER_TOP} fill="#3d405b" />
-      {Array.from({ length: 60 }).map((_, k) => (
-        <g key={k}>
-          {[0, 1, 2, 3].map((w) => <rect key={w} x={870 + w * 48} y={TOWER_TOP + 8 + k * floorH} width={36} height={floorH - 18} fill="#ffe3a3" opacity={(k * 7 + w * 3) % 5 ? 0.7 : 0.2} />)}
+      <rect x={-1000} y={TOWER_TOP - 1500} width={4000} height={GY - TOWER_TOP + 2500} fill="url(#olyCity)" />
+      {/* neighbouring towers, lower than ours: their roofs drop away as he climbs */}
+      {nb.map(([a0, a1, fl, col], i) => {
+        const tp = GY - fl * FLOOR;
+        return (
+          <g key={i}>
+            <rect x={a0} y={tp} width={a1 - a0} height={GY - tp} fill={col} />
+            {Array.from({ length: fl }).map((_, r) => { const yy = tp + r * FLOOR; if (yy < y0 - 80 || yy > y1 + 80) return null; return <rect key={r} x={a0 + 10} y={yy + 14} width={a1 - a0 - 20} height={18} fill="#ffe3a3" opacity={hash(i, r) > 0.4 ? 0.45 : 0.12} />; })}
+            <rect x={a0 - 4} y={tp - 10} width={a1 - a0 + 8} height={10} fill="#3d3550" />
+          </g>
+        );
+      })}
+      {/* street level: road, cars, lamps, tiny onlookers */}
+      <rect x={-1000} y={GY} width={4000} height={300} fill="#4a4458" />
+      <rect x={-1000} y={GY} width={4000} height={8} fill="#8d86a0" />
+      {([[800, "#e63946"], [1150, "#3a86ff"], [1650, "#f4a261"]] as [number, string][]).map(([cxx, col], i) => (
+        <g key={i} transform={`translate(${cxx} ${GY})`}>
+          <rect x={-45} y={-26} width={90} height={18} rx={6} fill={col} />
+          <rect x={-26} y={-38} width={50} height={14} rx={5} fill={col} />
+          <circle cx={-26} cy={-6} r={7} fill="#23252b" />
+          <circle cx={26} cy={-6} r={7} fill="#23252b" />
         </g>
       ))}
-      <rect x={850} y={TOWER_TOP - 14} width={220} height={16} fill="#2b2d42" />
-      <text x={1080} y={TOWER_TOP + 40} fontFamily="Inter" fontWeight={900} fontSize={22} fill="#fff">60</text>
-      <rect x={-1000} y={GY} width={4000} height={400} fill="#5c5470" />
-      <g transform={`translate(1020 ${TOWER_TOP - 14})`}>
-        <g transform="scale(0.12)"><Pigeon x={0} y={0} shock={atTop} /></g>
+      {[700, 1240].map((lx) => <g key={lx}><rect x={lx} y={GY - 90} width={4} height={90} fill="#3a3150" /><circle cx={lx + 2} cy={GY - 92} r={6} fill="#fff6d6" /></g>)}
+      {[880, 905, 1030, 1052].map((px, i) => (
+        <g key={i} transform={`translate(${px} ${GY})`}>
+          <rect x={-4} y={-30} width={8} height={18} rx={3} fill={["#f28482", "#4fb3a3", "#e9c46a", "#6d597a"][i]} />
+          <circle cx={0} cy={-35} r={4.5} fill="#c98a62" />
+          <rect x={-3} y={-12} width={6} height={12} fill="#3d3550" />
+          {!crouch && <text x={-3} y={-44} fontFamily="Inter" fontWeight={900} fontSize={12} fill="#fff">!</text>}
+        </g>
+      ))}
+      <Skyscraper y0={y0} y1={y1} nearFloor={crouch ? -9 : nearFloor} />
+      {/* launch crater and shockwave */}
+      {!crouch && (
+        <g>
+          {[-1, 1].map((sd) => <path key={sd} d={`M ${960 + sd * 6} ${GY + 2} l ${sd * 30} 6 l ${sd * 16} -4 m ${-sd * 26} 4 l ${sd * 10} 10`} fill="none" stroke="#2a2533" strokeWidth={2.5} />)}
+          <ellipse cx={960} cy={GY + 2} rx={20 + boom * 140} ry={4 + boom * 16} fill="none" stroke="#fff" strokeWidth={3} opacity={1 - boom} />
+          {[0, 1, 2, 3, 4].map((q) => <circle key={q} cx={960 + (q - 2) * 22 * (0.5 + boom)} cy={GY - 6 - boom * 20} r={6 + boom * 10} fill="#d9c6b0" opacity={0.6 * (1 - boom)} />)}
+        </g>
+      )}
+      {/* a cloud layer around 120 m, and a flock of birds lower down */}
+      {[[700, GY - 2400, 260], [1150, GY - 2440, 200], [880, GY - 2470, 180]].map(([cxx, cyy, r], i) => (
+        <g key={i} opacity={0.85}>
+          <ellipse cx={cxx + Math.sin(f / 40 + i) * 10} cy={cyy} rx={r} ry={r * 0.28} fill="#fff4ea" />
+          <ellipse cx={cxx - r * 0.3} cy={cyy - r * 0.15} rx={r * 0.5} ry={r * 0.3} fill="#fff4ea" />
+        </g>
+      ))}
+      {[0, 1, 2, 3, 4].map((q) => { const bxx = 1100 + q * 26 - f * 0.6; const byy = GY - 1500 + (q % 2) * 12; return <path key={q} d={`M ${bxx - 7} ${byy} q 7 -6 7 0 q 0 -6 7 0`} fill="none" stroke="#2b2350" strokeWidth={2} />; })}
+      {/* the pigeon on the parapet (true size ~0.3 m) */}
+      <g transform={`translate(900 ${TOWER_TOP - 24})`}>
+        <g transform="scale(0.07)"><Pigeon x={0} y={0} shock={u > apex - 0.08} /></g>
+        {u > apex - 0.08 && <text x={-2} y={-14} fontFamily="Inter" fontWeight={900} fontSize={11} fill="#fff">!?</text>}
       </g>
-      <g transform={`translate(${bx} ${by}) scale(${s}) translate(${-bx} ${-GY})`}>
-        <Runner x={bx} y={GY} stage={2} freeze={p > 0.02 ? 0.7 : 0.1} lean={-6} />
+      {/* motion lines under him while he rockets up */}
+      {!crouch && vel > 0.2 && [-10, 0, 10].map((dx, q) => <rect key={q} x={bx + dx - 1} y={feetY + 6 + q * 6} width={2} height={30 * vel + q * 6} fill="#fff" opacity={0.7} />)}
+      {/* the gym bro: squat, then arms crossed all the way up */}
+      <g transform={`translate(${bx} ${feetY}) scale(${k}) translate(0 ${-GROUND})`}>
+        {crouch ? <FlatBro x={0} pose="lift" lift={0} barH={0.5} strain={1} /> : <FlatBro x={0} pose="cross" />}
       </g>
     </g>
   );
@@ -603,7 +703,7 @@ export const SCENES: Shot[][] = [
     {
       cam: c(960, 560, 1.12),
       to: c(960, 540, 1),
-      draw: () => (<Scene><Stadium /><Fireworks /><Penguin x={960} s={1.2} whistle /></Scene>),
+      draw: () => (<Scene><Stadium /><Fireworks /><Gorilla x={560} y={GY} pose="flex" shades chain /><Penguin x={960} s={1.05} tpose /><KangarooFlex x={1360} y={GY} shades /></Scene>),
       overlay: () => (<LOver><Tag x={960} y={200} text="THE ANIMAL OLYMPICS" at={4} size={92} /></LOver>),
     },
   ],
@@ -623,9 +723,8 @@ export const SCENES: Shot[][] = [
             <path d="M 1060 -200 L 2200 -200 L 2200 1300 L 860 1300 Z" fill="#e9a23b" />
             <rect x={-200} y={GY} width={2400} height={400} fill="#14101f" opacity={0.25} />
             <Bro x={470} />
-            <Kangaroo2 x={1330} y={GY} s={0.9} />
-            <g transform={`translate(1600 ${GY}) scale(0.5)`}><FlatBeetle roll={0} /></g>
-            <Cheetah2 x={1700} y={GY} s={0.8} rest />
+            <Gorilla x={1390} y={GY} pose="flex" shades />
+            <KangarooFlex x={1720} y={GY} s={0.95} shades />
             <g transform={`translate(960 470) scale(${pop}) rotate(-6)`}>
               <circle r={120} fill="#14101f" />
               <text x={0} y={42} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={130} fill="#ffd36e">VS</text>
@@ -956,10 +1055,22 @@ export const SCENES: Shot[][] = [
     },
     {
       w: 0.62,
-      cam: c(760, 840, 3.6),
-      to: c(1060, TOWER_TOP - 100, 3.2),
+      cam: CAM,
+      to: CAM,
       draw: ({ d }) => (<Scene><TowerJump d={d} /></Scene>),
-      overlay: ({ d }) => (<LOver><Tag x={960} y={130} text="60 STORIES" at={Math.round(d * 0.7)} size={70} /></LOver>),
+      overlay: ({ d }) => {
+        const f = useCurrentFrame();
+        const tau = interpolate(f / d, [0.14, 0.86], [0, 1], ease);
+        const floor = Math.min(60, Math.floor(60 * (1 - (1 - tau) * (1 - tau))));
+        return (
+          <LOver>
+            <rect x={1500} y={60} width={340} height={110} rx={20} fill="#14101f" opacity={0.8} />
+            <text x={1530} y={102} fontFamily="Inter" fontWeight={900} fontSize={28} fill="#ffd36e">FLOOR</text>
+            <text x={1530} y={155} fontFamily="Courier New" fontWeight={900} fontSize={54} fill="#fff">{`${String(floor).padStart(2, "0")} / 60`}</text>
+            <Tag x={760} y={130} text="60 STORIES" at={Math.round(d * 0.8)} size={70} />
+          </LOver>
+        );
+      },
     },
   ],
   // 25 Its secret is a catapult in its legs... releases it in about a thousandth of a second.
@@ -1140,7 +1251,7 @@ export const SCENES: Shot[][] = [
     {
       cam: c(960, 560, 1),
       to: c(900, 600, 1.12),
-      draw: () => (<Scene><Desert /><Vending x={1300} /><Bro x={760} stage={5} pose="lift" lift={0.75} barH={0.5} strain={1} /></Scene>),
+      draw: () => (<Scene><Desert /><Vending x={1300} /><Bro x={760} sweat pose="lift" lift={0.75} barH={0.5} strain={1} /></Scene>),
       overlay: ({ d }) => (<LOver><Tag x={760} y={130} text="HUMAN: ~3 DAYS" at={Math.round(d * 0.45)} size={66} color={TEAL} ink="#fff" /></LOver>),
     },
   ],
@@ -1149,7 +1260,7 @@ export const SCENES: Shot[][] = [
     {
       w: 0.38,
       cam: c(960, 560, 1),
-      draw: () => (<Scene><Desert /><Camel x={900} /><Bro x={1600} stage={5} pose="lift" lift={0.75} barH={0.5} strain={1} /></Scene>),
+      draw: () => (<Scene><Desert /><Camel x={900} /><Bro x={1600} sweat pose="lift" lift={0.75} barH={0.5} strain={1} /></Scene>),
       overlay: () => (<LOver><Tag x={900} y={130} text="CAMEL: ~2 WEEKS" at={6} size={66} color="#d4a373" ink="#fff" /></LOver>),
     },
     {
@@ -1212,15 +1323,14 @@ export const SCENES: Shot[][] = [
           <Scene>
             <Stadium crowd={interpolate(f, [d * 0.6, d], [1, 0.35], ease)} mood={0} />
             <Bench />
-            <Bro x={960} stage={5} pose="lift" lift={0} barH={0.5} strain={1} />
+            <Bro x={960} sweat pose="lift" lift={0} barH={0.5} strain={1} />
           </Scene>
         );
       },
       overlay: ({ d }) => (
         <LOver>
-          <Tag x={420} y={200} text="SUNBURNED" at={Math.round(d * 0.2)} size={52} color="#ff6b6b" ink="#fff" rot={-4} />
-          <Tag x={960} y={130} text="BITTEN" at={Math.round(d * 0.32)} size={52} color="#fff" />
-          <Tag x={1500} y={200} text="OUT OF BREATH" at={Math.round(d * 0.44)} size={52} color={TEAL} ink="#fff" rot={4} />
+          <Tag x={520} y={200} text="OUT OF BREATH" at={Math.round(d * 0.15)} size={52} color={TEAL} ink="#fff" rot={-4} />
+          <Tag x={1430} y={200} text="CONFIDENCE: STILL 100%" at={Math.round(d * 0.5)} size={46} rot={4} />
         </LOver>
       ),
     },

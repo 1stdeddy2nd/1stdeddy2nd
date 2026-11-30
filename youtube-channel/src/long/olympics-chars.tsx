@@ -945,7 +945,7 @@ const Shades: React.FC<{ c: V; w: number }> = ({ c, w }) => (
  * Silverback gorilla standing upright (~1.75 m), front view.
  * pose: "flex" = double biceps, "beat" = beating its chest, "stand" = knuckles down by its sides.
  */
-export const Gorilla: React.FC<{ x: number; y: number; s?: number; pose?: "flex" | "beat" | "stand"; shades?: boolean; chain?: boolean }> = ({ x, y, s = 1, pose = "flex", shades, chain }) => {
+export const Gorilla: React.FC<{ x: number; y: number; s?: number; pose?: "flex" | "beat" | "stand"; shades?: boolean; chain?: boolean; grow?: number; pumpAt?: number }> = ({ x, y, s = 1, pose = "flex", shades, chain, grow = 0, pumpAt = 0 }) => {
   const f = useCurrentFrame();
   const fur = "#24242b";
   const furL = "#3d3d48";
@@ -954,11 +954,14 @@ export const Gorilla: React.FC<{ x: number; y: number; s?: number; pose?: "flex"
   const silver = "#9a9cab";
   const br = Math.sin(f / 20) * 0.006;
   const beat = pose === "beat" ? Math.sin(f / 3) : 0;
+  // pumping the flex: curl (1) and release (0); the muscles keep growing with `grow`
+  const pump = 0.5 + 0.5 * Math.sin((f - pumpAt) / 5);
+  const g = 1 + grow * 0.8;
   const arm = (sd: number) => {
     const sh: V = [sd * 0.44, 1.4];
     if (pose === "flex") {
-      const el: V = [sd * 0.9, 1.47];
-      const fi: V = [sd * 0.84, 1.92 + br * 4];
+      const el: V = [sd * (0.9 + grow * 0.06), 1.47];
+      const fi: V = [sd * (0.84 + (1 - pump) * 0.12), 1.92 - (1 - pump) * 0.16 + br * 4];
       return { sh, el, fi };
     }
     if (pose === "beat") {
@@ -974,9 +977,10 @@ export const Gorilla: React.FC<{ x: number; y: number; s?: number; pose?: "flex"
     const fm: V = [(a.el[0] + a.fi[0]) / 2, (a.el[1] + a.fi[1]) / 2];
     return (
       <g key={sd}>
-        <path d={band([a.sh, um, a.el, fm, a.fi], [0.17, 0.2, 0.13, 0.13, 0.1], [0.17, 0.17, 0.13, 0.12, 0.1])} fill={fur} />
-        {/* bulging biceps on the flex */}
-        {pose === "flex" && <ellipse cx={(um[0] + sd * 0.02) * M} cy={-(um[1] + 0.09) * M} rx={0.14 * M} ry={0.1 * M} fill={furL} />}
+        <path d={band([a.sh, um, a.el, fm, a.fi], [0.17 * g, 0.2 * g, 0.13, 0.13 * (1 + grow * 0.4), 0.1], [0.17 * g, 0.17 * g, 0.13, 0.12 * (1 + grow * 0.4), 0.1])} fill={fur} />
+        {/* bulging biceps on the flex: peaks on every curl and keeps getting bigger */}
+        {pose === "flex" && <ellipse cx={(um[0] + sd * 0.02) * M} cy={-(um[1] + 0.09 + 0.04 * pump * g) * M} rx={0.14 * g * (0.9 + 0.2 * pump) * M} ry={0.1 * g * (0.8 + 0.4 * pump) * M} fill={furL} />}
+        {pose === "flex" && grow > 0.4 && <path d={`M ${P([um[0] - sd * 0.06, um[1] + 0.12 * g])} q ${sd * 8} -10 ${sd * 18} -4 q ${sd * 8} 4 ${sd * 16} -6`} fill="none" stroke="#5a5a68" strokeWidth={3} opacity={grow} />}
         <path d={band([[a.sh[0] + sd * 0.02, a.sh[1] + 0.12], [um[0], um[1] + 0.16]], [0.03, 0.02], [0.03, 0.02], 4)} fill={furL} opacity={0.7} />
         {/* leathery fist */}
         <ellipse cx={a.fi[0] * M} cy={-a.fi[1] * M} rx={0.1 * M} ry={0.09 * M} fill={skin} />
@@ -1000,7 +1004,7 @@ export const Gorilla: React.FC<{ x: number; y: number; s?: number; pose?: "flex"
       <path d={band([[0, 0.7], [0, 0.95], [0, 1.2], [0, 1.42], [0, 1.52]], [0.3, 0.38, 0.42, 0.5, 0.36], [0.3, 0.38, 0.42, 0.5, 0.36])} fill={fur} />
       {[-1, 1].map((sd) => <path key={sd} d={band([[sd * 0.36, 0.8], [sd * 0.4, 1.05]], [0.04, 0.03], [0.04, 0.03], 4)} fill={silver} opacity={0.6} />)}
       {/* bare chest skin: two heavy pecs */}
-      {[-1, 1].map((sd) => <ellipse key={sd} cx={sd * 0.15 * M} cy={-(1.27 + br) * M} rx={0.16 * M} ry={0.12 * M} fill={skin} />)}
+      {[-1, 1].map((sd) => <ellipse key={sd} cx={sd * 0.15 * (1 + grow * 0.2) * M} cy={-(1.27 + br + (sd > 0 ? pump : 1 - pump) * 0.015 * grow) * M} rx={0.16 * (1 + grow * 0.3) * M} ry={0.12 * (1 + grow * 0.3) * M} fill={skin} />)}
       {[-1, 1].map((sd) => <ellipse key={`h${sd}`} cx={sd * 0.13 * M} cy={-(1.32 + br) * M} rx={0.08 * M} ry={0.03 * M} fill={skinL} opacity={0.7} />)}
       <ellipse cx={0} cy={-0.98 * M} rx={0.2 * M} ry={0.16 * M} fill={furL} opacity={0.5} />
       {/* head: sagittal crest, heavy brow, flat wide nose */}
@@ -1028,7 +1032,9 @@ export const Gorilla: React.FC<{ x: number; y: number; s?: number; pose?: "flex"
 };
 
 /** Buff kangaroo standing tall (~2 m), front view, flexing. */
-export const KangarooFlex: React.FC<{ x: number; y: number; s?: number; shades?: boolean }> = ({ x, y, s = 1, shades }) => {
+export const KangarooFlex: React.FC<{ x: number; y: number; s?: number; shades?: boolean; grow?: number; pumpAt?: number }> = ({ x, y, s = 1, shades, grow = 0, pumpAt = 0 }) => {
+  const pump = 0.5 + 0.5 * Math.sin((useCurrentFrame() - pumpAt) / 5 + 1.5);
+  const g = 1 + grow * 0.9;
   const f = useCurrentFrame();
   const c = "#b5734a";
   const d = "#94593a";
@@ -1050,14 +1056,15 @@ export const KangarooFlex: React.FC<{ x: number; y: number; s?: number; shades?:
       {/* torso: narrow hips and waist, big chest, pale belly */}
       <path d={band([[0, 0.75], [0, 1.0], [0, 1.25], [0, 1.45], [0, 1.56]], [0.22, 0.2, 0.24, 0.23, 0.13], [0.22, 0.2, 0.24, 0.23, 0.13])} fill={c} />
       <path d={band([[0, 0.82], [0, 1.05], [0, 1.25]], [0.12, 0.12, 0.13], [0.12, 0.12, 0.13])} fill={l} />
-      {[-1, 1].map((sd) => <ellipse key={sd} cx={sd * 0.1 * M} cy={-(1.33 + br) * M} rx={0.11 * M} ry={0.08 * M} fill={l} />)}
+      {[-1, 1].map((sd) => <ellipse key={sd} cx={sd * 0.1 * (1 + grow * 0.2) * M} cy={-(1.33 + br) * M} rx={0.11 * (1 + grow * 0.35) * M} ry={0.08 * (1 + grow * 0.35) * M} fill={l} />)}
       {[0, 1, 2].map((k) => <path key={k} d={`M ${P([-0.05, 1.18 - k * 0.09])} L ${P([0.05, 1.18 - k * 0.09])}`} stroke="#c99a6e" strokeWidth={4} strokeLinecap="round" />)}
       {/* flexing arms */}
       {[-1, 1].map((sd) => (
         <g key={`a${sd}`}>
-          <path d={band([[sd * 0.18, 1.45], [sd * 0.33, 1.5], [sd * 0.45, 1.5], [sd * 0.44, 1.65], [sd * 0.4, 1.76]], [0.07, 0.085, 0.055, 0.05, 0.04], [0.07, 0.07, 0.055, 0.045, 0.04])} fill={c} />
-          <ellipse cx={sd * 0.33 * M} cy={-1.56 * M} rx={0.07 * M} ry={0.055 * M} fill={c} />
-          <ellipse cx={sd * 0.4 * M} cy={-1.78 * M} rx={0.045 * M} ry={0.04 * M} fill={d} />
+          <path d={band([[sd * 0.18, 1.45], [sd * 0.33, 1.5], [sd * (0.45 + grow * 0.04), 1.5], [sd * (0.44 + (1 - pump) * 0.08), 1.65 - (1 - pump) * 0.06], [sd * (0.4 + (1 - pump) * 0.12), 1.76 - (1 - pump) * 0.14]], [0.07 * g, 0.085 * g, 0.055, 0.05, 0.04], [0.07 * g, 0.07 * g, 0.055, 0.045, 0.04])} fill={c} />
+          <ellipse cx={sd * 0.33 * M} cy={-(1.56 + 0.02 * pump * g) * M} rx={0.07 * g * (0.9 + 0.2 * pump) * M} ry={0.055 * g * (0.8 + 0.4 * pump) * M} fill={c} />
+          {grow > 0.4 && <path d={`M ${P([sd * 0.27, 1.58 + 0.03 * g])} q ${sd * 6} -6 ${sd * 12} -2 q ${sd * 6} 3 ${sd * 12} -4`} fill="none" stroke="#8a4a2a" strokeWidth={2.5} opacity={grow} />}
+          <ellipse cx={sd * (0.4 + (1 - pump) * 0.12) * M} cy={-(1.78 - (1 - pump) * 0.14) * M} rx={0.045 * M} ry={0.04 * M} fill={d} />
         </g>
       ))}
       {/* head: long upright ears, broad forehead narrowing to a long muzzle, dark nose */}

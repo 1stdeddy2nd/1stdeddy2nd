@@ -108,6 +108,25 @@ const Icon: React.FC<{ k: IconKind; color?: string }> = ({ k, color = DUSK }) =>
   return <path d="M 0 0 C -30 -50 -95 -50 -95 0 C -95 50 -30 50 0 0 C 30 -50 95 -50 95 0 C 95 50 30 50 0 0 Z" fill="none" stroke={color} strokeWidth={18} />;
 };
 
+/** Little "pump" sparks that pop around flexing muscles, more as they grow. */
+const PumpSparks: React.FC<{ pts: number[][]; grow: number }> = ({ pts, grow }) => {
+  const f = useCurrentFrame();
+  return (
+    <g>
+      {pts.map(([x, y], i) => {
+        const t = ((f + i * 11) % 30) / 30;
+        if (grow < 0.15) return null;
+        const r = (8 + 18 * grow) * (1 - t);
+        return (
+          <g key={i} transform={`translate(${x + Math.cos(i) * 20 * t} ${y - 30 * t})`} opacity={(1 - t) * Math.min(1, grow * 2)}>
+            <path d={`M 0 ${-r} L ${r * 0.25} ${-r * 0.25} L ${r} 0 L ${r * 0.25} ${r * 0.25} L 0 ${r} L ${-r * 0.25} ${r * 0.25} L ${-r} 0 L ${-r * 0.25} ${-r * 0.25} Z`} fill="#fff6c8" />
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
 /** Fireworks over the stadium. */
 const Fireworks: React.FC<{ n?: number }> = ({ n = 5 }) => {
   const f = useCurrentFrame();
@@ -703,7 +722,20 @@ export const SCENES: Shot[][] = [
     {
       cam: c(960, 560, 1.12),
       to: c(960, 540, 1),
-      draw: () => (<Scene><Stadium /><Fireworks /><Gorilla x={560} y={GY} pose="flex" shades chain /><Penguin x={960} s={1.05} tpose /><KangarooFlex x={1360} y={GY} shades /></Scene>),
+      draw: ({ d }) => {
+        const f = useCurrentFrame();
+        const grow = interpolate(f, [0, d * 0.95], [0, 1], { ...ease, easing: Easing.in(Easing.quad) });
+        return (
+          <Scene>
+            <Stadium />
+            <Fireworks />
+            <Gorilla x={560} y={GY} pose="flex" shades chain grow={grow} />
+            <Penguin x={960} s={1.05} tpose grow={grow} />
+            <KangarooFlex x={1360} y={GY} shades grow={grow} />
+            <PumpSparks pts={[[330, 450], [790, 450], [860, 690], [1060, 690], [1240, 500], [1480, 500]]} grow={grow} />
+          </Scene>
+        );
+      },
       overlay: () => (<LOver><Tag x={960} y={200} text="THE ANIMAL OLYMPICS" at={4} size={92} /></LOver>),
     },
   ],
@@ -723,8 +755,8 @@ export const SCENES: Shot[][] = [
             <path d="M 1060 -200 L 2200 -200 L 2200 1300 L 860 1300 Z" fill="#e9a23b" />
             <rect x={-200} y={GY} width={2400} height={400} fill="#14101f" opacity={0.25} />
             <Bro x={470} />
-            <Gorilla x={1390} y={GY} pose="flex" shades />
-            <KangarooFlex x={1720} y={GY} s={0.95} shades />
+            <Gorilla x={1390} y={GY} pose="flex" shades grow={interpolate(f, [d * 0.1, d], [0, 1], ease)} />
+            <KangarooFlex x={1720} y={GY} s={0.95} shades grow={interpolate(f, [d * 0.1, d], [0, 1], ease)} />
             <g transform={`translate(960 470) scale(${pop}) rotate(-6)`}>
               <circle r={120} fill="#14101f" />
               <text x={0} y={42} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={130} fill="#ffd36e">VS</text>

@@ -155,7 +155,7 @@ export const Stadium: React.FC<{ crowd?: number; mood?: number; night?: boolean 
  * Emperor penguin referee (~1.15 m): black head and back, golden ear patches, long beak with an orange stripe,
  * striped referee shirt over the white belly. `tpose` holds the flippers straight out.
  */
-export const Penguin: React.FC<{ x: number; s?: number; whistle?: boolean; card?: string; tpose?: boolean; shades?: boolean }> = ({ x, s = 1, whistle, card, tpose, shades }) => {
+export const Penguin: React.FC<{ x: number; s?: number; whistle?: boolean; card?: string; tpose?: boolean; shades?: boolean; grow?: number }> = ({ x, s = 1, whistle, card, tpose, shades, grow = 0 }) => {
   const f = useCurrentFrame();
   const sway = tpose ? 0 : Math.sin(f / 15) * 2.5;
   const id = `pg${Math.round(x)}`;
@@ -163,7 +163,12 @@ export const Penguin: React.FC<{ x: number; s?: number; whistle?: boolean; card?
   const belly = "M 0 -196 C -36 -196 -58 -150 -62 -96 C -64 -50 -50 -14 0 -12 C 50 -14 64 -50 62 -96 C 58 -150 36 -196 0 -196 Z";
   const flipper = (sd: number) =>
     tpose ? (
-      <path key={sd} d={`M ${sd * 70} -170 L ${sd * 190} -160 Q ${sd * 205} -150 ${sd * 190} -140 L ${sd * 72} -128 Z`} fill="#1d1d24" />
+      <g key={sd} transform={`rotate(${sd * -Math.sin(f / 5) * 6 * grow} ${sd * 70} -150)`}>
+        <path d={`M ${sd * 70} ${-170 - grow * 6} L ${sd * 190} ${-160 - grow * 4} Q ${sd * 205} -150 ${sd * 190} ${-140 + grow * 4} L ${sd * 72} ${-128 + grow * 6} Z`} fill="#1d1d24" />
+        {/* the flipper grows a biceps, pumping on every beat */}
+        <ellipse cx={sd * 118} cy={-166 - grow * 8} rx={(10 + grow * 26) * (0.9 + 0.2 * (0.5 + 0.5 * Math.sin(f / 5)))} ry={(6 + grow * 18) * (0.85 + 0.3 * (0.5 + 0.5 * Math.sin(f / 5)))} fill="#2b2b35" opacity={grow > 0.05 ? 1 : 0} />
+        {grow > 0.5 && <path d={`M ${sd * 104} ${-170 - grow * 10} q ${sd * 8} -6 ${sd * 14} 0 q ${sd * 6} 5 ${sd * 12} -2`} fill="none" stroke="#4a4a58" strokeWidth={2.5} />}
+      </g>
     ) : (
       <path key={sd} d={`M ${sd * 74} -170 Q ${sd * 104} -110 ${sd * 96} -52 Q ${sd * 90} -40 ${sd * 82} -52 Q ${sd * 80} -110 ${sd * 64} -160 Z`} fill="#1d1d24" transform={card && sd > 0 ? `rotate(-55 ${sd * 70} -165)` : undefined} />
     );

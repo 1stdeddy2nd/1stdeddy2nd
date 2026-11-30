@@ -46,6 +46,6 @@ export const OLYMPICS_TEXT: string[] = [
   "Some hunters in the Kalahari have caught antelope just by following them, until the animal was too exhausted to run.",
   "It's called persistence hunting, and it may be one reason our ancestors evolved to run such long distances.",
   "Final score. Animals, five. Humans, one.",
-  "We're not the strongest, the fastest, or the best jumpers. But we're the animal that never stops going.",
+  "We're not the strongest, the fastest, or the best jumpers. But we're the ones who never stop running, and never stop evolving.",
   "Which round surprised you the most? Tell me in the comments, and subscribe for the next Animal Olympics.",
 ];

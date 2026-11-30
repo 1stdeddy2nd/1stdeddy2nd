@@ -1216,7 +1216,7 @@ export const SCENES: Shot[][] = [
       draw: ({ d }) => {
         const f = useCurrentFrame();
         const n = interpolate(f, [d * 0.2, d * 0.95], [0, 16460], { ...ease, easing: Easing.in(Easing.quad) });
-        return (<Scene><BiteLab n={n} /><Croc2 x={790} y={848} open={interpolate(f, [0, d * 0.2], [0.8, 0], ease)} /></Scene>);
+        return (<Scene><BiteLab n={n} /><Croc2 x={790} y={830} open={interpolate(f, [0, d * 0.2], [0.8, 0], ease)} /></Scene>);
       },
       overlay: () => (<LOver><Tag x={760} y={120} text="SALTWATER CROCODILE" at={6} size={60} color="#5e8c61" ink="#fff" /></LOver>),
     },
@@ -1225,7 +1225,7 @@ export const SCENES: Shot[][] = [
       cam: c(1100, 560, 1),
       shake: 12,
       sfx: { file: "boom.wav", vol: 0.2 },
-      draw: () => (<Scene><BiteLab n={16460} broken /><Croc2 x={790} y={848} /></Scene>),
+      draw: () => (<Scene><BiteLab n={16460} broken /><Croc2 x={790} y={830} /></Scene>),
       overlay: ({ d }) => (<LOver><Tag x={760} y={120} text="16,460 N" at={2} size={80} color={RED} ink="#fff" /><Tag x={760} y={250} text="STRONGEST BITE EVER MEASURED" at={Math.round(d * 0.3)} size={46} /></LOver>),
     },
   ],
@@ -1283,7 +1283,7 @@ export const SCENES: Shot[][] = [
     {
       cam: c(960, 560, 1),
       to: c(900, 600, 1.12),
-      draw: () => (<Scene><Desert /><Vending x={1300} /><Bro x={760} sweat pose="lift" lift={0.75} barH={0.5} strain={1} /></Scene>),
+      draw: () => (<Scene><Desert /><Vending x={1300} /><Runner x={760} y={GY} pose="bent" sweat /></Scene>),
       overlay: ({ d }) => (<LOver><Tag x={760} y={130} text="HUMAN: ~3 DAYS" at={Math.round(d * 0.45)} size={66} color={TEAL} ink="#fff" /></LOver>),
     },
   ],
@@ -1292,7 +1292,7 @@ export const SCENES: Shot[][] = [
     {
       w: 0.38,
       cam: c(960, 560, 1),
-      draw: () => (<Scene><Desert /><Camel x={900} /><Bro x={1600} sweat pose="lift" lift={0.75} barH={0.5} strain={1} /></Scene>),
+      draw: () => (<Scene><Desert /><Camel x={900} /><Runner x={1600} y={GY} pose="bent" sweat flip /></Scene>),
       overlay: () => (<LOver><Tag x={900} y={130} text="CAMEL: ~2 WEEKS" at={6} size={66} color="#d4a373" ink="#fff" /></LOver>),
     },
     {
@@ -1354,8 +1354,7 @@ export const SCENES: Shot[][] = [
         return (
           <Scene>
             <Stadium crowd={interpolate(f, [d * 0.6, d], [1, 0.35], ease)} mood={0} />
-            <Bench />
-            <Bro x={960} sweat pose="lift" lift={0} barH={0.5} strain={1} />
+            <Runner x={980} y={GY} pose="sit" sweat />
           </Scene>
         );
       },
@@ -1373,7 +1372,7 @@ export const SCENES: Shot[][] = [
       cam: c(960, 620, 1.3),
       to: c(960, 640, 1.5),
       shake: 8,
-      draw: () => (<Scene><Stadium crowd={0.35} mood={0} night /><Bench /><Bro x={960} stage={5} pose="lift" lift={0} barH={0.5} /></Scene>),
+      draw: () => (<Scene><Stadium crowd={0.35} mood={0} night /><Runner x={980} y={GY} pose="sit" /></Scene>),
       overlay: () => <NobodyToldMe at={10} />,
     },
   ],
@@ -1471,7 +1470,8 @@ export const SCENES: Shot[][] = [
           <Strike x={120} y={200} text="STRONGEST" at={Math.round(d * 0.05)} />
           <Strike x={120} y={320} text="FASTEST" at={Math.round(d * 0.17)} />
           <Strike x={120} y={440} text="BEST JUMPERS" at={Math.round(d * 0.3)} />
-          <Tag x={760} y={600} text="NEVER STOPS GOING" at={Math.round(d * 0.6)} size={72} />
+          <Tag x={760} y={560} text="NEVER STOP RUNNING" at={Math.round(d * 0.55)} size={68} />
+          <Tag x={760} y={680} text="NEVER STOP EVOLVING" at={Math.round(d * 0.78)} size={68} color={TEAL} ink="#fff" />
         </LOver>
       ),
     },

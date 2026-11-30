@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill } from "remotion";
 import { FlatDefs } from "../shorts/flatstyle";
 import { Camel, GY, Penguin } from "./olympics-world";
-import { Cheetah2, Chihuahua2, Croc2, Gorilla, Hippo2, Kangaroo2, KangarooFlex, Kudu, River2, Runner } from "./olympics-chars";
+import { Cheetah2, Chihuahua2, Croc2, Gorilla, Hippo2, Kangaroo2, KangarooFlex, Kudu, River2, Runner, TRex2 } from "./olympics-chars";
 /** Inspection sheet for the characters. */
 export const CharTest: React.FC = () => (
   <AbsoluteFill style={{ background: "#f3e6d3" }}>
@@ -34,6 +34,20 @@ export const WaterTest: React.FC = () => (
         <Croc2 x={1500} y={610} s={1.2} open={0.3} floating />
       </River2>
       <Runner x={1800} y={1000} />
+    </svg>
+  </AbsoluteFill>
+);
+
+export const RexTest: React.FC = () => (
+  <AbsoluteFill style={{ background: "#f3e6d3" }}>
+    <svg viewBox="0 0 1920 1080" width={1920} height={1080}>
+      <FlatDefs />
+      <line x1={0} y1={1000} x2={1920} y2={1000} stroke="#999" />
+      <TRex2 x={1150} y={600} s={0.35} />
+      <Croc2 x={1500} y={900} s={0.9} open={0.7} />
+      <Croc2 x={900} y={1000} s={1.6} body={false} tape={2} />
+      <Runner x={150} y={1000} pose="bent" sweat />
+      <Runner x={420} y={1000} pose="sit" />
     </svg>
   </AbsoluteFill>
 );

@@ -154,19 +154,31 @@ export type RunnerProps = {
   phase?: number;
   /** freeze the stride at this phase (for jumps) */
   freeze?: number;
+  /** static poses: "sit" on a bench (side view), "bent" = hands on thighs, catching his breath */
+  pose?: "run" | "sit" | "bent";
+  flip?: boolean;
 };
 
-export const Runner: React.FC<RunnerProps> = ({ x, y, rate = 2.2, jog, s = 1, lean = 0, stage = 0, sweat, phase = 0, freeze }) => {
+export const Runner: React.FC<RunnerProps> = ({ x, y, rate = 2.2, jog, s = 1, lean = 0, sweat, phase = 0, freeze, pose = "run", flip }) => {
   const f = useCurrentFrame();
   const keys = jog ? JOG_KEYS : RUN_KEYS;
   const p = freeze ?? (f / 60) * rate + phase;
-  const legA0 = broLeg([0, 0], keys, p);
-  const legB0 = broLeg([0, 0], keys, p + 0.5);
-  const hipH = -Math.min(soleY(legA0), soleY(legB0)) + (jog ? 0.01 : 0.03) * Math.max(0, Math.sin(p * Math.PI * 4 - 1.2));
+  const breath = Math.sin(f / 9);
+  // a static leg from absolute angles (thigh, shin, foot)
+  const fixedLeg = (hp: V, th: number, sh: number, to: number): BroLimbs => {
+    const knee = add(hp, dir(th, 0.46));
+    const ankle = add(knee, dir(sh, 0.45));
+    return { hip: hp, knee, ankle, toeAng: to };
+  };
+  const legAt = (hp: V, k: number): BroLimbs =>
+    pose === "sit" ? fixedLeg(add(hp, [k * 0.03, 0]), 90, -2 + k * 6, 92) : pose === "bent" ? fixedLeg(add(hp, [k * 0.04, 0]), 14 + k * 4, -14 - k * 4, 90) : broLeg(hp, keys, p + k * 0.5);
+  const legA0 = legAt([0, 0], 0);
+  const legB0 = legAt([0, 0], 1);
+  const hipH = -Math.min(soleY(legA0), soleY(legB0)) + (pose === "run" ? (jog ? 0.01 : 0.03) * Math.max(0, Math.sin(p * Math.PI * 4 - 1.2)) : 0);
   const hip: V = [0, hipH];
-  const near = broLeg(hip, keys, p);
-  const far = broLeg(hip, keys, p + 0.5);
-  const tilt = (jog ? 6 : 12) + lean;
+  const near = legAt(hip, 0);
+  const far = legAt(hip, 1);
+  const tilt = pose === "sit" ? 24 + breath * 2 : pose === "bent" ? 52 + breath * 3 : (jog ? 6 : 12) + lean;
   const up = (v: V): V => add(hip, rot(v, tilt));
   const sh: V = up([0.0, 0.5]);
   const neck: V = up([0.03, 0.6]);
@@ -181,8 +193,26 @@ export const Runner: React.FC<RunnerProps> = ({ x, y, rate = 2.2, jog, s = 1, le
     const wrist = add(elbow, dir(upper + tilt * 0.4 + elbowFlex, 0.27));
     return { shoulder, elbow, wrist, fore: upper + tilt * 0.4 + elbowFlex, other };
   };
-  const armNear = arm(far, 1);
-  const armFar = arm(near, 0);
+  /** two-bone arm reaching for a target (hands resting on the thighs), elbow pointing back */
+  const reach = (k: number, target: V) => {
+    const shoulder = add(sh, rot([k ? 0.0 : 0.02, -0.02], tilt));
+    const a = 0.3;
+    const b = 0.27;
+    const dx = target[0] - shoulder[0];
+    const dy = target[1] - shoulder[1];
+    const d = Math.min(a + b - 0.002, Math.hypot(dx, dy));
+    const th = Math.atan2(dy, dx);
+    const A = Math.acos(Math.max(-1, Math.min(1, (a * a + d * d - b * b) / (2 * a * d))));
+    const e1: V = [shoulder[0] + a * Math.cos(th + A), shoulder[1] + a * Math.sin(th + A)];
+    const e2: V = [shoulder[0] + a * Math.cos(th - A), shoulder[1] + a * Math.sin(th - A)];
+    const elbow = e1[0] < e2[0] ? e1 : e2;
+    const wrist: V = [elbow[0] + (b * (target[0] - elbow[0])) / (Math.hypot(target[0] - elbow[0], target[1] - elbow[1]) || 1), elbow[1] + (b * (target[1] - elbow[1])) / (Math.hypot(target[0] - elbow[0], target[1] - elbow[1]) || 1)];
+    const fore = (Math.atan2(wrist[0] - elbow[0], -(wrist[1] - elbow[1])) * 180) / Math.PI;
+    return { shoulder, elbow, wrist, fore, other: near };
+  };
+  const onThigh = (l: BroLimbs, t: number): V => add(l.hip, [(l.knee[0] - l.hip[0]) * t, (l.knee[1] - l.hip[1]) * t + 0.07]);
+  const armNear = pose === "run" ? arm(far, 1) : reach(1, onThigh(near, pose === "sit" ? 0.75 : 0.85));
+  const armFar = pose === "run" ? arm(near, 0) : reach(0, onThigh(far, pose === "sit" ? 0.7 : 0.8));
 
   const legPath = (l: BroLimbs) => {
     const tm = add(l.hip, [(l.knee[0] - l.hip[0]) * 0.45, (l.knee[1] - l.hip[1]) * 0.45]);
@@ -230,8 +260,17 @@ export const Runner: React.FC<RunnerProps> = ({ x, y, rate = 2.2, jog, s = 1, le
   const ear = H([-0.025, 0.0]);
   const kneeCap = (l: BroLimbs, col: string) => <circle cx={l.knee[0] * M} cy={-l.knee[1] * M} r={0.058 * M} fill={col} />;
   return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
       <ellipse cx={0} cy={4} rx={0.4 * M} ry={0.045 * M} fill="#000" opacity={0.2} />
+      {pose === "sit" && (
+        <g>
+          {/* side view of the bench he sits on */}
+          <rect x={-0.5 * M} y={-(hipH - 0.09) * M} width={0.75 * M} height={0.06 * M} rx={6} fill="#8a5a3c" />
+          {[-0.44, 0.17].map((bx) => <rect key={bx} x={bx * M} y={-(hipH - 0.12) * M} width={0.05 * M} height={(hipH - 0.12) * M} fill="#6b4530" />)}
+          <rect x={-0.52 * M} y={-(hipH + 0.45) * M} width={0.05 * M} height={0.54 * M} fill="#6b4530" />
+          <rect x={-0.55 * M} y={-(hipH + 0.5) * M} width={0.08 * M} height={0.06 * M} rx={4} fill="#8a5a3c" />
+        </g>
+      )}
       {/* far side */}
       <path d={armPath(armFar)} fill={SKIN_FAR} />
       <circle cx={armFar.wrist[0] * M + Math.sin(armFar.fore * R) * 0.04 * M} cy={-(armFar.wrist[1] - Math.cos(armFar.fore * R) * 0.04) * M} r={0.05 * M} fill={SKIN_FAR} />
@@ -569,76 +608,133 @@ export const Kudu: React.FC<{ x: number; y: number; s?: number; mode?: "run" | "
  * T-Rex, true scale (hip ~3 m, ~12 m long), running right.
  * ========================================================================= */
 
+/** Closed smooth outline (Catmull-Rom) through points in metres. */
+const smooth = (pts: V[]) => {
+  const n = pts.length;
+  const g = (i: number) => pts[(i + n) % n];
+  let d = `M ${P(pts[0])}`;
+  for (let i = 0; i < n; i++) {
+    const p0 = g(i - 1);
+    const p1 = g(i);
+    const p2 = g(i + 1);
+    const p3 = g(i + 2);
+    const c1: V = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2: V = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C ${P(c1)} ${P(c2)} ${P(p2)}`;
+  }
+  return `${d} Z`;
+};
+
+/** Theropod stride: phase, femur, tibia, metatarsus, toes (absolute angles, + = forward). */
 const REX_KEYS = [
-  [0.0, 22, 30, 60],
-  [0.25, 0, 45, 70],
-  [0.5, -22, 30, 80],
-  [0.7, -5, 80, 95],
-  [0.85, 20, 60, 70],
-  [1.0, 22, 30, 60],
+  [0.0, 42, -6, 28, 90],
+  [0.25, 18, -30, 12, 90],
+  [0.5, -4, -46, -28, 62],
+  [0.7, 34, -72, -48, 28],
+  [0.86, 56, -16, 22, 80],
+  [1.0, 42, -6, 28, 90],
 ];
+
+/**
+ * Tyrannosaurus rex at true scale: ~12 m long, hip ~2.9 m, skull ~1.5 m.
+ * Massive thighs, thick shins, three-toed feet, deep chest, S-shaped neck, tail held level as a counterweight.
+ */
 export const TRex2: React.FC<{ x: number; y: number; s?: number; rate?: number }> = ({ x, y, s = 1, rate = 0.9 }) => {
   const f = useCurrentFrame();
   const p = (f / 60) * rate;
+  const id = `rex${Math.round(x)}${Math.round(y)}`;
   const leg = (hip: V, q: number) => {
-    const [th, kn, an] = keyed(REX_KEYS, q);
-    const knee = add(hip, dir(th + 10, 1.3));
-    const ankle = add(knee, dir(th + 10 - kn - 25, 1.3));
-    const toe = add(ankle, dir(th + 10 - kn - 25 + an, 0.75));
-    return { hip, knee, ankle, toe };
+    const [fe, ti, me, to] = keyed(REX_KEYS, q);
+    const knee = add(hip, dir(fe, 1.3));
+    const ankle = add(knee, dir(ti, 1.2));
+    const ball = add(ankle, dir(me, 0.62));
+    const toe = add(ball, dir(to, 0.48));
+    return { hip, knee, ankle, ball, toe };
   };
-  const a0 = leg([0, 0], p);
-  const b0 = leg([0, 0], p + 0.5);
-  const hipH = -Math.min(a0.toe[1], b0.toe[1], a0.ankle[1], b0.ankle[1]) + 0.12;
-  const hip: V = [0, hipH];
-  const near = leg(hip, p);
-  const far = leg(hip, p + 0.5);
-  const sway = Math.sin(p * Math.PI * 2) * 0.12;
-  const sp = (v: V): V => add(hip, v);
-  // spine, tail to head; left = top, right = bottom
-  const bodyPts: V[] = [sp([-6.4, 0.5 + sway]), sp([-4.4, 0.65 + sway * 0.6]), sp([-2.2, 0.85]), sp([0, 0.95]), sp([1.4, 0.95]), sp([2.4, 1.25]), sp([2.9, 1.7])];
-  const body = band(bodyPts, [0.06, 0.28, 0.5, 0.62, 0.62, 0.48, 0.42], [0.06, 0.3, 0.6, 0.9, 1.0, 0.5, 0.42]);
-  const bellyPts: V[] = [sp([-2.0, 0.45]), sp([0, 0.25]), sp([1.3, 0.25]), sp([2.3, 0.85])];
-  const belly = band(bellyPts, [0.1, 0.2, 0.22, 0.12], [0.2, 0.3, 0.3, 0.2]);
-  const jaw = Math.abs(Math.sin(p * Math.PI * 2)) * 6;
-  const head = sp([3.15, 1.95]);
-  const H = (k: V): V => add(head, k);
-  const legDraw = (l: ReturnType<typeof leg>, col: string) => (
+  const low = (l: ReturnType<typeof leg>) => Math.min(l.ball[1], l.toe[1], l.ankle[1]);
+  const hipH = -Math.min(low(leg([0, 0], p)), low(leg([0, 0], p + 0.5))) + 0.06;
+  const H: V = [0, hipH];
+  const near = leg(H, p);
+  const far = leg(H, p + 0.5);
+  const ph = p * Math.PI * 2;
+  const bob = Math.cos(ph * 2) * 0.04;
+  const sway = Math.sin(ph) * 0.12;
+  const R2 = (v: V): V => [v[0], v[1] + hipH + bob];
+  const T = (v: V, k: number): V => R2([v[0], v[1] + sway * k]);
+  // body outline: tail tip, along the back, neck, under the throat, chest, belly, under the tail
+  const outline: V[] = [
+    T([-6.6, 0.34], 1), T([-5.2, 0.55], 0.8), T([-3.6, 0.8], 0.5), T([-2.0, 1.0], 0.2), R2([-0.6, 1.08]), R2([0.6, 1.02]), R2([1.6, 0.92]), R2([2.25, 0.95]),
+    R2([2.7, 1.2]), R2([3.0, 1.45]), R2([3.25, 1.35]),
+    R2([3.2, 0.85]), R2([2.85, 0.45]), R2([2.3, -0.2]), R2([1.6, -0.55]), R2([0.7, -0.72]), R2([-0.2, -0.55]), R2([-1.1, -0.2]),
+    T([-2.4, 0.22], 0.2), T([-3.8, 0.42], 0.5), T([-5.3, 0.4], 0.8),
+  ];
+  const body = smooth(outline);
+  const belly = smooth([R2([2.6, 0.4]), R2([2.1, -0.12]), R2([1.4, -0.45]), R2([0.6, -0.6]), R2([-0.3, -0.45]), R2([-0.2, -0.3]), R2([0.6, -0.4]), R2([1.4, -0.28]), R2([2.1, 0.02])]);
+  // head: deep skull, long snout, heavy jaw that opens a little with each breath
+  const head = R2([3.15, 1.0]);
+  const Hd = (v: V): V => add(head, v);
+  const jaw = 4 + Math.abs(Math.sin(ph)) * 7;
+  const hinge = Hd([0.2, -0.05]);
+  const skull = smooth([Hd([0.0, 0.55]), Hd([0.5, 0.62]), Hd([1.0, 0.5]), Hd([1.42, 0.3]), Hd([1.55, 0.08]), Hd([1.5, -0.05]), Hd([0.9, -0.02]), Hd([0.3, -0.06]), Hd([-0.1, 0.1])]);
+  const lower = smooth([Hd([0.15, -0.04]), Hd([1.45, -0.07]), Hd([1.4, -0.2]), Hd([0.9, -0.3]), Hd([0.3, -0.36]), Hd([0.0, -0.22])]);
+  const tooth = (a: V, len: number, down: boolean, k: number) => <path key={k} d={`M ${P([a[0] - 0.035, a[1]])} Q ${P([a[0] + 0.01, a[1] + (down ? -len * 0.6 : len * 0.6)])} ${P([a[0] + 0.02, a[1] + (down ? -len : len)])} L ${P([a[0] + 0.035, a[1]])} Z`} fill="#fbf3dc" />;
+  const legDraw = (l: ReturnType<typeof leg>, col: string, colD: string, isNear: boolean) => (
     <g>
-      <path d={band([add(l.hip, [0.1, 0.3]), l.hip, l.knee], [0.7, 0.65, 0.3], [0.55, 0.6, 0.32], 8)} fill={col} />
-      <path d={band([l.knee, l.ankle], [0.25, 0.14], [0.3, 0.14], 6)} fill={col} />
-      <path d={band([l.ankle, l.toe], [0.14, 0.08], [0.12, 0.06], 5)} fill={col} />
-      {[0.0, 0.12].map((k) => <path key={k} d={`M ${P(add(l.toe, [0.05, k - 0.02]))} l ${0.14 * M} ${0.04 * M} l ${-0.04 * M} ${-0.07 * M} Z`} fill="#e8dcc4" />)}
+      {isNear && <path d={band([add(l.hip, [-0.3, 0.3]), add(l.hip, [0.0, -0.05]), add(l.hip, [(l.knee[0] - l.hip[0]) * 0.6, (l.knee[1] - l.hip[1]) * 0.6 - 0.05])], [0.62, 0.72, 0.46], [0.78, 0.78, 0.46], 10)} fill="#3f6644" opacity={0.45} />}
+      {/* huge thigh (caudofemoralis bulk behind the hip), thick shin, long metatarsus */}
+      <path d={band([add(l.hip, [-0.25, 0.25]), l.hip, add(l.hip, [(l.knee[0] - l.hip[0]) * 0.55, (l.knee[1] - l.hip[1]) * 0.55]), l.knee], [0.62, 0.68, 0.48, 0.24], [0.7, 0.7, 0.42, 0.24], 10)} fill={col} />
+      <path d={band([l.knee, add(l.knee, [(l.ankle[0] - l.knee[0]) * 0.35, (l.ankle[1] - l.knee[1]) * 0.35]), l.ankle], [0.2, 0.17, 0.11], [0.24, 0.2, 0.11], 8)} fill={col} />
+      <path d={band([l.ankle, l.ball], [0.11, 0.1], [0.11, 0.1], 6)} fill={col} />
+      <circle cx={l.ankle[0] * M} cy={-l.ankle[1] * M} r={0.11 * M} fill={col} />
+      {/* three toes with claws */}
+      {[-0.06, 0, 0.06].map((o, k) => {
+        const tip = add(l.toe, [0, o]);
+        return (
+          <g key={k}>
+            <path d={band([l.ball, tip], [0.075, 0.045], [0.075, 0.045], 4)} fill={k === 1 ? col : colD} />
+            <path d={`M ${P(add(tip, [0, 0.04]))} l ${0.13 * M} ${0.02 * M} l ${-0.09 * M} ${0.07 * M} Z`} fill="#e8dcc4" />
+          </g>
+        );
+      })}
+      {isNear && <path d={band([add(l.hip, [0.2, 0.45]), add(l.hip, [0.35, 0.0]), add(l.knee, [0.12, 0.18])], [0.1, 0.09, 0.04], [0.0, 0.0, 0.0], 8)} fill="#8fbf8a" opacity={0.55} />}
     </g>
   );
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <ellipse cx={-0.5 * M} cy={8} rx={4.5 * M} ry={0.18 * M} fill="#000" opacity={0.18} />
-      {legDraw(far, "#3f6644")}
-      <path d={band([sp([1.6, 0.4]), sp([1.95, 0.15]), sp([2.15, 0.25])], [0.08, 0.06, 0.04], [0.08, 0.06, 0.04], 4)} fill="#3f6644" />
+      <ellipse cx={-0.3 * M} cy={8} rx={4.8 * M} ry={0.2 * M} fill="#000" opacity={0.18} />
+      {legDraw(far, "#41684a", "#365a3e", false)}
+      {/* tiny far arm */}
+      <path d={band([R2([2.15, -0.05]), R2([2.42, -0.3]), R2([2.6, -0.22])], [0.07, 0.05, 0.03], [0.07, 0.05, 0.03], 5)} fill="#41684a" />
+      <defs><clipPath id={id}><path d={body} /></clipPath></defs>
       <path d={body} fill="#5e8c61" />
-      <path d={belly} fill="#a9c48a" opacity={0.85} />
-      {/* back stripes */}
-      {Array.from({ length: 9 }).map((_, i) => { const t = -4 + i * 0.7; return <path key={i} d={band([sp([t, 1.2 - Math.abs(t) * 0.06]), sp([t + 0.18, 0.75 - Math.abs(t) * 0.05])], [0.07, 0.02], [0.07, 0.02], 3)} fill="#4a7350" />; })}
-      <path d={band([sp([-4.5, 1.3]), sp([-2, 1.75]), sp([0.5, 1.82]), sp([2.2, 1.6])], [0.03, 0.04, 0.04, 0.03], [0.0, 0.0, 0.0, 0.0], 8)} fill="#8fbf8a" opacity={0.7} />
-      {/* head: skull, jaw, teeth */}
-      <path d={`M ${[H([-0.4, 0.45]), H([0.3, 0.55]), H([1.1, 0.35]), H([1.25, 0.05]), H([1.2, -0.12]), H([-0.1, -0.12]), H([-0.45, 0.0])].map(P).join(" L ")} Z`} fill="#5e8c61" />
-      <g transform={`rotate(${jaw} ${H([-0.2, -0.1])[0] * M} ${-H([-0.2, -0.1])[1] * M})`}>
-        <path d={`M ${[H([-0.3, -0.12]), H([1.1, -0.14]), H([1.05, -0.35]), H([0.0, -0.45]), H([-0.4, -0.25])].map(P).join(" L ")} Z`} fill="#4a7350" />
-        <path d={`M ${[H([-0.2, -0.2]), H([1.0, -0.25]), H([0.9, -0.33]), H([0.0, -0.38])].map(P).join(" L ")} Z`} fill="#a9c48a" />
-        {Array.from({ length: 8 }).map((_, i) => <path key={i} d={`M ${P(H([0.1 + i * 0.12, -0.13]))} l ${0.04 * M} ${-0.09 * M} l ${0.04 * M} ${0.09 * M} Z`} fill="#fffbe8" />)}
+      <g clipPath={`url(#${id})`}>
+        <path d={belly} fill="#b8cf96" opacity={0.85} />
+        {/* dark bands across the back and tail */}
+        {Array.from({ length: 12 }).map((_, i) => { const tx = -5.6 + i * 0.62; return <path key={i} d={band([T([tx, 1.3], Math.max(0, -tx / 6.6)), T([tx + 0.25, 0.45], Math.max(0, -tx / 6.6))], [0.12, 0.03], [0.12, 0.03], 3)} fill="#4a7350" opacity={0.8} />; })}
+        {/* warm rim light along the back */}
+        <path d={band([T([-5.2, 0.6], 0.8), T([-3.6, 0.85], 0.5), R2([-1.0, 1.08]), R2([0.8, 1.0]), R2([2.2, 0.95])], [0, 0, 0, 0, 0], [0.04, 0.05, 0.06, 0.06, 0.04], 8)} fill="#a9d09a" opacity={0.7} />
       </g>
-      {Array.from({ length: 9 }).map((_, i) => <path key={i} d={`M ${P(H([0.05 + i * 0.13, -0.12]))} l ${0.04 * M} ${0.12 * M} l ${0.04 * M} ${-0.12 * M} Z`} fill="#fffbe8" />)}
-      <ellipse cx={H([0.25, 0.3])[0] * M} cy={-H([0.25, 0.3])[1] * M} rx={0.11 * M} ry={0.06 * M} fill="#4a7350" />
-      <circle cx={H([0.28, 0.25])[0] * M} cy={-H([0.28, 0.25])[1] * M} r={0.055 * M} fill="#ffd36e" />
-      <rect x={H([0.27, 0.3])[0] * M} y={-H([0.27, 0.3])[1] * M} width={0.022 * M} height={0.1 * M} rx={4} fill="#14101f" />
-      <ellipse cx={H([1.12, 0.22])[0] * M} cy={-H([1.12, 0.22])[1] * M} rx={0.06 * M} ry={0.03 * M} fill="#2f4a33" />
-      <path d={band([H([-0.35, 0.5]), H([0.5, 0.58]), H([1.05, 0.38])], [0.02, 0.025, 0.015], [0, 0, 0], 6)} fill="#8fbf8a" opacity={0.8} />
-      {/* tiny arms */}
-      <path d={band([sp([2.0, 0.55]), sp([2.35, 0.3 + sway]), sp([2.6, 0.38 + sway])], [0.09, 0.06, 0.04], [0.09, 0.06, 0.04], 5)} fill="#4a7350" />
-      {legDraw(near, "#5e8c61")}
-      <path d={band([add(near.hip, [0.25, 0.4]), add(near.knee, [0.1, 0.25])], [0.08, 0.05], [0, 0], 4)} fill="#8fbf8a" opacity={0.5} />
-      {[0, 1, 2].map((k) => { const q = ((f + k * 15) % 45) / 45; return <path key={k} d={`M ${(-0.5 + k * 0.6) * M} ${-(hipH + 1.7) * M + q * 80} q -10 22 0 32 q 10 -10 0 -32 Z`} fill="#bde8f5" opacity={0.9 - q} />; })}
+      {/* head */}
+      <g transform={`rotate(${jaw} ${hinge[0] * M} ${-hinge[1] * M})`}>
+        <path d={lower} fill="#4a7350" />
+        <path d={smooth([Hd([0.3, -0.25]), Hd([0.9, -0.22]), Hd([1.3, -0.15]), Hd([0.9, -0.12]), Hd([0.3, -0.16])])} fill="#b8cf96" />
+        {Array.from({ length: 9 }).map((_, i) => tooth(Hd([0.35 + i * 0.12, -0.06]), 0.09 + (i % 2) * 0.03, false, i))}
+      </g>
+      <path d={`M ${P(Hd([0.25, -0.02]))} L ${P(Hd([1.46, -0.04]))} L ${P(Hd([1.4, -0.1]))} L ${P(Hd([0.3, -0.12]))} Z`} fill="#7a2e2e" />
+      <path d={skull} fill="#5e8c61" />
+      {Array.from({ length: 10 }).map((_, i) => tooth(Hd([0.32 + i * 0.12, -0.03]), 0.12 + (i % 3) * 0.03, true, 100 + i))}
+      <path d={band([Hd([0.05, 0.5]), Hd([0.6, 0.6]), Hd([1.2, 0.42])], [0.03, 0.035, 0.02], [0, 0, 0], 6)} fill="#a9d09a" opacity={0.8} />
+      {/* bony brow over the eye, slit pupil, nostril, jaw muscle bulge */}
+      <ellipse cx={Hd([0.42, 0.4])[0] * M} cy={-Hd([0.42, 0.4])[1] * M} rx={0.14 * M} ry={0.06 * M} fill="#4a7350" />
+      <ellipse cx={Hd([0.45, 0.31])[0] * M} cy={-Hd([0.45, 0.31])[1] * M} rx={0.07 * M} ry={0.055 * M} fill="#f2a93b" />
+      <rect x={Hd([0.44, 0.36])[0] * M} y={-Hd([0.44, 0.36])[1] * M} width={0.02 * M} height={0.1 * M} rx={3} fill="#14101f" />
+      <ellipse cx={Hd([1.38, 0.24])[0] * M} cy={-Hd([1.38, 0.24])[1] * M} rx={0.07 * M} ry={0.035 * M} fill="#2f4a33" />
+      <ellipse cx={Hd([0.05, 0.12])[0] * M} cy={-Hd([0.05, 0.12])[1] * M} rx={0.2 * M} ry={0.16 * M} fill="#4a7350" opacity={0.6} />
+      {/* tiny two-fingered near arm */}
+      <path d={band([R2([2.05, -0.02]), R2([2.32, -0.3 + sway * 0.5]), R2([2.55, -0.2 + sway * 0.5])], [0.08, 0.06, 0.035], [0.08, 0.06, 0.035], 5)} fill="#4a7350" />
+      {[0, 1].map((k) => <path key={k} d={`M ${P(R2([2.55, -0.2 + sway * 0.5 - k * 0.06]))} l ${0.08 * M} ${0.03 * M}`} stroke="#e8dcc4" strokeWidth={5} strokeLinecap="round" />)}
+      {legDraw(near, "#679a6a", "#4a7350", true)}
+      {[0, 1, 2].map((k) => { const q = ((f + k * 15) % 45) / 45; return <path key={k} d={`M ${(1.4 + k * 0.4) * M} ${-(hipH + 1.1) * M + q * 90} q -10 22 0 32 q 10 -10 0 -32 Z`} fill="#bde8f5" opacity={0.9 - q} />; })}
     </g>
   );
 };
@@ -823,56 +919,90 @@ export const Canoe2: React.FC<{ x: number; y: number; snap?: number }> = ({ x, y
 };
 
 /**
- * Saltwater crocodile, side view facing right, true scale (~5 m, head ~0.7 m). Origin = jaw hinge.
+ * Saltwater crocodile, side view facing right, true scale (~5 m, skull ~0.7 m). Origin = jaw hinge.
+ * Dark armoured hide with bony scutes, raised glowing eye with a slit pupil, wavy jawline and the
+ * uneven interlocking teeth that stay visible even with the mouth shut.
  * `body` draws the whole animal trailing to the left; `tape` wraps the snout.
  */
 export const Croc2: React.FC<{ x: number; y: number; open?: number; s?: number; body?: boolean; tape?: number; floating?: boolean }> = ({ x, y, open = 0, s = 1, body = true, tape = 0, floating }) => {
   const f = useCurrentFrame();
-  const up = -open * 32;
-  const down = open * 6;
-  const col = "#7a7a4e";
-  const dark = "#55553a";
-  const cream = "#e3d8a8";
-  const tail = Math.sin(f / 20) * 0.08;
-  const teeth = (y0: number, dirn: number, from: number, to: number, n: number) => Array.from({ length: n }).map((_, i) => { const tx = from + ((to - from) * i) / (n - 1); const h = 0.035 + (i % 3 === 1 ? 0.02 : 0); return <path key={i} d={`M ${P([tx - 0.014, y0])} L ${P([tx, y0 + dirn * h])} L ${P([tx + 0.014, y0])} Z`} fill="#fffbe8" />; });
+  const up = -open * 38;
+  const down = open * 8;
+  const col = "#525d39";
+  const mid = "#66714a";
+  const dark = "#2f3720";
+  const belly = "#d3c896";
+  const tooth = "#f1e9cc";
+  const tail = Math.sin(f / 22) * 0.07;
+  const glow = 0.55 + 0.45 * Math.sin(f / 10);
+  // irregular teeth: [x, length]
+  const upperT: [number, number][] = [[0.68, 0.05], [0.62, 0.07], [0.55, 0.04], [0.49, 0.06], [0.43, 0.045], [0.37, 0.07], [0.31, 0.05], [0.25, 0.06], [0.19, 0.04], [0.13, 0.05], [0.07, 0.035], [0.02, 0.03]];
+  const lowerT: [number, number][] = [[0.66, 0.05], [0.6, 0.085], [0.52, 0.045], [0.46, 0.055], [0.4, 0.04], [0.34, 0.06], [0.28, 0.045], [0.22, 0.05], [0.16, 0.04], [0.1, 0.045], [0.04, 0.03]];
+  const fang = (x0: number, y0: number, len: number, dirn: number, k: number) => (
+    <path key={k} d={`M ${P([x0 - 0.016, y0])} Q ${P([x0 - 0.004, y0 + dirn * len * 0.7])} ${P([x0 + 0.004, y0 + dirn * len])} Q ${P([x0 + 0.01, y0 + dirn * len * 0.5])} ${P([x0 + 0.016, y0])} Z`} fill={tooth} />
+  );
+  const upperHead = smooth([[-0.44, 0.0], [-0.46, 0.13], [-0.32, 0.215], [-0.2, 0.22], [-0.15, 0.285], [-0.06, 0.25], [-0.02, 0.19], [0.14, 0.15], [0.3, 0.14], [0.47, 0.118], [0.6, 0.13], [0.67, 0.165], [0.745, 0.1], [0.75, 0.02], [0.66, -0.012], [0.56, 0.0], [0.47, -0.016], [0.36, 0.002], [0.22, -0.014], [0.08, 0.0], [-0.1, -0.012], [-0.3, 0.0]]);
+  const lowerJaw = smooth([[-0.46, -0.02], [-0.2, 0.004], [0.2, 0.0], [0.5, 0.004], [0.72, -0.01], [0.74, -0.06], [0.6, -0.085], [0.3, -0.115], [0.0, -0.15], [-0.22, -0.2], [-0.4, -0.16]]);
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
       {body && (
         <g>
-          {!floating && <ellipse cx={-2.2 * M} cy={0.24 * M} rx={2.6 * M} ry={0.06 * M} fill="#000" opacity={0.18} />}
-          <path d={band([[-4.7, 0.0 + tail], [-3.6, 0.02 + tail * 0.6], [-2.3, 0.05], [-1.2, 0.05], [-0.4, 0.04]], [0.03, 0.12, 0.24, 0.28, 0.17], [0.03, 0.1, 0.2, 0.22, 0.15])} fill={col} />
-          <path d={band([[-3.4, -0.08], [-2.2, -0.12], [-1.1, -0.12]], [0.0, 0.0, 0.0], [0.06, 0.08, 0.07], 8)} fill={cream} opacity={0.7} />
-          {Array.from({ length: 9 }).map((_, i) => { const t = -4.2 + i * 0.45; return <path key={`bd${i}`} d={band([[t, 0.2], [t + 0.08, -0.05]], [0.06, 0.04], [0.06, 0.04], 3)} fill={dark} opacity={0.55} />; })}
-          {Array.from({ length: 20 }).map((_, i) => { const t = -4.4 + i * 0.2; const top = t < -2.3 ? 0.03 + (t + 4.7) * 0.09 + tail * 0.5 : 0.28; return <path key={i} d={`M ${P([t - 0.05, top])} L ${P([t, top + 0.07])} L ${P([t + 0.05, top])} Z`} fill={dark} />; })}
-          {!floating && [-1.0, -2.5].map((lx) => <path key={lx} d={band([[lx, -0.05], [lx + 0.15, -0.18], [lx + 0.05, -0.25]], [0.07, 0.05, 0.04], [0.07, 0.05, 0.04], 5)} fill={dark} />)}
+          {!floating && <ellipse cx={-2.2 * M} cy={0.25 * M} rx={2.7 * M} ry={0.07 * M} fill="#000" opacity={0.2} />}
+          {/* far legs */}
+          {!floating && [-0.95, -2.45].map((lx) => <path key={`f${lx}`} d={band([[lx + 0.08, -0.05], [lx + 0.25, -0.18], [lx + 0.2, -0.26]], [0.07, 0.05, 0.04], [0.07, 0.05, 0.04], 5)} fill={dark} />)}
+          {/* body and tail: thick armoured torso, tail flattened and crested */}
+          <path d={band([[-4.75, 0.02 + tail], [-3.7, 0.04 + tail * 0.6], [-2.4, 0.06], [-1.3, 0.06], [-0.45, 0.04]], [0.02, 0.13, 0.25, 0.29, 0.19], [0.02, 0.1, 0.21, 0.24, 0.17])} fill={col} />
+          <path d={band([[-3.4, -0.07], [-2.2, -0.12], [-1.1, -0.13], [-0.5, -0.1]], [0.0, 0.0, 0.0, 0.0], [0.06, 0.09, 0.09, 0.06], 8)} fill={belly} opacity={0.85} />
+          {/* dark cross-bands */}
+          {Array.from({ length: 10 }).map((_, i) => { const t = -4.4 + i * 0.42; return <path key={`bd${i}`} d={band([[t, 0.24 - Math.max(0, -t - 2.4) * 0.1], [t + 0.1, -0.06]], [0.06, 0.03], [0.06, 0.03], 3)} fill={dark} opacity={0.55} />; })}
+          {/* rows of bony scutes on the back, big nuchal plates behind the head */}
+          {Array.from({ length: 12 }).map((_, i) => { const t = -2.35 + i * 0.17; return <g key={`sc${i}`}><rect x={(t - 0.05) * M} y={-0.33 * M} width={0.1 * M} height={0.05 * M} rx={5} fill={mid} /><rect x={(t - 0.04) * M} y={-0.27 * M} width={0.08 * M} height={0.04 * M} rx={4} fill={mid} opacity={0.8} /></g>; })}
+          {[-0.62, -0.5].map((nx) => <ellipse key={nx} cx={nx * M} cy={-0.26 * M} rx={0.05 * M} ry={0.035 * M} fill={mid} />)}
+          {/* double crest on the tail */}
+          {Array.from({ length: 16 }).map((_, i) => { const t = -4.6 + i * 0.14; const top = 0.02 + (t + 4.75) * 0.1 + tail * (1 - (t + 4.75) / 2.4) + 0.02; const h = 0.04 + (t + 4.75) * 0.03; return <path key={i} d={`M ${P([t - 0.055, top])} L ${P([t - 0.01, top + h])} L ${P([t + 0.055, top])} Z`} fill={dark} />; })}
+          {/* scars */}
+          <path d={`M ${P([-1.6, 0.1])} l ${0.25 * M} ${0.06 * M} M ${P([-1.5, 0.04])} l ${0.2 * M} ${0.05 * M}`} stroke="#8a8f6a" strokeWidth={3} opacity={0.7} />
+          {/* near legs: thick, sprawled, clawed */}
+          {!floating && [-1.0, -2.5].map((lx) => (
+            <g key={lx}>
+              <path d={band([[lx, -0.02], [lx + 0.18, -0.16], [lx + 0.12, -0.26]], [0.09, 0.065, 0.05], [0.09, 0.065, 0.05], 5)} fill={col} />
+              {[0, 1, 2].map((k) => <path key={k} d={`M ${P([lx + 0.1 + k * 0.04, -0.27])} l ${0.05 * M} ${0.01 * M}`} stroke={dark} strokeWidth={4} strokeLinecap="round" />)}
+            </g>
+          ))}
         </g>
       )}
-      {/* lower jaw */}
+      {/* lower jaw: heavy, with the jaw muscle bulge; teeth stick up outside the upper lip */}
       <g transform={`rotate(${down})`}>
-        <path d={`M ${[[-0.25, 0.02], [0.68, 0.0], [0.7, -0.05], [0.5, -0.09], [0.0, -0.14], [-0.3, -0.12]].map((p) => P(p as V)).join(" L ")} Z`} fill={cream} />
-        <path d={`M ${[[-0.25, 0.02], [0.68, 0.0], [0.62, -0.03], [-0.2, -0.04]].map((p) => P(p as V)).join(" L ")} Z`} fill={dark} opacity={0.5} />
-        {teeth(0.0, 1, 0.05, 0.64, 11)}
+        <path d={lowerJaw} fill={col} />
+        <path d={smooth([[-0.3, -0.12], [0.1, -0.12], [0.5, -0.07], [0.68, -0.05], [0.5, -0.1], [0.1, -0.15], [-0.2, -0.18]])} fill={belly} opacity={0.9} />
+        {lowerT.map(([tx, l], i) => fang(tx, 0.0, l, 1, i))}
       </g>
+      {/* mouth interior when it opens */}
+      {open > 0.05 && <path d={`M ${P([-0.3, 0.0])} L ${P(rot([0.66, 0.0], up))} L ${P(rot([0.66, -0.02], down))} Z`} fill="#e3c9a0" />}
       {/* upper jaw and skull */}
       <g transform={`rotate(${up})`}>
-        {open > 0.05 && <path d={`M ${[[0.0, 0.0], [0.66, 0.0], [0.6, -0.02], [0.0, -0.03]].map((p) => P(p as V)).join(" L ")} Z`} fill="#e8c6a0" />}
-        <path d={`M ${[[-0.4, 0.0], [-0.4, 0.17], [-0.2, 0.2], [0.05, 0.13], [0.3, 0.1], [0.55, 0.085], [0.66, 0.1], [0.72, 0.06], [0.7, 0.0]].map((p) => P(p as V)).join(" L ")} Z`} fill={col} />
-        {/* raised eye and nostril bumps */}
-        <ellipse cx={-0.12 * M} cy={-0.21 * M} rx={0.07 * M} ry={0.045 * M} fill={col} />
-        <ellipse cx={-0.1 * M} cy={-0.215 * M} rx={0.032 * M} ry={0.025 * M} fill="#d4c34a" />
-        <rect x={-0.105 * M} y={-0.24 * M} width={0.008 * M} height={0.05 * M} rx={2} fill="#14101f" />
-        <ellipse cx={0.66 * M} cy={-0.11 * M} rx={0.035 * M} ry={0.022 * M} fill={dark} />
-        {[0.1, 0.25, 0.4, 0.52].map((bx) => <ellipse key={bx} cx={bx * M} cy={-(0.11 - bx * 0.035) * M} rx={0.03 * M} ry={0.012 * M} fill={dark} opacity={0.7} />)}
-        <path d={band([[-0.35, 0.16], [0.1, 0.13], [0.6, 0.09]], [0.012, 0.012, 0.01], [0, 0, 0], 6)} fill="#9a9a66" />
-        {teeth(0.0, -1, 0.08, 0.66, 11)}
+        {upperT.map(([tx, l], i) => fang(tx, 0.0, l, -1, 100 + i))}
+        <path d={upperHead} fill={col} />
+        {/* bumpy snout texture and the flat skull table */}
+        {Array.from({ length: 14 }).map((_, i) => <circle key={i} cx={(0.05 + i * 0.045) * M} cy={-(0.11 - i * 0.002 + (i % 2) * 0.02) * M} r={0.011 * M} fill={dark} opacity={0.55} />)}
+        <path d={band([[-0.42, 0.17], [-0.25, 0.205]], [0.012, 0.012], [0.03, 0.03], 3)} fill={mid} />
+        <ellipse cx={0.66 * M} cy={-0.15 * M} rx={0.04 * M} ry={0.022 * M} fill={dark} />
+        {/* raised orbit, glowing eye, slit pupil, heavy brow */}
+        <ellipse cx={-0.13 * M} cy={-0.235 * M} rx={0.075 * M} ry={0.05 * M} fill={mid} />
+        <ellipse cx={-0.11 * M} cy={-0.235 * M} rx={0.05 * M} ry={0.035 * M} fill="#e0d23a" opacity={0.35 * glow} />
+        <ellipse cx={-0.11 * M} cy={-0.235 * M} rx={0.034 * M} ry={0.026 * M} fill="#d9c43a" />
+        <rect x={-0.115 * M} y={-0.262 * M} width={0.009 * M} height={0.054 * M} rx={2} fill="#0e0c12" />
+        <circle cx={-0.098 * M} cy={-0.245 * M} r={0.006 * M} fill="#fff" />
+        <path d={band([[-0.2, 0.27], [-0.11, 0.285], [-0.05, 0.262]], [0.018, 0.02, 0.014], [0.0, 0.0, 0.0], 5)} fill={dark} />
       </g>
       {/* silver tape wraps around the closed snout */}
       {Array.from({ length: tape }).map((_, i) => (
         <g key={i} transform={`translate(${(0.3 + i * 0.1) * M} 0)`}>
-          <rect x={-0.03 * M} y={-0.12 * M} width={0.06 * M} height={0.27 * M} rx={6} fill="#b8bec6" />
-          <rect x={-0.03 * M} y={-0.12 * M} width={0.02 * M} height={0.27 * M} rx={4} fill="#e6eaef" />
+          <rect x={-0.03 * M} y={-0.16 * M} width={0.06 * M} height={0.3 * M} rx={6} fill="#b8bec6" />
+          <rect x={-0.03 * M} y={-0.16 * M} width={0.02 * M} height={0.3 * M} rx={4} fill="#e6eaef" />
         </g>
       ))}
+      {floating && [0, 1].map((k) => { const q = ((f + k * 30) % 60) / 60; return <circle key={k} cx={(0.2 + k * 0.3) * M} cy={(0.02 + q * 0.12) * M} r={4} fill="#cdeff0" opacity={1 - q} />; })}
     </g>
   );
 };

@@ -3,7 +3,7 @@ import React from "react";
 import { AbsoluteFill } from "remotion";
 import { VText } from "../../Branding";
 import { FlatBro, FlatDefs, FlatSavanna, GROUND, SCALE } from "../flatstyle";
-import { BlueWhaleTrue, ChiPile, KangarooRat, Meerkat, Mosquito, SnakeFace, VampireBat } from "./chars";
+import { BlueWhaleTrue, ChiPile, KangarooRat, Meerkat, MiniChi, Mosquito, SnakeFace, VampireBat } from "./chars";
 import { Camel, Desert, Flea, GY, Pigeon } from "../../long/olympics-world";
 import { Croc2, River2 } from "../../long/olympics-chars";
 import { Race } from "../../long/olympics-scenes";
@@ -61,43 +61,54 @@ export const CoverH3: React.FC = () => (
 );
 
 export const CoverH4: React.FC = () => (
-  <Frame bg="#7a2e2e" l1="STRONGEST BITE ON EARTH" l1Size={56} l2="LOST TO TAPE?!" tag="16,460 NEWTONS">
+  <Frame bg="#6a8f6a" l1="STRONGEST BITE ON EARTH" l1Size={56} l2="LOST TO TAPE?!" tag="16,460 NEWTONS">
     <defs>
-      <radialGradient id="c4glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#ffd36e" stopOpacity="0.7" /><stop offset="1" stopColor="#ffd36e" stopOpacity="0" /></radialGradient>
+      <radialGradient id="c4glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#ffd36e" stopOpacity="0.75" /><stop offset="1" stopColor="#ffd36e" stopOpacity="0" /></radialGradient>
+      <linearGradient id="c4sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3e5c4a" /><stop offset="1" stopColor="#a7c4a0" /></linearGradient>
     </defs>
-    <path d="M 0 820 L 1080 760 L 1080 1920 L 0 1920 Z" fill="#2a9d8f" />
-    <path d="M 0 1340 L 1080 1180 L 1080 1920 L 0 1920 Z" fill="#1f6f78" />
-    <g transform="translate(240 1470) scale(2.5)"><Croc2 x={0} y={0} open={0.75} body={false} /></g>
-    <circle cx={820} cy={1640} r={260} fill="url(#c4glow)" />
-    <g transform="translate(820 1640) rotate(-12)">
-      <circle r={150} fill="#b8bec6" stroke="#14101f" strokeWidth={12} />
-      <circle r={62} fill="#e6eaef" stroke="#14101f" strokeWidth={8} />
-      <path d="M 140 40 L 260 110 L 250 150 L 120 85 Z" fill="#c9ccd1" stroke="#14101f" strokeWidth={8} strokeLinejoin="round" />
-      <path d="M -110 -150 L -130 -270 L -55 -205 L 0 -290 L 55 -205 L 130 -270 L 110 -150 Z" fill="#ffd36e" stroke="#14101f" strokeWidth={10} strokeLinejoin="round" />
-      {[-70, 0, 70].map((cx) => <circle key={cx} cx={cx} cy={-178} r={14} fill="#e63946" />)}
+    <rect x={0} y={0} width={1080} height={1300} fill="url(#c4sky)" />
+    {/* far river bank with reeds */}
+    <path d="M 0 1190 Q 300 1150 600 1180 Q 850 1200 1080 1170 L 1080 1300 L 0 1300 Z" fill="#4c7a3d" />
+    {Array.from({ length: 22 }).map((_, i) => <path key={i} d={`M ${i * 52} 1240 q 6 -70 14 -110 q 4 50 6 110 Z`} fill="#386641" />)}
+    <rect x={0} y={1290} width={1080} height={630} fill="#2a8c8f" />
+    {/* the crocodile, lying in the water, jaws wide open toward the tape */}
+    <g transform="translate(560 1330) scale(2.4)"><Croc2 x={0} y={0} open={0.85} floating /></g>
+    {/* water in front of its body */}
+    <rect x={0} y={1350} width={1080} height={570} fill="#1f6f78" opacity={0.75} />
+    {[0, 1, 2, 3, 4].map((k) => <rect key={k} x={60 + k * 210} y={1420 + (k % 2) * 60} width={120} height={8} rx={4} fill="#cdeff0" opacity={0.5} />)}
+    {/* the champion: a crowned roll of tape */}
+    <circle cx={880} cy={1010} r={240} fill="url(#c4glow)" />
+    <g transform="translate(880 1010) rotate(-12)">
+      <circle r={120} fill="#b8bec6" stroke="#14101f" strokeWidth={11} />
+      <circle r={50} fill="#e6eaef" stroke="#14101f" strokeWidth={7} />
+      <path d="M 110 30 L 210 90 L 200 124 L 92 66 Z" fill="#c9ccd1" stroke="#14101f" strokeWidth={7} strokeLinejoin="round" />
+      <path d="M -88 -120 L -104 -216 L -44 -164 L 0 -232 L 44 -164 L 104 -216 L 88 -120 Z" fill="#ffd36e" stroke="#14101f" strokeWidth={9} strokeLinejoin="round" />
+      {[-56, 0, 56].map((cx) => <circle key={cx} cx={cx} cy={-142} r={12} fill="#e63946" />)}
     </g>
-    <g transform="translate(860 1150) rotate(-8)">
-      <circle r={95} fill="#14101f" stroke="#fff" strokeWidth={10} />
-      <text x={0} y={36} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={100} fill="#ffd36e">VS</text>
+    <g transform="translate(560 900) rotate(-8)">
+      <circle r={80} fill="#14101f" stroke="#fff" strokeWidth={9} />
+      <text x={0} y={31} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={86} fill="#ffd36e">VS</text>
     </g>
   </Frame>
 );
 
 export const CoverH5: React.FC = () => (
-  <Frame bg="#0b3c5d" l1="1 BLUE WHALE =" l1Size={84} l2="60,000 CHIHUAHUAS" tag="REAL MATH">
+  <Frame bg="#0b3c5d" l1="1 BLUE WHALE vs" l1Size={84} l2="60,000 CHIHUAHUAS" tag="WHO'S HEAVIER?">
     <defs>
-      <linearGradient id="c5sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1d7fa6" /><stop offset="1" stopColor="#08263f" /></linearGradient>
+      <linearGradient id="c5sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1d7fa6" /><stop offset="1" stopColor="#0b3c5d" /></linearGradient>
     </defs>
-    <rect x={0} y={0} width={1080} height={930} fill="url(#fsSky)" />
-    <rect x={0} y={930} width={1080} height={990} fill="url(#c5sea)" />
-    {Array.from({ length: 7 }).map((_, i) => <path key={i} d={`M ${-100 + i * 200} 1000 q 100 -30 200 0`} fill="none" stroke="#fff" strokeWidth={4} opacity={0.25} />)}
-    {[200, 520, 840].map((x, i) => <path key={x} d={`M ${x} 930 L ${x - 120} 1920 L ${x + 60} 1920 Z`} fill="#bde0fe" opacity={0.08 + i * 0.02} />)}
-    <g transform="translate(-260 1640) rotate(-10)"><BlueWhaleTrue x={0} y={0} s={0.23} /></g>
-    {Array.from({ length: 14 }).map((_, i) => <circle key={i} cx={(i * 97) % 1080} cy={1080 + ((i * 131) % 700)} r={5 + (i % 3) * 3} fill="#bde0fe" opacity={0.35} />)}
-    <g transform="translate(540 930)">
-      <path d="M -330 0 L 330 0 L 300 40 L -300 40 Z" fill="#8a5a3c" />
-      {[-260, -130, 0, 130, 260].map((x) => <rect key={x} x={x - 6} y={0} width={12} height={40} fill="#6b4530" />)}
-      <ChiPile x={0} y={-2} n={78} w={620} s={1.25} />
+    {/* top half: the whale in the ocean */}
+    <rect x={0} y={0} width={1080} height={1330} fill="url(#c5sea)" />
+    {[160, 480, 820].map((x, i) => <path key={x} d={`M ${x} 0 L ${x - 140} 1330 L ${x + 70} 1330 Z`} fill="#bde0fe" opacity={0.06 + i * 0.02} />)}
+    <g transform="translate(-180 1180) rotate(-4)"><BlueWhaleTrue x={0} y={0} s={0.2} /></g>
+    {Array.from({ length: 12 }).map((_, i) => <circle key={i} cx={(i * 97) % 1080} cy={820 + ((i * 131) % 400)} r={5 + (i % 3) * 3} fill="#bde0fe" opacity={0.35} />)}
+    {/* bottom half: the chihuahua army on the beach */}
+    <path d="M 0 1330 Q 540 1290 1080 1330 L 1080 1920 L 0 1920 Z" fill="#f2d49b" />
+    <path d="M 0 1330 Q 540 1290 1080 1330" fill="none" stroke="#fff" strokeWidth={10} opacity={0.7} />
+    {Array.from({ length: 6 }).map((_, r) => Array.from({ length: 15 }).map((__, c) => <MiniChi key={`${r}-${c}`} x={40 + c * 72 + (r % 2) * 36} y={1460 + r * 62} s={1.3 + r * 0.12} k={r * 15 + c} />))}
+    <g transform="translate(540 1330) rotate(-6)">
+      <circle r={100} fill="#14101f" stroke="#fff" strokeWidth={10} />
+      <text x={0} y={38} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={106} fill="#ffd36e">VS</text>
     </g>
   </Frame>
 );

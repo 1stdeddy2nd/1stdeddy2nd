@@ -971,14 +971,21 @@ export const Croc2: React.FC<{ x: number; y: number; open?: number; s?: number; 
           ))}
         </g>
       )}
+      {/* mouth interior when it opens: pale palate and tongue, dark throat (drawn behind both jaws) */}
+      {open > 0.05 && (
+        <g>
+          <path d={`M ${P([-0.32, 0.0])} L ${P(rot([0.7, 0.04], up))} L ${P(rot([0.7, -0.04], down))} Z`} fill="#d98f7e" />
+          <path d={`M ${P([-0.25, 0.0])} L ${P(rot([0.5, 0.03], up * 0.55 + down * 0.45))} L ${P(rot([0.5, -0.03], up * 0.45 + down * 0.55))} Z`} fill="#f2d4b8" opacity={0.9} />
+          <ellipse cx={-0.22 * M} cy={0} rx={0.08 * M} ry={0.05 * M} fill="#5a2a2a" />
+          <path d={`M ${P(rot([0.05, -0.02], down))} Q ${P(rot([0.35, 0.02], down))} ${P(rot([0.55, -0.03], down))} L ${P(rot([0.05, -0.05], down))} Z`} fill="#e8a99a" />
+        </g>
+      )}
       {/* lower jaw: heavy, with the jaw muscle bulge; teeth stick up outside the upper lip */}
       <g transform={`rotate(${down})`}>
         <path d={lowerJaw} fill={col} />
         <path d={smooth([[-0.3, -0.12], [0.1, -0.12], [0.5, -0.07], [0.68, -0.05], [0.5, -0.1], [0.1, -0.15], [-0.2, -0.18]])} fill={belly} opacity={0.9} />
         {lowerT.map(([tx, l], i) => fang(tx, 0.0, l, 1, i))}
       </g>
-      {/* mouth interior when it opens */}
-      {open > 0.05 && <path d={`M ${P([-0.3, 0.0])} L ${P(rot([0.66, 0.0], up))} L ${P(rot([0.66, -0.02], down))} Z`} fill="#e3c9a0" />}
       {/* upper jaw and skull */}
       <g transform={`rotate(${up})`}>
         {upperT.map(([tx, l], i) => fang(tx, 0.0, l, -1, 100 + i))}

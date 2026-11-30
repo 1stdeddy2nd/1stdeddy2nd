@@ -526,3 +526,84 @@ export const ThumbEp03E: React.FC = () => (
     <div style={{ position: "absolute", right: 36, top: 36, fontFamily: "Inter", fontWeight: 900, fontSize: 84, color: "#fff", background: "#e63946", border: `8px solid ${INK}`, borderRadius: 20, padding: "0 28px", transform: "rotate(-3deg)", boxShadow: `8px 8px 0 ${INK}`, whiteSpace: "nowrap" }}>DON'T DO THIS</div>
   </AbsoluteFill>
 );
+
+/** Layered cartoon flame. */
+const Flame: React.FC<{ x: number; y: number; s?: number; r?: number }> = ({ x, y, s = 1, r = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
+    <path d="M 0 0 C -70 -20 -80 -110 -30 -170 C -30 -120 0 -110 5 -150 C 20 -200 60 -230 50 -290 C 110 -230 120 -150 90 -90 C 110 -100 120 -120 125 -140 C 150 -80 120 -10 60 0 Z" fill="#ff5a1f" />
+    <path d="M 10 -10 C -35 -25 -40 -90 -5 -130 C 0 -100 20 -95 25 -120 C 35 -150 60 -170 55 -210 C 95 -165 100 -110 75 -70 C 90 -75 95 -90 100 -100 C 110 -60 90 -20 50 -8 Z" fill="#ffb703" />
+    <path d="M 20 -15 C 0 -30 0 -70 20 -90 C 25 -70 40 -70 45 -90 C 70 -60 65 -30 40 -15 Z" fill="#fff3b0" />
+  </g>
+);
+
+/** Leo thumbnail F: his $10,000 burning in his hands. */
+export const ThumbEp03F: React.FC = () => (
+  <AbsoluteFill style={{ background: "radial-gradient(circle at 70% 60%, #6b1d0f 0%, #2b0d10 55%, #120608 100%)" }}>
+    <svg viewBox="0 0 1280 720" width={1280} height={720} style={{ position: "absolute" }}>
+      <defs>
+        <filter id="tfBlur"><feGaussianBlur stdDeviation="28" /></filter>
+      </defs>
+      {/* fire glow */}
+      <circle cx={830} cy={460} r={330} fill="#ff7b00" opacity={0.45} filter="url(#tfBlur)" />
+      {/* smoke */}
+      {[[760, 140, 90], [900, 90, 120], [1040, 150, 100], [860, 220, 70]].map(([cx, cy, r], i) => <circle key={i} cx={cx} cy={cy} r={r} fill="#3a2f35" opacity={0.7} filter="url(#tfBlur)" />)}
+      {/* the cash stack, edges blackened, on fire */}
+      <g transform="translate(830 560) rotate(-8)">
+        {[0, 1, 2, 3, 4, 5].map((k) => <rect key={k} x={-210} y={-20 - k * 22} width={420} height={60} rx={8} fill={k % 2 ? "#6a994e" : "#80b918"} stroke={INK} strokeWidth={5} />)}
+        <rect x={-210} y={-130} width={420} height={60} rx={8} fill="#80b918" stroke={INK} strokeWidth={5} />
+        <rect x={-50} y={-130} width={100} height={60} fill="#f2c14e" stroke={INK} strokeWidth={4} />
+        <text x={0} y={-90} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={30} fill={INK}>$10K</text>
+        <path d="M -210 -130 L -150 -130 L -170 -100 L -140 -80 L -210 -60 Z" fill="#2b1d16" />
+        <path d="M 210 -130 L 140 -130 L 165 -105 L 130 -80 L 210 -70 Z" fill="#2b1d16" />
+      </g>
+      <Flame x={700} y={430} s={1.1} r={-10} />
+      <Flame x={830} y={420} s={1.5} />
+      <Flame x={960} y={440} s={1.15} r={12} />
+      {/* embers */}
+      {Array.from({ length: 18 }).map((_, i) => <circle key={i} cx={640 + ((i * 97) % 420)} cy={60 + ((i * 53) % 320)} r={4 + (i % 3) * 3} fill={i % 2 ? "#ffb703" : "#ff5a1f"} />)}
+      {/* screaming Leo */}
+      <g transform="translate(300 1300) scale(2.45)">
+        <PersonFigure who="leo" expr="shocked" pose="cheer" t={30} />
+      </g>
+      <path d="M 450 250 q -8 18 0 26 q 8 -8 0 -26 Z" fill="#90e0ef" stroke={INK} strokeWidth={3} />
+      <path d="M 140 300 q -8 18 0 26 q 8 -8 0 -26 Z" fill="#90e0ef" stroke={INK} strokeWidth={3} />
+    </svg>
+    <div style={{ position: "absolute", right: 40, top: 30, textAlign: "right" }}>
+      <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 120, color: "#fff", WebkitTextStroke: `10px ${INK}`, paintOrder: "stroke fill", lineHeight: 1, textShadow: `8px 8px 0 ${INK}` }}>$10,000</div>
+      <div style={{ display: "inline-block", marginTop: 10, fontFamily: "Inter", fontWeight: 900, fontSize: 92, color: "#fff", background: "#e63946", border: `8px solid ${INK}`, borderRadius: 18, padding: "0 26px", transform: "rotate(-3deg)", boxShadow: `8px 8px 0 ${INK}` }}>GONE</div>
+    </div>
+  </AbsoluteFill>
+);
+
+/** Leo thumbnail G: shocked Leo pointing at a censored "mistake" with a big question mark. */
+export const ThumbEp03G: React.FC = () => (
+  <AbsoluteFill style={{ background: "radial-gradient(circle at 30% 55%, #ffe066 0%, #ffb703 50%, #fb8500 100%)" }}>
+    <svg viewBox="0 0 1280 720" width={1280} height={720} style={{ position: "absolute" }}>
+      <g transform="translate(330 420)">
+        {Array.from({ length: 16 }).map((_, i) => <path key={i} d="M 0 0 L -60 -900 L 60 -900 Z" fill="#fff" opacity={0.18} transform={`rotate(${i * 22.5})`} />)}
+      </g>
+      {/* the hidden mistake: a pixelated block */}
+      <g transform="translate(950 430) rotate(4)">
+        <rect x={-210} y={-200} width={420} height={400} rx={24} fill="#1b1b1b" />
+        {Array.from({ length: 64 }).map((_, i) => {
+          const cx = -200 + (i % 8) * 50;
+          const cy = -190 + Math.floor(i / 8) * 47.5;
+          const cols = ["#7b2cbf", "#9d4edd", "#e63946", "#f4a261", "#2a9d8f", "#c77dff", "#ff6b6b", "#52b788"];
+          return <rect key={i} x={cx} y={cy} width={50} height={47.5} fill={cols[(i * 5 + Math.floor(i / 8) * 3) % cols.length]} opacity={0.9} />;
+        })}
+        <text x={0} y={95} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={300} fill="#fff" stroke={INK} strokeWidth={14} paintOrder="stroke">?</text>
+      </g>
+      {/* shocked Leo pointing at it */}
+      <g transform="translate(320 1300) scale(2.45)">
+        <PersonFigure who="leo" expr="shocked" pose="point" t={30} />
+      </g>
+      <path d="M 470 240 q -8 18 0 26 q 8 -8 0 -26 Z" fill="#90e0ef" stroke={INK} strokeWidth={3} />
+      {/* red arrow */}
+      <path d="M 560 150 Q 650 110 700 210" fill="none" stroke="#ff2d2d" strokeWidth={18} strokeLinecap="round" />
+      <path d="M 665 190 L 705 225 L 730 175" fill="none" stroke="#ff2d2d" strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+    <div style={{ position: "absolute", left: 36, top: 30, fontFamily: "Inter", fontWeight: 900, fontSize: 84, color: "#fff", WebkitTextStroke: `9px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.02, textShadow: `7px 7px 0 ${INK}` }}>
+      YOU DO<br />THIS TOO?
+    </div>
+  </AbsoluteFill>
+);

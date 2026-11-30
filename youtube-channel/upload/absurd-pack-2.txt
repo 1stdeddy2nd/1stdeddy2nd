@@ -4,6 +4,7 @@ Suggested order: one per day, starting the day after the long video goes live.
 
 
 1) h1-race.mp4
+COVER: out/brand/CoverH1.png (upload it under Shorts → Edit → Cover / thumbnail)
 TITLE: Gym Bro vs Chihuahua vs T-Rex vs Grandma vs Cheetah
 DESCRIPTION:
 A 100 meter race with five very different runners. Guess who wins before the end.
@@ -12,6 +13,7 @@ SOURCES: Usain Bolt peak ~44.7 km/h (Berlin 2009 biomechanics report) · T-Rex 2
 
 
 2) h2-water.mp4
+COVER: out/brand/CoverH2.png (upload it under Shorts → Edit → Cover / thumbnail)
 TITLE: This Animal Never Drinks Water. Ever.
 DESCRIPTION:
 Gym bro: 3 days. Camel: 2 weeks. The kangaroo rat: its whole life. It gets water from dry seeds and has some of the most efficient kidneys of any mammal.
@@ -20,6 +22,7 @@ SOURCES: Kangaroo rats (Dipodomys) can survive without drinking water: Schmidt-N
 
 
 3) h3-stare.mp4
+COVER: out/brand/CoverH3.png (upload it under Shorts → Edit → Cover / thumbnail)
 TITLE: I Challenged a Snake to a Staring Contest
 DESCRIPTION:
 Bad idea. Snakes don't have eyelids, so they literally cannot blink. Then the rematch against a goldfish went even worse.
@@ -28,6 +31,7 @@ SOURCES: Human blink rate ~15–20 per minute (American Academy of Ophthalmology
 
 
 4) h4-bite.mp4
+COVER: out/brand/CoverH4.png (upload it under Shorts → Edit → Cover / thumbnail)
 TITLE: The Strongest Bite on Earth Loses to Tape
 DESCRIPTION:
 Human: 700 newtons. Hippo: 8,100. Saltwater crocodile: 16,460, the strongest bite ever measured. But the muscles that open its jaws are weak, so a few wraps of tape hold them shut. (Don't try this. Seriously.)
@@ -36,6 +40,7 @@ SOURCES: Erickson et al. 2012, PLoS ONE (crocodilian bite forces) · Hippo bite 
 
 
 5) h5-chihuahua.mp4
+COVER: out/brand/CoverH5.png (upload it under Shorts → Edit → Cover / thumbnail)
 TITLE: How Many Chihuahuas Weigh as Much as a Blue Whale?
 DESCRIPTION:
 Gym bro: 32. Car: 600. Elephant: 2,400. Blue whale: around 60,000. That's a full football stadium of chihuahuas.
@@ -44,6 +49,7 @@ NUMBERS: chihuahua ~2.5 kg · gym bro 80 kg · car ~1.5 t · elephant ~6 t · bl
 
 
 6) h6-blood.mp4
+COVER: out/brand/CoverH6.png (upload it under Shorts → Edit → Cover / thumbnail)
 TITLE: Mosquito vs Vampire Bat: Who Drinks More Blood?
 DESCRIPTION:
 A vampire bat finds a sleeping cow with heat sensors in its nose, makes a tiny cut, and its spit keeps the blood flowing. It drinks about half its body weight. A mosquito takes a tiny drop, and only females bite: they need blood to make eggs. Males drink nectar. Guess which one is the deadliest animal on Earth.
@@ -52,6 +58,7 @@ SOURCES: Vampire bat infrared sensing: Gracheva et al. 2011, Nature · Anticoagu
 
 
 7) h7-flea.mp4
+COVER: out/brand/CoverH7.png (upload it under Shorts → Edit → Cover / thumbnail)
 TITLE: If Humans Could Jump Like Fleas
 DESCRIPTION:
 A flea can jump about 100 times its own height. With flea legs, you'd clear a 60-story building. Its secret: a springy protein (resilin) that fires like a catapult in about a thousandth of a second.
@@ -60,6 +67,7 @@ SOURCES: Sutton & Burrows 2011, Journal of Experimental Biology (flea jump, ~1 m
 
 
 8) h8-meerkat.mp4
+COVER: out/brand/CoverH8.png (upload it under Shorts → Edit → Cover / thumbnail)
 TITLE: The Mammal Most Likely to Be Killed by Its Own Kind
 DESCRIPTION:
 Not lions. Not wolves. Not humans. A study of over 4 million deaths in 1,024 mammal species found the answer: the meerkat. About 1 in 5 meerkats is killed by another meerkat. Most victims are pups: the dominant female kills rivals' babies and kicks pregnant rivals out, so the group's food and babysitters go to her own pups. And neighbouring gangs fight border wars.

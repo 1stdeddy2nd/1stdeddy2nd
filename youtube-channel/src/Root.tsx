@@ -18,6 +18,7 @@ import { SeaLab } from "./long/SeaLab";
 import { PACK2, Pack2Short } from "./shorts/pack2";
 import { ABSURD, AbsurdShort } from "./shorts/absurd";
 import { ABSURD2, Absurd2Short } from "./shorts/absurd2/shorts";
+import { CoverH1, CoverH2, CoverH3, CoverH4, CoverH5, CoverH6, CoverH7, CoverH8 } from "./shorts/absurd2/covers";
 import { RealStyleTest } from "./shorts/realstyle";
 import { EP05, Ep05Video } from "./long/olympics";
 import { ThumbEp05, ThumbEp05B, ThumbEp05C } from "./long/olympics-thumb";
@@ -78,6 +79,14 @@ export const Root: React.FC = () => (
     <Still id="ThumbEp03G" component={ThumbEp03G} width={1280} height={720} />
     <Still id="ThumbEp04" component={ThumbEp04} width={1280} height={720} />
     <Still id="ThumbEp05" component={ThumbEp05} width={1280} height={720} />
+    <Still id="CoverH1" component={CoverH1} width={1080} height={1920} />
+    <Still id="CoverH2" component={CoverH2} width={1080} height={1920} />
+    <Still id="CoverH3" component={CoverH3} width={1080} height={1920} />
+    <Still id="CoverH4" component={CoverH4} width={1080} height={1920} />
+    <Still id="CoverH5" component={CoverH5} width={1080} height={1920} />
+    <Still id="CoverH6" component={CoverH6} width={1080} height={1920} />
+    <Still id="CoverH7" component={CoverH7} width={1080} height={1920} />
+    <Still id="CoverH8" component={CoverH8} width={1080} height={1920} />
     <Still id="ThumbEp05B" component={ThumbEp05B} width={1280} height={720} />
     <Still id="ThumbEp05C" component={ThumbEp05C} width={1280} height={720} />
     <Composition id="CharTest" component={CharTest} durationInFrames={120} fps={FPS} width={1920} height={1080} />

@@ -315,7 +315,7 @@ export const ThumbB1: React.FC = () => (
 );
 
 /** Shared layout for vertical Shorts covers: three-line hook inside the channel-grid safe area. */
-const VText: React.FC<{ l1: string; l2: string; tag: string; tagColor?: string; l1Size?: number }> = ({ l1, l2, tag, tagColor = "#e63946", l1Size = 88 }) => (
+export const VText: React.FC<{ l1: string; l2: string; tag: string; tagColor?: string; l1Size?: number }> = ({ l1, l2, tag, tagColor = "#e63946", l1Size = 88 }) => (
   <div style={{ position: "absolute", left: 0, right: 0, top: 290, textAlign: "center" }}>
     <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: l1Size, color: "#fff", WebkitTextStroke: `8px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `8px 8px 0 ${INK}`, whiteSpace: "nowrap" }}>{l1}</div>
     <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: l2.length > 12 ? 96 : 124, color: GOLD, WebkitTextStroke: `10px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `10px 10px 0 ${INK}`, marginTop: 8 }}>{l2}</div>

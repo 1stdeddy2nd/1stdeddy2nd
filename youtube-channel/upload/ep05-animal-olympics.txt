@@ -1,5 +1,5 @@
 FILE: out/final/ep05-olympics.mp4 (3:48, 1920x1080)
-THUMBNAIL: out/brand/ThumbEp05.png
+THUMBNAIL: out/brand/ThumbEp05B.jpg ("WHO'S KING?", chosen)  ·  alternative: out/brand/ThumbEp05.png (0–5)
 
 TITLE:
 I Tested Humans Against Animals. Humans Lost Every Round.

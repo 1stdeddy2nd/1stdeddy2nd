@@ -64,25 +64,75 @@ const BigText: React.FC<{ lines: [string, number, string][]; x: number; y: numbe
   </div>
 );
 
-/** Thumbnail B: "WHO'S KING?" Giant pumped gorilla with a crown, buff kangaroo, unbothered gym bro. */
+/** Rim light (gold, top-left edges) and form shadow (bottom-right edges) on any group's silhouette. */
+const LightDefs: React.FC = () => (
+  <defs>
+    <filter id="t5rim" x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
+      <feOffset in="SourceAlpha" dx="6" dy="6" result="offA" />
+      <feComposite in="SourceAlpha" in2="offA" operator="out" result="edgeTL" />
+      <feFlood floodColor="#ffd98a" result="gold" />
+      <feComposite in="gold" in2="edgeTL" operator="in" result="rimC" />
+      <feGaussianBlur in="rimC" stdDeviation="1.2" result="rimB" />
+      <feComponentTransfer in="rimB" result="rim"><feFuncA type="linear" slope="0.85" /></feComponentTransfer>
+      <feOffset in="SourceAlpha" dx="-16" dy="-12" result="offB" />
+      <feComposite in="SourceAlpha" in2="offB" operator="out" result="edgeBR" />
+      <feGaussianBlur in="edgeBR" stdDeviation="7" result="edgeBRb" />
+      <feComposite in="edgeBRb" in2="SourceAlpha" operator="in" result="shadeA" />
+      <feFlood floodColor="#0a0612" floodOpacity="0.55" result="dark" />
+      <feComposite in="dark" in2="shadeA" operator="in" result="shade" />
+      <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="shade" /><feMergeNode in="rim" /></feMerge>
+    </filter>
+    <filter id="t5blur"><feGaussianBlur stdDeviation="5" /></filter>
+    <filter id="t5drop" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" floodColor="#000" floodOpacity="0.45" /></filter>
+    <radialGradient id="t5glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stopColor="#ffd36e" stopOpacity="0.85" />
+      <stop offset="0.5" stopColor="#f08a5d" stopOpacity="0.35" />
+      <stop offset="1" stopColor="#f08a5d" stopOpacity="0" />
+    </radialGradient>
+    <radialGradient id="t5vig" cx="0.55" cy="0.45" r="0.8">
+      <stop offset="0.55" stopColor="#000" stopOpacity="0" />
+      <stop offset="1" stopColor="#000" stopOpacity="0.6" />
+    </radialGradient>
+    <linearGradient id="t5crown" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stopColor="#fff3b8" />
+      <stop offset="0.5" stopColor="#ffd36e" />
+      <stop offset="1" stopColor="#d99a1e" />
+    </linearGradient>
+  </defs>
+);
+
+/** Thumbnail B: "WHO'S KING?" Giant pumped gorilla with a rapper chain and a crown, buff kangaroo, unbothered gym bro. */
 export const ThumbEp05B: React.FC = () => (
-  <AbsoluteFill style={{ background: "#3d2c5c" }}>
+  <AbsoluteFill style={{ background: "#2b1d3d" }}>
     <svg viewBox="0 0 1920 1080" width={1280} height={720} style={{ position: "absolute" }}>
       <FlatDefs />
-      <g transform="translate(-200 -60) scale(1.1)"><Stadium mood={0} /></g>
-      <rect width={1920} height={1080} fill="#14101f" opacity={0.25} />
-      <KangarooFlex x={1690} y={1160} s={1.6} shades grow={1} pumpAt={-8} />
-      <Gorilla x={1060} y={1180} s={2.05} pose="flex" shades chain grow={1} pumpAt={-8} />
-      {/* crown hovering over the gorilla, with a question mark */}
-      <g transform="translate(1060 150) rotate(-6)">
-        <path d="M -110 50 L -135 -70 L -60 -10 L 0 -95 L 60 -10 L 135 -70 L 110 50 Z" fill="#ffd36e" stroke="#14101f" strokeWidth={10} strokeLinejoin="round" />
-        {[-70, 0, 70].map((cx) => <circle key={cx} cx={cx} cy={22} r={13} fill="#e63946" />)}
+      <LightDefs />
+      {/* blurred stadium for depth, then god rays and a warm glow behind the king */}
+      <g filter="url(#t5blur)"><g transform="translate(-200 -60) scale(1.1)"><Stadium mood={0} /></g></g>
+      <rect width={1920} height={1080} fill="#1a1026" opacity={0.35} />
+      <g transform="translate(1220 420)" opacity={0.35}>
+        {Array.from({ length: 12 }).map((_, i) => <path key={i} d="M 0 0 L -70 -1300 L 70 -1300 Z" fill="#ffe3a3" transform={`rotate(${-75 + i * 13.6})`} />)}
       </g>
-      <text x={1240} y={170} fontFamily="Inter" fontWeight={900} fontSize={170} fill="#fff" stroke="#14101f" strokeWidth={14} paintOrder="stroke">?</text>
-      {/* the gym bro, small, arms crossed, not impressed */}
-      <g transform={`translate(300 1130) scale(1.15) translate(-300 ${-GROUND})`}><FlatBro x={300} pose="cross" /></g>
+      <ellipse cx={1220} cy={520} rx={620} ry={560} fill="url(#t5glow)" />
+      {/* the contenders, lit from the front-left with a gold rim */}
+      <g filter="url(#t5drop)">
+        <g filter="url(#t5rim)"><KangarooFlex x={1700} y={1150} s={1.3} shades grow={1} pumpAt={-8} /></g>
+        <g filter="url(#t5rim)"><Gorilla x={1215} y={1200} s={1.95} pose="flex" shades chain grow={1} pumpAt={-8} /></g>
+        <g filter="url(#t5rim)"><g transform={`translate(300 1150) scale(1.2) translate(-300 ${-GROUND})`}><FlatBro x={300} pose="cross" /></g></g>
+      </g>
+      {/* crown with shine and sparkles, tilted on the king's head */}
+      <g transform="translate(1220 205) rotate(-8)" filter="url(#t5drop)">
+        <path d="M -120 55 L -146 -72 L -64 -8 L 0 -104 L 64 -8 L 146 -72 L 120 55 Z" fill="url(#t5crown)" stroke="#5a3a08" strokeWidth={9} strokeLinejoin="round" />
+        <rect x={-120} y={30} width={240} height={28} fill="#e0a93b" />
+        {[-76, 0, 76].map((cx, i) => <g key={cx}><circle cx={cx} cy={18} r={15} fill={["#e63946", "#3a86ff", "#2a9d8f"][i]} /><circle cx={cx - 5} cy={13} r={5} fill="#fff" opacity={0.8} /></g>)}
+        {[[-146, -72], [0, -104], [146, -72]].map(([cx, cy], i) => <circle key={i} cx={cx} cy={cy} r={11} fill="#fff3b8" stroke="#5a3a08" strokeWidth={5} />)}
+        <path d="M -95 -20 L -60 10" stroke="#fff" strokeWidth={8} strokeLinecap="round" opacity={0.6} />
+      </g>
+      {[[1055, 120, 26], [1390, 95, 20], [1345, 300, 16]].map(([x, y, r], i) => <path key={i} d={`M ${x} ${y - r} L ${x + r * 0.25} ${y - r * 0.25} L ${x + r} ${y} L ${x + r * 0.25} ${y + r * 0.25} L ${x} ${y + r} L ${x - r * 0.25} ${y + r * 0.25} L ${x - r} ${y} L ${x - r * 0.25} ${y - r * 0.25} Z`} fill="#fff6d6" />)}
+      <text x={1430} y={215} fontFamily="Inter" fontWeight={900} fontSize={190} fill="#fff" stroke="#14101f" strokeWidth={16} paintOrder="stroke" transform="rotate(10 1440 150)">?</text>
+      <rect width={1920} height={1080} fill="url(#t5vig)" />
     </svg>
-    <BigText x={40} y={40} lines={[["WHO'S", 92, "#fff"], ["KING?", 150, "#ffd36e"]]} />
+    <BigText x={40} y={34} lines={[["WHO'S", 90, "#fff"], ["KING?", 140, "#ffd36e"]]} />
   </AbsoluteFill>
 );
 

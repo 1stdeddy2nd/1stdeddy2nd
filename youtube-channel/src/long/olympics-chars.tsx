@@ -1110,6 +1110,10 @@ export const Gorilla: React.FC<{ x: number; y: number; s?: number; pose?: "flex"
         <path d={band([a.sh, um, a.el, fm, a.fi], [0.17 * g, 0.2 * g, 0.13, 0.13 * (1 + grow * 0.4), 0.1], [0.17 * g, 0.17 * g, 0.13, 0.12 * (1 + grow * 0.4), 0.1])} fill={fur} />
         {/* bulging biceps on the flex: peaks on every curl and keeps getting bigger */}
         {pose === "flex" && <ellipse cx={(um[0] + sd * 0.02) * M} cy={-(um[1] + 0.09 + 0.04 * pump * g) * M} rx={0.14 * g * (0.9 + 0.2 * pump) * M} ry={0.1 * g * (0.8 + 0.4 * pump) * M} fill={furL} />}
+        {pose === "flex" && <ellipse cx={(um[0] - sd * 0.03) * M} cy={-(um[1] + 0.13 + 0.04 * pump * g) * M} rx={0.07 * g * M} ry={0.035 * g * M} fill="#5a5a68" opacity={0.6} />}
+        {pose === "flex" && <path d={`M ${P([um[0] + sd * 0.08 * g, um[1] + 0.02])} Q ${P([um[0] + sd * 0.11 * g, um[1] + 0.1])} ${P([um[0] + sd * 0.06 * g, um[1] + 0.17])}`} fill="none" stroke="#18181e" strokeWidth={3} opacity={0.7} />}
+        {/* fur texture */}
+        {[0.2, 0.4, 0.6, 0.8].map((t) => { const pt: V = [a.sh[0] + (a.el[0] - a.sh[0]) * t, a.sh[1] + (a.el[1] - a.sh[1]) * t - 0.08]; return <path key={t} d={`M ${P(pt)} q ${sd * 5} 6 ${sd * 12} 4`} fill="none" stroke="#4a4a58" strokeWidth={2.5} opacity={0.7} />; })}
         {pose === "flex" && grow > 0.4 && <path d={`M ${P([um[0] - sd * 0.06, um[1] + 0.12 * g])} q ${sd * 8} -10 ${sd * 18} -4 q ${sd * 8} 4 ${sd * 16} -6`} fill="none" stroke="#5a5a68" strokeWidth={3} opacity={grow} />}
         <path d={band([[a.sh[0] + sd * 0.02, a.sh[1] + 0.12], [um[0], um[1] + 0.16]], [0.03, 0.02], [0.03, 0.02], 4)} fill={furL} opacity={0.7} />
         {/* leathery fist */}
@@ -1127,12 +1131,12 @@ export const Gorilla: React.FC<{ x: number; y: number; s?: number; pose?: "flex"
         <g key={sd}>
           <path d={band([[sd * 0.2, 0.8], [sd * 0.3, 0.45], [sd * 0.27, 0.08]], [0.16, 0.15, 0.11], [0.16, 0.15, 0.11])} fill={fur} />
           <ellipse cx={sd * 0.31 * M} cy={-0.04 * M} rx={0.17 * M} ry={0.06 * M} fill={skin} />
-          <path d={band([[sd * 0.34, 0.65], [sd * 0.36, 0.3]], [0.03, 0.02], [0.03, 0.02], 4)} fill={silver} opacity={0.55} />
+          
         </g>
       ))}
       {/* torso: pot belly, huge chest and shoulders, silver flanks */}
       <path d={band([[0, 0.7], [0, 0.95], [0, 1.2], [0, 1.42], [0, 1.52]], [0.3, 0.38, 0.42, 0.5, 0.36], [0.3, 0.38, 0.42, 0.5, 0.36])} fill={fur} />
-      {[-1, 1].map((sd) => <path key={sd} d={band([[sd * 0.36, 0.8], [sd * 0.4, 1.05]], [0.04, 0.03], [0.04, 0.03], 4)} fill={silver} opacity={0.6} />)}
+      {[-1, 1].map((sd) => <path key={sd} d={band([[sd * 0.4, 0.78], [sd * 0.45, 0.95], [sd * 0.44, 1.12]], sd < 0 ? [0.0, 0.0, 0.0] : [0.03, 0.06, 0.03], sd < 0 ? [0.03, 0.06, 0.03] : [0.0, 0.0, 0.0], 6)} fill={silver} opacity={0.4} />)}
       {/* bare chest skin: two heavy pecs */}
       {[-1, 1].map((sd) => <ellipse key={sd} cx={sd * 0.15 * (1 + grow * 0.2) * M} cy={-(1.27 + br + (sd > 0 ? pump : 1 - pump) * 0.015 * grow) * M} rx={0.16 * (1 + grow * 0.3) * M} ry={0.12 * (1 + grow * 0.3) * M} fill={skin} />)}
       {[-1, 1].map((sd) => <ellipse key={`h${sd}`} cx={sd * 0.13 * M} cy={-(1.32 + br) * M} rx={0.08 * M} ry={0.03 * M} fill={skinL} opacity={0.7} />)}
@@ -1153,8 +1157,48 @@ export const Gorilla: React.FC<{ x: number; y: number; s?: number; pose?: "flex"
       )}
       <ellipse cx={0} cy={-1.555 * M} rx={0.075 * M} ry={0.045 * M} fill={skinL} />
       {[-1, 1].map((sd) => <ellipse key={sd} cx={sd * 0.03 * M} cy={-1.55 * M} rx={0.02 * M} ry={0.014 * M} fill="#15151a" />)}
-      <path d={`M ${P([-0.07, 1.48])} Q ${P([0, 1.46])} ${P([0.07, 1.48])}`} fill="none" stroke="#15151a" strokeWidth={4} strokeLinecap="round" />
-      {chain && <path d={`M ${P([-0.14, 1.47])} Q ${P([0, 1.3])} ${P([0.14, 1.47])}`} fill="none" stroke="#f2c14e" strokeWidth={7} />}
+      <path d={`M ${P([-0.07, 1.485])} Q ${P([0.01, 1.468])} ${P([0.08, 1.5])}`} fill="none" stroke="#15151a" strokeWidth={4} strokeLinecap="round" />
+      {chain && (() => {
+        // heavy Cuban-link chain draped over the chest (quadratic curve), links alternate in angle
+        const q = (t: number): V => {
+          const a0: V = [-0.2, 1.47];
+          const c0: V = [0, 1.02];
+          const a1: V = [0.2, 1.47];
+          return [(1 - t) * (1 - t) * a0[0] + 2 * (1 - t) * t * c0[0] + t * t * a1[0], (1 - t) * (1 - t) * a0[1] + 2 * (1 - t) * t * c0[1] + t * t * a1[1]];
+        };
+        const n = 22;
+        const pend = q(0.5);
+        return (
+          <g>
+            <defs>
+              <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#fff1b0" />
+                <stop offset="0.45" stopColor="#f2c14e" />
+                <stop offset="1" stopColor="#b07d1a" />
+              </linearGradient>
+            </defs>
+            {Array.from({ length: n + 1 }).map((_, i) => {
+              const t = i / n;
+              const p0 = q(t);
+              const p1 = q(Math.min(1, t + 0.01));
+              const ang = (Math.atan2(-(p1[1] - p0[1]), p1[0] - p0[0]) * 180) / Math.PI;
+              return (
+                <g key={i} transform={`translate(${p0[0] * M} ${-p0[1] * M}) rotate(${ang + (i % 2 ? 25 : -25)})`}>
+                  <ellipse rx={0.024 * M} ry={0.015 * M} fill="url(#gGold)" stroke="#7a5410" strokeWidth={1.5} />
+                  <ellipse rx={0.01 * M} ry={0.005 * M} fill="#7a5410" />
+                </g>
+              );
+            })}
+            {/* pendant: an iced-out gold banana */}
+            <g transform={`translate(${pend[0] * M} ${-(pend[1] - 0.02) * M}) rotate(-10)`}>
+              <circle r={0.075 * M} fill="url(#gGold)" stroke="#7a5410" strokeWidth={3} />
+              <path d={`M ${-0.045 * M} ${-0.015 * M} Q ${-0.01 * M} ${0.05 * M} ${0.05 * M} ${-0.03 * M} Q ${0.0 * M} ${0.02 * M} ${-0.035 * M} ${-0.03 * M} Z`} fill="#fff3b8" stroke="#b07d1a" strokeWidth={2} />
+              {[[-0.04, 0.03], [0.04, 0.035], [0.0, -0.05], [0.05, -0.01]].map(([dx, dy], k) => <circle key={k} cx={dx * M} cy={dy * M} r={0.008 * M} fill="#e8fbff" />)}
+              <path d={`M ${0.03 * M} ${-0.06 * M} l 3 -8 l 3 8 l 8 3 l -8 3 l -3 8 l -3 -8 l -8 -3 Z`} fill="#fff" opacity={0.5 + 0.5 * Math.sin(f / 6)} />
+            </g>
+          </g>
+        );
+      })()}
       {limbArm(-1)}
       {limbArm(1)}
     </g>

@@ -315,11 +315,11 @@ export const ThumbB1: React.FC = () => (
 );
 
 /** Shared layout for vertical Shorts covers: three-line hook inside the channel-grid safe area. */
-export const VText: React.FC<{ l1: string; l2: string; tag: string; tagColor?: string; l1Size?: number }> = ({ l1, l2, tag, tagColor = "#e63946", l1Size = 88 }) => (
+export const VText: React.FC<{ l1: string; l2: string; tag?: string; tagColor?: string; l1Size?: number }> = ({ l1, l2, tag, tagColor = "#e63946", l1Size = 88 }) => (
   <div style={{ position: "absolute", left: 0, right: 0, top: 290, textAlign: "center" }}>
     <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: l1Size, color: "#fff", WebkitTextStroke: `8px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `8px 8px 0 ${INK}`, whiteSpace: "nowrap" }}>{l1}</div>
     <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: l2.length > 12 ? 96 : 124, color: GOLD, WebkitTextStroke: `10px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.05, textShadow: `10px 10px 0 ${INK}`, marginTop: 8 }}>{l2}</div>
-    <div style={{ display: "inline-block", marginTop: 26, fontFamily: "Inter", fontWeight: 900, fontSize: 70, color: "#fff", background: tagColor, border: `8px solid ${INK}`, borderRadius: 22, padding: "4px 30px", transform: "rotate(-3deg)", boxShadow: `8px 8px 0 ${INK}` }}>{tag}</div>
+    {tag && <div style={{ display: "inline-block", marginTop: 26, fontFamily: "Inter", fontWeight: 900, fontSize: 70, color: "#fff", background: tagColor, border: `8px solid ${INK}`, borderRadius: 22, padding: "4px 30px", transform: "rotate(-3deg)", boxShadow: `8px 8px 0 ${INK}` }}>{tag}</div>}
   </div>
 );
 
@@ -426,16 +426,13 @@ const Notif: React.FC<{ x: number; y: number; r: number; title: string; body: st
 export const ThumbF2: React.FC = () => (
   <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 62%, #2b1b4a 0%, #0d1124 65%)" }}>
     <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute" }}>
-      {/* the payments pile up, the last one is missed */}
-      <Notif x={520} y={770} r={-5} title="SHOES · PAY IN 4" body="$75 DUE TODAY" s={0.92} />
-      <Notif x={560} y={930} r={4} title="PHONE · PAY IN 4" body="$75 DUE TODAY" s={0.96} />
-      <Notif x={530} y={1090} r={-3} title="SOFA · PAY IN 4" body="$75 DUE TODAY" />
-      <Notif x={570} y={1260} r={5} title="MISSED PAYMENT" body="+ LATE FEE" red s={1.05} />
-      <g transform="translate(330 2260) scale(1.75)">
+      {/* one big missed payment */}
+      <Notif x={540} y={930} r={-4} title="PAY IN 4 · MISSED" body="+ LATE FEE" red s={1.35} />
+      <g transform="translate(540 2180) scale(2.1)">
         <PersonFigure who="leo" expr="shocked" pose="text" t={30} />
       </g>
     </svg>
-    <VText l1="PAY IN 4?" l1Size={96} l2="THE CATCH" tag="WATCH OUT" />
+    <VText l1="PAY IN 4?" l1Size={96} l2="THE CATCH" />
   </AbsoluteFill>
 );
 

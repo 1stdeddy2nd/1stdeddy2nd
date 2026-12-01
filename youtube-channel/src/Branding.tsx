@@ -426,13 +426,13 @@ const Notif: React.FC<{ x: number; y: number; r: number; title: string; body: st
 export const ThumbF2: React.FC = () => (
   <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 62%, #2b1b4a 0%, #0d1124 65%)" }}>
     <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute" }}>
-      {/* one big missed payment */}
-      <Notif x={540} y={930} r={-4} title="PAY IN 4 · MISSED" body="+ LATE FEE" red s={1.35} />
+      {/* looks harmless... */}
+      <Notif x={540} y={930} r={-4} title="PAY IN 4 · 0% INTEREST" body="$75 TODAY" s={1.35} />
       <g transform="translate(540 2180) scale(2.1)">
         <PersonFigure who="leo" expr="shocked" pose="text" t={30} />
       </g>
     </svg>
-    <VText l1="PAY IN 4?" l1Size={96} l2="THE CATCH" />
+    <VText l1={"WHY \u201cPAY IN 4\u201d"} l1Size={100} l2="COSTS YOU MORE" />
   </AbsoluteFill>
 );
 

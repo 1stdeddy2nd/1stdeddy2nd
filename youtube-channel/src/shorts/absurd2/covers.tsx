@@ -109,12 +109,87 @@ export const CoverH5: React.FC = () => (
   </Frame>
 );
 
+/** Vampire bat swooping with its wings spread wide (px, ~900 px wingspan at s = 1), glowing eyes, fangs bared. */
+const BatSpread: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => {
+  const mem = "#3a2430";
+  const bone = "#5a3a44";
+  const fur = "#5c3d34";
+  const furL = "#7a5446";
+  const wing = (sd: number) => {
+    // shoulder, wrist, then three finger tips; membrane scallops between them
+    const sh = [sd * 40, -10];
+    const wr = [sd * 220, -150];
+    const tips = [[sd * 450, -120], [sd * 430, 40], [sd * 300, 140]];
+    const foot = [sd * 50, 90];
+    const pts = [sh, wr, tips[0], tips[1], tips[2], foot];
+    const d = `M ${sh[0]} ${sh[1]} L ${wr[0]} ${wr[1]} L ${tips[0][0]} ${tips[0][1]} Q ${sd * 400} ${-20} ${tips[1][0]} ${tips[1][1]} Q ${sd * 340} ${70} ${tips[2][0]} ${tips[2][1]} Q ${sd * 170} ${80} ${foot[0]} ${foot[1]} Z`;
+    return (
+      <g key={sd}>
+        <path d={d} fill={mem} stroke="#14101f" strokeWidth={6} strokeLinejoin="round" />
+        <path d={`M ${sh[0]} ${sh[1]} L ${wr[0]} ${wr[1]}`} stroke={bone} strokeWidth={16} strokeLinecap="round" />
+        {tips.map((t, i) => <path key={i} d={`M ${wr[0]} ${wr[1]} L ${t[0]} ${t[1]}`} stroke={bone} strokeWidth={8} strokeLinecap="round" />)}
+        <path d={`M ${wr[0]} ${wr[1]} l ${sd * -6} -26`} stroke="#d8c3b0" strokeWidth={8} strokeLinecap="round" />
+        {pts.length > 0 && null}
+      </g>
+    );
+  };
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      {wing(-1)}
+      {wing(1)}
+      {/* body */}
+      <ellipse cx={0} cy={20} rx={62} ry={90} fill={fur} stroke="#14101f" strokeWidth={6} />
+      <ellipse cx={0} cy={36} rx={38} ry={56} fill={furL} />
+      {/* head: big ears, pig-like nose leaf, glowing eyes, open mouth with fangs */}
+      {[-1, 1].map((sd) => <path key={`e${sd}`} d={`M ${sd * 22} -100 L ${sd * 66} -190 L ${sd * 64} -90 Z`} fill={fur} stroke="#14101f" strokeWidth={5} strokeLinejoin="round" />)}
+      {[-1, 1].map((sd) => <path key={`ei${sd}`} d={`M ${sd * 32} -104 L ${sd * 60} -168 L ${sd * 56} -100 Z`} fill="#b07a70" />)}
+      <ellipse cx={0} cy={-80} rx={62} ry={52} fill={fur} stroke="#14101f" strokeWidth={6} />
+      {[-1, 1].map((sd) => (
+        <g key={`g${sd}`}>
+          <circle cx={sd * 26} cy={-92} r={22} fill="#ff2b2b" opacity={0.35} />
+          <ellipse cx={sd * 26} cy={-92} rx={13} ry={10} fill="#ff3b3b" />
+          <ellipse cx={sd * 26} cy={-92} rx={4} ry={8} fill="#2a0000" />
+        </g>
+      ))}
+      <path d="M -14 -78 Q 0 -90 14 -78 Q 12 -62 0 -60 Q -12 -62 -14 -78 Z" fill="#b07a70" stroke="#14101f" strokeWidth={4} />
+      {[-1, 1].map((sd) => <ellipse key={`n${sd}`} cx={sd * 5} cy={-72} rx={3} ry={4} fill="#3a1414" />)}
+      <path d="M -26 -50 Q 0 -20 26 -50 Q 0 -40 -26 -50 Z" fill="#5a1010" stroke="#14101f" strokeWidth={4} />
+      {[-1, 1].map((sd) => <path key={`f${sd}`} d={`M ${sd * 10} -48 L ${sd * 14} -26 L ${sd * 19} -47 Z`} fill="#fff" />)}
+      {/* feet with claws */}
+      {[-1, 1].map((sd) => <path key={`c${sd}`} d={`M ${sd * 26} 100 l ${sd * 6} 28 m ${-sd * 12} -26 l ${sd * 2} 30`} stroke="#14101f" strokeWidth={6} strokeLinecap="round" />)}
+    </g>
+  );
+};
+
 export const CoverH6: React.FC = () => (
-  <Frame bg="#0b0e2a" l1="MOSQUITO vs" l1Size={96} l2="VAMPIRE BAT" tag="WHO DRINKS MORE?">
-    <circle cx={170} cy={860} r={60} fill="#fff6d6" opacity={0.9} />
-    <circle cx={540} cy={1250} r={430} fill="#e63946" opacity={0.18} />
-    <Mosquito x={640} y={1050} s={1.7} fill={0.9} />
-    <VampireBat x={540} y={1740} s={1.2} full={0.6} />
+  <Frame bg="#12051a" l1="MOSQUITO vs" l1Size={96} l2="VAMPIRE BAT" tag="BLOOD BATTLE">
+    <defs>
+      <radialGradient id="c6moon" cx="0.45" cy="0.4" r="0.6"><stop offset="0" stopColor="#ff6b5a" /><stop offset="0.6" stopColor="#c1121f" /><stop offset="1" stopColor="#6a040f" /></radialGradient>
+      <radialGradient id="c6halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0.5" stopColor="#e63946" stopOpacity="0.45" /><stop offset="1" stopColor="#e63946" stopOpacity="0" /></radialGradient>
+      <linearGradient id="c6sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#12051a" /><stop offset="0.6" stopColor="#3a0a1f" /><stop offset="1" stopColor="#12051a" /></linearGradient>
+    </defs>
+    <rect x={0} y={0} width={1080} height={1920} fill="url(#c6sky)" />
+    {Array.from({ length: 40 }).map((_, i) => <circle key={i} cx={(i * 211) % 1080} cy={(i * 137) % 1920} r={1.5 + (i % 3)} fill="#fff" opacity={0.5} />)}
+    {/* blood moon */}
+    <circle cx={560} cy={1200} r={560} fill="url(#c6halo)" />
+    <circle cx={560} cy={1200} r={380} fill="url(#c6moon)" />
+    {[[440, 1080, 60], [680, 1300, 44], [560, 1420, 30], [700, 1060, 26]].map(([cx, cy, r], i) => <circle key={i} cx={cx} cy={cy} r={r} fill="#8a0a14" opacity={0.45} />)}
+    {/* lightning */}
+    <path d="M 120 760 L 190 900 L 150 910 L 230 1060" fill="none" stroke="#ffe8ff" strokeWidth={8} strokeLinejoin="round" opacity={0.85} />
+    <path d="M 990 1380 L 930 1500 L 970 1510 L 900 1640" fill="none" stroke="#ffe8ff" strokeWidth={7} strokeLinejoin="round" opacity={0.8} />
+    {/* storm clouds */}
+    {[[160, 1720, 260], [900, 1760, 300], [520, 1850, 340]].map(([x, y, r], i) => <g key={i}><ellipse cx={x} cy={y} rx={r} ry={r * 0.3} fill="#1e0a1e" /><ellipse cx={x - r * 0.3} cy={y - r * 0.18} rx={r * 0.5} ry={r * 0.32} fill="#1e0a1e" /></g>)}
+    {/* the bat swoops in from the bottom left, the mosquito from the top right */}
+    <g transform="rotate(-10 400 1480)"><BatSpread x={400} y={1480} s={1.1} /></g>
+    <g transform="rotate(12 600 930)"><Mosquito x={600} y={930} s={1.35} fill={1} flying /></g>
+    {/* falling blood drops */}
+    {[[440, 1060, 1], [470, 1130, 0.7], [430, 1190, 0.5]].map(([x, y, sc], i) => <path key={i} transform={`translate(${x} ${y}) scale(${sc})`} d="M 0 -26 Q 18 0 14 12 Q 10 26 0 26 Q -10 26 -14 12 Q -18 0 0 -26 Z" fill="#d00000" stroke="#14101f" strokeWidth={4} />)}
+    {/* VS badge with sparks */}
+    <g transform="translate(800 1270) rotate(-8)">
+      {Array.from({ length: 12 }).map((_, i) => <path key={i} d="M 0 -120 L 14 -170 L -14 -170 Z" fill="#ffd36e" transform={`rotate(${i * 30})`} />)}
+      <circle r={112} fill="#14101f" stroke="#ffd36e" strokeWidth={10} />
+      <text x={0} y={42} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={118} fill="#ffd36e">VS</text>
+    </g>
   </Frame>
 );
 

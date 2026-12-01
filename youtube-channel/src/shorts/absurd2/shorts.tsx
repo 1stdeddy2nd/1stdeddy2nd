@@ -295,7 +295,7 @@ const H4: Shot[][] = [
     overlay: ({ d }) => (<Over><Pill x={540} y={300} text="HIPPO: 8,100 N" at={4} size={70} color="#9a8c98" ink="#fff" /><Pill x={540} y={440} text="CANOE: SNAPPED" at={at(d, 0.6)} size={58} color={RED} ink="#fff" /></Over>),
   }],
   [{
-    cam: og(1120, 0.82),
+    cam: og(1120, 0.82, GY, 1060),
     draw: ({ d }) => { const f = useCurrentFrame(); const n = interpolate(f, [d * 0.1, d * 0.6], [0, 16460], { ...ease, easing: Easing.in(Easing.quad) }); return (<SC><BiteLab n={n} broken={f > d * 0.62} /><Croc2 x={790} y={830} open={interpolate(f, [0, d * 0.12], [0.8, 0], ease)} /></SC>); },
     overlay: ({ d }) => (<Over><Pill x={540} y={300} text="CROCODILE" at={4} size={76} color="#525d39" ink="#fff" /><Pill x={540} y={440} text="16,460 N" at={at(d, 0.62)} size={84} color={RED} ink="#fff" /></Over>),
   }],
@@ -428,8 +428,8 @@ const H6: Shot[][] = [
     {
       // true scale: a 2.4 m cow and a 9 cm bat
       w: 0.45,
-      cam: og(COWX + 60, 1.25),
-      to: og(COWX + 120, 1.45),
+      cam: og(COWX + 60, 1.25, GY, 1040),
+      to: og(COWX + 120, 1.45, GY, 1040),
       draw: ({ d }) => {
         const f = useCurrentFrame();
         const bx = interpolate(f, [0, d], [BATX - 0.6 * M, BATX - 0.15 * M]);
@@ -447,8 +447,8 @@ const H6: Shot[][] = [
     },
     {
       w: 0.55,
-      cam: og(BATX + 20, 4.0, GY, 1100),
-      to: og(BATX + 30, 5.2, GY, 1100),
+      cam: og(BATX + 20, 4.0, GY, 1000),
+      to: og(BATX + 30, 5.2, GY, 1000),
       draw: ({ d }) => {
         const f = useCurrentFrame();
         const heat = interpolate(f, [d * 0.15, d * 0.5], [0, 1], ease);
@@ -471,8 +471,8 @@ const H6: Shot[][] = [
     },
   ],
   [{
-    cam: og(BATX + 25, 5.4, GY, 1100),
-    to: og(BATX + 25, 5.8, GY, 1100),
+    cam: og(BATX + 25, 5.4, GY, 1000),
+    to: og(BATX + 25, 5.8, GY, 1000),
     draw: ({ d }) => {
       const f = useCurrentFrame();
       const full = interpolate(f, [0, d * 0.9], [0, 1], ease);
@@ -587,7 +587,7 @@ const H6: Shot[][] = [
 /* =========================== 7. FLEA =========================== */
 const H7: Shot[][] = [
   [{
-    cam: og(900, 1.0, GY - 40, 1150),
+    cam: og(900, 1.0, GY - 40, 1050),
     draw: ({ d }) => {
       const f = useCurrentFrame();
       const t = interpolate(f, [d * 0.35, d * 0.95], [0, 1], ease);
@@ -615,7 +615,7 @@ const H7: Shot[][] = [
     },
   }],
   [{
-    cam: og(700, 1.7, GY - 40, 1100),
+    cam: og(700, 1.7, GY - 40, 1000),
     draw: ({ d }) => {
       const f = useCurrentFrame();
       const load = interpolate(f, [5, d * 0.7], [0, 1], ease);
@@ -661,7 +661,7 @@ const H7: Shot[][] = [
 /* =========================== 8. MEERKAT =========================== */
 const MG = GROUND; // meerkat scenes use the portrait savanna (ground at 1560)
 const H8: Shot[][] = [
-  [{ cam: vc(540, 960, 1), draw: () => (<SC><FlatSavanna /><text x={540} y={1300} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={300} fill="#fff" stroke="#14101f" strokeWidth={14} paintOrder="stroke">?</text></SC>), overlay: () => (<Over><Pill x={540} y={300} text="KILLED BY ITS" at={4} size={70} /><Pill x={540} y={440} text="OWN KIND?" at={10} size={80} color={RED} ink="#fff" /></Over>) }],
+  [{ cam: vc(540, 960, 1), draw: () => (<SC><FlatSavanna /><text x={540} y={1090} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={300} fill="#fff" stroke="#14101f" strokeWidth={14} paintOrder="stroke">?</text></SC>), overlay: () => (<Over><Pill x={540} y={300} text="KILLED BY ITS" at={4} size={70} /><Pill x={540} y={440} text="OWN KIND?" at={10} size={80} color={RED} ink="#fff" /></Over>) }],
   [{
     cam: vc(555, 1380, 1.05),
     draw: ({ d }) => {
@@ -693,8 +693,8 @@ const H8: Shot[][] = [
     overlay: ({ d }) => (<Over><Pill x={540} y={300} text="4,000,000 DEATHS" at={4} size={70} /><Pill x={540} y={440} text="1,024 SPECIES" at={at(d, 0.45)} size={64} color="#fff" /></Over>),
   }],
   [{
-    cam: vc(540, 1250, 1.6),
-    to: vc(540, 1250, 1.7),
+    cam: vc(540, 1440, 1.6),
+    to: vc(540, 1445, 1.7),
     shake: 8,
     sfx: { file: "boom.wav", vol: 0.25 },
     draw: () => (
@@ -707,7 +707,7 @@ const H8: Shot[][] = [
     overlay: () => (<Over><Pill x={540} y={300} text="THE MEERKAT" at={6} size={84} color="#c9a47a" ink="#fff" /></Over>),
   }],
   [{
-    cam: vc(540, 1300, 1.05),
+    cam: vc(540, 1385, 1.05),
     draw: ({ d }) => {
       const f = useCurrentFrame();
       return (
@@ -722,8 +722,8 @@ const H8: Shot[][] = [
   }],
   [{
     // the dominant female, crowned, hogging the food; the pups and babysitters are hers
-    cam: vc(540, 1350, 1.15),
-    to: vc(540, 1350, 1.22),
+    cam: vc(540, 1400, 1.15),
+    to: vc(540, 1405, 1.22),
     draw: ({ d }) => {
       const f = useCurrentFrame();
       const { fps } = useVideoConfig();
@@ -750,7 +750,7 @@ const H8: Shot[][] = [
     {
       // she evicts a pregnant rival
       w: 0.55,
-      cam: vc(540, 1350, 1.15),
+      cam: vc(540, 1400, 1.15),
       draw: ({ d }) => {
         const f = useCurrentFrame();
         const out = interpolate(f, [d * 0.3, d * 0.9], [0, 1], { ...ease, easing: Easing.in(Easing.quad) });
@@ -771,7 +771,7 @@ const H8: Shot[][] = [
     {
       // gang border war
       w: 0.45,
-      cam: vc(540, 1340, 0.95),
+      cam: vc(540, 1365, 0.95),
       shake: 6,
       draw: () => {
         const f = useCurrentFrame();
@@ -796,10 +796,10 @@ const H8: Shot[][] = [
       return (
         <SC>
           <rect x={0} y={0} width={1080} height={1920} fill="#2b2350" />
-          <rect x={160} y={1600 - 900 * p} width={300} height={900 * p} rx={20} fill={RED} />
-          <rect x={620} y={1600 - 90 * p} width={300} height={90 * p} rx={20} fill={TEAL} />
-          <text x={310} y={1560 - 900 * p} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={80} fill="#fff">~20%</text>
-          <text x={770} y={1560 - 90 * p} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={80} fill="#fff">2%</text>
+          <rect x={160} y={1120 - 620 * p} width={300} height={620 * p} rx={20} fill={RED} />
+          <rect x={620} y={1120 - 62 * p} width={300} height={62 * p} rx={20} fill={TEAL} />
+          <text x={310} y={1090 - 620 * p} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={80} fill="#fff">~20%</text>
+          <text x={770} y={1090 - 62 * p} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={80} fill="#fff">2%</text>
           <Meerkat x={310} y={1840} s={0.7} />
           <g transform={`translate(770 1840) scale(0.45) translate(-770 ${-GROUND})`}><FlatBro x={770} /></g>
         </SC>

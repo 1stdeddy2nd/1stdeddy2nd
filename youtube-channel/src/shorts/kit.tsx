@@ -340,41 +340,54 @@ export const BigCaption: React.FC<{ words: Word[] }> = ({ words }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = f / fps;
-  // group into pairs, but never join across a sentence break
+  // karaoke captions: groups of up to 3 words (never across a sentence break); each word appears
+  // the moment it is spoken, and the word being spoken right now is yellow and pops
   const groups: Word[][] = [];
   let cur: Word[] = [];
   for (const w of words) {
     cur.push(w);
-    if (cur.length === 2 || /[.!?,;:]$/.test(w.word) || w.word.length > 9) {
+    const chars = cur.reduce((n, x) => n + x.word.length + 1, 0);
+    if (cur.length === 3 || /[.!?,;:]$/.test(w.word) || chars > 16) {
       groups.push(cur);
       cur = [];
     }
   }
   if (cur.length) groups.push(cur);
-  const gi = groups.findIndex((g, i) => t >= g[0].start - 0.04 && (i === groups.length - 1 || t < groups[i + 1][0].start - 0.04));
+  const lead = 0.04;
+  const gi = groups.findIndex((g, i) => t >= g[0].start - lead && (i === groups.length - 1 || t < groups[i + 1][0].start - lead));
   if (gi < 0) return null;
   const g = groups[gi];
-  const local = f - Math.round((g[0].start - 0.04) * fps);
-  const pop = spring({ frame: local, fps, config: { damping: 14, stiffness: 260 } });
-  const text = g.map((w) => w.word.replace(/[.,:;!?"“”…]/g, "")).join(" ");
+  const shown = g.filter((w) => t >= w.start - lead);
+  const curIdx = shown.length - 1;
   return (
-    <div style={{ position: "absolute", top: 1180, left: 60, right: 60, display: "flex", justifyContent: "center" }}>
-      <div
-        style={{
-          fontFamily: "Inter",
-          fontWeight: 900,
-          fontSize: 112,
-          color: "#fff",
-          WebkitTextStroke: `14px ${INK}`,
-          paintOrder: "stroke fill",
-          textAlign: "center",
-          lineHeight: 1.05,
-          transform: `scale(${0.8 + 0.2 * pop})`,
-          textShadow: "0 8px 0 rgba(0,0,0,0.25)",
-        }}
-      >
-        {text}
-      </div>
+    <div style={{ position: "absolute", top: 1180, left: 40, right: 40, display: "flex", justifyContent: "center", flexWrap: "wrap" }}>
+      {g.map((w, i) => {
+        const visible = i < shown.length;
+        const local = f - Math.round((w.start - lead) * fps);
+        const pop = spring({ frame: local, fps, config: { damping: 12, stiffness: 300 } });
+        const isCur = i === curIdx;
+        return (
+          <span
+            key={i}
+            style={{
+              fontFamily: "Inter",
+              fontWeight: 900,
+              fontSize: 112,
+              lineHeight: 1.08,
+              color: isCur ? "#ffd36e" : "#fff",
+              WebkitTextStroke: `14px ${INK}`,
+              paintOrder: "stroke fill",
+              textShadow: "0 8px 0 rgba(0,0,0,0.25)",
+              display: "inline-block",
+              margin: "0 16px",
+              visibility: visible ? "visible" : "hidden",
+              transform: `scale(${visible ? (isCur ? 0.85 + 0.2 * pop : 1) : 0.6})`,
+            }}
+          >
+            {w.word.replace(/[.,:;!?"“”…]/g, "")}
+          </span>
+        );
+      })}
     </div>
   );
 };

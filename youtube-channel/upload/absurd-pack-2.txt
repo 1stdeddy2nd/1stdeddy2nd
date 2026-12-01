@@ -5,11 +5,12 @@ Suggested order: one per day, starting the day after the long video goes live.
 
 1) h1-race.mp4
 COVER: out/brand/CoverH1.png (upload it under Shorts → Edit → Cover / thumbnail)
-TITLE: Gym Bro vs Chihuahua vs T-Rex vs Grandma vs Cheetah
+TITLE: The Cheetah Wins the Sprint. Then We Made It a Marathon.
+(alt title: Cheetah vs Gym Bro: Who Wins a Marathon?)
 DESCRIPTION:
-A 100 meter race with five very different runners. Guess who wins before the end.
+A 100 m race: gym bro, chihuahua, T-Rex, grandma on a scooter, and a cheetah. The cheetah destroys everyone. But make the race longer and the results flip. Humans sweat to stay cool, so we can keep running for hours, and in a 35 km race in Wales, runners have beaten the horses. Short race? Cheetah. Long race? Humans.
 #animals #science #funny #shorts
-SOURCES: Usain Bolt peak ~44.7 km/h (Berlin 2009 biomechanics report) · T-Rex 20–30 km/h estimate: Sellers et al. 2017, PeerJ · Cheetah top speed: Wilson et al. 2013, Nature · Mobility scooters: max ~8 mph (13 km/h) class 3 limit (UK) · Chihuahua top speed ~24 km/h (commonly cited)
+SOURCES: Usain Bolt peak ~44.7 km/h (Berlin 2009 biomechanics report) · T-Rex 20–30 km/h estimate: Sellers et al. 2017, PeerJ · Cheetah top speed ~93 km/h, hunts average ~170 m: Wilson et al. 2013, Nature · Mobility scooters: max ~8 mph (13 km/h) class 3 limit (UK) · Chihuahua top speed ~24 km/h (commonly cited) · Sweating and endurance running in humans: Bramble & Lieberman 2004, Nature · Man versus Horse Marathon, Llanwrtyd Wells, Wales (~35 km): runners won overall in 2004 (Huw Lobb), 2007 (Florian Holzinger) and 2022 (Ricky Lightfoot); horses win most years
 
 
 2) h2-water.mp4

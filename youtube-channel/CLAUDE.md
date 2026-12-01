@@ -36,12 +36,16 @@ He works from his phone, uploads manually, and talks in a mix of English and Ind
 1. Script → add to a scripts file → `NODE_USE_ENV_PROXY=1 npx tsx scripts/voice.ts <id> iP95p4xoKVk53GoZ742B`
    (the ElevenLabs key is a saved network secret on the cloud environment; the proxy injects it; never put it in code).
 2. `python3 scripts/tighten_voice.py <id>` (cuts dead air), `python3 scripts/add_pauses.py <id> <line>:<sec>` for beats after a line.
-3. To change ONE line without re-recording everything: `scripts/replace_line.ts` or `scripts/insert_line.ts` (they pass neighbouring lines as context).
+3. To change ONE line without re-recording everything: `scripts/replace_line.ts` or `scripts/insert_line.ts` (they pass neighbouring lines as context). To add lines at the END: `scripts/append_lines.ts <id> <voiceId> "<last line>" "<new 1>" "<new 2>" ...`.
+   In pack 2, a script line only plays once it has voice timings, so new lines can be written before voicing.
+- Cloud environment: "1stdeddy2nd" (personal) allows api.elevenlabs.io and holds the ElevenLabs key as a network secret. If a session is on "Default", ElevenLabs is blocked.
 4. Bundle once, check stills: `npx remotion bundle src/index.ts --out-dir <dir>`, then `QA_AT=0.3,0.8 npx tsx scripts/qa-stills.ts <dir> <CompId> <outDir> [fromLine] [toLine]` and look at contact sheets (montage).
 5. Render: `npx remotion render <bundle> <CompId> out/<id>.mp4 --browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell --concurrency=4`, then `bash scripts/finalize.sh out/<id>.mp4` → `out/final/` at -14 LUFS.
 6. Covers/thumbnails: `npx remotion still <bundle> <StillId> out/brand/<StillId>.png`.
 7. Upload text (title, description, sources, tags, pinned comment) goes in `upload/*.txt`. Send files to him in chat.
 - ElevenLabs plan: Creator, resets monthly around the 1st (~07:55 WIB). Check credits before big voice jobs.
+- Pending (2026-12-01): h1-race has 4 new lines in scripts.ts (sprint limit, marathon/sweat, Man v Horse Wales, punchline) with scenes ready but NOT voiced yet. ElevenLabs returned "failed or incomplete payment". Once paid, run:
+  `NODE_USE_ENV_PROXY=1 npx tsx scripts/append_lines.ts h1-race iP95p4xoKVk53GoZ742B "It crosses the finish while the gym bro is still way behind." "<line 7>" "<line 8>" "<line 9>" "<line 10>"` (texts from scripts.ts), then QA and render.
 
 ## Not in git
 `out/` (rendered videos, thumbnails, covers) is gitignored because it's large. Re-render from the code when needed; all audio (`public/audio/`) and source are committed.

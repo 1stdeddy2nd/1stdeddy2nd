@@ -4,9 +4,8 @@ import { AbsoluteFill } from "remotion";
 import { VText } from "../../Branding";
 import { FlatBro, FlatDefs, FlatSavanna, GROUND, SCALE } from "../flatstyle";
 import { BlueWhaleTrue, ChiFront, ChiPile, CrocHeadBig, KangarooRat, Meerkat, MiniChi, Mosquito, SnakeFace, VampireBat } from "./chars";
-import { Camel, Desert, Flea, GY, Pigeon } from "../../long/olympics-world";
-import { Chihuahua2, Croc2, River2 } from "../../long/olympics-chars";
-import { Race } from "../../long/olympics-scenes";
+import { Camel, Desert, Flea, GY, Pigeon, Road } from "../../long/olympics-world";
+import { Cheetah2, Chihuahua2, Croc2, River2, Runner } from "../../long/olympics-chars";
 
 const M = SCALE;
 /** World group framed so world point (cx, gy) lands on screen (540, sy) at zoom k. */
@@ -35,9 +34,11 @@ const Frame: React.FC<{ bg: string; children: React.ReactNode; l1: string; l2: s
 );
 
 export const CoverH1: React.FC = () => (
-  <Frame bg="#c8553d" l1="GYM BRO vs T-REX vs CHEETAH" l1Size={52} l2="WHO WINS?" tag="100 M RACE">
-    <W cx={1050} gy={887} sy={1700} k={0.75}>
-      <Race scroll={0} xs={{ cat: () => 1330, gran: () => 1150, rex: () => 500, dog: () => 960, bro: () => 1180 }} />
+  <Frame bg="#f4a261" l1="CHEETAH vs GYM BRO" l1Size={80} l2="WHO WINS?" tag="MARATHON" tagColor="#2a9d8f">
+    <W cx={1000} gy={GY} sy={1700} k={1.6}>
+      <Road sunset />
+      <Cheetah2 x={830} y={GY + 40} s={1.05} rest />
+      <Runner x={1150} y={GY} jog rate={1.5} stage={1} freeze={0.3} />
     </W>
   </Frame>
 );

@@ -11,6 +11,10 @@ export const ABSURD2_TEXT: Record<string, string[]> = {
     "The fastest human ever hit forty-four. The gym bro is winning.",
     "Then the cheetah shows up. Over ninety.",
     "It crosses the finish while the gym bro is still way behind.",
+    "But that's a sprint. A cheetah can only keep that speed for a few hundred meters.",
+    "Make it a marathon, and humans win. We sweat to cool down, so we can run for hours.",
+    "In a thirty-five kilometer race in Wales, human runners have even beaten horses.",
+    "Short race? Cheetah. Long race? Gym bro.",
   ],
   "h2-water": [
     "Who can survive the longest without drinking water?",

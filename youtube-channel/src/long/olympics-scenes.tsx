@@ -52,7 +52,7 @@ const LOver: React.FC<{ children: React.ReactNode }> = ({ children }) => (
  * The gym bro (front view, true scale) standing on GY, with the running gags of the episode:
  * He stays sigma all episode: no injuries, only sweat when he is bent over.
  */
-const Bro: React.FC<{ x: number; stage?: number; sweat?: boolean; pose?: "cross" | "lift" | "overhead"; lift?: number; barH?: number; strain?: number; medal?: boolean; children?: React.ReactNode }> = ({ x, sweat, pose = "cross", lift = 1, barH = 0.86, strain = 0, medal, children }) => {
+export const Bro: React.FC<{ x: number; stage?: number; sweat?: boolean; pose?: "cross" | "lift" | "overhead"; lift?: number; barH?: number; strain?: number; medal?: boolean; children?: React.ReactNode }> = ({ x, sweat, pose = "cross", lift = 1, barH = 0.86, strain = 0, medal, children }) => {
   const f = useCurrentFrame();
   const m = SCALE;
   const shoulderH = pose === "lift" ? Math.min(1.42, barH + 0.58) : 1.42;
@@ -673,7 +673,7 @@ const River: React.FC = () => {
 /* ---------------- bonus round ---------------- */
 
 /** Acacia shade tree with resting animals. */
-const ShadeTree: React.FC<{ x: number }> = ({ x }) => (
+export const ShadeTree: React.FC<{ x: number }> = ({ x }) => (
   <g transform={`translate(${x} 0)`}>
     <ellipse cx={0} cy={GY + 10} rx={520} ry={40} fill="#5c3d28" opacity={0.35} />
     <rect x={-22} y={GY - 520} width={44} height={520} fill="#7a4a3a" />

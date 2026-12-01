@@ -24,6 +24,7 @@ import { EP05, Ep05Video } from "./long/olympics";
 import { ThumbEp05, ThumbEp05B, ThumbEp05C } from "./long/olympics-thumb";
 import { CharTest, RexTest, WaterTest } from "./long/olympics-chartest";
 import { Pack2Test } from "./shorts/absurd2/test";
+import { HorseTest } from "./shorts/absurd2/horsetest";
 import { FlatStyleTest } from "./shorts/flatstyle";
 
 const episodes = [ep01];
@@ -90,6 +91,7 @@ export const Root: React.FC = () => (
     <Still id="ThumbEp05B" component={ThumbEp05B} width={1280} height={720} />
     <Still id="ThumbEp05C" component={ThumbEp05C} width={1280} height={720} />
     <Composition id="CharTest" component={CharTest} durationInFrames={120} fps={FPS} width={1920} height={1080} />
+    <Composition id="HorseTest" component={HorseTest} durationInFrames={120} fps={FPS} width={1920} height={1080} />
     <Composition id="Pack2Test" component={Pack2Test} durationInFrames={120} fps={FPS} width={1920} height={1080} />
     <Composition id="RexTest" component={RexTest} durationInFrames={200} fps={FPS} width={1920} height={1080} />
     <Composition id="WaterTest" component={WaterTest} durationInFrames={120} fps={FPS} width={1920} height={1080} />

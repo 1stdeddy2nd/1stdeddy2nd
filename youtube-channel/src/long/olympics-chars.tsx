@@ -604,6 +604,79 @@ export const Kudu: React.FC<{ x: number; y: number; s?: number; mode?: "run" | "
   );
 };
 
+/* ---------------- horse (true scale: ~1.6 m at the withers) ---------------- */
+
+const HORSE: QuadCfg = {
+  len: 1.1, fU: 0.56, fL: 0.64, hT: 0.5, hS: 0.48, hM: 0.36,
+  legW: [0.13, 0.05, 0.15, 0.05], chest: [0.3, 0.38], hip: [0.25, 0.28], belly: 0.3,
+  neck: [0.7, 55, 0.22], tail: [0.5, 72, 0.07], col: "#8a5a3c", dark: "#6b4329", belly2: "#9c6a49", paw: 0.07,
+};
+/** Racing horse (side view, facing right) with a number cloth, dark mane and tail. */
+export const Horse: React.FC<{ x: number; y: number; s?: number; mode?: "run" | "stand"; rate?: number; num?: string; flip?: boolean }> = ({ x, y, s = 1, mode = "run", rate = 2.4, num = "7", flip }) => {
+  const f = useCurrentFrame();
+  const hair = "#2b1d16";
+  return (
+    <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
+      <Quad
+        cfg={HORSE}
+        gait={mode === "run" ? "walk" : "stand"}
+        p={(f / 60) * rate}
+        neckLift={mode === "run" ? -4 : 0}
+        draw={{
+          head: (e, ang) => {
+            // neck runs from the shoulder up to e; the mane follows its top edge
+            const back: V = [-Math.cos(ang * R) * 0.7, -Math.sin(ang * R) * 0.7];
+            const n0 = add(e, back);
+            const nrm: V = [-Math.sin(ang * R), Math.cos(ang * R)];
+            const top = (t: number, o: number): V => add(add(n0, [-back[0] * t, -back[1] * t]), [nrm[0] * o, nrm[1] * o]);
+            const flow = Math.sin(f / 5) * 0.02;
+            const hd = ang - 100; // head points down and forward
+            const muzzle = add(e, [Math.cos(hd * R) * 0.5, Math.sin(hd * R) * 0.5]);
+            const mid = add(e, [Math.cos(hd * R) * 0.25, Math.sin(hd * R) * 0.25]);
+            const h = (k: V): V => add(e, k);
+            return (
+              <g>
+                {/* mane */}
+                <path d={band([top(0.1, 0.13), top(0.45, 0.16 + flow), top(0.8, 0.14), top(1.02, 0.1)], [0.05, 0.06, 0.05, 0.03], [0.02, 0.03, 0.03, 0.02], 6)} fill={hair} />
+                {/* head: wide jaw tapering to the muzzle */}
+                <path d={band([add(e, [-0.04, 0.05]), mid, muzzle], [0.16, 0.12, 0.09], [0.19, 0.12, 0.1], 8)} fill="#8a5a3c" />
+                <path d={band([add(mid, [0.04, -0.02]), muzzle], [0.02, 0.04], [0.04, 0.06], 6)} fill="#6b4329" opacity={0.5} />
+                {/* white blaze */}
+                <path d={band([add(e, [0.06, 0.04]), add(mid, [0.05, 0.03]), add(muzzle, [0.02, 0.03])], [0.015, 0.018, 0.02], [0.015, 0.018, 0.02], 6)} fill="#f1e3c6" />
+                {/* ears */}
+                <path d={`M ${P(h([-0.06, 0.06]))} L ${P(h([-0.04, 0.22]))} L ${P(h([0.02, 0.07]))} Z`} fill="#6b4329" />
+                <path d={`M ${P(h([-0.01, 0.07]))} L ${P(h([0.03, 0.23]))} L ${P(h([0.07, 0.07]))} Z`} fill="#8a5a3c" />
+                {/* forelock */}
+                <path d={band([h([0.0, 0.09]), h([0.08, 0.02]), h([0.1, -0.05])], [0.025, 0.02, 0.01], [0.02, 0.02, 0.01], 5)} fill={hair} />
+                {/* eye, nostril, mouth */}
+                <circle cx={h([0.04, -0.03])[0] * M} cy={-h([0.04, -0.03])[1] * M} r={0.024 * M} fill="#1d1d24" />
+                <circle cx={h([0.048, -0.022])[0] * M} cy={-h([0.048, -0.022])[1] * M} r={0.008 * M} fill="#fff" />
+                <circle cx={(muzzle[0] + 0.02) * M} cy={-(muzzle[1] + 0.02) * M} r={0.018 * M} fill="#2b1d16" />
+                <path d={`M ${P(add(muzzle, [-0.07, -0.05]))} Q ${P(add(muzzle, [-0.02, -0.07]))} ${P(add(muzzle, [0.02, -0.05]))}`} fill="none" stroke="#2b1d16" strokeWidth={0.012 * M} strokeLinecap="round" />
+                {/* bridle */}
+                <path d={band([add(e, [0.0, 0.05]), add(mid, [0.06, -0.06])], [0.008, 0.008], [0.008, 0.008], 3)} fill="#e63946" />
+              </g>
+            );
+          },
+          pattern: (body) => (
+            <g>
+              <clipPath id={`hsCl${x}${y}`}><path d={body} /></clipPath>
+              <g clipPath={`url(#hsCl${x}${y})`}>
+                {/* race number cloth under where a saddle sits */}
+                <rect x={-0.3 * M} y={-1.5 * M} width={0.42 * M} height={0.42 * M} rx={0.03 * M} fill="#fff" />
+                <text x={-0.09 * M} y={-1.18 * M} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={0.28 * M} fill="#14101f">{num}</text>
+              </g>
+            </g>
+          ),
+          tailTip: (t, ang) => (
+            <path d={band([add(t, [0.08, 0.12]), t, add(t, [-0.1 - Math.cos(ang * R) * 0.15, -0.35])], [0.05, 0.07, 0.03], [0.04, 0.06, 0.03], 6)} fill={hair} />
+          ),
+        }}
+      />
+    </g>
+  );
+};
+
 /* =========================================================================
  * T-Rex, true scale (hip ~3 m, ~12 m long), running right.
  * ========================================================================= */

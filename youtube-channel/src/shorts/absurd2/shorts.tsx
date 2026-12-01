@@ -9,9 +9,9 @@ import { FlatBro, FlatDefs, FlatElephant, FlatSavanna, GROUND, SCALE } from "../
 import { Barbell, FlatCar, Over, Pill } from "../strength2";
 import { ABSURD2_TEXT } from "./scripts";
 import { Balance, BatCrawl, BlueWhaleTrue, BroEyes, ChiFront, CowTrue, CrocHeadBig, ChiPile, GoldfishBowl, KangarooRat, LionSil, Meerkat, MiniChi, Mosquito, SnakeFace, VampireBat, WolfSil } from "./chars";
-import { BiteLab, Bucket, Camel, Desert, Flea, GY, HighJumpBar, OnGround, Stadium, Vending } from "../../long/olympics-world";
-import { Canoe2, Croc2, Hippo2, Ripples, River2, Runner } from "../../long/olympics-chars";
-import { Race, Rice, RiceTable, Sensor, Steak, TowerJump } from "../../long/olympics-scenes";
+import { BiteLab, Bucket, Camel, Desert, Flea, GY, HighJumpBar, OnGround, Road, Stadium, Vending } from "../../long/olympics-world";
+import { Canoe2, Cheetah2, Croc2, Hippo2, Horse, Ripples, River2, Runner } from "../../long/olympics-chars";
+import { Bro, Race, Rice, RiceTable, Sensor, ShadeTree, Steak, TowerJump } from "../../long/olympics-scenes";
 import v1 from "../../../public/audio/h1-race/voice.json";
 import v2 from "../../../public/audio/h2-water/voice.json";
 import v3 from "../../../public/audio/h3-stare/voice.json";
@@ -47,6 +47,51 @@ const SC: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 
 const at = (d: number, t: number) => Math.round(d * t);
 
+/** Sky and ground far beyond a landscape backdrop, so tall vertical frames never show gaps. */
+const Sky: React.FC<{ sunset?: boolean; color?: string; ground?: string }> = ({ sunset, color, ground }) => (
+  <g>
+    <rect x={-3000} y={-4000} width={8000} height={4700} fill={color ?? (sunset ? "#f4a261" : "#ffe08a")} />
+    <rect x={-3000} y={1250} width={8000} height={3000} fill={ground ?? (sunset ? "#c98a52" : "#d9a35f")} />
+  </g>
+);
+/** Green Welsh hills with dry-stone walls and a dirt trail (ground at GY). */
+const Hills: React.FC<{ scroll?: number }> = ({ scroll = 0 }) => {
+  const wrap = (x: number, span: number) => ((x % span) + span) % span - 400;
+  return (
+    <g>
+      <rect x={-3000} y={-4000} width={8000} height={5000} fill="#bfdcea" />
+      {[[300, 160, 90], [1300, 260, 70], [2000, 120, 80]].map(([x, y, r], i) => (
+        <g key={i} transform={`translate(${wrap(x - scroll * 0.1, 2800)} ${y})`} fill="#fff" opacity={0.9}>
+          <ellipse cx={0} cy={0} rx={r * 1.6} ry={r * 0.6} /><ellipse cx={-r * 0.6} cy={-r * 0.3} rx={r * 0.7} ry={r * 0.55} /><ellipse cx={r * 0.5} cy={-r * 0.4} rx={r * 0.8} ry={r * 0.6} />
+        </g>
+      ))}
+      <path d={`M -3000 560 Q ${-200 - scroll * 0.2} 380 ${800 - scroll * 0.2} 520 Q ${1600 - scroll * 0.2} 620 ${2600 - scroll * 0.2} 430 L 5000 470 L 5000 1300 L -3000 1300 Z`} fill="#6fae5a" />
+      <path d={`M -3000 720 Q ${400 - scroll * 0.4} 600 ${1300 - scroll * 0.4} 700 Q ${2100 - scroll * 0.4} 780 5000 650 L 5000 1300 L -3000 1300 Z`} fill="#5c9a48" />
+      {/* dry-stone walls across the fields */}
+      {[0, 1, 2].map((i) => <path key={i} d={`M ${wrap(i * 900 - scroll * 0.4, 2700)} ${700 + i * 20} l 600 ${-30 + i * 15}`} stroke="#9a948a" strokeWidth={10} strokeDasharray="22 6" />)}
+      {/* sheep grazing far away */}
+      {[[400, 690], [1250, 660], [1950, 700]].map(([x, y], i) => (
+        <g key={i} transform={`translate(${wrap(x - scroll * 0.4, 2700)} ${y})`}>
+          <rect x={-18} y={0} width={6} height={20} fill="#3a3a3a" /><rect x={10} y={0} width={6} height={20} fill="#3a3a3a" />
+          <ellipse cx={0} cy={-4} rx={34} ry={20} fill="#f4f1ea" /><ellipse cx={34} cy={-12} rx={11} ry={9} fill="#3a3a3a" />
+        </g>
+      ))}
+      <rect x={-3000} y={760} width={8000} height={3500} fill="#4f8a3d" />
+      <rect x={-3000} y={840} width={8000} height={110} fill="#a07a52" />
+      {Array.from({ length: 14 }).map((_, i) => <ellipse key={i} cx={wrap(i * 230 - scroll, 3200)} cy={890 + (i % 3) * 18} rx={18} ry={6} fill="#7d5c3c" opacity={0.6} />)}
+    </g>
+  );
+};
+/** Inflatable-style finish arch over the trail. */
+const FinishArch: React.FC<{ x: number }> = ({ x }) => (
+  <g>
+    <rect x={x - 330} y={GY - 640} width={40} height={650} rx={14} fill="#e63946" />
+    <rect x={x + 290} y={GY - 640} width={40} height={650} rx={14} fill="#e63946" />
+    <rect x={x - 340} y={GY - 700} width={680} height={110} rx={30} fill="#e63946" />
+    <text x={x} y={GY - 622} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={70} fill="#fff">FINISH</text>
+  </g>
+);
+
 /* =========================== 1. RACE =========================== */
 type Xs = Parameters<typeof Race>[0]["xs"];
 /** One racer alone on the track, camera punching in, with its name card. */
@@ -73,12 +118,87 @@ const H1: Shot[][] = [
     intro(0.75, og(1250, 3.0, 667), og(1250, 3.4, 667), { cat: () => 1250 }, "CHEETAH", "LANE 5", "#e9b44c"),
     { w: 1.5, cam: og(960, 0.62, 887), to: og(980, 0.66, 887), draw: () => (<SC><Race scroll={4} xs={{ cat: () => 1250, gran: () => 1120, rex: () => 640, dog: () => 1000, bro: () => 1180 }} /></SC>), overlay: () => (<Over><Pill x={540} y={330} text="100 M RACE" at={2} size={84} /></Over>) },
   ],
-  [{ cam: og(1000, 2.2, 832, 1100), to: og(980, 2.3, 832, 1100), draw: () => (<SC><Race xs={{ dog: (f) => 1000 - f * 0.4, bro: (f) => 1150 + f * 1.2 }} /></SC>), overlay: () => (<Over><Pill x={540} y={330} text="CHIHUAHUA" at={2} size={72} /><Pill x={540} y={470} text="24 KM/H" at={10} size={84} color="#fff" /></Over>) }],
-  [{ cam: og(820, 0.48, 777), to: og(800, 0.52, 777), shake: 6, draw: () => (<SC><Race xs={{ rex: (f) => 700 - f * 0.3, bro: (f) => 1500 + f * 0.5 }} /></SC>), overlay: ({ d }) => (<Over><Pill x={540} y={300} text="T-REX" at={2} size={80} color="#5e8c61" ink="#fff" /><Pill x={300} y={440} text="8 TONNES" at={at(d, 0.3)} size={56} color={RED} ink="#fff" /><Pill x={760} y={440} text="20-30 KM/H" at={at(d, 0.6)} size={56} color="#fff" /></Over>) }],
+  // the gym bro (front lane) overtakes the chihuahua; whole body in frame
+  [{ cam: og(950, 1.4, 887, 1140), to: og(1150, 1.4, 887, 1140), draw: () => (<SC><Race xs={{ dog: (f) => 960 + f * 0.9, bro: (f) => 650 + f * 4 }} /></SC>), overlay: () => (<Over><Pill x={540} y={330} text="CHIHUAHUA" at={2} size={72} /><Pill x={540} y={470} text="24 KM/H" at={10} size={84} color="#fff" /></Over>) }],
+  [{ cam: og(1000, 0.62, 887, 1140), to: og(1100, 0.68, 887, 1140), shake: 6, draw: () => (<SC><Race xs={{ rex: (f) => 700 - f * 0.3, bro: (f) => 1500 + f * 0.5 }} /></SC>), overlay: ({ d }) => (<Over><Pill x={540} y={300} text="T-REX" at={2} size={80} color="#5e8c61" ink="#fff" /><Pill x={300} y={440} text="8 TONNES" at={at(d, 0.3)} size={56} color={RED} ink="#fff" /><Pill x={760} y={440} text="20-30 KM/H" at={at(d, 0.6)} size={56} color="#fff" /></Over>) }],
   [{ cam: og(880, 1.6, 722, 1100), to: og(860, 1.7, 722, 1100), draw: () => (<SC><Race xs={{ gran: (f) => 900 - f * 0.4 }} /></SC>), overlay: () => (<Over><Pill x={540} y={330} text="GRANDMA" at={2} size={72} color="#f28482" ink="#fff" /><Pill x={540} y={470} text="13 KM/H" at={10} size={84} color="#fff" /></Over>) }],
   [{ cam: og(1060, 1.25, 887), to: og(1080, 1.3, 887), draw: () => (<SC><Race xs={{ bro: () => 1060, gran: (f) => 520 - f * 1.2 }} /></SC>), overlay: ({ d }) => (<Over><Pill x={540} y={330} text="44 KM/H" at={4} size={84} color={TEAL} ink="#fff" /><Pill x={540} y={480} text="WINNING!" at={at(d, 0.5)} size={64} /></Over>) }],
   [{ cam: og(1000, 0.95, 760), shake: 10, draw: () => (<SC><Race scroll={30} catBlur xs={{ cat: (f) => -500 + f * 20, bro: () => 1200 }} /></SC>), overlay: ({ d }) => (<Over><Pill x={540} y={330} text="CHEETAH" at={4} size={80} color="#e9b44c" /><Pill x={540} y={480} text="90+ KM/H" at={at(d, 0.3)} size={84} color={RED} ink="#fff" /></Over>) }],
-  [{ cam: og(1080, 0.85, 800), to: og(1080, 0.9, 800), draw: () => (<SC><Race scroll={0} finish={1000} catRest xs={{ cat: () => 1400, bro: (f) => -300 + f * 3 }} /></SC>), overlay: ({ d }) => (<Over><Pill x={540} y={330} text="WINNER: CHEETAH" at={4} size={68} color="#e9b44c" /><Pill x={540} y={470} text="GYM BRO: STILL RUNNING" at={at(d, 0.5)} size={46} color="#fff" /></Over>) }],
+  // cheetah already resting past the line; the gym bro is still on his way
+  [{ cam: og(1000, 1.15, 887, 1140), to: og(1060, 1.2, 887, 1140), draw: () => (<SC><Race scroll={0} finish={1000} catRest xs={{ cat: () => 1450, bro: (f) => 250 + f * 3.2 }} /></SC>), overlay: ({ d }) => (<Over><Pill x={540} y={330} text="WINNER: CHEETAH" at={4} size={68} color="#e9b44c" /><Pill x={540} y={470} text="GYM BRO: STILL RUNNING" at={at(d, 0.5)} size={46} color="#fff" /></Over>) }],
+  // 7 But that's a sprint. A cheetah can only keep that speed for a few hundred meters.
+  [
+    { w: 0.4, cam: og(1000, 1.6, 667, 1100), to: og(1000, 1.7, 667, 1100), shake: 6, draw: () => (<SC><Race scroll={30} catBlur xs={{ cat: () => 1000 }} /></SC>), overlay: () => (<Over><Pill x={540} y={330} text="THAT'S A SPRINT" at={2} size={72} color="#fff" /></Over>) },
+    { w: 0.6, cam: og(1180, 2.3, 667, 1100), to: og(1180, 2.6, 667, 1100), draw: () => (<SC><Race scroll={0} catRest xs={{ cat: () => 1180 }} /></SC>), overlay: ({ d }) => (<Over><Pill x={540} y={330} text="TOP SPEED: A FEW 100 M" at={2} size={60} color="#e9b44c" /><Pill x={540} y={470} text="THEN IT HAS TO REST" at={at(d, 0.5)} size={54} color={RED} ink="#fff" /></Over>) },
+  ],
+  // 8 Make it a marathon, and humans win. We sweat to cool down, so we can run for hours.
+  [
+    {
+      w: 0.45,
+      cam: og(900, 1.35),
+      to: og(900, 1.42),
+      draw: () => { const f = useCurrentFrame(); return (<SC><Sky /><Road scroll={f * 7} /><Runner x={900} y={GY} jog rate={1.5} stage={1} /></SC>); },
+      overlay: () => (<Over><Pill x={540} y={330} text="MARATHON" at={2} size={84} color={TEAL} ink="#fff" /><Pill x={540} y={470} text="42 KM" at={10} size={84} color="#fff" /></Over>),
+    },
+    {
+      w: 0.55,
+      cam: og(820, 1.15),
+      to: og(900, 1.2),
+      draw: ({ d }) => {
+        const f = useCurrentFrame();
+        return (
+          <SC>
+            <Sky />
+            <Road />
+            <ShadeTree x={560} />
+            <Cheetah2 x={560} y={GY} rest />
+            <Runner x={interpolate(f, [0, d], [380, 1180])} y={GY} jog rate={1.5} stage={1} sweat />
+            {[0, 1, 2].map((k) => { const p = ((f + k * 25) % 75) / 75; const bx = interpolate(f, [0, d], [380, 1180]); return <path key={k} d={`M ${bx - 30 + k * 30} ${GY - 480 - p * 120} q 14 -20 0 -40`} fill="none" stroke="#fff" strokeWidth={6} strokeLinecap="round" opacity={0.6 * (1 - p)} />; })}
+          </SC>
+        );
+      },
+      overlay: ({ d }) => (<Over><Pill x={540} y={330} text="SWEAT = COOLING" at={2} size={70} color={TEAL} ink="#fff" /><Pill x={540} y={470} text="KEEPS GOING FOR HOURS" at={at(d, 0.45)} size={54} color="#fff" /></Over>),
+    },
+  ],
+  // 9 In a thirty-five kilometer race in Wales, human runners have even beaten horses.
+  [
+    {
+      w: 0.5,
+      cam: og(1080, 0.95),
+      to: og(1100, 1.0),
+      draw: () => { const f = useCurrentFrame(); return (<SC><Hills scroll={f * 6} /><Horse x={860} y={GY} num="7" /><Runner x={1300} y={GY} jog rate={1.6} stage={1} /></SC>); },
+      overlay: () => (<Over><Pill x={540} y={330} text="MAN v HORSE, WALES" at={2} size={64} color="#2a9d8f" ink="#fff" /><Pill x={540} y={470} text="35 KM" at={10} size={84} color="#fff" /></Over>),
+    },
+    {
+      w: 0.5,
+      cam: og(1100, 1.0),
+      to: og(1120, 1.06),
+      draw: ({ d }) => {
+        const f = useCurrentFrame();
+        const bx = interpolate(f, [0, d * 0.7], [900, 1400], ease);
+        return (
+          <SC>
+            <Hills />
+            <FinishArch x={1250} />
+            <Horse x={interpolate(f, [0, d], [640, 860])} y={GY} num="7" />
+            <Runner x={bx} y={GY} jog rate={1.6} stage={1} />
+          </SC>
+        );
+      },
+      overlay: ({ d }) => (<Over><Pill x={540} y={330} text="RUNNERS BEAT THE HORSES" at={2} size={54} color="#fff" /><Pill x={540} y={470} text="2004 · 2007 · 2022" at={at(d, 0.45)} size={60} color={TEAL} ink="#fff" /></Over>),
+    },
+  ],
+  // 10 Short race? Cheetah. Long race? Gym bro.
+  [
+    { w: 0.45, cam: og(1000, 1.6, 667, 1100), shake: 6, draw: () => (<SC><Race scroll={30} catBlur xs={{ cat: () => 1000 }} /></SC>), overlay: ({ d }) => (<Over><Pill x={540} y={330} text="SHORT RACE?" at={2} size={72} color="#fff" /><Pill x={540} y={470} text="CHEETAH" at={at(d, 0.45)} size={90} color="#e9b44c" /></Over>) },
+    {
+      w: 0.55,
+      cam: og(960, 1.12),
+      to: og(960, 1.18),
+      draw: () => (<SC><Sky sunset /><Road sunset /><Bro x={960} medal /></SC>),
+      overlay: ({ d }) => (<Over><Pill x={540} y={330} text="LONG RACE?" at={2} size={72} color="#fff" /><Pill x={540} y={470} text="GYM BRO" at={at(d, 0.4)} size={96} color={TEAL} ink="#fff" /></Over>),
+    },
+  ],
 ];
 
 /* =========================== 2. WATER =========================== */
@@ -816,7 +936,10 @@ const H8: Shot[][] = [
 
 const make = (id: string, scenes: Shot[][], voice: unknown, bg: string): ShortDef => ({
   id,
-  lines: ABSURD2_TEXT[id].map((text, i): Line => ({ text, shots: scenes[i] ?? [{ cam: SCREEN, draw: () => null }] })),
+  // a script line only plays once it has been voiced (new lines can be written before the voice exists)
+  lines: ABSURD2_TEXT[id]
+    .map((text, i): Line => ({ text, shots: scenes[i] ?? [{ cam: SCREEN, draw: () => null }] }))
+    .filter((_, i) => (voice as VoiceData).words.length === 0 || (voice as VoiceData).words.some((w) => w.line === i)),
   voice: voice as VoiceData,
   bg,
 });

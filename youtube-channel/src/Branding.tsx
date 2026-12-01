@@ -412,14 +412,30 @@ export const ThumbF1: React.FC = () => (
   </AbsoluteFill>
 );
 
+/** Phone notification card (screen space). */
+const Notif: React.FC<{ x: number; y: number; r: number; title: string; body: string; red?: boolean; s?: number }> = ({ x, y, r, title, body, red, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
+    <rect x={-330} y={-82} width={660} height={164} rx={34} fill={red ? "#e63946" : "#f8f9fa"} stroke={INK} strokeWidth={9} />
+    <rect x={-300} y={-52} width={104} height={104} rx={24} fill={red ? "#fff" : "#2a9d8f"} stroke={INK} strokeWidth={6} />
+    <text x={-248} y={30} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={76} fill={red ? "#e63946" : "#fff"}>{red ? "!" : "$"}</text>
+    <text x={-170} y={-8} fontFamily="Inter" fontWeight={800} fontSize={40} fill={red ? "#ffd6d9" : "#6c757d"}>{title}</text>
+    <text x={-170} y={52} fontFamily="Inter" fontWeight={900} fontSize={58} fill={red ? "#fff" : INK}>{body}</text>
+  </g>
+);
+
 export const ThumbF2: React.FC = () => (
-  <AbsoluteFill style={{ background: "#0d1124" }}>
+  <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 62%, #2b1b4a 0%, #0d1124 65%)" }}>
     <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute" }}>
-      <g transform="translate(-1140 520) scale(1.4)">
-        <SplitScreen d={60} />
+      {/* the payments pile up, the last one is missed */}
+      <Notif x={520} y={770} r={-5} title="SHOES · PAY IN 4" body="$75 DUE TODAY" s={0.92} />
+      <Notif x={560} y={930} r={4} title="PHONE · PAY IN 4" body="$75 DUE TODAY" s={0.96} />
+      <Notif x={530} y={1090} r={-3} title="SOFA · PAY IN 4" body="$75 DUE TODAY" />
+      <Notif x={570} y={1260} r={5} title="MISSED PAYMENT" body="+ LATE FEE" red s={1.05} />
+      <g transform="translate(330 2260) scale(1.75)">
+        <PersonFigure who="leo" expr="shocked" pose="text" t={30} />
       </g>
     </svg>
-    <VText l1="BUY NOW" l2="PAY LATER?" tag="THE CATCH" />
+    <VText l1="PAY IN 4?" l1Size={96} l2="THE CATCH" tag="WATCH OUT" />
   </AbsoluteFill>
 );
 

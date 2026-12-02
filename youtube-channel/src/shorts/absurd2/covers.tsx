@@ -44,13 +44,23 @@ export const CoverH1: React.FC = () => (
 );
 
 export const CoverH2: React.FC = () => (
-  <Frame bg="#f4b860" l1="3 DAYS vs 2 WEEKS vs" l1Size={70} l2="NEVER?!" tag="NO WATER" tagColor="#2a9d8f">
-    <W cx={950} sy={1640} k={0.62}>
-      <Desert />
-      <Camel x={850} />
-      <g transform={`translate(330 ${GY}) scale(1) translate(-330 ${-GROUND})`}><FlatBro x={330} /></g>
-    </W>
-    <KangarooRat x={700} y={1720} s={2.6} />
+  <Frame bg="#f4b860" l1="THIS ANIMAL" l1Size={96} l2="NEVER DRINKS" tag="NOT EVEN ONCE" tagColor="#2a9d8f">
+    <defs>
+      <radialGradient id="c2sun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#fff3b0" /><stop offset="1" stopColor="#fff3b0" stopOpacity="0" /></radialGradient>
+    </defs>
+    <circle cx={800} cy={980} r={330} fill="url(#c2sun)" />
+    <circle cx={800} cy={980} r={130} fill="#fff3b0" />
+    <path d="M 0 1180 Q 300 1080 620 1170 Q 860 1230 1080 1130 L 1080 1920 L 0 1920 Z" fill="#e9a958" />
+    <path d="M 0 1400 Q 400 1320 760 1400 Q 940 1440 1080 1400 L 1080 1920 L 0 1920 Z" fill="#dc9a4c" />
+    {/* a full glass of water it will never touch */}
+    <g transform="translate(950 1660) scale(0.75)">
+      <ellipse cx={0} cy={8} rx={110} ry={20} fill="#8a5a2c" opacity={0.35} />
+      <path d="M -95 -300 L 95 -300 L 75 0 L -75 0 Z" fill="#dff4fb" stroke="#14101f" strokeWidth={9} strokeLinejoin="round" opacity={0.95} />
+      <path d="M -88 -220 L 88 -220 L 75 0 L -75 0 Z" fill="#48b5e0" />
+      <path d="M -60 -200 L -48 -30" stroke="#fff" strokeWidth={12} strokeLinecap="round" opacity={0.7} />
+      <path d="M -95 -300 L 95 -300 L 75 0 L -75 0 Z" fill="none" stroke="#14101f" strokeWidth={9} strokeLinejoin="round" />
+    </g>
+    <KangarooRat x={300} y={1700} s={2.8} />
   </Frame>
 );
 
@@ -86,27 +96,20 @@ export const CoverH4: React.FC = () => (
 );
 
 export const CoverH5: React.FC = () => (
-  <Frame bg="#0b3c5d" l1="1 BLUE WHALE vs" l1Size={84} l2="60,000 CHIHUAHUAS" tag="WHO'S HEAVIER?">
+  <Frame bg="#0b3c5d" l1="HOW MANY CHIHUAHUAS" l1Size={64} l2="= 1 BLUE WHALE?" tag="GUESS" tagColor="#2a9d8f">
     <defs>
       <linearGradient id="c5sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1d7fa6" /><stop offset="1" stopColor="#0b3c5d" /></linearGradient>
     </defs>
-    {/* top half: the whale in the ocean */}
-    <rect x={0} y={0} width={1080} height={1330} fill="url(#c5sea)" />
-    {[160, 480, 820].map((x, i) => <path key={x} d={`M ${x} 0 L ${x - 140} 1330 L ${x + 70} 1330 Z`} fill="#bde0fe" opacity={0.06 + i * 0.02} />)}
-    <g transform="translate(-180 1180) rotate(-4)"><BlueWhaleTrue x={0} y={0} s={0.2} /></g>
-    {Array.from({ length: 12 }).map((_, i) => <circle key={i} cx={(i * 97) % 1080} cy={820 + ((i * 131) % 400)} r={5 + (i % 3) * 3} fill="#bde0fe" opacity={0.35} />)}
-    {/* bottom half: the chihuahua army on the grass, big and bold */}
-    <path d="M 0 1330 Q 540 1290 1080 1330 L 1080 1920 L 0 1920 Z" fill="#3a7d44" />
-    <path d="M 0 1330 Q 540 1290 1080 1330" fill="none" stroke="#fff" strokeWidth={10} opacity={0.7} />
-    {/* back rows: a crowd that goes on forever */}
-    {Array.from({ length: 12 }).map((_, i) => <ChiFront key={`b${i}`} x={45 + i * 90} y={1470} s={0.42} k={i + 3} />)}
-    {Array.from({ length: 8 }).map((_, i) => <ChiFront key={`m${i}`} x={70 + i * 135} y={1600} s={0.6} k={i + 7} />)}
-    {[150, 420, 690, 960].map((x, i) => <ChiFront key={`f${i}`} x={x} y={1820} s={1.0} k={i} />)}
-    <defs><filter id="c5edge" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="3" result="d" /><feFlood floodColor="#14101f" /><feComposite in2="d" operator="in" result="o" /><feMerge><feMergeNode in="o" /><feMergeNode in="SourceGraphic" /></feMerge></filter></defs>
-    <g transform="translate(540 1330) rotate(-6)">
-      <circle r={100} fill="#14101f" stroke="#fff" strokeWidth={10} />
-      <text x={0} y={38} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={106} fill="#ffd36e">VS</text>
-    </g>
+    <rect x={0} y={0} width={1080} height={1920} fill="url(#c5sea)" />
+    {[160, 480, 820].map((x, i) => <path key={x} d={`M ${x} 0 L ${x - 140} 1920 L ${x + 70} 1920 Z`} fill="#bde0fe" opacity={0.06 + i * 0.02} />)}
+    {/* the whale fills the water behind */}
+    <g transform="translate(-260 1130) rotate(-5)"><BlueWhaleTrue x={0} y={0} s={0.26} /></g>
+    {Array.from({ length: 10 }).map((_, i) => <circle key={i} cx={(i * 113) % 1080} cy={760 + ((i * 131) % 500)} r={5 + (i % 3) * 3} fill="#bde0fe" opacity={0.35} />)}
+    {/* one chihuahua on the shore, very small, very confused */}
+    <path d="M 0 1420 Q 540 1370 1080 1420 L 1080 1920 L 0 1920 Z" fill="#e9c98f" />
+    <path d="M 0 1420 Q 540 1370 1080 1420" fill="none" stroke="#fff" strokeWidth={12} opacity={0.8} />
+    <ChiFront x={540} y={1760} s={1.9} k={0} />
+    <text x={700} y={1430} fontFamily="Inter" fontWeight={900} fontSize={110} fill="#ffd36e" stroke="#14101f" strokeWidth={8} paintOrder="stroke">?</text>
   </Frame>
 );
 

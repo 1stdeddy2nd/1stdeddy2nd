@@ -17,7 +17,7 @@ SOURCES: Usain Bolt peak ~44.7 km/h (Berlin 2009 biomechanics report) · T-Rex 2
 COVER: out/brand/CoverH2.png (upload it under Shorts → Edit → Cover / thumbnail)
 TITLE: This Animal Never Drinks Water. Ever.
 DESCRIPTION:
-Gym bro: 3 days. Camel: 2 weeks. The kangaroo rat: its whole life. It gets water from dry seeds and has some of the most efficient kidneys of any mammal.
+A human lasts about 3 days without water in the heat. A camel, about 2 weeks. But this tiny desert animal can live its whole life without ever taking a drink. Meet the kangaroo rat: it gets its water from the dry seeds it eats, and its kidneys waste almost none.
 #animals #science #nature #shorts
 SOURCES: Kangaroo rats (Dipodomys) can survive without drinking water: Schmidt-Nielsen, "Desert Animals" (1964); San Diego Zoo Wildlife Alliance · Human survival ~3 days without water in heat · Camel: San Diego Zoo dromedary fact sheet
 
@@ -44,7 +44,7 @@ SOURCES: Erickson et al. 2012, PLoS ONE (crocodilian bite forces) · Hippo bite 
 COVER: out/brand/CoverH5.png (upload it under Shorts → Edit → Cover / thumbnail)
 TITLE: How Many Chihuahuas Weigh as Much as a Blue Whale?
 DESCRIPTION:
-Gym bro: 32. Car: 600. Elephant: 2,400. Blue whale: around 60,000. That's a full football stadium of chihuahuas.
+Guess before you watch. Gym bro: 32 chihuahuas. A car: 600. An elephant: 2,400. And a blue whale? Around 60,000. That's a whole football stadium full of chihuahuas.
 #animals #funny #math #shorts
 NUMBERS: chihuahua ~2.5 kg · gym bro 80 kg · car ~1.5 t · elephant ~6 t · blue whale ~150 t (adults commonly 100–150 t)
 
